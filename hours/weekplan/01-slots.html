@@ -2451,7 +2451,9 @@ const pn=p=>{const P=H.P(p);return P?P.name:'—'};
 const fmt=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',o);
 function iso(d){const t=new Date(d+'T12:00:00Z'),day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7)}
 function wkSel(){const sw=(H.S.h10.ui||{}).sw;return /^\d{4}-\d\d-\d\d$/.test(sw||'')?H.mon(sw):H.mon(H.td())}
-const act={wkgo:d=>{const X=H.S.h10;X.ui=X.ui||{};X.ui.sw=d.d;H.save();H.draw()}};
+const act={q28dn:d=>{const P=H.P(d.p),dy=d.d||H.td();if(H.hOn(dy,H.fP(d.p))<=0)return H.toast('Nothing logged for '+P.name);
+ H.act('−¼ '+P.name,()=>{const L=(H.S.fn.ov[dy]||[]);let r=.25;for(let i=L.length-1;i>=0&&r>1e-9;i--){const x=L[i];if(x[0]!==d.p||x[1]!==0)continue;
+  if(x[3]&&x[3].length){x[3].pop();r-=.25;if(!x[3].length)L.splice(i,1)}else if((+x[2]||0)>0){const k=Math.min(r,+x[2]);x[2]=+x[2]-k;r-=k;if(x[2]<=1e-9)L.splice(i,1)}}})}};
 const ab=p=>{const n=(pn(p)||'').replace(/[^A-Za-z ]/g,'').trim().split(/\s+/);return n.length>1?(n[0][0]+n[1][0]).toUpperCase():(n[0]||'--').slice(0,2).replace(/^./,m=>m.toUpperCase())};
 const DLm=()=>{const m={};H.allOpen().forEach(x=>{if(x.t.dl)(m[x.t.dl]=m[x.t.dl]||[]).push(x.t.n)});return m};
 function dayData(d,M){const done={},plan={},ov=(H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[];let off=false;
@@ -2492,7 +2494,7 @@ const L={
 3:(R,w0)=>{if(!R.length)return none;const by={};R.filter(x=>x.k!=='x').forEach(x=>{const q=x.k==='l'?'L'+x.p:x.t+'|'+x.p;const b=by[q]=by[q]||{t:x.t,p:x.p,c:x.c,d:Array(7).fill(0),h:0,k:x.k};const i=Math.round((new Date(x.d)-new Date(w0))/864e5);if(i>=0&&i<7)b.d[i]+=x.h;b.h+=x.h});return `<div class="kpl kpl3"><div class="kpr khh"><span class="kpt"></span><span class="kpdy">${DL.map(d=>`<em>${d}</em>`).join('')}</span><span class="kph"></span></div>${Object.values(by).map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${E(r.k==='l'?'logged':pn(r.p))}</small></span><span class="kpdy">${r.d.map(h=>`<i class="${h>0?(r.k==='p'?'ksp':'ksd'):'ke'}" style="${h>0?'background:'+CC[r.c]:''}"></i>`).join('')}</span><span class="kph">${fq(r.h)}</span></div>`).join('')}</div>`},
 4:(R,w0)=>{if(!R.length)return none;const g=[0,1,2,3,4].map(c=>({c,r:R.filter(x=>x.c===c&&x.k!=='x')})).filter(x=>x.r.length);return `<div class="kpl kpl4">${g.map(x=>`<h5 style="border-color:${CC[x.c]}"><i style="background:${CC[x.c]}"></i>${CN[x.c]} <small>${fq(x.r.reduce((a,b)=>a+b.h,0))} h</small></h5>${x.r.map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${fmt(r.d,{weekday:'short'})} · ${E(sub(r))}</small></span><span class="kph">${fq(r.h)}</span></div>`).join('')}`).join('')}${R.filter(x=>x.k==='x').length?`<h5><s class="kptri">▲</s> Deadlines</h5>${R.filter(x=>x.k==='x').map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${fmt(r.d,{weekday:'short'})} · ${E(pn(r.p))}</small></span></div>`).join('')}`:''}</div>`},
 5:(R,w0)=>R.length?`<table class="kpl kpl5"><thead><tr><th>Day</th><th>Task</th><th>Project</th><th>h</th></tr></thead><tbody>${R.map(r=>`<tr><td>${fmt(r.d,{weekday:'short'})} ${+r.d.slice(8,10)}</td><td>${mk(r)} ${E(r.t)}</td><td>${E(sub(r)==='Deadline'?pn(r.p):pn(r.p))}</td><td>${fq(r.h)}</td></tr>`).join('')}</tbody></table>`:none};
-const ohs=d=>`<div class="kohs">${H.OH().map(p=>`<span style="--c:${H.col(p)}"><i></i>${E(p.name)}<button data-a="unlog" data-p="${p.id}" data-h=".25" data-d="${d}" aria-label="Remove a quarter hour from ${E(p.name)}">−</button><b>${H.fq(H.hOn(d,H.fP(p.id)))||'0'}</b><button data-a="log" data-p="${p.id}" data-h=".25" data-d="${d}" aria-label="Add a quarter hour to ${E(p.name)}">+</button></span>`).join('')}</div>`;
+const ohs=d=>`<div class="kohs">${H.OH().map(p=>`<span style="--c:${H.col(p)}"><i></i>${E(p.name)}<button data-a="q28dn" data-p="${p.id}" data-h=".25" data-d="${d}" aria-label="Remove a quarter hour from ${E(p.name)}">−</button><b>${H.fq(H.hOn(d,H.fP(p.id)))||'0'}</b><button data-a="log" data-p="${p.id}" data-h=".25" data-d="${d}" aria-label="Add a quarter hour to ${E(p.name)}">+</button></span>`).join('')}</div>`;
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
  return `<div class="wk28 w${v}">${hd(w0)}${P[v](D)}</div>`+ohs(w0<=T&&T<=H.add(w0,6)?T:w0)+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3})}
 if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
@@ -2506,7 +2508,7 @@ return{week,act}})();
 </script><script>
 document.body.classList.add('min13','cmp');Q10.setV({});
 const S=()=>Q6.catSet('2');
-Q4.start({key:'hw-wp01',name:'Week planner',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act),drop:(v,w0)=>Q7.bookW(v,w0),
+Q4.start({key:'hw-wp01',name:'Week planner',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act,Q28.act),drop:(v,w0)=>Q7.bookW(v,w0),
  init(){const X=H.S.h10;if(!(X.ui&&X.ui.tab))H.U.tab='w'},
  render(tab){const T=H.td(),s=S();
   if(tab==='p')return Q4.plan({list:()=>Q6.planCats(s)});
