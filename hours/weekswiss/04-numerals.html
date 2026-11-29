@@ -1572,6 +1572,12 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .khb.kh1::before{content:'';position:absolute;left:-2px;top:2px;bottom:2px;border-left:1px solid #A9AFA5}
 .krc .khb{flex:0 0 calc((100% - 10px)/6)}
 
+.kqa{display:flex;align-items:center;gap:6px;margin:4px 12px 6px;border-bottom:1px solid var(--ink,#16171B);padding-bottom:6px}
+.kqa input{flex:1;min-width:0;border:0;background:none;font:500 14px Inter,sans-serif;color:#16171B;outline:none;padding:6px 0}
+.kqa input::placeholder{color:#9A9A94}
+.kqa button{border:0;background:#E9E8E3;border-radius:6px;height:28px;min-width:30px;padding:0 8px;font:700 12px Inter,sans-serif;color:#16171B}
+.kqa .kqp{display:flex;align-items:center;gap:5px;font-weight:600;max-width:96px;overflow:hidden;white-space:nowrap}.kqa .kqp i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2607,7 +2613,9 @@ function iso(d){const t=new Date(d+'T12:00:00Z'),day=(t.getUTCDay()+6)%7;t.setUT
 function wkSel(){const sw=(H.S.h10.ui||{}).sw;return /^\d{4}-\d\d-\d\d$/.test(sw||'')?H.mon(sw):H.mon(H.td())}
 const WARN={key:null,t:0};
 const HABRX=[/sport|fitness|gym|run/i,/persian|farsi|kashi|kāshi/i,/home|thuis/i];
-const act={q28hab:d=>{const rx=HABRX[+d.i],pr=H.live().concat(H.row()).find(p=>p&&rx.test(p.name));if(!pr)return H.toast('No project for this habit yet',false);
+const act={q28qa:()=>{U.qa=!U.qa;H.draw();if(U.qa)setTimeout(()=>{const i=document.querySelector('.kqa input');if(i)i.focus()},60)},
+q28qadd:d=>{const n=(U.qn||'').trim();if(!n)return H.toast('Type a task first',false);const p=H.P(U.qp)||H.OH()[0];U.qn='';H.act('+ '+n,()=>{H.S.qk.unshift({id:H.uid(),n,h:+d.h||.25,d:0,p:p.id})});setTimeout(()=>{const i=document.querySelector('.kqa input');if(i)i.focus()},60)},
+q28hab:d=>{const rx=HABRX[+d.i],pr=H.live().concat(H.row()).find(p=>p&&rx.test(p.name));if(!pr)return H.toast('No project for this habit yet',false);
  const w0=H.fw0(),sat=H.add(w0,5),sun=H.add(w0,6),T=H.td(),ov=H.S.fn.ov,got=(ov[sat]||[]).concat(ov[sun]||[]).some(e=>e[0]===pr.id&&e[1]===0&&(e[3]&&e[3].length?e[3].length:+e[2]||0)>0);
  if(got)H.act('↺ '+pr.name,()=>{[sat,sun].forEach(dy=>{if(ov[dy])ov[dy]=ov[dy].filter(e=>!(e[0]===pr.id&&e[1]===0))})});
  else{const dy=T===sat||T===sun?T:sat;H.act('+¼ h '+pr.name,()=>{ov[dy]=ov[dy]||[];ov[dy].push([pr.id,0,.25])})}},
@@ -2702,7 +2710,8 @@ function rows(D,v){const o=RO[v-1],T=T0(),ci=D.findIndex(x=>x.d>=T);let h='';
  if(o.we3){h+=wk3(D,o,T,ci)}else if(o.wm){h+=`<div class="krw">${D.slice(5).map((x,j)=>rrow(x,5+j,o,T,5+j===ci,1)).join('')}</div>`}else D.slice(5).forEach((x,j)=>{h+=rrow(x,5+j,o,T,5+j===ci)});
  return `<div class="krg kr${v}${U.pk?' kpick':''}">${h}</div>`}
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
- const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Queue',Lq),qc=Q4.cards(Lq,{one:1,max:4,right:dots});
+ const qrow=()=>{if(!U.qa)return '';const p=H.P(U.qp)||H.OH()[0];return `<div class="kqa"><input data-i="qn" data-enter="q28qadd" placeholder="New task" value="${E(U.qn||'')}" aria-label="New task"><button class="kqp" data-a="qpick" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button><button data-a="q28qadd" data-h=".25">¼</button><button data-a="q28qadd" data-h=".5">½</button><button data-a="q28qadd" data-h="1">1</button></div>`};
+ const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Tasks',Lq).replace('data-a="qadd"','data-a="q28qa"')+qrow(),qc=Q4.cards(Lq,{one:1,max:4,right:dots});
  if(v>=11)return `<div class="ksw ks${v-10}">`+pg+(v===15?qh+ctl():ctl()+qh)+qc+'</div>';
  return pg+ctl()+qh+qc}
 const planGo=v=>{if(v)U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
