@@ -1460,6 +1460,23 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .kdb{display:flex;gap:8px;margin-top:12px}.kdb button{flex:1;border:0;border-radius:10px;padding:11px;font:600 13px Inter,sans-serif;background:#f0f0f2;color:#17181C}.kdb button[data-kplan]{background:#17181C;color:#fff}
 .kic{width:15px;height:15px;display:block}.kwp1 .kws6 b u .kic{width:17px;height:17px}
 
+/* Swiss, like the original app */
+.wk28{padding:0 12px}
+.kwp{gap:5px;margin:6px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--line,#E2E1DB)}
+.kwp .kwd{font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--fg,#16171B)}.kwp .kwd small{font-size:9.5px;font-weight:500;color:var(--mut,#76777D)}
+.kws6 b,.kwx b{background:var(--soft,#ECEBE6)}
+.kwp1 .kws6 b{height:calc((30vh - 24px)/6)!important;min-height:26px}
+.kwp .kwc.ktd,.kwe .kwg.ktd{background:#FFE15A}
+.kwe{display:flex;gap:10px;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line,#E2E1DB)}
+.kwg{flex:1;display:flex;align-items:center;gap:6px;position:relative;border-radius:7px;padding:3px 4px}
+.kwg .kwd{font-size:10px;font-weight:700;width:22px;line-height:1.05}.kwg .kwd small{display:block;font-size:9px;font-weight:500;color:var(--mut,#76777D)}
+.kwx{flex:1;display:flex;gap:2px}.kwx b{flex:1;height:20px;border-radius:2px;background:#DAD9D2;position:relative;display:block}
+.kwx b.ksd{border-radius:99px}.kwx b.ksp{border-radius:0}
+.kwx b u{text-decoration:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:700}.kwx b u .kic{width:11px;height:11px}
+.kwg .kwt{font-size:11px;font-weight:700;min-width:12px;text-align:right}
+.kwg.kcut::before{content:'';position:absolute;left:-6px;top:0;bottom:0;border-left:1.5px dotted #E3000F}
+.kwp.kpick~.kwe .kwg{cursor:pointer}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2486,7 +2503,7 @@ function page(){close(true);const W=weeks(),y=Q12.ayY(),L=colHtml(W.filter(x=>x.
  return `<div class="zw">${gate}<div class="fz q23 sw"><div class="zc"><div class="cw">${hdr}<div class="gs">${L.h}${sp(L.u)}</div></div><div class="cw">${hdr}<div class="gs">${R.h}${sp(R.u)}</div></div></div></div></div>`}
 return{page}})();
 /* ---------- Q28: week planner (Mon–Sun, 6 h per day) + plan for the week ---------- */
-const Q28=(()=>{const CC=Q12.CATC,CN=Q12.CATN,E=H.esc,U=H.U,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const Q28=(()=>{const CC=['#25589A','#5B8FD0','#B85A1E','#D98E3F','#2E7D4F','#8E9096'],CN=Q12.CATN,E=H.esc,U=H.U,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const fq=h=>h>0.01?H.fq(h):'';
 const cat=p=>{const P=H.P(p);return P?Q12.c5(P):4};
 const pn=p=>{const P=H.P(p);return P?P.name:'—'};
@@ -2526,7 +2543,11 @@ const lab=(x,k)=>`<span class="kwd${x.d===T0()?' know':''}">${DL[k]}<small>${+x.
 const tot=x=>`<span class="kwt${x.over>0?' kov':''}">${fq(x.tot)||'·'}${x.over>0?`<i>+${Math.round(x.over)}</i>`:''}</span>`;
 /* ---- planners ---- */
 const P={
-1:D=>{const ci=D.findIndex(x=>x.d>=T0());return `<div class="kwp kwp1${U.pk?' kpick':''}">${D.map((x,k)=>`<div class="kwc${x.off?' koff':''}${x.d===T0()?' ktd':''}${k===ci?' kcut':''}" data-a="q28add" data-d="${x.d}">${lab(x,k)}<div class="kws6">${x.slots.map(s=>`<b class="${slotK(s)}" data-a="q28er" data-d="${x.d}"${s.length?` data-p="${s.reduce((m,y)=>y.h>m.h?y:m,s[0]).p}" data-k="${s.reduce((m,y)=>y.h>m.h?y:m,s[0]).k}"`:''} style="background:${slotBg(s)}"><u>${slotL(s)}</u></b>`).join('')}</div>${tot(x)}</div>`).join('')}</div>`},
+1:D=>{const T=T0(),ci=D.findIndex(x=>x.d>=T),att=x=>{const m=x.slots.length?0:0;return ''},
+ cell=x=>x.slots.map(s=>`<b class="${slotK(s)}" data-a="q28er" data-d="${x.d}"${s.length?` data-p="${s.reduce((m,y)=>y.h>m.h?y:m,s[0]).p}" data-k="${s.reduce((m,y)=>y.h>m.h?y:m,s[0]).k}"`:''} style="background:${slotBg(s)}"><u>${slotL(s)}</u></b>`).join('');
+ const wk=D.slice(0,5).map((x,k)=>`<div class="kwc${x.off?' koff':''}${x.d===T?' ktd':''}${k===ci?' kcut':''}" data-a="q28add" data-d="${x.d}">${lab(x,k)}<div class="kws6">${cell(x)}</div>${tot(x)}</div>`).join('');
+ const we=D.slice(5).map((x,j)=>`<div class="kwg${x.off?' koff':''}${x.d===T?' ktd':''}${j+5===ci?' kcut':''}" data-a="q28add" data-d="${x.d}"><span class="kwd${x.d===T?' know':''}">${['Sa','Su'][j]}<small>${+x.d.slice(8,10)}</small></span><div class="kwx">${cell(x)}</div><span class="kwt${x.over>0?' kov':''}">${fq(x.tot)||'·'}</span></div>`).join('');
+ return `<div class="kwp kwp1${U.pk?' kpick':''}">${wk}</div><div class="kwe">${we}</div>`},
 2:D=>`<div class="kwp kwp2">${D.map((x,k)=>`<div class="kwr3${x.off?' koff':''}">${lab(x,k)}<div class="kws6">${x.slots.map(s=>`<b class="${slotK(s)}" style="background:${slotBg(s)}"><u>${slotL(s)}</u></b>`).join('')}</div>${tot(x)}</div>`).join('')}</div>`,
 3:D=>`<div class="kwp kwp3">${D.map((x,k)=>{const T=Math.max(CAP,x.tot);let a=0;const st=x.segs.map(s=>{const g=`${CC[s.c]} ${(a/T*100).toFixed(1)}% ${((a+s.h)/T*100).toFixed(1)}%`;a+=s.h;return g});if(a<T)st.push(`#ececec ${(a/T*100).toFixed(1)}% 100%`);return `<div class="kwc${x.off?' koff':''}${x.d===T0()?' ktd':''}">${lab(x,k)}<div class="kwq" style="background:#ececec">${x.segs.map(g=>`<i class="${g.k==='d'?'ksd':'ksp'}" style="flex:${g.h};background:${CC[g.c]}">${g.h>=.75?ab(g.p):''}</i>`).join('')}<i style="flex:${Math.max(0,T-x.tot)};background:none;border:0"></i></div></div>`}).join('')}</div>`,
 4:D=>`<div class="kwp kwp4">${D.map((x,k)=>`<div class="kwc${x.off?' koff':''}${x.d===T0()?' ktd':''}">${lab(x,k)}<div class="kws6">${x.slots.map(sl=>sl.length?`<b class="${slotK(sl)}" style="background:${CC[sl[0].c]}"><u>${slotL(sl)}</u></b>`:'<b class="ke"></b>').join('')}</div>${tot(x)}</div>`).join('')}</div>`,
@@ -2553,7 +2574,7 @@ const selInfo=()=>{const k=U.pk;if(!k)return null;if(k==='er')return{k,n:'Erase'
 const amt=i=>{if(U.ahk!==i.k){U.ahk=i.k;U.ah=i.k.startsWith('o:')?.25:Math.max(.25,Math.min(1,i.left||1))}return U.ah};
 const ctl=()=>{const i=selInfo(),h=i&&!i.er?amt(i):0;return `<div class="kctl">${H.OH().map(p=>`<button class="koc${U.pk==='o:'+p.id?' ksel':''}" data-a="qsel" data-v="o:${p.id}" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button>`).join('')}<button class="koc kerase${U.pk==='er'?' ksel':''}" data-a="qsel" data-v="er" aria-label="Eraser">⌫</button><span class="kst${i?'':' kdim'}"><button data-a="q28st" data-s="-1" aria-label="Less">−</button><em>${i?H.fq(h)+' h':U.pk==='er'?'tap a day':'tap a day'}</em><button data-a="q28st" data-s="1" aria-label="More">+</button></span></div>`};
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
- return `<div class="wk28 w${v}">${hd(w0)}${P[v](D)}</div>`+ctl()+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3,right:dots})}
+ return `<div class="wk28 w${v}">${P[v](D)}</div>`+ctl()+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3,right:dots})}
 const planGo=v=>{if(v)U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
 const row=(a,b)=>`<div class="kdr"><span>${a}</span><b>${b}</b></div>`;
 const sheet=(title,sub,rows,plan)=>{let s=document.getElementById('kd28');if(!s){s=document.createElement('div');s.id='kd28';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-kclose]'))s.classList.remove('on');const g=e.target.closest('[data-kplan]');if(g){s.classList.remove('on');planGo(g.dataset.kplan)}})}
@@ -2565,6 +2586,8 @@ function detCard(v){const c=H.cand(v);if(!c)return;let rows='';
  sheet(c.n,H.lab(c.p),rows,v)}
 function detSlot(el){const dy=el.dataset.d,pid=el.dataset.p;if(!pid)return;const P0=H.P(pid),bk=H.S.bk.filter(b=>b.d===dy&&b.p===pid),lg=H.hOn(dy,H.fP(pid)),dl=H.allOpen().filter(x=>x.t.dl===dy&&(x.p&&x.p.id?x.p.id:x.p)===pid);
  sheet(P0?P0.name:'Task',H.fwd(dy),bk.map(b=>row(E(b.n||''),fq(b.h)+(b.ok?' · done':' · planned'))).join('')+(lg>0?row('Logged',fq(lg)):'')+dl.map(x=>row('▲ Deadline',E(x.t.n))).join(''),null)}
+if(!window.__sw28){window.__sw28=1;let sx=0,sy=0,on=0;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.wk28');on=!!t;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(!on)return;on=0;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<35){const bs=document.querySelectorAll('#hd .hr button');const bt=bs[dx<0?1:0];if(bt)bt.click()}},{passive:true})}
 if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.qc,.kws6 b,.kst button');if(!el||el.closest('#kd28'))return;fired=0;x0=e.clientX;y0=e.clientY;clearTimeout(t);
   t=setTimeout(()=>{if(el.matches('.kst button')){if(el.closest('.kdim'))return;act.q28st({s:(+el.dataset.s)*4})}else if(el.matches('.qc')){if(U.pk==='er')return;detCard(el.dataset.v)}else{if(U.pk==='er'||!el.dataset.p)return;detSlot(el)}fired=1;setTimeout(()=>{fired=0},900)},500)},true);
