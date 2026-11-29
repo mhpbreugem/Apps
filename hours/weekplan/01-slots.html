@@ -1443,6 +1443,11 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .kwp1 .kws6 b{height:calc((27vh - 26px)/6)!important;min-height:22px}
 .kwp1 .kws6 b u{font-size:12px}
 
+#gt28{position:fixed;inset:0;z-index:9999;background:rgba(247,246,242,.97);display:flex;align-items:center;justify-content:center}
+#gt28 button{border:0;border-radius:99px;background:#17181C;color:#fff;font:600 16px Inter,sans-serif;padding:14px 28px}
+#gx28{position:fixed;right:8px;bottom:42px;z-index:60;width:24px;height:24px;border:0;border-radius:50%;background:#0002;color:#17181C;font:400 16px/22px Inter,sans-serif;padding:0}
+.zg,.zx{display:none!important}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2536,6 +2541,12 @@ if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
  document.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8)cancel()},true);
  document.addEventListener('click',e=>{if(fired){fired=0;e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.qc,.kws6 b'))e.preventDefault()},true)}
+(function(){const mk=()=>{if(document.getElementById('gt28'))return;const g=document.createElement('div');g.id='gt28';g.innerHTML='<button type="button">Click to use</button>';
+ const x=document.createElement('button');x.id='gx28';x.type='button';x.setAttribute('aria-label','Exit full screen');x.textContent='×';
+ g.firstChild.onclick=()=>{document.body.classList.add('fsx');try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}g.remove();document.body.appendChild(x)};
+ x.onclick=()=>{document.body.classList.remove('fsx');try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}x.remove();document.body.appendChild(g)};
+ document.body.appendChild(g)};
+ if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
 return{week,act}})();
 </script><script>
 document.body.classList.add('min13','cmp');Q10.setV({});
