@@ -1578,6 +1578,17 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .kqa button{border:0;background:#E9E8E3;border-radius:6px;height:28px;min-width:30px;padding:0 8px;font:700 12px Inter,sans-serif;color:#16171B}
 .kqa .kqp{display:flex;align-items:center;gap:5px;font-weight:600;max-width:96px;overflow:hidden;white-space:nowrap}.kqa .kqp i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 
+/* labels: date below the day */
+.krl{flex-direction:column!important;align-items:flex-start!important;gap:2px!important;width:28px!important;position:relative;line-height:1}
+.krl em{font-style:normal}.krl small{font-size:9px!important;font-weight:500}
+.krl .kptri{position:absolute;right:0;top:0;font-size:7px}
+.ks4 .krl{width:32px!important;flex-direction:column-reverse!important}.ks4 .krl em{font-size:8px;color:var(--mut)}.ks4 .krl small{font-size:17px!important;font-weight:700;color:var(--ink)}
+.kwr3 .krl em{font-style:normal}
+/* unplanned = rounded squares */
+.qc .k.c{border-radius:5px!important}
+.kdt.klf{border-radius:3px!important}
+.khb.kd>span,.khb.kp>span{box-shadow:inset 0 0 0 1.5px #16171B}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2642,7 +2653,7 @@ function dayData(d,M){const done={},plan={},ov=(H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])
  for(let s=0;s<CAP;s++){let room=1;const parts=[];while(room>1e-6&&si<segs.length){const take=Math.min(room,rem);parts.push({p:segs[si].p,c:segs[si].c,h:take,k:segs[si].k});room-=take;rem-=take;if(rem<=1e-6){si++;rem=si<segs.length?segs[si].h:0}}slots.push(parts)}
  const nx=Math.max(CAP,Math.ceil(tot-1e-6)),slotsX=[];{let sj=0,rm=segs.length?segs[0].h:0;for(let q=0;q<nx;q++){let room=1;const parts=[];while(room>1e-6&&sj<segs.length){const tk=Math.min(room,rm);parts.push({p:segs[sj].p,c:segs[sj].c,h:tk,k:segs[sj].k});room-=tk;rm-=tk;if(rm<=1e-6){sj++;rm=sj<segs.length?segs[sj].h:0}}slotsX.push(parts)}}
  return{d,off,dl:(M&&M[d])||[],segs,tot,slots,slotsX,over:Math.max(0,tot-CAP)}}
-const slotBg=parts=>{if(!parts.length)return'';let a=0;const st=[];parts.forEach(p=>{st.push(`${CC[p.c]} ${(a*100).toFixed(0)}% ${((a+p.h)*100).toFixed(0)}%`);a+=p.h});if(a<1-1e-6)st.push(`#ececec ${(a*100).toFixed(0)}% 100%`);return `linear-gradient(90deg,${st.join(',')})`};
+const slotBg=parts=>{if(!parts.length)return'';const tot=parts.reduce((a,p)=>a+p.h,0);if(parts.length===1&&tot>=.999)return CC[parts[0].c];const col=q=>{const m=(q+.5)*.25;let a=0;for(const p of parts){if(m<a+p.h-1e-9)return CC[p.c];a+=p.h}return null};const st=[0,1,2,3].map(q=>`${col(q)||'#E4E3DD'} ${q*25}% ${q*25+25}%`);return `conic-gradient(from 0deg,${st.join(',')})`};
 const slotL=parts=>parts.length?ab(parts.reduce((m,x)=>x.h>m.h?x:m,parts[0]).p):'';
 const slotK=parts=>parts.length?(parts[0].k==='d'?'ksd':'ksp'):'';
 const hd=(w0)=>{const tot=days(w0).reduce((a,x)=>a+x.tot,0);return `<div class="kwh"><button data-a="swk" data-d="${H.add(w0,-7)}" data-v="0" aria-label="Previous week">‹</button><em>${Math.round(tot)} h planned</em><button data-a="swk" data-d="${H.add(w0,7)}" data-v="0" aria-label="Next week">›</button></div>`};
@@ -2693,7 +2704,7 @@ RO.push({m:'c',we3:1},{m:'c',tk:1,gap:0,we3:1},{m:'b',we3:1},{m:'c',we3:1},{m:'c
 function rcells(x,o){if(o.m==='b'){const T=o.ov?Math.max(CAP,x.tot):CAP,bar=x.segs.map(g=>`<i class="${g.k==='d'?'ksd':'ksp'}" data-a="q28er" data-d="${x.d}" data-p="${g.p}" data-k="${g.k}" style="flex:${g.h};background:${CC[g.c]}">${g.h>=.75?ab(g.p):''}</i>`).join('');return `<div class="krb" style="${o.ov&&x.tot>CAP?'--ov:'+(CAP/T*100).toFixed(1)+'%':''}">${bar}<i class="ke" style="flex:${Math.max(0,T-x.tot)}"></i></div>`}
  if(o.m==='d')return (x.slotsX||x.slots).map(sl=>sl.length?`<b class="${slotK(sl)}" data-a="q28er" data-d="${x.d}" data-p="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).p}" data-k="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).k}" style="background:${CC[sl[0].c]}"></b>`:'<b class="ke"></b>').join('');
  return (x.slotsX||x.slots).map(sl=>`<b class="${slotK(sl)}" data-a="q28er" data-d="${x.d}"${sl.length?` data-p="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).p}" data-k="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).k}"`:''} style="background:${slotBg(sl)}">${o.slim?'':`<u>${slotL(sl)}</u>`}</b>`).join('')}
-function rrow(x,k,o,T,cut,half){const n=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][k];return `<div class="kr${half?' kh':''}${x.off?' koff':''}${x.d===T?' ktd':''}${cut?' krcut':''}${k>4?' kwe2':''}" data-a="q28add" data-d="${x.d}"><span class="krl">${n}<small>${+x.d.slice(8,10)}</small>${x.dl.length?'<s class="kptri">▲</s>':''}</span><div class="krc${o.m==='c'?' kcc':''}${o.pill?' kpl':''}${o.gap===0?' kg0':''}">${rcells(x,o)}</div><span class="krt${x.over>0?' kov':''}">${fq(x.tot)||'·'}${x.over>0?`<i>+${Math.round(x.over)}</i>`:''}</span></div>`}
+function rrow(x,k,o,T,cut,half){const n=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][k];return `<div class="kr${half?' kh':''}${x.off?' koff':''}${x.d===T?' ktd':''}${cut?' krcut':''}${k>4?' kwe2':''}" data-a="q28add" data-d="${x.d}"><span class="krl"><em>${n}</em><small>${+x.d.slice(8,10)}</small>${x.dl.length?'<s class="kptri">▲</s>':''}</span><div class="krc${o.m==='c'?' kcc':''}${o.pill?' kpl':''}${o.gap===0?' kg0':''}">${rcells(x,o)}</div><span class="krt${x.over>0?' kov':''}">${fq(x.tot)||'·'}${x.over>0?`<i>+${Math.round(x.over)}</i>`:''}</span></div>`}
 
 const HAB=[EM[2],EM[1],EM[0]];
 function wk3(D,o,T,ci){const S=D.slice(5);let all=[];const hab=HAB.map(h=>({st:'',h:0}));
@@ -2702,7 +2713,7 @@ function wk3(D,o,T,ci){const S=D.slice(5);let all=[];const hab=HAB.map(h=>({st:'
  for(let n=0;n<Math.max(3,Math.ceil(tot-1e-6));n++){let room=1;const parts=[];while(room>1e-6&&si<all.length){const t=Math.min(room,rem);parts.push({p:all[si].p,c:all[si].c,h:t,k:all[si].k,d:all[si].d});room-=t;rem-=t;if(rem<=1e-6){si++;rem=si<all.length?all[si].h:0}}slots.push(parts)}
  const tgt=S[0].tot>=3&&!S[1].off?S[1].d:S[0].d,td=S.some(x=>x.d===T),cut=ci===5||ci===6;
  const cells=slots.map(sl=>{const dm=sl.length?sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]):null;return `<b class="${slotK(sl)}" data-a="q28er" data-d="${dm?dm.d:tgt}"${dm?` data-p="${dm.p}" data-k="${dm.k}"`:''} style="background:${slotBg(sl)}">${o.slim?'':`<u>${slotL(sl)}</u>`}</b>`}).join('');
- const hc=HAB.map((h,i)=>`<b class="khb${i===0?' kh1':''}${hab[i].st?' k'+hab[i].st:''}" data-a="q28hab" data-i="${i}"><span>${h[1]}</span></b>`).join('');
+ const hc=HAB.map((h,i)=>{const nq=Math.min(4,Math.round(hab[i].h/.25)),fill=nq>=4?'background:#16171B;color:#fff':nq>0?`background:conic-gradient(from 0deg,#16171B 0 ${nq*25}%,transparent 0);color:#16171B`:'';return `<b class="khb${i===0?' kh1':''}${hab[i].st?' k'+hab[i].st:''}" data-a="q28hab" data-i="${i}"><span style="${fill}">${h[1]}</span></b>`}).join('');
  return `<div class="kr kwr3${td?' ktd':''}${cut?' krcut':''}" data-a="q28add" data-d="${tgt}"><span class="krl">S/S</span><div class="krc kcc">${cells}${hc}</div><span class="krt${tot>3?' kov':''}">${fq(tot)||'·'}</span></div>`}
 function rows(D,v){const o=RO[v-1],T=T0(),ci=D.findIndex(x=>x.d>=T);let h='';
  if(o.tk)h+=`<div class="krk"><span></span><div>${[1,2,3,4,5,6].map(i=>`<em>${i}</em>`).join('')}</div><span></span></div>`;
