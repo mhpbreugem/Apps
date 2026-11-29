@@ -1538,6 +1538,18 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 /* 5 inline controls */
 .ks5 .krg{height:calc(26vh - 4px)}.ks5 .qh{margin-top:4px;border-top:1px solid var(--ink)}.ks5 .kctl{margin:4px 12px}
 
+.kwr3{flex:1 1 0!important;background:#E6E5E0;border-bottom:1px solid var(--hl,#E2E1DB)}
+.kwr3.ktd{background:#FFE15A}
+.kdiv{flex:0 0 1px;background:#A9AFA5;margin:3px 4px;align-self:stretch}
+.krc .khb{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:none;color:#fff}
+.khb>span{position:absolute;inset:14% 14%;border-radius:26%;transform:rotate(45deg) scale(.82);display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:inset 0 0 0 3px #A9AFA5;color:#A9AFA5}
+.khb>span>*{transform:rotate(-45deg)}.khb .kfa{font:700 15px Inter,sans-serif}
+.khb.kd>span,.khb.kp>span{background:#82917D;box-shadow:none;color:#fff}.khb.kp>span{background:#fff;box-shadow:inset 0 0 0 3px #82917D;color:#82917D}
+.khb .kic{width:15px;height:15px}
+
+.kwr3 .krc b:not(.khb){background:#D6D5CE;box-shadow:none}
+.kwr3 .krc b.khb{background:none}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2590,7 +2602,7 @@ const DLm=()=>{const m={};H.allOpen().forEach(x=>{if(x.t.dl)(m[x.t.dl]=m[x.t.dl]
 function dayData(d,M){const done={},plan={},ov=(H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[];let off=false;
  ov.forEach(e=>{if(e[1]===2||e[1]===3){off=true;return}const h=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0);done[e[0]]=(done[e[0]]||0)+h});
  H.S.bk.filter(k=>k.d===d&&!k.ok).forEach(k=>{plan[k.p]=(plan[k.p]||0)+k.h});
- const segs=[];Object.keys(done).forEach(p=>{if(done[p]>0)segs.push({p,c:cat(p),h:done[p],k:'d'})});Object.keys(plan).forEach(p=>{if(plan[p]>0)segs.push({p,c:cat(p),h:plan[p],k:'p'})});
+ const segs=[];Object.keys(done).forEach(p=>{if(done[p]>0)segs.push({p,c:cat(p),h:done[p],k:'d',d})});Object.keys(plan).forEach(p=>{if(plan[p]>0)segs.push({p,c:cat(p),h:plan[p],k:'p',d})});
  segs.sort((a,b)=>(a.k==='p'?0:1)-(b.k==='p'?0:1));const tot=segs.reduce((a,s)=>a+s.h,0),slots=[];let si=0,rem=segs.length?segs[0].h:0;
  for(let s=0;s<CAP;s++){let room=1;const parts=[];while(room>1e-6&&si<segs.length){const take=Math.min(room,rem);parts.push({p:segs[si].p,c:segs[si].c,h:take,k:segs[si].k});room-=take;rem-=take;if(rem<=1e-6){si++;rem=si<segs.length?segs[si].h:0}}slots.push(parts)}
  return{d,off,dl:(M&&M[d])||[],segs,tot,slots,over:Math.max(0,tot-CAP)}}
@@ -2638,15 +2650,25 @@ const ctl=()=>{const i=selInfo(),h=i&&!i.er?amt(i):0;return `<div class="kctl">$
 /* ---------- rows: the week turned 90 degrees ---------- */
 const RN=['Day rows','Weekend in one row','Continuous bars','Dots','Table with hours','Bars, weekend joined','Pills','Slim cells','Bars with overflow','Cells, weekend last'];
 const RO=[{m:'c'},{m:'c',wm:1},{m:'b'},{m:'d',wm:1},{m:'c',tk:1,gap:0},{m:'b',wm:1},{m:'c',pill:1},{m:'c',slim:1,wm:1},{m:'b',ov:1},{m:'c',wm:1,wl:1}];
-RO.push({m:'c',wm:1},{m:'c',wm:1,tk:1,gap:0},{m:'b',wm:1},{m:'c',wm:1},{m:'c',wm:1});
+RO.push({m:'c',we3:1},{m:'c',tk:1,gap:0,we3:1},{m:'b',we3:1},{m:'c',we3:1},{m:'c',we3:1});
 function rcells(x,o){if(o.m==='b'){const T=o.ov?Math.max(CAP,x.tot):CAP,bar=x.segs.map(g=>`<i class="${g.k==='d'?'ksd':'ksp'}" data-a="q28er" data-d="${x.d}" data-p="${g.p}" data-k="${g.k}" style="flex:${g.h};background:${CC[g.c]}">${g.h>=.75?ab(g.p):''}</i>`).join('');return `<div class="krb" style="${o.ov&&x.tot>CAP?'--ov:'+(CAP/T*100).toFixed(1)+'%':''}">${bar}<i class="ke" style="flex:${Math.max(0,T-x.tot)}"></i></div>`}
  if(o.m==='d')return x.slots.map(sl=>sl.length?`<b class="${slotK(sl)}" data-a="q28er" data-d="${x.d}" data-p="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).p}" data-k="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).k}" style="background:${CC[sl[0].c]}"></b>`:'<b class="ke"></b>').join('');
  return x.slots.map(sl=>`<b class="${slotK(sl)}" data-a="q28er" data-d="${x.d}"${sl.length?` data-p="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).p}" data-k="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).k}"`:''} style="background:${slotBg(sl)}">${o.slim?'':`<u>${slotL(sl)}</u>`}</b>`).join('')}
 function rrow(x,k,o,T,cut,half){const n=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][k];return `<div class="kr${half?' kh':''}${x.off?' koff':''}${x.d===T?' ktd':''}${cut?' krcut':''}${k>4?' kwe2':''}" data-a="q28add" data-d="${x.d}"><span class="krl">${n}<small>${+x.d.slice(8,10)}</small>${x.dl.length?'<s class="kptri">▲</s>':''}</span><div class="krc${o.m==='c'?' kcc':''}${o.pill?' kpl':''}${o.gap===0?' kg0':''}">${rcells(x,o)}</div><span class="krt${x.over>0?' kov':''}">${fq(x.tot)||'·'}${x.over>0?`<i>+${Math.round(x.over)}</i>`:''}</span></div>`}
+
+const HAB=[[/sport|fitness|gym|run/i,`<svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>`],[/persian|farsi|kashi|kāshi/i,'<span class="kfa">ف</span>'],[/home|thuis/i,EM[0][1]]];
+function wk3(D,o,T,ci){const S=D.slice(5);let all=[];const hab=HAB.map(h=>({st:'',h:0}));
+ S.forEach(x=>x.segs.forEach(g=>{const hi=HAB.findIndex(h=>h[0].test(pn(g.p)));if(hi>=0){hab[hi].h+=g.h;if(g.k==='d')hab[hi].st='d';else if(!hab[hi].st)hab[hi].st='p'}else all.push(g)}));
+ all.sort((a,b)=>(a.k==='p'?0:1)-(b.k==='p'?0:1));const tot=all.reduce((a,g)=>a+g.h,0),slots=[];let si=0,rem=all.length?all[0].h:0;
+ for(let n=0;n<3;n++){let room=1;const parts=[];while(room>1e-6&&si<all.length){const t=Math.min(room,rem);parts.push({p:all[si].p,c:all[si].c,h:t,k:all[si].k,d:all[si].d});room-=t;rem-=t;if(rem<=1e-6){si++;rem=si<all.length?all[si].h:0}}slots.push(parts)}
+ const tgt=S[0].tot>=3&&!S[1].off?S[1].d:S[0].d,td=S.some(x=>x.d===T),cut=ci===5||ci===6;
+ const cells=slots.map(sl=>{const dm=sl.length?sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]):null;return `<b class="${slotK(sl)}" data-a="q28er" data-d="${dm?dm.d:tgt}"${dm?` data-p="${dm.p}" data-k="${dm.k}"`:''} style="background:${slotBg(sl)}">${o.slim?'':`<u>${slotL(sl)}</u>`}</b>`}).join('');
+ const hc=HAB.map((h,i)=>`<b class="khb${hab[i].st?' k'+hab[i].st:''}"><span>${h[1]}</span></b>`).join('');
+ return `<div class="kr kwr3${td?' ktd':''}${cut?' krcut':''}" data-a="q28add" data-d="${tgt}"><span class="krl">S/S</span><div class="krc kcc">${cells}<i class="kdiv"></i>${hc}</div><span class="krt${tot>3?' kov':''}">${fq(tot)||'·'}</span></div>`}
 function rows(D,v){const o=RO[v-1],T=T0(),ci=D.findIndex(x=>x.d>=T);let h='';
  if(o.tk)h+=`<div class="krk"><span></span><div>${[1,2,3,4,5,6].map(i=>`<em>${i}</em>`).join('')}</div><span></span></div>`;
  D.slice(0,5).forEach((x,k)=>{h+=rrow(x,k,o,T,k===ci)});
- if(o.wm){h+=`<div class="krw">${D.slice(5).map((x,j)=>rrow(x,5+j,o,T,5+j===ci,1)).join('')}</div>`}else D.slice(5).forEach((x,j)=>{h+=rrow(x,5+j,o,T,5+j===ci)});
+ if(o.we3){h+=wk3(D,o,T,ci)}else if(o.wm){h+=`<div class="krw">${D.slice(5).map((x,j)=>rrow(x,5+j,o,T,5+j===ci,1)).join('')}</div>`}else D.slice(5).forEach((x,j)=>{h+=rrow(x,5+j,o,T,5+j===ci)});
  return `<div class="krg kr${v}${U.pk?' kpick':''}">${h}</div>`}
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
  const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Queue',Lq),qc=Q4.cards(Lq,{one:1,max:3,right:dots});
