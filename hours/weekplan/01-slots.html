@@ -1415,8 +1415,8 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .kohs{display:flex;justify-content:space-between;gap:10px;margin:6px 10px 8px;font:600 11px Inter,sans-serif;color:#666}
 .kohs span{display:flex;align-items:center;gap:5px}.kohs i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .kohs b{min-width:24px;text-align:center;color:#17181C;font-weight:700;font-size:12px}
-.kohs button{width:26px;height:26px;border-radius:50%;border:0;background:#f0f0f2;box-shadow:none;color:#17181C;font:500 16px/24px Inter,sans-serif;padding:0}
-.kohs button:active{background:#e2e2e6}
+.kohs button.koc{width:auto;height:auto}
+
 
 .kwk28 .kwh{margin:2px 0 3px}.wk28 .kwh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 4px}.wk28 .kwh em{font-style:normal;font-size:11px;font-weight:600;color:#666}
 .wk28 .kwh button{border:0;background:#f0f0f2;border-radius:6px;width:34px;height:24px;font-size:16px;line-height:1}
@@ -1425,6 +1425,17 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .kwp1 .kws6 b{height:calc((30vh - 28px)/6)!important;min-height:26px}
 .kwp1 .kws6 b u{font-size:13px;line-height:1}
 .kwp .kwd{font-size:12px}.kwp .kwd small{font-size:10px}.kwp .kwt{font-size:12px}
+
+.kwp .kwc{position:relative}
+.kwp .kwc.kcut::before{content:'';position:absolute;left:-3px;top:-2px;bottom:-2px;border-left:1.5px dotted #E3000F;pointer-events:none}
+.kwp.kpick .kwc{cursor:pointer}.kwp.kpick .kwc .kws6 b.ke,.kwp.kpick .kwc .kws6 b:not([class]){outline:1px dashed #0002}
+.kab{display:flex;align-items:center;gap:8px;margin:4px 10px 6px;padding:6px 8px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--c,#ccc);font:600 12px Inter,sans-serif}
+.kab i{width:9px;height:9px;border-radius:50%;background:var(--c)}.kab b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kab small{font-weight:500;color:#888;font-size:10px}.kab.kidle{box-shadow:none;background:none;color:#999;font-weight:500;font-size:11px;padding:2px 0}
+.kst{display:flex;align-items:center;gap:4px}.kst em{font-style:normal;min-width:40px;text-align:center;font-weight:700}
+.kst button{width:30px;height:28px;border:0;border-radius:50%;background:#f0f0f2;font:500 17px/26px Inter,sans-serif;padding:0;color:#17181C}
+.kohs{justify-content:flex-start}.koc{display:flex;align-items:center;gap:6px;border:0;border-radius:99px;background:#f0f0f2;padding:6px 12px;font:600 12px Inter,sans-serif;color:#17181C}
+.koc i{width:8px;height:8px;border-radius:50%;background:var(--c)}.koc.ksel{background:#fff;box-shadow:inset 0 0 0 1.5px var(--c)}
 
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
@@ -2452,14 +2463,18 @@ function page(){close(true);const W=weeks(),y=Q12.ayY(),L=colHtml(W.filter(x=>x.
  return `<div class="zw">${gate}<div class="fz q23 sw"><div class="zc"><div class="cw">${hdr}<div class="gs">${L.h}${sp(L.u)}</div></div><div class="cw">${hdr}<div class="gs">${R.h}${sp(R.u)}</div></div></div></div></div>`}
 return{page}})();
 /* ---------- Q28: week planner (Mon–Sun, 6 h per day) + plan for the week ---------- */
-const Q28=(()=>{const CC=Q12.CATC,CN=Q12.CATN,E=H.esc,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const Q28=(()=>{const CC=Q12.CATC,CN=Q12.CATN,E=H.esc,U=H.U,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const fq=h=>h>0.01?H.fq(h):'';
 const cat=p=>{const P=H.P(p);return P?Q12.c5(P):4};
 const pn=p=>{const P=H.P(p);return P?P.name:'—'};
 const fmt=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',o);
 function iso(d){const t=new Date(d+'T12:00:00Z'),day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7)}
 function wkSel(){const sw=(H.S.h10.ui||{}).sw;return /^\d{4}-\d\d-\d\d$/.test(sw||'')?H.mon(sw):H.mon(H.td())}
-const act={q28dn:d=>{const P=H.P(d.p),dy=d.d||H.td();if(H.hOn(dy,H.fP(d.p))<=0)return H.toast('Nothing logged for '+P.name);
+const act={q28st:d=>{const i=selInfo();if(!i)return;U.ah=Math.max(i.st,Math.min(12,(+U.ah||i.st)+(+d.s)*i.st));H.draw()},
+q28add:d=>{const i=selInfo();if(!i)return;const h=amt(i),dy=d.d,T=H.td();
+ if(i.k.startsWith('o:')){const pid=i.k.slice(2);H.act((dy<=T?'+':'□ ')+H.fq(h)+' h '+i.n+' · '+H.fwd(dy),()=>{if(dy<=T){const ov=H.S.fn.ov;ov[dy]=ov[dy]||[];ov[dy].push([pid,0,h])}else H.S.bk.push({id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:dy,h,p:pid,n:i.n,t:null})})}
+ else{const c=H.cand(i.k);if(!c)return;H.act('□ '+H.fq(h)+' h '+c.n+' · '+H.fwd(dy),()=>H.place(c,dy,h))}},
+q28dn:d=>{const P=H.P(d.p),dy=d.d||H.td();if(H.hOn(dy,H.fP(d.p))<=0)return H.toast('Nothing logged for '+P.name);
  H.act('−¼ '+P.name,()=>{const L=(H.S.fn.ov[dy]||[]);let r=.25;for(let i=L.length-1;i>=0&&r>1e-9;i--){const x=L[i];if(x[0]!==d.p||x[1]!==0)continue;
   if(x[3]&&x[3].length){x[3].pop();r-=.25;if(!x[3].length)L.splice(i,1)}else if((+x[2]||0)>0){const k=Math.min(r,+x[2]);x[2]=+x[2]-k;r-=k;if(x[2]<=1e-9)L.splice(i,1)}}})}};
 const ab=p=>{const n=(pn(p)||'').replace(/[^A-Za-z ]/g,'').trim().split(/\s+/);return n.length>1?(n[0][0]+n[1][0]).toUpperCase():(n[0]||'--').slice(0,2).replace(/^./,m=>m.toUpperCase())};
@@ -2468,7 +2483,7 @@ function dayData(d,M){const done={},plan={},ov=(H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])
  ov.forEach(e=>{if(e[1]===2||e[1]===3){off=true;return}const h=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0);done[e[0]]=(done[e[0]]||0)+h});
  H.S.bk.filter(k=>k.d===d&&!k.ok).forEach(k=>{plan[k.p]=(plan[k.p]||0)+k.h});
  const segs=[];Object.keys(done).forEach(p=>{if(done[p]>0)segs.push({p,c:cat(p),h:done[p],k:'d'})});Object.keys(plan).forEach(p=>{if(plan[p]>0)segs.push({p,c:cat(p),h:plan[p],k:'p'})});
- const tot=segs.reduce((a,s)=>a+s.h,0),slots=[];let si=0,rem=segs.length?segs[0].h:0;
+ segs.sort((a,b)=>(a.k==='p'?0:1)-(b.k==='p'?0:1));const tot=segs.reduce((a,s)=>a+s.h,0),slots=[];let si=0,rem=segs.length?segs[0].h:0;
  for(let s=0;s<CAP;s++){let room=1;const parts=[];while(room>1e-6&&si<segs.length){const take=Math.min(room,rem);parts.push({p:segs[si].p,c:segs[si].c,h:take,k:segs[si].k});room-=take;rem-=take;if(rem<=1e-6){si++;rem=si<segs.length?segs[si].h:0}}slots.push(parts)}
  return{d,off,dl:(M&&M[d])||[],segs,tot,slots,over:Math.max(0,tot-CAP)}}
 const slotBg=parts=>{if(!parts.length)return'';let a=0;const st=[];parts.forEach(p=>{st.push(`${CC[p.c]} ${(a*100).toFixed(0)}% ${((a+p.h)*100).toFixed(0)}%`);a+=p.h});if(a<1-1e-6)st.push(`#ececec ${(a*100).toFixed(0)}% 100%`);return `linear-gradient(90deg,${st.join(',')})`};
@@ -2481,7 +2496,7 @@ const lab=(x,k)=>`<span class="kwd${x.d===T0()?' know':''}">${DL[k]}<small>${+x.
 const tot=x=>`<span class="kwt${x.over>0?' kov':''}">${fq(x.tot)||'·'}${x.over>0?`<i>+${Math.round(x.over)}</i>`:''}</span>`;
 /* ---- planners ---- */
 const P={
-1:D=>`<div class="kwp kwp1">${D.map((x,k)=>`<div class="kwc${x.off?' koff':''}${x.d===T0()?' ktd':''}">${lab(x,k)}<div class="kws6">${x.slots.map(s=>`<b class="${slotK(s)}" style="background:${slotBg(s)}"><u>${slotL(s)}</u></b>`).join('')}</div>${tot(x)}</div>`).join('')}</div>`,
+1:D=>{const ci=D.findIndex(x=>x.d>=T0());return `<div class="kwp kwp1${U.pk?' kpick':''}">${D.map((x,k)=>`<div class="kwc${x.off?' koff':''}${x.d===T0()?' ktd':''}${k===ci?' kcut':''}" data-a="q28add" data-d="${x.d}">${lab(x,k)}<div class="kws6">${x.slots.map(s=>`<b class="${slotK(s)}" style="background:${slotBg(s)}"><u>${slotL(s)}</u></b>`).join('')}</div>${tot(x)}</div>`).join('')}</div>`},
 2:D=>`<div class="kwp kwp2">${D.map((x,k)=>`<div class="kwr3${x.off?' koff':''}">${lab(x,k)}<div class="kws6">${x.slots.map(s=>`<b class="${slotK(s)}" style="background:${slotBg(s)}"><u>${slotL(s)}</u></b>`).join('')}</div>${tot(x)}</div>`).join('')}</div>`,
 3:D=>`<div class="kwp kwp3">${D.map((x,k)=>{const T=Math.max(CAP,x.tot);let a=0;const st=x.segs.map(s=>{const g=`${CC[s.c]} ${(a/T*100).toFixed(1)}% ${((a+s.h)/T*100).toFixed(1)}%`;a+=s.h;return g});if(a<T)st.push(`#ececec ${(a/T*100).toFixed(1)}% 100%`);return `<div class="kwc${x.off?' koff':''}${x.d===T0()?' ktd':''}">${lab(x,k)}<div class="kwq" style="background:#ececec">${x.segs.map(g=>`<i class="${g.k==='d'?'ksd':'ksp'}" style="flex:${g.h};background:${CC[g.c]}">${g.h>=.75?ab(g.p):''}</i>`).join('')}<i style="flex:${Math.max(0,T-x.tot)};background:none;border:0"></i></div></div>`}).join('')}</div>`,
 4:D=>`<div class="kwp kwp4">${D.map((x,k)=>`<div class="kwc${x.off?' koff':''}${x.d===T0()?' ktd':''}">${lab(x,k)}<div class="kws6">${x.slots.map(sl=>sl.length?`<b class="${slotK(sl)}" style="background:${CC[sl[0].c]}"><u>${slotL(sl)}</u></b>`:'<b class="ke"></b>').join('')}</div>${tot(x)}</div>`).join('')}</div>`,
@@ -2502,9 +2517,13 @@ const L={
 3:(R,w0)=>{if(!R.length)return none;const by={};R.filter(x=>x.k!=='x').forEach(x=>{const q=x.k==='l'?'L'+x.p:x.t+'|'+x.p;const b=by[q]=by[q]||{t:x.t,p:x.p,c:x.c,d:Array(7).fill(0),h:0,k:x.k};const i=Math.round((new Date(x.d)-new Date(w0))/864e5);if(i>=0&&i<7)b.d[i]+=x.h;b.h+=x.h});return `<div class="kpl kpl3"><div class="kpr khh"><span class="kpt"></span><span class="kpdy">${DL.map(d=>`<em>${d}</em>`).join('')}</span><span class="kph"></span></div>${Object.values(by).map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${E(r.k==='l'?'logged':pn(r.p))}</small></span><span class="kpdy">${r.d.map(h=>`<i class="${h>0?(r.k==='p'?'ksp':'ksd'):'ke'}" style="${h>0?'background:'+CC[r.c]:''}"></i>`).join('')}</span><span class="kph">${fq(r.h)}</span></div>`).join('')}</div>`},
 4:(R,w0)=>{if(!R.length)return none;const g=[0,1,2,3,4].map(c=>({c,r:R.filter(x=>x.c===c&&x.k!=='x')})).filter(x=>x.r.length);return `<div class="kpl kpl4">${g.map(x=>`<h5 style="border-color:${CC[x.c]}"><i style="background:${CC[x.c]}"></i>${CN[x.c]} <small>${fq(x.r.reduce((a,b)=>a+b.h,0))} h</small></h5>${x.r.map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${fmt(r.d,{weekday:'short'})} · ${E(sub(r))}</small></span><span class="kph">${fq(r.h)}</span></div>`).join('')}`).join('')}${R.filter(x=>x.k==='x').length?`<h5><s class="kptri">▲</s> Deadlines</h5>${R.filter(x=>x.k==='x').map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${fmt(r.d,{weekday:'short'})} · ${E(pn(r.p))}</small></span></div>`).join('')}`:''}</div>`},
 5:(R,w0)=>R.length?`<table class="kpl kpl5"><thead><tr><th>Day</th><th>Task</th><th>Project</th><th>h</th></tr></thead><tbody>${R.map(r=>`<tr><td>${fmt(r.d,{weekday:'short'})} ${+r.d.slice(8,10)}</td><td>${mk(r)} ${E(r.t)}</td><td>${E(sub(r)==='Deadline'?pn(r.p):pn(r.p))}</td><td>${fq(r.h)}</td></tr>`).join('')}</tbody></table>`:none};
-const ohs=d=>`<div class="kohs">${H.OH().map(p=>`<span style="--c:${H.col(p)}"><i></i>${E(p.name)}<button data-a="q28dn" data-p="${p.id}" data-h=".25" data-d="${d}" aria-label="Remove a quarter hour from ${E(p.name)}">−</button><b>${H.fq(H.hOn(d,H.fP(p.id)))||'0'}</b><button data-a="log" data-p="${p.id}" data-h=".25" data-d="${d}" aria-label="Add a quarter hour to ${E(p.name)}">+</button></span>`).join('')}</div>`;
+const stepOf=k=>(k||'').startsWith('o:')?.25:1;
+const selInfo=()=>{const k=U.pk;if(!k)return null;if(k.startsWith('o:')){const p=H.P(k.slice(2));return p?{k,n:p.name,c:H.col(p),st:.25,left:0}:null}const c=H.cand(k);return c?{k,n:c.n,c:H.col(c.p),st:1,left:c.h}:null};
+const amt=i=>{if(U.ahk!==i.k){U.ahk=i.k;U.ah=i.st===.25?.25:Math.max(1,Math.min(2,Math.ceil(i.left)||1))}return U.ah};
+const ohs=()=>`<div class="kohs">${H.OH().map(p=>`<button class="koc${U.pk==='o:'+p.id?' ksel':''}" data-a="qsel" data-v="o:${p.id}" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button>`).join('')}</div>`;
+const bar=()=>{const i=selInfo();if(!i)return `<div class="kab kidle">Select a task or Admin / Chair, set the hours, then tap a day.</div>`;const h=amt(i);return `<div class="kab" style="--c:${i.c}"><i></i><b>${E(i.n)}</b><span class="kst"><button data-a="q28st" data-s="-1" aria-label="Less">−</button><em>${H.fq(h)} h</em><button data-a="q28st" data-s="1" aria-label="More">+</button></span><small>tap a day</small></div>`};
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
- return `<div class="wk28 w${v}">${hd(w0)}${P[v](D)}</div>`+ohs(w0<=T&&T<=H.add(w0,6)?T:w0)+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3})}
+ return `<div class="wk28 w${v}">${hd(w0)}${P[v](D)}</div>`+bar()+ohs()+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3})}
 if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
  const go=el=>{const v=el.closest('.qc')&&el.closest('.qc').dataset.v;if(v)H.U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.qc,.kws6 b');if(!el)return;fired=0;x0=e.clientX;y0=e.clientY;clearTimeout(t);t=setTimeout(()=>{go(el);fired=1;setTimeout(()=>{fired=0},900)},550)},true);
