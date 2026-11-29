@@ -1589,6 +1589,9 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .kdt.klf{border-radius:3px!important}
 .khb.kd>span,.khb.kp>span{box-shadow:inset 0 0 0 1.5px #16171B}
 
+.krc b.kq1{border-radius:50%!important}.krc b.kq2{border-radius:3px!important}
+.ksw .krc b.ksd:not(.kq1),.krc b.ksp:not(.kq1){border-radius:3px!important}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2703,7 +2706,7 @@ const RO=[{m:'c'},{m:'c',wm:1},{m:'b'},{m:'d',wm:1},{m:'c',tk:1,gap:0},{m:'b',wm
 RO.push({m:'c',we3:1},{m:'c',tk:1,gap:0,we3:1},{m:'b',we3:1},{m:'c',we3:1},{m:'c',we3:1});
 function rcells(x,o){if(o.m==='b'){const T=o.ov?Math.max(CAP,x.tot):CAP,bar=x.segs.map(g=>`<i class="${g.k==='d'?'ksd':'ksp'}" data-a="q28er" data-d="${x.d}" data-p="${g.p}" data-k="${g.k}" style="flex:${g.h};background:${CC[g.c]}">${g.h>=.75?ab(g.p):''}</i>`).join('');return `<div class="krb" style="${o.ov&&x.tot>CAP?'--ov:'+(CAP/T*100).toFixed(1)+'%':''}">${bar}<i class="ke" style="flex:${Math.max(0,T-x.tot)}"></i></div>`}
  if(o.m==='d')return (x.slotsX||x.slots).map(sl=>sl.length?`<b class="${slotK(sl)}" data-a="q28er" data-d="${x.d}" data-p="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).p}" data-k="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).k}" style="background:${CC[sl[0].c]}"></b>`:'<b class="ke"></b>').join('');
- return (x.slotsX||x.slots).map(sl=>`<b class="${slotK(sl)}" data-a="q28er" data-d="${x.d}"${sl.length?` data-p="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).p}" data-k="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).k}"`:''} style="background:${slotBg(sl)}">${o.slim?'':`<u>${slotL(sl)}</u>`}</b>`).join('')}
+ return (x.slotsX||x.slots).map(sl=>`<b class="${slotK(sl)}${(h=>h>0&&h<.999?(h<=.26?' kq1':' kq2'):'')(sl.reduce((a,y)=>a+y.h,0))}" data-a="q28er" data-d="${x.d}"${sl.length?` data-p="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).p}" data-k="${sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]).k}"`:''} style="background:${slotBg(sl)}">${o.slim?'':`<u>${slotL(sl)}</u>`}</b>`).join('')}
 function rrow(x,k,o,T,cut,half){const n=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][k];return `<div class="kr${half?' kh':''}${x.off?' koff':''}${x.d===T?' ktd':''}${cut?' krcut':''}${k>4?' kwe2':''}" data-a="q28add" data-d="${x.d}"><span class="krl"><em>${n}</em><small>${+x.d.slice(8,10)}</small>${x.dl.length?'<s class="kptri">▲</s>':''}</span><div class="krc${o.m==='c'?' kcc':''}${o.pill?' kpl':''}${o.gap===0?' kg0':''}">${rcells(x,o)}</div><span class="krt${x.over>0?' kov':''}">${fq(x.tot)||'·'}</span></div>`}
 
 const HAB=[EM[2],EM[1],EM[0]];
