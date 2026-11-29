@@ -2587,7 +2587,12 @@ const fmt=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',o);
 function iso(d){const t=new Date(d+'T12:00:00Z'),day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7)}
 function wkSel(){const sw=(H.S.h10.ui||{}).sw;return /^\d{4}-\d\d-\d\d$/.test(sw||'')?H.mon(sw):H.mon(H.td())}
 const WARN={key:null,t:0};
-const act={q28er:d=>{const i=selInfo();if(!i||!i.er)return act.q28add(d);if(!d.p)return;const dy=d.d,pid=d.p;
+const HABRX=[/sport|fitness|gym|run/i,/persian|farsi|kashi|kāshi/i,/home|thuis/i];
+const act={q28hab:d=>{const rx=HABRX[+d.i],pr=H.live().concat(H.row()).find(p=>p&&rx.test(p.name));if(!pr)return H.toast('No project for this habit yet',false);
+ const w0=H.fw0(),sat=H.add(w0,5),sun=H.add(w0,6),T=H.td(),ov=H.S.fn.ov,got=(ov[sat]||[]).concat(ov[sun]||[]).some(e=>e[0]===pr.id&&e[1]===0&&(e[3]&&e[3].length?e[3].length:+e[2]||0)>0);
+ if(got)H.act('↺ '+pr.name,()=>{[sat,sun].forEach(dy=>{if(ov[dy])ov[dy]=ov[dy].filter(e=>!(e[0]===pr.id&&e[1]===0))})});
+ else{const dy=T===sat||T===sun?T:sat;H.act('+¼ h '+pr.name,()=>{ov[dy]=ov[dy]||[];ov[dy].push([pr.id,0,.25])})}},
+q28er:d=>{const i=selInfo();if(!i||!i.er)return act.q28add(d);if(!d.p)return;const dy=d.d,pid=d.p;
  if(d.k==='p'){const key=dy+'|'+pid,now=Date.now();if(!(WARN.key===key&&now-WARN.t<5000)){WARN.key=key;WARN.t=now;H.toast('Blocked: '+(H.P(pid)?H.P(pid).name:'task')+' · '+H.fwd(dy)+'. Tap again to erase 1 h.',false);return}WARN.key=null}
  H.act('Erased '+(H.P(pid)?H.P(pid).name:'')+' · '+H.fwd(dy),()=>{let r=1;if(d.k==='p'){const B=H.S.bk.filter(b=>b.d===dy&&b.p===pid&&!b.ok);for(let n=B.length-1;n>=0&&r>1e-9;n--){const b=B[n],k=b.q?b.h:Math.min(r,b.h);if(b.t){const f=H.findT(b.t);if(f){const bb=H.S.bk.filter(y=>y.t===b.t&&!y.ok).reduce((a,y)=>a+y.h,0);f.t.sq=Math.max(+f.t.sq||0,bb)}}b.h-=k;r-=k;if(b.h<=1e-9)H.S.bk.splice(H.S.bk.indexOf(b),1)}}
   else{const L=(H.S.fn.ov[dy]||[]);for(let n=L.length-1;n>=0&&r>1e-9;n--){const x=L[n];if(x[0]!==pid||x[1]!==0)continue;if(x[3]&&x[3].length){while(x[3].length&&r>1e-9){x[3].pop();r-=.25}if(!x[3].length)L.splice(n,1)}else if((+x[2]||0)>0){const k=Math.min(r,+x[2]);x[2]-=k;r-=k;if(x[2]<=1e-9)L.splice(n,1)}}}})},
@@ -2666,7 +2671,7 @@ function wk3(D,o,T,ci){const S=D.slice(5);let all=[];const hab=HAB.map(h=>({st:'
  for(let n=0;n<3;n++){let room=1;const parts=[];while(room>1e-6&&si<all.length){const t=Math.min(room,rem);parts.push({p:all[si].p,c:all[si].c,h:t,k:all[si].k,d:all[si].d});room-=t;rem-=t;if(rem<=1e-6){si++;rem=si<all.length?all[si].h:0}}slots.push(parts)}
  const tgt=S[0].tot>=3&&!S[1].off?S[1].d:S[0].d,td=S.some(x=>x.d===T),cut=ci===5||ci===6;
  const cells=slots.map(sl=>{const dm=sl.length?sl.reduce((m,y)=>y.h>m.h?y:m,sl[0]):null;return `<b class="${slotK(sl)}" data-a="q28er" data-d="${dm?dm.d:tgt}"${dm?` data-p="${dm.p}" data-k="${dm.k}"`:''} style="background:${slotBg(sl)}">${o.slim?'':`<u>${slotL(sl)}</u>`}</b>`}).join('');
- const hc=HAB.map((h,i)=>`<b class="khb${hab[i].st?' k'+hab[i].st:''}"><span>${h[1]}</span></b>`).join('');
+ const hc=HAB.map((h,i)=>`<b class="khb${hab[i].st?' k'+hab[i].st:''}" data-a="q28hab" data-i="${i}"><span>${h[1]}</span></b>`).join('');
  return `<div class="kr kwr3${td?' ktd':''}${cut?' krcut':''}" data-a="q28add" data-d="${tgt}"><span class="krl">S/S</span><div class="krc kcc">${cells}<i class="kdiv"></i>${hc}</div><span class="krt${tot>3?' kov':''}">${fq(tot)||'·'}</span></div>`}
 function rows(D,v){const o=RO[v-1],T=T0(),ci=D.findIndex(x=>x.d>=T);let h='';
  if(o.tk)h+=`<div class="krk"><span></span><div>${[1,2,3,4,5,6].map(i=>`<em>${i}</em>`).join('')}</div><span></span></div>`;
