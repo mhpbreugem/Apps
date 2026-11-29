@@ -1374,6 +1374,16 @@ body.fsx .zw{height:calc(100vh - 68px)}
 .q23 .hbm{display:flex;gap:6px;font:700 8px Inter,sans-serif;color:#17181C;white-space:nowrap}.q23 .hmi{display:flex;align-items:center;gap:2px}.q23 .hmi em{font-style:normal}.q23 .hmi svg{width:9px;height:9px}.q23 .hmi .kfa{font-size:9px}
 .q23 .hbar{left:22%;bottom:2px;height:2px;border-radius:2px;max-width:56%}.q23 .hbar{width:calc(var(--w,0)*56%)!important}
 .q23 .tt em.wr,.q23.sw .tt em.wr{color:#A82424!important}.q23 .tt em.wp,.q23.sw .tt em.wp{color:#62309A!important}.q23 .tt em{font-weight:800!important}
+
+.q23 .hmi svg{width:9px;height:9px}
+.q23 .gt{position:absolute;left:-4px;top:1px;bottom:1px;display:flex;align-items:flex-end;gap:1px}.q23 .gt b{display:block;width:1.5px}
+.q23 .gp{display:flex;flex-direction:column;gap:1px;margin-left:1px}.q23 .gp b{width:3px;height:3px;border-radius:50%;background:#E2E1DB}
+.gb{padding:10px 14px 18px;color:#17181C;font-family:Inter,sans-serif}
+.gb .gr{display:flex;align-items:center;gap:8px;margin:7px 0}.gb .gr b{width:20px;font-weight:800;font-size:12px}.gb .tr{flex:1;height:10px;background:#E4E3DD;display:flex;border-radius:2px;overflow:hidden}.gb .tr i{display:block;height:100%}.gb .gr em{font-style:normal;font-weight:800;font-size:13px;min-width:62px;text-align:right}.gb .gr em small{font-weight:500;font-size:10px;color:#6B6E78}
+.gb .gring{display:flex;justify-content:space-around}.gb .gring div{display:flex;flex-direction:column;align-items:center;position:relative}.gb .gring svg{width:84px;height:84px}.gb .gring b{position:absolute;top:30px;font-size:15px;font-weight:800}.gb .gring span{font-size:11px;font-weight:600;margin-top:2px}
+.gb .gch{width:100%;height:auto;display:block}.gb .glg{display:flex;gap:14px;font-weight:800;font-size:12px;margin-top:6px}
+.gb .gh b{width:20px}.gb .hm{flex:1;display:flex;gap:1px}.gb .hm i{flex:1;height:12px;border-radius:1px}.gb .hm i.nw{outline:1.5px solid #E3000F;outline-offset:1px}
+.gb .gneed{display:flex;gap:8px}.gb .gneed div{flex:1;border:1.5px solid #17181C;padding:8px 8px 7px;border-radius:3px}.gb .gneed div.bad{border-color:#A82424;color:#A82424}.gb .gneed b{font-size:12px;font-weight:800;display:block}.gb .gneed span{font-size:20px;font-weight:800;display:block;margin:2px 0}.gb .gneed small{font-size:10px;font-weight:500;opacity:.75}
 .wk28{padding:0 10px;font-family:Inter,sans-serif;color:#17181C}
 .wk28 .kwh{display:flex;align-items:center;gap:6px;margin:4px 0 4px}
 .wk28 .kwh div{flex:1;line-height:1.1}.wk28 .kwh b{font-size:13px;font-weight:700;display:block}.wk28 .kwh span{font-size:10px;color:#777}
@@ -2563,7 +2573,10 @@ return{page,keys:Object.keys(R),weeks}})();
 const Q27=(()=>{const CC=Q12.CATC,CN=Q12.CATN,E=H.esc,MA=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];let V=4;
 const CAP=6;
 const fq=h=>h>0?H.fq(h):'';
-let HB=0;const setHB=n=>{HB=n};
+let HB=0,GV=0;const setHB=n=>{HB=n},setG=n=>{GV=n};
+const PC=['#17181C','#4C6F5B','#8FB19E'];
+const RPR=()=>{const g=(H.S.h10&&H.S.h10.ui&&H.S.h10.ui.goals)||{},DG=[300,200,120];return(H.live?H.live():[]).filter(p=>p&&p.cat==='Research').slice(0,3).map((p,i)=>({id:p.id,name:p.name,ab:(p.name.replace(/[^A-Za-z ]/g,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)||'R').toUpperCase(),goal:+g[p.id]||DG[i]}))};
+const FL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>';
 const hbDay=d=>{const o=[0,0,0],R=(typeof Q29!=="undefined"&&Q29.HABRX)||[];((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]).forEach(e=>{if(e[1]===2||e[1]===3)return;const P=H.P(e[0]),nm=P?P.name:'';const i=R.findIndex(r=>r.test(nm));if(i>=0)o[i]+=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0)});return o};
 const hsq=h=>{const q=Math.min(4,Math.round(h/.25));return `<b class="hq${q>=4?' f4':''}" style="${q>0&&q<4?`background:conic-gradient(from 0deg,#17181C 0 ${q*25}%,#DAD9D2 0)`:''}">${h>1.01?`<u>${Math.round(h)}</u>`:''}</b>`};
 const HI=i=>{const E=(typeof Q29!=="undefined"&&Q29.EM)||[];const k=[2,1,0][i];return E[k]?E[k][1]:''};
@@ -2577,7 +2590,8 @@ function weeks(){const y=Q12.ayY(),T=H.td(),M=H.dow(T)>=6?H.add(H.mon(T),7):H.mo
  for(let w=st;w<=end;w=H.add(w,7)){const D=[];let tot=0,wk=0;
   for(let k=0;k<5;k++){const d=H.add(w,k),c=Q12.hoursIn(d,d).c,t=sum5(c);tot+=t;D.push({d,c,t,hb:hbDay(d),off:off(d),today:d===T,past:d<T})}
   for(let k=5;k<7;k++){const d=H.add(w,k);wk+=Q12.hoursIn(d,d).c.reduce((a,b)=>a+b,0)}
-  const hw=[0,1,2].map(i=>D.reduce((a,z)=>a+z.hb[i],0)+[5,6].reduce((a,k)=>a+hbDay(H.add(w,k))[i],0));tot+=wk;const m=+w.slice(5,7)-1;W.push({w0:w,D,tot,wk,hw,cur:w===M,m,d:+w.slice(8,10),grey:m===6||m===7})}
+  const R=RPR(),rp=R.map(r=>{let dn=0,pl=0;for(let k=0;k<7;k++){const d=H.add(w,k);((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]).forEach(e=>{if(e[0]===r.id&&e[1]!==2&&e[1]!==3)dn+=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0)});H.S.bk.forEach(b=>{if(b.d===d&&!b.ok&&b.p===r.id)pl+=b.h})}return{d:dn,p:pl}});const hw=[0,1,2].map(i=>D.reduce((a,z)=>a+z.hb[i],0)+[5,6].reduce((a,k)=>a+hbDay(H.add(w,k))[i],0));tot+=wk;const m=+w.slice(5,7)-1;W.push({w0:w,D,tot,wk,hw,rp,res:[0,1,2,3,4,5,6].reduce((a,k)=>a+Q12.hoursIn(H.add(w,k),H.add(w,k)).c[4],0),cur:w===M,m,d:+w.slice(8,10),grey:m===6||m===7})}
+ {const R=RPR();R.forEach((r,i)=>{let c=0;W.forEach(x=>{c+=x.rp[i].d+x.rp[i].p;(x.cum=x.cum||[])[i]=c})})}
  return W}
 function cell(z){const c=dom(z.c.slice(0,5)),col=c<0?'':CC[c],a=` data-d="${z.d}"`;
  if(z.off&&!(z.t>0))return `<i class="dy off"${a}></i>`;
@@ -2585,12 +2599,19 @@ function cell(z){const c=dom(z.c.slice(0,5)),col=c<0?'':CC[c],a=` data-d="${z.d}
  return `<i class="dy${z.today?' td':''}"${a}></i>`}
 const celh=z=>{const c=cell(z);if(HB===1&&z.hb.some(v=>v>0)||HB===1){return c.replace(/<\/i>$/,`<s class="hp">${z.hb.map(v=>`<b class="${v>0?'f':''}"></b>`).join('')}</s></i>`)}
  if(HB===2){const v=z.hb.reduce((a,b)=>a+b,0);return v>0?c.replace(/<\/i>$/,`<u class="hbar" style="--w:${Math.min(1,v)}"></u></i>`):c}return c};
+const mhx=(x,ws)=>{const mw=ws.filter(z=>z.m===x.m),hb=[0,1,2].map(i=>{const v=mw.reduce((a,z)=>a+z.hw[i],0);return `<span class="hmi">${HI(i)}<em>${v>0?(Math.round(v*4)/4):'·'}</em></span>`}).join(''),rs=mw.reduce((a,z)=>a+z.res,0);let ex='';const R=RPR();
+ if(GV===3){const l=mw[mw.length-1];ex=R.map((r,i)=>`<span class="hmi" style="color:${PC[i]}"><em>${Math.round(Math.min(1.99,l.cum[i]/r.goal)*100)}%</em></span>`).join('')}
+ else if(GV===10){ex=R.map((r,i)=>{const v=mw.reduce((a,z)=>a+z.rp[i].d+z.rp[i].p,0),pace=r.goal/10,c=v<pace*.5?'#A82424':v>pace*1.5?'#62309A':'#17181C';return `<span class="hmi" style="color:${c}"><em>${r.ab}${v>0?Math.round(v):'·'}</em></span>`}).join('')}
+ else ex=`<span class="hmi">${FL}<em>${rs>0?(Math.round(rs*4)/4):'·'}</em></span>`;
+ return `<span class="hbm">${hb}${ex}</span>`};
+const rowG=x=>{const R=RPR();if(GV===4)return `<span class="gt">${R.map((r,i)=>`<b style="height:${Math.min(1,x.cum[i]/r.goal)*100}%;background:${PC[i]}"></b>`).join('')}</span>`;
+ if(GV===7)return `<span class="gp">${R.map((r,i)=>`<b style="${x.rp[i].d+x.rp[i].p>=r.goal/44?'background:'+PC[i]:''}"></b>`).join('')}</span>`;return ''};
 function row(x){const cls=x.tot>30?' p':x.tot>25?' r':'';
  if(HB===3||HB===4){const sq=x.hw.map(hsq).join('');return `<div class="wr2 hb${HB}${x.cur?' cur':''}${x.grey?' gr':''}" style="flex:1 1 0"><span class="dn" data-wk="${x.w0}">${x.d}${HB===3?`<span class="hs">${sq}</span>`:''}</span>${x.D.map(celh).join('')}${HB===4?`<span class="hc">${sq}</span>`:''}<span class="tt${cls}"><b>${rd(x.tot)}</b>${x.wk>0?`<em class="${Math.round(x.wk)>6?'wp':'wr'}">+${Math.max(1,Math.round(x.wk))}W</em>`:''}</span></div>`}
- return `<div class="wr2${x.cur?' cur':''}${x.grey?' gr':''}" style="flex:1 1 0"><span class="dn" data-wk="${x.w0}">${x.d}</span>${x.D.map(celh).join('')}<span class="tt${cls}"><b>${rd(x.tot)}</b>${x.wk>0?`<em class="${Math.round(x.wk)>6?'wp':'wr'}">+${Math.max(1,Math.round(x.wk))}W</em>`:''}</span></div>`}
+ return `<div class="wr2${x.cur?' cur':''}${x.grey?' gr':''}" style="flex:1 1 0"><span class="dn" data-wk="${x.w0}">${x.d}${rowG(x)}</span>${x.D.map(celh).join('')}<span class="tt${cls}"><b>${rd(x.tot)}</b>${x.wk>0?`<em class="${Math.round(x.wk)>6?'wp':'wr'}">+${Math.max(1,Math.round(x.wk))}W</em>`:''}</span></div>`}
 const UM=.85;
 function colHtml(ws,title){const t=ws.reduce((a,x)=>a+x.tot,0);let pm=-1,h='',u=0;
- ws.forEach(x=>{if(x.m!==pm){h+=`<div class="mhl${x.grey?' fr':''}" data-mo="${x.w0.slice(0,7)}" style="flex:${UM} 1 0"><b>${MA[x.m]}</b><i></i>${HB===5?`<span class="hbm">${[0,1,2].map(i=>{const v=ws.filter(z=>z.m===x.m).reduce((a,z)=>a+z.hw[i],0);return `<span class="hmi">${HI(i)}<em>${v>0?(Math.round(v*4)/4):'·'}</em></span>`}).join('')}</span>`:''}</div>`;pm=x.m;u+=UM}h+=row(x);u+=1});return{h,u}}
+ ws.forEach(x=>{if(x.m!==pm){h+=`<div class="mhl${x.grey?' fr':''}" data-mo="${x.w0.slice(0,7)}" style="flex:${UM} 1 0"><b>${MA[x.m]}</b><i></i>${HB===5?mhx(x,ws):''}</div>`;pm=x.m;u+=UM}h+=row(x);u+=1});return{h,u}}
 /* ----- popup ----- */
 function info(d){const bk=H.S.bk.filter(k=>k.d===d),pl=bk.filter(k=>!k.ok),dn=bk.filter(k=>k.ok),ov=((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]),lg={},offs=[];
  ov.forEach(e=>{if(e[1]===2||e[1]===3){offs.push(e);return}const h=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0);lg[e[0]]=(lg[e[0]]||0)+h});
@@ -2638,9 +2659,18 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const hdr=`<div class="dh"><span></span>${['M','T','W','T','F'].map(d=>`<i>${d}</i>`).join('')}<span></span></div>`;
 const gate=`<div class="zg"><button onclick="document.body.classList.add('fsx');try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){};this.remove()">Click to use</button></div><button class="zx" onclick="document.body.classList.remove('fsx');try{document.exitFullscreen().catch(()=>{})}catch(e){}">×</button>`;
+function goalPanel(W){const R=RPR();if(!R.length||!GV||[3,4,6,7,10].includes(GV))return '';const T=H.td(),cw=Math.max(0,W.findIndex(x=>x.w0>=H.mon(T)));
+ const st=R.map((r,i)=>{const dn=W.reduce((a,x)=>a+x.rp[i].d,0),pl=W.reduce((a,x)=>a+x.rp[i].p,0);return{r,i,dn,pl,pd:Math.min(100,dn/r.goal*100),pp:Math.min(100-Math.min(100,dn/r.goal*100),pl/r.goal*100)}});let h='';
+ if(GV===1)h=st.map(o=>`<div class="gr"><b>${o.r.ab}</b><span class="tr"><i style="width:${o.pd}%;background:${PC[o.i]}"></i><i style="width:${o.pp}%;background:${PC[o.i]};opacity:.4"></i></span><em>${Math.round(o.dn)}<small>/${o.r.goal} h</small></em></div>`).join('');
+ if(GV===2)h=`<div class="gring">${st.map(o=>{const C=2*Math.PI*15;return `<div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#E4E3DD" stroke-width="5"/><circle cx="20" cy="20" r="15" fill="none" stroke="${PC[o.i]}" stroke-opacity=".4" stroke-width="5" stroke-dasharray="${(o.pd+o.pp)/100*C} ${C}" transform="rotate(-90 20 20)"/><circle cx="20" cy="20" r="15" fill="none" stroke="${PC[o.i]}" stroke-width="5" stroke-dasharray="${o.pd/100*C} ${C}" transform="rotate(-90 20 20)"/></svg><b>${Math.round(o.pd+o.pp)}%</b><span>${o.r.ab} · ${Math.round(o.dn)}/${o.r.goal}</span></div>`}).join('')}</div>`;
+ if(GV===5){const n=W.length,w=340,hh=64;h=`<svg class="gch" viewBox="0 0 ${w} ${hh+8}"><line x1="0" y1="${hh}" x2="${w}" y2="${hh}" stroke="#17181C" stroke-width=".6"/><line x1="0" y1="${hh}" x2="${w}" y2="0" stroke="#17181C" stroke-width=".6" stroke-dasharray="2 3"/><line x1="${cw/(n-1)*w}" y1="0" x2="${cw/(n-1)*w}" y2="${hh}" stroke="#E3000F" stroke-width="1"/>${st.map(o=>{let c=0,pt='';W.forEach((x,k)=>{c+=x.rp[o.i].d+x.rp[o.i].p;pt+=`${(k/(n-1)*w).toFixed(1)},${(hh-Math.min(1.15,c/o.r.goal)*hh*.87).toFixed(1)} `});return `<polyline fill="none" stroke="${PC[o.i]}" stroke-width="1.6" points="${pt}"/>`}).join('')}</svg><div class="glg">${st.map(o=>`<span style="color:${PC[o.i]}">${o.r.ab} ${Math.round(o.dn+o.pl)}/${o.r.goal}</span>`).join('')}</div>`}
+ if(GV===8)h=st.map(o=>`<div class="gr gh"><b>${o.r.ab}</b><span class="hm">${W.map((x,k)=>{const v=x.rp[o.i].d+x.rp[o.i].p,a=Math.min(1,v/(o.r.goal/22));return `<i class="${k===cw?'nw':''}" style="background:${v>0?PC[o.i]:'#E4E3DD'};opacity:${v>0?.25+.75*a:1}"></i>`}).join('')}</span><em>${Math.round(o.dn+o.pl)}</em></div>`).join('');
+ if(GV===9){const wl=Math.max(1,W.length-cw);h=`<div class="gneed">${st.map(o=>{const rem=Math.max(0,o.r.goal-o.dn-o.pl),nd=rem/wl,rc=W.slice(Math.max(0,cw-4),cw).reduce((a,x)=>a+x.rp[o.i].d+x.rp[o.i].p,0)/4,bad=nd>rc*1.25&&nd>0.5;return `<div class="${bad?'bad':''}"><b>${o.r.ab}</b><span>${rem>0?'+'+(Math.round(nd*2)/2)+' h/wk':'done'}</span><small>${Math.round(rem)} h left · ${wl} wks</small></div>`}).join('')}</div>`}
+ return `<div class="gb g${GV}">${h}</div>`}
+function sub(){const y=Q12.ayY(),W=weeks(),R=RPR();if(GV!==6||!R.length)return y+'–'+(y+1)+' · tap a day';const l=W[W.length-1];return R.map((r,i)=>r.ab+' '+Math.round(Math.min(1.99,l.cum[i]/r.goal)*100)+'%').join(' · ')}
 function page(){close(true);const W=weeks(),y=Q12.ayY(),L=colHtml(W.filter(x=>x.w0<`${y+1}-01-01`),'Jul – Dec'),R=colHtml(W.filter(x=>x.w0>=`${y+1}-01-01`),'Jan – Jun'),mx=Math.max(L.u,R.u),sp=u=>mx-u>.01?`<div style="flex:${(mx-u).toFixed(2)} 1 0"></div>`:'';
- return `<div class="zw">${gate}<div class="fz q23 sw"><div class="zc"><div class="cw">${hdr}<div class="gs">${L.h}${sp(L.u)}</div></div><div class="cw">${hdr}<div class="gs">${R.h}${sp(R.u)}</div></div></div></div></div>`}
-return{page,setHB}})();
+ return `<div class="zw">${gate}<div class="fz q23 sw"><div class="zc"><div class="cw">${hdr}<div class="gs">${L.h}${sp(L.u)}</div></div><div class="cw">${hdr}<div class="gs">${R.h}${sp(R.u)}</div></div></div></div></div>${goalPanel(W)}`}
+return{page,setHB,setG,sub}})();
 /* ---------- Q29: week planner (Mon–Sun, 6 h per day) + plan for the week ---------- */
 const Q29=(()=>{const CC=['#25589A','#5B8FD0','#B85A1E','#D98E3F','#2E7D4F','#8E9096'],CN=Q12.CATN,E=H.esc,U=H.U,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const fq=h=>h>0.01?H.fq(h):'';
