@@ -1361,6 +1361,18 @@ body.fsx .zw{height:calc(100vh - 68px)}
 .qwb{display:block;width:100%;margin-top:14px;padding:10px 0;background:#000;color:#fff;font-size:12px;font-weight:700;border:0;text-align:center}
 .q23 .dy.on.pl{opacity:1}
 .q23 .wr2{gap:3px}.q23 .zc{gap:12px}.gs>.wr2{margin-bottom:2px}.q23 .wr2.cur{outline:1.5px dotted #E3000F;outline-offset:-1px;border-radius:2px}
+
+.q23 .wr2{grid-template-columns:12px repeat(5,1fr) 15px!important;gap:3px!important}
+.q23 .tt.r,.q23.sw .tt.r{color:#A82424!important}.q23 .tt.p,.q23.sw .tt.p{color:#62309A!important}
+.q23 .dy{position:relative}
+.q23 .hp{position:absolute;right:2px;bottom:2px;display:flex;gap:1px}.q23 .hp b{width:3px;height:3px;border-radius:50%;background:rgba(23,24,28,.18)}.q23 .hp b.f{background:#17181C}.q23 .dy.on .hp b{background:rgba(255,255,255,.4)}.q23 .dy.on .hp b.f{background:#fff}
+.q23 .hbar{position:absolute;left:0;bottom:0;height:3px;background:#17181C;max-width:100%}.q23 .dy.on .hbar{background:#fff}
+.q23 .wr2.hb3{grid-template-columns:26px repeat(5,1fr) 15px!important}.q23 .dn{position:relative;display:flex;align-items:center;gap:2px}
+.q23 .hs{display:flex;flex-direction:column;gap:1px;margin-left:1px}.q23 .hs .hq{width:4px;height:4px;border-radius:1px}
+.q23 .wr2.hb4{grid-template-columns:12px repeat(5,1fr) 22px 15px!important}.q23 .hc{display:flex;align-items:center;gap:1px}.q23 .hc .hq{flex:1;height:60%;max-height:9px;border-radius:2px}
+.q23 .hq{display:block;background:#E2E1DB;position:relative}.q23 .hq.f4{background:#17181C}.q23 .hq u{position:absolute;inset:0;text-decoration:none;color:#fff;font:700 5px/1 Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.q23 .hbm{display:flex;gap:6px;font:700 8px Inter,sans-serif;color:#17181C;white-space:nowrap}.q23 .hmi{display:flex;align-items:center;gap:2px}.q23 .hmi em{font-style:normal}.q23 .hmi svg{width:9px;height:9px}.q23 .hmi .kfa{font-size:9px}
+.q23 .hbar{left:22%;bottom:2px;height:2px;border-radius:2px;max-width:56%}.q23 .hbar{width:calc(var(--w,0)*56%)!important}
 .wk28{padding:0 10px;font-family:Inter,sans-serif;color:#17181C}
 .wk28 .kwh{display:flex;align-items:center;gap:6px;margin:4px 0 4px}
 .wk28 .kwh div{flex:1;line-height:1.1}.wk28 .kwh b{font-size:13px;font-weight:700;display:block}.wk28 .kwh span{font-size:10px;color:#777}
@@ -2550,6 +2562,10 @@ return{page,keys:Object.keys(R),weeks}})();
 const Q27=(()=>{const CC=Q12.CATC,CN=Q12.CATN,E=H.esc,MA=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];let V=4;
 const CAP=6;
 const fq=h=>h>0?H.fq(h):'';
+let HB=0;const setHB=n=>{HB=n};
+const hbDay=d=>{const o=[0,0,0],R=(typeof Q29!=="undefined"&&Q29.HABRX)||[];((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]).forEach(e=>{if(e[1]===2||e[1]===3)return;const P=H.P(e[0]),nm=P?P.name:'';const i=R.findIndex(r=>r.test(nm));if(i>=0)o[i]+=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0)});return o};
+const hsq=h=>{const q=Math.min(4,Math.round(h/.25));return `<b class="hq${q>=4?' f4':''}" style="${q>0&&q<4?`background:conic-gradient(from 0deg,#17181C 0 ${q*25}%,#DAD9D2 0)`:''}">${h>1.01?`<u>${Math.round(h)}</u>`:''}</b>`};
+const HI=i=>{const E=(typeof Q29!=="undefined"&&Q29.EM)||[];const k=[2,1,0][i];return E[k]?E[k][1]:''};
 const rd=h=>h>0.25?String(Math.round(h)):'';
 const off=d=>((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]).some(e=>e[1]===2||e[1]===3);
 const sum5=c=>c.slice(0,5).reduce((a,b)=>a+b,0);
@@ -2558,19 +2574,22 @@ const cat=p=>{const P=H.P(p);return P?Q12.c5(P):4};
 const pn=p=>{const P=H.P(p);return P?P.name:'—'};
 function weeks(){const y=Q12.ayY(),T=H.td(),M=H.dow(T)>=6?H.add(H.mon(T),7):H.mon(T),end=`${y+1}-06-30`,W=[];let st=H.mon(`${y}-07-01`);if(st<`${y}-07-01`)st=H.add(st,7);
  for(let w=st;w<=end;w=H.add(w,7)){const D=[];let tot=0,wk=0;
-  for(let k=0;k<5;k++){const d=H.add(w,k),c=Q12.hoursIn(d,d).c,t=sum5(c);tot+=t;D.push({d,c,t,off:off(d),today:d===T,past:d<T})}
+  for(let k=0;k<5;k++){const d=H.add(w,k),c=Q12.hoursIn(d,d).c,t=sum5(c);tot+=t;D.push({d,c,t,hb:hbDay(d),off:off(d),today:d===T,past:d<T})}
   for(let k=5;k<7;k++){const d=H.add(w,k);wk+=Q12.hoursIn(d,d).c.reduce((a,b)=>a+b,0)}
-  tot+=wk;const m=+w.slice(5,7)-1;W.push({w0:w,D,tot,wk,cur:w===M,m,d:+w.slice(8,10),grey:m===6||m===7})}
+  const hw=[0,1,2].map(i=>D.reduce((a,z)=>a+z.hb[i],0)+[5,6].reduce((a,k)=>a+hbDay(H.add(w,k))[i],0));tot+=wk;const m=+w.slice(5,7)-1;W.push({w0:w,D,tot,wk,hw,cur:w===M,m,d:+w.slice(8,10),grey:m===6||m===7})}
  return W}
 function cell(z){const c=dom(z.c.slice(0,5)),col=c<0?'':CC[c],a=` data-d="${z.d}"`;
  if(z.off&&!(z.t>0))return `<i class="dy off"${a}></i>`;
  if(z.t>0){const sh=(z.past||z.today)?' ci':' sq';return `<i class="dy on${sh}${z.past?'':' pl'}${z.t>CAP+.05?' ov':''}${z.today?' td':''}"${a} style="background:${col}">${fq(z.t)}</i>`}
  return `<i class="dy${z.today?' td':''}"${a}></i>`}
-function row(x){const cls=x.tot>30?' p':x.tot>24?' r':'';
- return `<div class="wr2${x.cur?' cur':''}${x.grey?' gr':''}" style="flex:1 1 0"><span class="dn" data-wk="${x.w0}">${x.d}</span>${x.D.map(cell).join('')}<span class="tt${cls}"><b>${rd(x.tot)}</b>${x.wk>0?`<em>${Math.max(1,Math.round(x.wk))}W</em>`:''}</span></div>`}
+const celh=z=>{const c=cell(z);if(HB===1&&z.hb.some(v=>v>0)||HB===1){return c.replace(/<\/i>$/,`<s class="hp">${z.hb.map(v=>`<b class="${v>0?'f':''}"></b>`).join('')}</s></i>`)}
+ if(HB===2){const v=z.hb.reduce((a,b)=>a+b,0);return v>0?c.replace(/<\/i>$/,`<u class="hbar" style="--w:${Math.min(1,v)}"></u></i>`):c}return c};
+function row(x){const cls=x.tot>30?' p':x.tot>25?' r':'';
+ if(HB===3||HB===4){const sq=x.hw.map(hsq).join('');return `<div class="wr2 hb${HB}${x.cur?' cur':''}${x.grey?' gr':''}" style="flex:1 1 0"><span class="dn" data-wk="${x.w0}">${x.d}${HB===3?`<span class="hs">${sq}</span>`:''}</span>${x.D.map(celh).join('')}${HB===4?`<span class="hc">${sq}</span>`:''}<span class="tt${cls}"><b>${rd(x.tot)}</b>${x.wk>0?`<em>${Math.max(1,Math.round(x.wk))}W</em>`:''}</span></div>`}
+ return `<div class="wr2${x.cur?' cur':''}${x.grey?' gr':''}" style="flex:1 1 0"><span class="dn" data-wk="${x.w0}">${x.d}</span>${x.D.map(celh).join('')}<span class="tt${cls}"><b>${rd(x.tot)}</b>${x.wk>0?`<em>${Math.max(1,Math.round(x.wk))}W</em>`:''}</span></div>`}
 const UM=.85;
 function colHtml(ws,title){const t=ws.reduce((a,x)=>a+x.tot,0);let pm=-1,h='',u=0;
- ws.forEach(x=>{if(x.m!==pm){h+=`<div class="mhl${x.grey?' fr':''}" data-mo="${x.w0.slice(0,7)}" style="flex:${UM} 1 0"><b>${MA[x.m]}</b><i></i></div>`;pm=x.m;u+=UM}h+=row(x);u+=1});return{h,u}}
+ ws.forEach(x=>{if(x.m!==pm){h+=`<div class="mhl${x.grey?' fr':''}" data-mo="${x.w0.slice(0,7)}" style="flex:${UM} 1 0"><b>${MA[x.m]}</b><i></i>${HB===5?`<span class="hbm">${[0,1,2].map(i=>{const v=ws.filter(z=>z.m===x.m).reduce((a,z)=>a+z.hw[i],0);return `<span class="hmi">${HI(i)}<em>${v>0?(Math.round(v*4)/4):'·'}</em></span>`}).join('')}</span>`:''}</div>`;pm=x.m;u+=UM}h+=row(x);u+=1});return{h,u}}
 /* ----- popup ----- */
 function info(d){const bk=H.S.bk.filter(k=>k.d===d),pl=bk.filter(k=>!k.ok),dn=bk.filter(k=>k.ok),ov=((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]),lg={},offs=[];
  ov.forEach(e=>{if(e[1]===2||e[1]===3){offs.push(e);return}const h=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0);lg[e[0]]=(lg[e[0]]||0)+h});
@@ -2620,7 +2639,7 @@ const hdr=`<div class="dh"><span></span>${['M','T','W','T','F'].map(d=>`<i>${d}<
 const gate=`<div class="zg"><button onclick="document.body.classList.add('fsx');try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){};this.remove()">Click to use</button></div><button class="zx" onclick="document.body.classList.remove('fsx');try{document.exitFullscreen().catch(()=>{})}catch(e){}">×</button>`;
 function page(){close(true);const W=weeks(),y=Q12.ayY(),L=colHtml(W.filter(x=>x.w0<`${y+1}-01-01`),'Jul – Dec'),R=colHtml(W.filter(x=>x.w0>=`${y+1}-01-01`),'Jan – Jun'),mx=Math.max(L.u,R.u),sp=u=>mx-u>.01?`<div style="flex:${(mx-u).toFixed(2)} 1 0"></div>`:'';
  return `<div class="zw">${gate}<div class="fz q23 sw"><div class="zc"><div class="cw">${hdr}<div class="gs">${L.h}${sp(L.u)}</div></div><div class="cw">${hdr}<div class="gs">${R.h}${sp(R.u)}</div></div></div></div></div>`}
-return{page}})();
+return{page,setHB}})();
 /* ---------- Q29: week planner (Mon–Sun, 6 h per day) + plan for the week ---------- */
 const Q29=(()=>{const CC=['#25589A','#5B8FD0','#B85A1E','#D98E3F','#2E7D4F','#8E9096'],CN=Q12.CATN,E=H.esc,U=H.U,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const fq=h=>h>0.01?H.fq(h):'';
@@ -2758,7 +2777,7 @@ if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
  x.onclick=()=>{document.body.classList.remove('fsx');try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}x.remove();document.body.appendChild(g)};
  document.body.appendChild(g)};
  if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
-return{week,act,RN}})();
+return{week,act,RN,EM,HABRX}})();
 </script><script>
 document.body.classList.add('min13','cmp');Q10.setV({});
 const S=()=>Q6.catSet('2');
