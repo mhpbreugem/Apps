@@ -1437,6 +1437,12 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .kohs{justify-content:flex-start}.koc{display:flex;align-items:center;gap:6px;border:0;border-radius:99px;background:#f0f0f2;padding:6px 12px;font:600 12px Inter,sans-serif;color:#17181C}
 .koc i{width:8px;height:8px;border-radius:50%;background:var(--c)}.koc.ksel{background:#fff;box-shadow:inset 0 0 0 1.5px var(--c)}
 
+.kctl{display:flex;align-items:center;gap:6px;margin:2px 10px 4px}
+.kctl .kst{margin-left:auto}.kctl .koc{padding:5px 10px}.kctl .kst.kdim{opacity:.45}.kctl .kst em{min-width:58px;font-size:12px}
+.kctl .kst button{width:28px;height:26px;line-height:24px}
+.kwp1 .kws6 b{height:calc((27vh - 26px)/6)!important;min-height:22px}
+.kwp1 .kws6 b u{font-size:12px}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2520,10 +2526,9 @@ const L={
 const stepOf=k=>(k||'').startsWith('o:')?.25:1;
 const selInfo=()=>{const k=U.pk;if(!k)return null;if(k.startsWith('o:')){const p=H.P(k.slice(2));return p?{k,n:p.name,c:H.col(p),st:.25,left:0}:null}const c=H.cand(k);return c?{k,n:c.n,c:H.col(c.p),st:1,left:c.h}:null};
 const amt=i=>{if(U.ahk!==i.k){U.ahk=i.k;U.ah=i.st===.25?.25:Math.max(1,Math.min(2,Math.ceil(i.left)||1))}return U.ah};
-const ohs=()=>`<div class="kohs">${H.OH().map(p=>`<button class="koc${U.pk==='o:'+p.id?' ksel':''}" data-a="qsel" data-v="o:${p.id}" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button>`).join('')}</div>`;
-const bar=()=>{const i=selInfo();if(!i)return `<div class="kab kidle">Select a task or Admin / Chair, set the hours, then tap a day.</div>`;const h=amt(i);return `<div class="kab" style="--c:${i.c}"><i></i><b>${E(i.n)}</b><span class="kst"><button data-a="q28st" data-s="-1" aria-label="Less">−</button><em>${H.fq(h)} h</em><button data-a="q28st" data-s="1" aria-label="More">+</button></span><small>tap a day</small></div>`};
+const ctl=()=>{const i=selInfo(),h=i?amt(i):0;return `<div class="kctl">${H.OH().map(p=>`<button class="koc${U.pk==='o:'+p.id?' ksel':''}" data-a="qsel" data-v="o:${p.id}" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button>`).join('')}<span class="kst${i?'':' kdim'}"><button data-a="q28st" data-s="-1" aria-label="Less">−</button><em>${i?H.fq(h)+' h':'tap a day'}</em><button data-a="q28st" data-s="1" aria-label="More">+</button></span></div>`};
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
- return `<div class="wk28 w${v}">${hd(w0)}${P[v](D)}</div>`+bar()+ohs()+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3})}
+ return `<div class="wk28 w${v}">${hd(w0)}${P[v](D)}</div>`+ctl()+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3})}
 if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
  const go=el=>{const v=el.closest('.qc')&&el.closest('.qc').dataset.v;if(v)H.U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.qc,.kws6 b');if(!el)return;fired=0;x0=e.clientX;y0=e.clientY;clearTimeout(t);t=setTimeout(()=>{go(el);fired=1;setTimeout(()=>{fired=0},900)},550)},true);
