@@ -1477,6 +1477,16 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .kwg.kcut::before{content:'';position:absolute;left:-6px;top:0;bottom:0;border-left:1.5px dotted #E3000F}
 .kwp.kpick~.kwe .kwg{cursor:pointer}
 
+.kwp .kwk{flex:.5 1 0}
+.kwws{gap:5px!important}
+.kwh2{display:flex;flex-direction:column;gap:1px;border-radius:3px}
+.kwh2.ktd{background:#FFE15A;padding:1px}
+.kwp1 .kwws .kwh2 b{height:calc((30vh - 24px)/12)!important;min-height:12px;background:#DAD9D2;border-radius:2px!important}
+.kwp1 .kwws .kwh2 b.ksd{border-radius:99px!important}.kwp1 .kwws .kwh2 b[style*="linear"]{}
+.kwws b u{display:none}
+.kwk .kwt{font-size:10px;white-space:nowrap}
+.kwe{display:none}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2546,8 +2556,8 @@ const P={
 1:D=>{const T=T0(),ci=D.findIndex(x=>x.d>=T),att=x=>{const m=x.slots.length?0:0;return ''},
  cell=x=>x.slots.map(s=>`<b class="${slotK(s)}" data-a="q28er" data-d="${x.d}"${s.length?` data-p="${s.reduce((m,y)=>y.h>m.h?y:m,s[0]).p}" data-k="${s.reduce((m,y)=>y.h>m.h?y:m,s[0]).k}"`:''} style="background:${slotBg(s)}"><u>${slotL(s)}</u></b>`).join('');
  const wk=D.slice(0,5).map((x,k)=>`<div class="kwc${x.off?' koff':''}${x.d===T?' ktd':''}${k===ci?' kcut':''}" data-a="q28add" data-d="${x.d}">${lab(x,k)}<div class="kws6">${cell(x)}</div>${tot(x)}</div>`).join('');
- const we=D.slice(5).map((x,j)=>`<div class="kwg${x.off?' koff':''}${x.d===T?' ktd':''}${j+5===ci?' kcut':''}" data-a="q28add" data-d="${x.d}"><span class="kwd${x.d===T?' know':''}">${['Sa','Su'][j]}<small>${+x.d.slice(8,10)}</small></span><div class="kwx">${cell(x)}</div><span class="kwt${x.over>0?' kov':''}">${fq(x.tot)||'·'}</span></div>`).join('');
- return `<div class="kwp kwp1${U.pk?' kpick':''}">${wk}</div><div class="kwe">${we}</div>`},
+ const wx=`<div class="kwc kwk${ci===5?' kcut':''}"><span class="kwd">S·S<small>5·6</small></span><div class="kws6 kwws">${D.slice(5).map(x=>`<div class="kwh2${x.off?' koff':''}${x.d===T?' ktd':''}" data-a="q28add" data-d="${x.d}">${cell(x)}</div>`).join('')}</div><span class="kwt">${D.slice(5).map(x=>fq(x.tot)||'·').join(' ')}</span></div>`;
+ return `<div class="kwp kwp1${U.pk?' kpick':''}">${wk}${wx}</div>`},
 2:D=>`<div class="kwp kwp2">${D.map((x,k)=>`<div class="kwr3${x.off?' koff':''}">${lab(x,k)}<div class="kws6">${x.slots.map(s=>`<b class="${slotK(s)}" style="background:${slotBg(s)}"><u>${slotL(s)}</u></b>`).join('')}</div>${tot(x)}</div>`).join('')}</div>`,
 3:D=>`<div class="kwp kwp3">${D.map((x,k)=>{const T=Math.max(CAP,x.tot);let a=0;const st=x.segs.map(s=>{const g=`${CC[s.c]} ${(a/T*100).toFixed(1)}% ${((a+s.h)/T*100).toFixed(1)}%`;a+=s.h;return g});if(a<T)st.push(`#ececec ${(a/T*100).toFixed(1)}% 100%`);return `<div class="kwc${x.off?' koff':''}${x.d===T0()?' ktd':''}">${lab(x,k)}<div class="kwq" style="background:#ececec">${x.segs.map(g=>`<i class="${g.k==='d'?'ksd':'ksp'}" style="flex:${g.h};background:${CC[g.c]}">${g.h>=.75?ab(g.p):''}</i>`).join('')}<i style="flex:${Math.max(0,T-x.tot)};background:none;border:0"></i></div></div>`}).join('')}</div>`,
 4:D=>`<div class="kwp kwp4">${D.map((x,k)=>`<div class="kwc${x.off?' koff':''}${x.d===T0()?' ktd':''}">${lab(x,k)}<div class="kws6">${x.slots.map(sl=>sl.length?`<b class="${slotK(sl)}" style="background:${CC[sl[0].c]}"><u>${slotL(sl)}</u></b>`:'<b class="ke"></b>').join('')}</div>${tot(x)}</div>`).join('')}</div>`,
