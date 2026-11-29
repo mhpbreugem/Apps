@@ -1593,6 +1593,9 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .ksw .krc b.ksd:not(.kq1),.krc b.ksp:not(.kq1){border-radius:3px!important}
 .kwr3.kwr3.ktd,.ksw .kr.kwr3.ktd{background:transparent!important}
 
+.krc b.kq1{border-radius:3px!important}
+.q23 .wr2.gr,.q23.sw .wr2.gr{opacity:.3!important}.q23 .mhl.gr,.q23.sw .mhl.gr{opacity:.35!important}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2560,7 +2563,7 @@ function weeks(){const y=Q12.ayY(),T=H.td(),M=H.dow(T)>=6?H.add(H.mon(T),7):H.mo
   tot+=wk;const m=+w.slice(5,7)-1;W.push({w0:w,D,tot,wk,cur:w===M,m,d:+w.slice(8,10),grey:m===6||m===7})}
  return W}
 function cell(z){const c=dom(z.c.slice(0,5)),col=c<0?'':CC[c],a=` data-d="${z.d}"`;
- if(z.off)return `<i class="dy off"${a}></i>`;
+ if(z.off&&!(z.t>0))return `<i class="dy off"${a}></i>`;
  if(z.t>0){const sh=(z.past||z.today)?' ci':' sq';return `<i class="dy on${sh}${z.past?'':' pl'}${z.t>CAP+.05?' ov':''}${z.today?' td':''}"${a} style="background:${col}">${fq(z.t)}</i>`}
  return `<i class="dy${z.today?' td':''}"${a}></i>`}
 function row(x){const cls=x.tot>30?' p':x.tot>24?' r':'';
