@@ -1403,6 +1403,7 @@ body.fsx .zw{height:calc(100vh - 68px)}
 .mst .s19{display:flex;gap:1px}.mst .s19 i{position:relative;display:flex;align-items:center;justify-content:center}.mst .s19 em{position:static;color:#fff;font-size:9px}
 .mst .s20 span{font-size:10px;font-weight:800;margin:2px 0}.mst .s20 .up{color:#17181C}.mst .s20 .dn{color:#A82424}.mst .s20 .sb{display:flex;align-items:flex-end;gap:2px;height:22px;margin-top:4px;width:100%}.mst .s20 .sb i,.mst .s20 .sb u{flex:1;display:block}.mst .s20 .sb u{opacity:.35;margin-left:-100%;width:0}
 .mst .s20 .sb{gap:4px}.mst .s20 .sb .g{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%}.mst .s20 .sb .g i,.mst .s20 .sb .g u{flex:1;margin:0;width:auto}.mst .s20 .sb .g u{opacity:.35}
+.mst .ktc{display:flex;min-width:0;min-height:0;gap:1px}.mst .s19{gap:0}.mst .s19.tcr{display:flex}.mst .s19 i{flex:1;min-width:0;min-height:0}.mst .ktc>i{flex:1}.mst .s19 em{font-size:8px;font-weight:700;color:#fff;position:static}
 .wk28{padding:0 10px;font-family:Inter,sans-serif;color:#17181C}
 .wk28 .kwh{display:flex;align-items:center;gap:6px;margin:4px 0 4px}
 .wk28 .kwh div{flex:1;line-height:1.1}.wk28 .kwh b{font-size:13px;font-weight:700;display:block}.wk28 .kwh span{font-size:10px;color:#777}
@@ -2667,12 +2668,19 @@ const SD=[
  s=>`<div class="s16">${s.dow.map(v=>`<i style="height:${v/Math.max(1,...s.dow)*100}%"><em>${Math.round(v/Math.max(1,s.n))}</em></i>`).join('')}<span>M T W T F</span></div>`,
  s=>{let c=0;const T=Math.max(1,s.tot),pts=s.dt.map((v,k)=>{c+=v;return `${(k/Math.max(1,s.dt.length-1)*100).toFixed(1)},${(100-c/T*95).toFixed(1)}`}).join(' ');return `<div class="s10"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="100" x2="100" y2="5" stroke="#17181C" stroke-width=".8" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><polyline points="0,100 ${pts}" fill="none" stroke="#17181C" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><b>${Math.round(s.tot)}</b></div>`},
  s=>`<div class="s18"><div><b>${s.dt.filter(v=>v>6.01).length}</b><span>days &gt; 6 h</span></div><div><b>${s.wt.filter(v=>v>25).length}</b><span>weeks &gt; 25</span></div><div><b>${Math.round(s.wk)}</b><span>weekend h</span></div></div>`,
- s=>{const T=Math.max(.01,s.cs);let x=0,h='';s.c.map((v,i)=>({v,i})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v).forEach((o,k,arr)=>{h+=`<i style="flex:${o.v};background:${CC[o.i]}"><em>${Math.round(o.v)}</em></i>`});return `<div class="s19">${h}</div>`},
+ (s,p,u)=>{const it=s.c.map((v,i)=>({v,i})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v);if(!it.length)return `<div class="s19"><i style="flex:1;background:#E4E3DD"></i></div>`;
+  const lf=o=>`<i style="flex:${o.v};background:${CC[o.i]}"><em>${o.v/s.cs>.07?Math.round(o.v):''}</em></i>`;
+  const tm=(L,w,h)=>{if(L.length===1)return lf(L[0]);const S=L.reduce((a,o)=>a+o.v,0);let acc=0,k=0;while(k<L.length-1&&acc+L[k].v<S/2)acc+=L[k++].v;if(k===0){acc=L[0].v;k=1}const A=L.slice(0,k),B=L.slice(k),sa=acc,sb=S-acc,row=w>=h;
+   const wa=row?w*sa/S:w,ha=row?h:h*sa/S,wb=row?w*sb/S:w,hb=row?h:h*sb/S;return `<div class="ktc" style="flex:${S};flex-direction:${row?'row':'column'}"><div class="ktc" style="flex:${sa};flex-direction:${wa>=ha?'row':'column'}">${tm(A,wa,ha)}</div><div class="ktc" style="flex:${sb};flex-direction:${wb>=hb?'row':'column'}">${tm(B,wb,hb)}</div></div>`};
+  return `<div class="s19 tcr">${tm(it,170,(u||4)*26)}</div>`},
  (s,p)=>{const dl=p?Math.round(s.tot-p.tot):0;return `<div class="s20"><b>${Math.round(s.tot)}</b><span class="${dl<0?'dn':'up'}">${p?(dl>0?'▲ +':'▼ ')+dl:'·'}</span><div class="sb">${s.c.map((v,i)=>`<div class="g"><i style="height:${v/Math.max(1,...s.c,...(p?p.c:[0]))*100}%;background:${CC[i]}"></i>${p?`<u style="height:${p.c[i]/Math.max(1,...s.c,...p.c)*100}%;background:${CC[i]}"></u>`:''}</div>`).join('')}</div></div>`}
 ];
-const statBlock=(x,n)=>{const s=MS(x.m),p=x.m>0&&WALL.some(z=>z.m===x.m-1)?MS(x.m-1):null;return `<div class="mst${x.grey?' fr':''}" data-mo="${x.w0.slice(0,7)}" style="flex:${n} 1 0">${SD[SV-1](s,p)}</div>`};
-function colHtml(ws,title){const t=ws.reduce((a,x)=>a+x.tot,0);let pm=-1,h='',u=0;
- ws.forEach(x=>{if(x.m!==pm){h+=`<div class="mhl${x.grey?' fr':''}" data-mo="${x.w0.slice(0,7)}" style="flex:${UM} 1 0"><b>${MA[x.m]}</b><i></i>${HB===5?mhx(x,ws):''}</div>`;pm=x.m;u+=UM;if(SV&&x.w0.slice(0,7)<H.td().slice(0,7)){const n=ws.filter(z=>z.m===x.m).length;h+=statBlock(x,n);u+=n}}if(SV&&x.w0.slice(0,7)<H.td().slice(0,7))return;h+=row(x);u+=1});return{h,u}}
+const punits=ws=>{const cm=H.td().slice(0,7),o={},ms=[...new Set(ws.filter(x=>x.w0.slice(0,7)<cm).map(x=>x.m))];if(!ms.length||SV!==19)return o;const all=[...new Set(WALL.filter(x=>x.w0.slice(0,7)<cm).map(x=>x.m))],P=all.reduce((a,m)=>a+WALL.filter(z=>z.m===m).length,0),T=all.reduce((a,m)=>a+MS(m).tot,0),k=T>0?P/T:1,Pc=ms.reduce((a,m)=>a+ws.filter(z=>z.m===m).length,0);let raw=ms.map(m=>Math.max(.8,MS(m).tot*k));
+ for(let it=0;it<4;it++){const hi=raw.filter(v=>v>.8001),lo=raw.length-hi.length,sH=hi.reduce((a,b)=>a+b,0);if(!sH)break;const f=(Pc-lo*.8)/sH;raw=raw.map(v=>v<=.8001?.8:Math.max(.8,v*f))}
+ ms.forEach((m,i)=>o[m]=raw[i]);return o};
+const statBlock=(x,n)=>{const s=MS(x.m),p=x.m>0&&WALL.some(z=>z.m===x.m-1)?MS(x.m-1):null;return `<div class="mst${x.grey?' fr':''}" data-mo="${x.w0.slice(0,7)}" style="flex:${n} 1 0">${SD[SV-1](s,p,n)}</div>`};
+function colHtml(ws,title){const t=ws.reduce((a,x)=>a+x.tot,0);let pm=-1,h='',u=0;const PU=punits(ws);
+ ws.forEach(x=>{if(x.m!==pm){h+=`<div class="mhl${x.grey?' fr':''}" data-mo="${x.w0.slice(0,7)}" style="flex:${UM} 1 0"><b>${MA[x.m]}</b><i></i>${HB===5?mhx(x,ws):''}</div>`;pm=x.m;u+=UM;if(SV&&x.w0.slice(0,7)<H.td().slice(0,7)){const n=PU[x.m]||ws.filter(z=>z.m===x.m).length;h+=statBlock(x,n);u+=n}}if(SV&&x.w0.slice(0,7)<H.td().slice(0,7))return;h+=row(x);u+=1});return{h,u}}
 /* ----- popup ----- */
 function info(d){const bk=H.S.bk.filter(k=>k.d===d),pl=bk.filter(k=>!k.ok),dn=bk.filter(k=>k.ok),ov=((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]),lg={},offs=[];
  ov.forEach(e=>{if(e[1]===2||e[1]===3){offs.push(e);return}const h=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0);lg[e[0]]=(lg[e[0]]||0)+h});
@@ -2873,7 +2881,7 @@ if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
  if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
 return{week,act,RN,EM,HABRX}})();
 </script><script>
-document.body.classList.add('min13','cmp');Q27.setHB(5);Q10.setV({});
+document.body.classList.add('min13','cmp');Q27.setHB(5);Q27.setS(19);Q10.setV({});
 const S=()=>Q6.catSet('2');
 Q4.start({key:'hw-ws01',name:'Ledger',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act,Q29.act),drop:(v,w0)=>Q7.bookW(v,w0),
  init(){const X=H.S.h10;if(!(X.ui&&X.ui.tab))H.U.tab='w'},
