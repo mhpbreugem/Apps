@@ -1451,7 +1451,7 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 
 .qc span>u{display:none!important}
 .kdots{display:flex;gap:3px;align-items:center}.kdots small{font-size:9px;color:#888}
-.kdt{width:9px;height:9px;border-radius:50%;background:var(--c);display:block}
+.kdt{width:10px;height:10px;border-radius:50%;background:var(--c);display:block}
 .kdt.kpart{background:linear-gradient(90deg,var(--c) var(--f),transparent var(--f));box-shadow:inset 0 0 0 1.2px var(--c)}
 #kd28{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.32);display:none;align-items:flex-end}#kd28.on{display:flex}
 #kd28 .kdc{width:100%;background:#fff;border-radius:16px 16px 0 0;padding:16px 16px 22px;font:500 13px Inter,sans-serif;color:#17181C;max-height:70vh;overflow:auto}
@@ -1552,6 +1552,17 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 
 .krc b u .kfa{font:700 12px/1 Inter,sans-serif}
 .krc b u .kic,.krb i .kic{width:17px;height:17px}
+
+.kdt.kdn{background:var(--c);border-radius:50%}
+.kdt.kbl{background:var(--c);border-radius:2px}
+.kdt.klf{background:none;box-shadow:inset 0 0 0 1.5px var(--c);border-radius:50%}
+.kdt.kpart.kdn{background:linear-gradient(90deg,var(--c) var(--f),transparent var(--f));box-shadow:inset 0 0 0 1.5px var(--c)}
+.kdt.kpart.kbl{background:linear-gradient(90deg,var(--c) var(--f),transparent var(--f));box-shadow:inset 0 0 0 1.5px var(--c)}
+.kdt.kpart.klf{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,transparent) var(--f),transparent var(--f))}
+/* habits: rounded squares filling the cell */
+.khb>span{inset:0!important;border-radius:14%!important}
+.khb.kd>span{background:#16171B;box-shadow:none;color:#fff}
+.kdn2{gap:3px}.kdn2 b{font:700 11px Inter,sans-serif;margin-right:5px;color:#16171B}
 
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
@@ -2649,7 +2660,10 @@ const L={
 3:(R,w0)=>{if(!R.length)return none;const by={};R.filter(x=>x.k!=='x').forEach(x=>{const q=x.k==='l'?'L'+x.p:x.t+'|'+x.p;const b=by[q]=by[q]||{t:x.t,p:x.p,c:x.c,d:Array(7).fill(0),h:0,k:x.k};const i=Math.round((new Date(x.d)-new Date(w0))/864e5);if(i>=0&&i<7)b.d[i]+=x.h;b.h+=x.h});return `<div class="kpl kpl3"><div class="kpr khh"><span class="kpt"></span><span class="kpdy">${DL.map(d=>`<em>${d}</em>`).join('')}</span><span class="kph"></span></div>${Object.values(by).map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${E(r.k==='l'?'logged':pn(r.p))}</small></span><span class="kpdy">${r.d.map(h=>`<i class="${h>0?(r.k==='p'?'ksp':'ksd'):'ke'}" style="${h>0?'background:'+CC[r.c]:''}"></i>`).join('')}</span><span class="kph">${fq(r.h)}</span></div>`).join('')}</div>`},
 4:(R,w0)=>{if(!R.length)return none;const g=[0,1,2,3,4].map(c=>({c,r:R.filter(x=>x.c===c&&x.k!=='x')})).filter(x=>x.r.length);return `<div class="kpl kpl4">${g.map(x=>`<h5 style="border-color:${CC[x.c]}"><i style="background:${CC[x.c]}"></i>${CN[x.c]} <small>${fq(x.r.reduce((a,b)=>a+b.h,0))} h</small></h5>${x.r.map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${fmt(r.d,{weekday:'short'})} · ${E(sub(r))}</small></span><span class="kph">${fq(r.h)}</span></div>`).join('')}`).join('')}${R.filter(x=>x.k==='x').length?`<h5><s class="kptri">▲</s> Deadlines</h5>${R.filter(x=>x.k==='x').map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${fmt(r.d,{weekday:'short'})} · ${E(pn(r.p))}</small></span></div>`).join('')}`:''}</div>`},
 5:(R,w0)=>R.length?`<table class="kpl kpl5"><thead><tr><th>Day</th><th>Task</th><th>Project</th><th>h</th></tr></thead><tbody>${R.map(r=>`<tr><td>${fmt(r.d,{weekday:'short'})} ${+r.d.slice(8,10)}</td><td>${mk(r)} ${E(r.t)}</td><td>${E(sub(r)==='Deadline'?pn(r.p):pn(r.p))}</td><td>${fq(r.h)}</td></tr>`).join('')}</tbody></table>`:none};
-const dots=c=>{const u=c.u,n=Math.min(8,Math.floor(u+1e-6)),f=u-Math.floor(u+1e-6),col=H.col(c.p);let h=Array.from({length:n},()=>`<i class="kdt" style="--c:${col}"></i>`).join('');if(f>=.12&&n<8)h+=`<i class="kdt kpart" style="--c:${col};--f:${Math.round(f*100)}%"></i>`;if(u>8.99)h+=`<small>+${Math.floor(u)-8}</small>`;return `<span class="kdots">${h}</span>${c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:''}`};
+const dots=c=>{const col=H.col(c.p),t=c.t,dn=t?Math.max(0,+t.d||0):0,bl=t?H.S.bk.filter(b=>b.t===t.id&&!b.ok).reduce((x,b)=>x+b.h,0):0,G=[[dn,'kdn'],[bl,'kbl'],[c.u,'klf']];let used=0,h='',more=0;
+ if(dn+bl+c.u>9.01)return `<span class="kdots kdn2">${G.filter(g=>g[0]>=.12).map(([u,cl])=>`<i class="kdt ${cl}" style="--c:${col}"></i><b>${fq(u)}</b>`).join('')}</span>${c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:''}`;
+ G.forEach(([u,cl])=>{if(u<.12)return;const n=Math.floor(u+1e-6),f=u-n;for(let i=0;i<n;i++){if(used>=9){more++;continue}h+=`<i class="kdt ${cl}" style="--c:${col}"></i>`;used++}if(f>=.12){if(used>=9)more++;else{h+=`<i class="kdt ${cl} kpart" style="--c:${col};--f:${Math.round(f*100)}%"></i>`;used++}}});
+ return `<span class="kdots">${h}${more?`<small>+${more}</small>`:''}</span>${c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:''}`};
 const stepOf=k=>(k||'').startsWith('o:')?.25:1;
 const selInfo=()=>{const k=U.pk;if(!k)return null;if(k==='er')return{k,n:'Erase',c:'#999',st:1,left:0,er:1};if(k.startsWith('o:')){const p=H.P(k.slice(2));return p?{k,n:p.name,c:H.col(p),st:.25,left:0}:null}const c=H.cand(k);return c?{k,n:c.n,c:H.col(c.p),st:.25,left:c.h}:null};
 const amt=i=>{if(U.ahk!==i.k){U.ahk=i.k;U.ah=i.k.startsWith('o:')?.25:Math.max(.25,Math.min(1,i.left||1))}return U.ah};
@@ -2679,7 +2693,7 @@ function rows(D,v){const o=RO[v-1],T=T0(),ci=D.findIndex(x=>x.d>=T);let h='';
  if(o.we3){h+=wk3(D,o,T,ci)}else if(o.wm){h+=`<div class="krw">${D.slice(5).map((x,j)=>rrow(x,5+j,o,T,5+j===ci,1)).join('')}</div>`}else D.slice(5).forEach((x,j)=>{h+=rrow(x,5+j,o,T,5+j===ci)});
  return `<div class="krg kr${v}${U.pk?' kpick':''}">${h}</div>`}
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
- const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Queue',Lq),qc=Q4.cards(Lq,{one:1,max:3,right:dots});
+ const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Queue',Lq),qc=Q4.cards(Lq,{one:1,max:4,right:dots});
  if(v>=11)return `<div class="ksw ks${v-10}">`+pg+(v===15?qh+ctl():ctl()+qh)+qc+'</div>';
  return pg+ctl()+qh+qc}
 const planGo=v=>{if(v)U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
