@@ -1449,6 +1449,16 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .zg,.zx{display:none!important}
 .kctl .kerase{padding:5px 11px;font-size:14px}.kctl .kerase.ksel{box-shadow:inset 0 0 0 1.5px #c33}
 
+.qc span>u{display:none!important}
+.kdots{display:flex;gap:3px;align-items:center}.kdots small{font-size:9px;color:#888}
+.kdt{width:9px;height:9px;border-radius:50%;background:var(--c);display:block}
+.kdt.kpart{background:linear-gradient(90deg,var(--c) var(--f),transparent var(--f));box-shadow:inset 0 0 0 1.2px var(--c)}
+#kd28{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.32);display:none;align-items:flex-end}#kd28.on{display:flex}
+#kd28 .kdc{width:100%;background:#fff;border-radius:16px 16px 0 0;padding:16px 16px 22px;font:500 13px Inter,sans-serif;color:#17181C;max-height:70vh;overflow:auto}
+#kd28 h4{margin:0;font-size:16px;font-weight:700}#kd28 small{color:#888;display:block;margin:2px 0 8px}
+.kdr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #eee}.kdr span{color:#777}.kdr b{font-weight:600;text-align:right}
+.kdb{display:flex;gap:8px;margin-top:12px}.kdb button{flex:1;border:0;border-radius:10px;padding:11px;font:600 13px Inter,sans-serif;background:#f0f0f2;color:#17181C}.kdb button[data-kplan]{background:#17181C;color:#fff}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2487,7 +2497,7 @@ const act={q28er:d=>{const i=selInfo();if(!i||!i.er)return act.q28add(d);if(!d.p
  if(d.k==='p'){const key=dy+'|'+pid,now=Date.now();if(!(WARN.key===key&&now-WARN.t<5000)){WARN.key=key;WARN.t=now;H.toast('Blocked: '+(H.P(pid)?H.P(pid).name:'task')+' · '+H.fwd(dy)+'. Tap again to erase 1 h.',false);return}WARN.key=null}
  H.act('Erased '+(H.P(pid)?H.P(pid).name:'')+' · '+H.fwd(dy),()=>{let r=1;if(d.k==='p'){const B=H.S.bk.filter(b=>b.d===dy&&b.p===pid&&!b.ok);for(let n=B.length-1;n>=0&&r>1e-9;n--){const b=B[n],k=b.q?b.h:Math.min(r,b.h);if(b.t){const f=H.findT(b.t);if(f){const bb=H.S.bk.filter(y=>y.t===b.t&&!y.ok).reduce((a,y)=>a+y.h,0);f.t.sq=Math.max(+f.t.sq||0,bb)}}b.h-=k;r-=k;if(b.h<=1e-9)H.S.bk.splice(H.S.bk.indexOf(b),1)}}
   else{const L=(H.S.fn.ov[dy]||[]);for(let n=L.length-1;n>=0&&r>1e-9;n--){const x=L[n];if(x[0]!==pid||x[1]!==0)continue;if(x[3]&&x[3].length){while(x[3].length&&r>1e-9){x[3].pop();r-=.25}if(!x[3].length)L.splice(n,1)}else if((+x[2]||0)>0){const k=Math.min(r,+x[2]);x[2]-=k;r-=k;if(x[2]<=1e-9)L.splice(n,1)}}}})},
-q28st:d=>{const i=selInfo();if(!i||i.er)return;U.ah=Math.max(i.st,Math.min(12,(+U.ah||i.st)+(+d.s)*i.st));H.draw()},
+q28st:d=>{const i=selInfo();if(!i||i.er)return;U.ah=Math.max(i.st,Math.min(12,(+U.ah||i.st)+(+d.s)*.25));H.draw()},
 q28add:d=>{if(U.pk==='er'){const dy=d.d,B=H.S.bk.filter(b=>b.d===dy&&!b.ok);if(!B.length)return H.toast('Nothing planned on '+H.fwd(dy));const b=B[B.length-1];H.act('Erased '+b.n+' · '+H.fwd(dy),()=>{H.S.bk=H.S.bk.filter(x=>x!==b)});return}
  const i=selInfo();if(!i)return;const h=amt(i),dy=d.d,T=H.td();
  if(i.k.startsWith('o:')){const pid=i.k.slice(2);H.act((dy<=T?'+':'□ ')+H.fq(h)+' h '+i.n+' · '+H.fwd(dy),()=>{if(dy<=T){const ov=H.S.fn.ov;ov[dy]=ov[dy]||[];ov[dy].push([pid,0,h])}else H.S.bk.push({id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:dy,h,p:pid,n:i.n,t:null})})}
@@ -2536,19 +2546,31 @@ const L={
 3:(R,w0)=>{if(!R.length)return none;const by={};R.filter(x=>x.k!=='x').forEach(x=>{const q=x.k==='l'?'L'+x.p:x.t+'|'+x.p;const b=by[q]=by[q]||{t:x.t,p:x.p,c:x.c,d:Array(7).fill(0),h:0,k:x.k};const i=Math.round((new Date(x.d)-new Date(w0))/864e5);if(i>=0&&i<7)b.d[i]+=x.h;b.h+=x.h});return `<div class="kpl kpl3"><div class="kpr khh"><span class="kpt"></span><span class="kpdy">${DL.map(d=>`<em>${d}</em>`).join('')}</span><span class="kph"></span></div>${Object.values(by).map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${E(r.k==='l'?'logged':pn(r.p))}</small></span><span class="kpdy">${r.d.map(h=>`<i class="${h>0?(r.k==='p'?'ksp':'ksd'):'ke'}" style="${h>0?'background:'+CC[r.c]:''}"></i>`).join('')}</span><span class="kph">${fq(r.h)}</span></div>`).join('')}</div>`},
 4:(R,w0)=>{if(!R.length)return none;const g=[0,1,2,3,4].map(c=>({c,r:R.filter(x=>x.c===c&&x.k!=='x')})).filter(x=>x.r.length);return `<div class="kpl kpl4">${g.map(x=>`<h5 style="border-color:${CC[x.c]}"><i style="background:${CC[x.c]}"></i>${CN[x.c]} <small>${fq(x.r.reduce((a,b)=>a+b.h,0))} h</small></h5>${x.r.map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${fmt(r.d,{weekday:'short'})} · ${E(sub(r))}</small></span><span class="kph">${fq(r.h)}</span></div>`).join('')}`).join('')}${R.filter(x=>x.k==='x').length?`<h5><s class="kptri">▲</s> Deadlines</h5>${R.filter(x=>x.k==='x').map(r=>`<div class="kpr"><span class="kpt"><b>${E(r.t)}</b><small>${fmt(r.d,{weekday:'short'})} · ${E(pn(r.p))}</small></span></div>`).join('')}`:''}</div>`},
 5:(R,w0)=>R.length?`<table class="kpl kpl5"><thead><tr><th>Day</th><th>Task</th><th>Project</th><th>h</th></tr></thead><tbody>${R.map(r=>`<tr><td>${fmt(r.d,{weekday:'short'})} ${+r.d.slice(8,10)}</td><td>${mk(r)} ${E(r.t)}</td><td>${E(sub(r)==='Deadline'?pn(r.p):pn(r.p))}</td><td>${fq(r.h)}</td></tr>`).join('')}</tbody></table>`:none};
+const dots=c=>{const u=c.u,n=Math.min(8,Math.floor(u+1e-6)),f=u-Math.floor(u+1e-6),col=H.col(c.p);let h=Array.from({length:n},()=>`<i class="kdt" style="--c:${col}"></i>`).join('');if(f>=.12&&n<8)h+=`<i class="kdt kpart" style="--c:${col};--f:${Math.round(f*100)}%"></i>`;if(u>8.99)h+=`<small>+${Math.floor(u)-8}</small>`;return `<span class="kdots">${h}</span>${c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:''}`};
 const stepOf=k=>(k||'').startsWith('o:')?.25:1;
-const selInfo=()=>{const k=U.pk;if(!k)return null;if(k==='er')return{k,n:'Erase',c:'#999',st:1,left:0,er:1};if(k.startsWith('o:')){const p=H.P(k.slice(2));return p?{k,n:p.name,c:H.col(p),st:.25,left:0}:null}const c=H.cand(k);return c?{k,n:c.n,c:H.col(c.p),st:1,left:c.h}:null};
-const amt=i=>{if(U.ahk!==i.k){U.ahk=i.k;U.ah=i.st===.25?.25:Math.max(1,Math.min(2,Math.ceil(i.left)||1))}return U.ah};
+const selInfo=()=>{const k=U.pk;if(!k)return null;if(k==='er')return{k,n:'Erase',c:'#999',st:1,left:0,er:1};if(k.startsWith('o:')){const p=H.P(k.slice(2));return p?{k,n:p.name,c:H.col(p),st:.25,left:0}:null}const c=H.cand(k);return c?{k,n:c.n,c:H.col(c.p),st:.25,left:c.h}:null};
+const amt=i=>{if(U.ahk!==i.k){U.ahk=i.k;U.ah=i.k.startsWith('o:')?.25:Math.max(.25,Math.min(1,i.left||1))}return U.ah};
 const ctl=()=>{const i=selInfo(),h=i&&!i.er?amt(i):0;return `<div class="kctl">${H.OH().map(p=>`<button class="koc${U.pk==='o:'+p.id?' ksel':''}" data-a="qsel" data-v="o:${p.id}" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button>`).join('')}<button class="koc kerase${U.pk==='er'?' ksel':''}" data-a="qsel" data-v="er" aria-label="Eraser">⌫</button><span class="kst${i?'':' kdim'}"><button data-a="q28st" data-s="-1" aria-label="Less">−</button><em>${i?H.fq(h)+' h':U.pk==='er'?'tap a day':'tap a day'}</em><button data-a="q28st" data-s="1" aria-label="More">+</button></span></div>`};
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
- return `<div class="wk28 w${v}">${hd(w0)}${P[v](D)}</div>`+ctl()+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3})}
+ return `<div class="wk28 w${v}">${hd(w0)}${P[v](D)}</div>`+ctl()+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3,right:dots})}
+const planGo=v=>{if(v)U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
+const row=(a,b)=>`<div class="kdr"><span>${a}</span><b>${b}</b></div>`;
+const sheet=(title,sub,rows,plan)=>{let s=document.getElementById('kd28');if(!s){s=document.createElement('div');s.id='kd28';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-kclose]'))s.classList.remove('on');const g=e.target.closest('[data-kplan]');if(g){s.classList.remove('on');planGo(g.dataset.kplan)}})}
+ s.innerHTML=`<div class="kdc"><h4>${E(title)}</h4><small>${E(sub||'')}</small>${rows}<div class="kdb">${plan!=null?`<button data-kplan="${E(plan)}">Open in Planning</button>`:''}<button data-kclose="1">Close</button></div></div>`;s.classList.add('on')};
+function detCard(v){const c=H.cand(v);if(!c)return;let rows='';
+ if(c.k==='t'){const f=H.findT(c.id),t=f.t,it=Q.items().find(x=>Q.key(x)===v),bk=H.S.bk.filter(b=>b.t===c.id&&!b.ok).sort((x,y)=>x.d<y.d?-1:1);
+  rows=row('Hours left to book',fq(it?it.u:0)||'0')+row('Left in task',fq(c.h)||'0')+row('Total',fq(+t.h||0))+row('Done',fq(+t.d||0)||'0')+(bk.length?row('Booked',bk.map(b=>H.fwd(b.d)+' '+fq(b.h)).join(', ')):'')+(t.dl?row('Deadline','▲ '+H.fwd(t.dl)):'')}
+ else rows=row('Time',fq(c.h));
+ sheet(c.n,H.lab(c.p),rows,v)}
+function detSlot(el){const dy=el.dataset.d,pid=el.dataset.p;if(!pid)return;const P0=H.P(pid),bk=H.S.bk.filter(b=>b.d===dy&&b.p===pid),lg=H.hOn(dy,H.fP(pid)),dl=H.allOpen().filter(x=>x.t.dl===dy&&(x.p&&x.p.id?x.p.id:x.p)===pid);
+ sheet(P0?P0.name:'Task',H.fwd(dy),bk.map(b=>row(E(b.n||''),fq(b.h)+(b.ok?' · done':' · planned'))).join('')+(lg>0?row('Logged',fq(lg)):'')+dl.map(x=>row('▲ Deadline',E(x.t.n))).join(''),null)}
 if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
- const go=el=>{const v=el.closest('.qc')&&el.closest('.qc').dataset.v;if(v)H.U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
- document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.qc,.kws6 b');if(!el)return;fired=0;x0=e.clientX;y0=e.clientY;clearTimeout(t);t=setTimeout(()=>{go(el);fired=1;setTimeout(()=>{fired=0},900)},550)},true);
+ document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.qc,.kws6 b,.kst button');if(!el||el.closest('#kd28'))return;fired=0;x0=e.clientX;y0=e.clientY;clearTimeout(t);
+  t=setTimeout(()=>{if(el.matches('.kst button')){if(el.closest('.kdim'))return;act.q28st({s:(+el.dataset.s)*4})}else if(el.matches('.qc')){if(U.pk==='er')return;detCard(el.dataset.v)}else{if(U.pk==='er'||!el.dataset.p)return;detSlot(el)}fired=1;setTimeout(()=>{fired=0},900)},500)},true);
  const cancel=()=>clearTimeout(t);document.addEventListener('pointerup',cancel,true);document.addEventListener('pointercancel',cancel,true);
  document.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8)cancel()},true);
  document.addEventListener('click',e=>{if(fired){fired=0;e.stopPropagation();e.preventDefault()}},true);
- document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.qc,.kws6 b'))e.preventDefault()},true)}
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.qc,.kws6 b,.kst button'))e.preventDefault()},true)}
 (function(){const mk=()=>{if(document.getElementById('gt28'))return;const g=document.createElement('div');g.id='gt28';g.innerHTML='<button type="button">Click to use</button>';
  const x=document.createElement('button');x.id='gx28';x.type='button';x.setAttribute('aria-label','Exit full screen');x.textContent='×';
  g.firstChild.onclick=()=>{document.body.classList.add('fsx');try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}g.remove();document.body.appendChild(x)};
