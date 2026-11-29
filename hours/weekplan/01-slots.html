@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17181C"><title>Hours · Stacked slots</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17181C"><title>Hours · Week planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#F0F0EC;--fg:#16171B;--mut:#76777D;--line:#E2E1DB;--card:#fff;--soft:#ECEBE6;--nav:#fff;--navf:#9A9BA0;--acc:#16171B;--accf:#fff;--ff:Inter,system-ui,sans-serif;--fd:var(--ff);--rs:28px;--red:#D92D20;--res:#2E7D4F;--toast:#16171B}
@@ -1360,7 +1360,7 @@ body.fsx .zw{height:calc(100vh - 68px)}
 .qpc li.qwk{cursor:pointer}
 .qwb{display:block;width:100%;margin-top:14px;padding:10px 0;background:#000;color:#fff;font-size:12px;font-weight:700;border:0;text-align:center}
 .q23 .dy.on.pl{opacity:1}
-.q23 .wr2{gap:3px}.q23 .zc{gap:12px}.gs>.wr2{margin-bottom:2px}.q23 .wr2.cur{outline:1.5px dotted #E3000F;outline-offset:1px;border-radius:2px}
+.q23 .wr2{gap:3px}.q23 .zc{gap:12px}.gs>.wr2{margin-bottom:2px}.q23 .wr2.cur{outline:1.5px dotted #E3000F;outline-offset:-1px;border-radius:2px}
 .wk28{padding:0 10px;font-family:Inter,sans-serif;color:#17181C}
 .wk28 .kwh{display:flex;align-items:center;gap:6px;margin:4px 0 4px}
 .wk28 .kwh div{flex:1;line-height:1.1}.wk28 .kwh b{font-size:13px;font-weight:700;display:block}.wk28 .kwh span{font-size:10px;color:#777}
@@ -1406,6 +1406,8 @@ table.kpl5{width:100%;border-collapse:collapse;font-size:10.5px}.kpl5 th{text-al
 .kwp3 .kwq{height:77px;display:flex;flex-direction:column-reverse;overflow:hidden}.kwp3 .kwq i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:8px;color:#fff;font-weight:700;border-top:1px solid #fff8;min-height:1px}.kwp3 .kwq i.ksp{opacity:.7}
 .kwp5 .kwb i{font-size:8.5px}
 .kwp3 .kwq{align-items:stretch!important;justify-content:flex-start}.kwp3 .kwq i{width:100%;flex-basis:0}
+.kwd .kdl{display:block;font-size:7px;line-height:7px;color:#17181C;text-decoration:none;margin-top:1px}
+.kws6 b,.qc{-webkit-touch-callout:none;user-select:none}
 
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
@@ -2367,7 +2369,7 @@ const sum5=c=>c.slice(0,5).reduce((a,b)=>a+b,0);
 const dom=c=>{let b=-1,m=0;c.forEach((h,i)=>{if(h>m){m=h;b=i}});return b};
 const cat=p=>{const P=H.P(p);return P?Q12.c5(P):4};
 const pn=p=>{const P=H.P(p);return P?P.name:'—'};
-function weeks(){const y=Q12.ayY(),T=H.td(),M=H.mon(T),end=`${y+1}-06-30`,W=[];let st=H.mon(`${y}-07-01`);if(st<`${y}-07-01`)st=H.add(st,7);
+function weeks(){const y=Q12.ayY(),T=H.td(),M=H.dow(T)>=6?H.add(H.mon(T),7):H.mon(T),end=`${y+1}-06-30`,W=[];let st=H.mon(`${y}-07-01`);if(st<`${y}-07-01`)st=H.add(st,7);
  for(let w=st;w<=end;w=H.add(w,7)){const D=[];let tot=0,wk=0;
   for(let k=0;k<5;k++){const d=H.add(w,k),c=Q12.hoursIn(d,d).c,t=sum5(c);tot+=t;D.push({d,c,t,off:off(d),today:d===T,past:d<T})}
   for(let k=5;k<7;k++){const d=H.add(w,k);wk+=sum5(Q12.hoursIn(d,d).c)}
@@ -2442,20 +2444,21 @@ function iso(d){const t=new Date(d+'T12:00:00Z'),day=(t.getUTCDay()+6)%7;t.setUT
 function wkSel(){const sw=(H.S.h10.ui||{}).sw;return /^\d{4}-\d\d-\d\d$/.test(sw||'')?H.mon(sw):H.mon(H.td())}
 const act={wkgo:d=>{const X=H.S.h10;X.ui=X.ui||{};X.ui.sw=d.d;H.save();H.draw()}};
 const ab=p=>{const n=(pn(p)||'').replace(/[^A-Za-z ]/g,'').trim().split(/\s+/);return n.length>1?(n[0][0]+n[1][0]).toUpperCase():(n[0]||'--').slice(0,2).replace(/^./,m=>m.toUpperCase())};
-function dayData(d){const done={},plan={},ov=(H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[];let off=false;
+const DLm=()=>{const m={};H.allOpen().forEach(x=>{if(x.t.dl)(m[x.t.dl]=m[x.t.dl]||[]).push(x.t.n)});return m};
+function dayData(d,M){const done={},plan={},ov=(H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[];let off=false;
  ov.forEach(e=>{if(e[1]===2||e[1]===3){off=true;return}const h=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0);done[e[0]]=(done[e[0]]||0)+h});
  H.S.bk.filter(k=>k.d===d&&!k.ok).forEach(k=>{plan[k.p]=(plan[k.p]||0)+k.h});
  const segs=[];Object.keys(done).forEach(p=>{if(done[p]>0)segs.push({p,c:cat(p),h:done[p],k:'d'})});Object.keys(plan).forEach(p=>{if(plan[p]>0)segs.push({p,c:cat(p),h:plan[p],k:'p'})});
  const tot=segs.reduce((a,s)=>a+s.h,0),slots=[];let si=0,rem=segs.length?segs[0].h:0;
  for(let s=0;s<CAP;s++){let room=1;const parts=[];while(room>1e-6&&si<segs.length){const take=Math.min(room,rem);parts.push({p:segs[si].p,c:segs[si].c,h:take,k:segs[si].k});room-=take;rem-=take;if(rem<=1e-6){si++;rem=si<segs.length?segs[si].h:0}}slots.push(parts)}
- return{d,off,segs,tot,slots,over:Math.max(0,tot-CAP)}}
+ return{d,off,dl:(M&&M[d])||[],segs,tot,slots,over:Math.max(0,tot-CAP)}}
 const slotBg=parts=>{if(!parts.length)return'';let a=0;const st=[];parts.forEach(p=>{st.push(`${CC[p.c]} ${(a*100).toFixed(0)}% ${((a+p.h)*100).toFixed(0)}%`);a+=p.h});if(a<1-1e-6)st.push(`#ececec ${(a*100).toFixed(0)}% 100%`);return `linear-gradient(90deg,${st.join(',')})`};
 const slotL=parts=>parts.length?ab(parts.reduce((m,x)=>x.h>m.h?x:m,parts[0]).p):'';
 const slotK=parts=>parts.length?(parts[0].k==='d'?'ksd':'ksp'):'';
 const hd=(w0)=>{const e=H.add(w0,6),tot=days(w0).reduce((a,x)=>a+x.tot,0);return `<div class="kwh"><button data-a="swk" data-d="${H.add(w0,-7)}" data-v="0" aria-label="Previous week">‹</button><div><b>Week ${iso(w0)}</b><span>${fmt(w0,{day:'numeric',month:'short'})} – ${fmt(e,{day:'numeric',month:'short'})}</span></div><em>${Math.round(tot)} h</em><button data-a="swk" data-d="${H.add(w0,7)}" data-v="0" aria-label="Next week">›</button></div>`};
-const days=w0=>[0,1,2,3,4,5,6].map(k=>dayData(H.add(w0,k)));
+const days=w0=>{const M=DLm();return [0,1,2,3,4,5,6].map(k=>dayData(H.add(w0,k),M))};
 const T0=()=>H.td();
-const lab=(x,k)=>`<span class="kwd${x.d===T0()?' know':''}">${DL[k]}<small>${+x.d.slice(8,10)}</small></span>`;
+const lab=(x,k)=>`<span class="kwd${x.d===T0()?' know':''}">${DL[k]}<small>${+x.d.slice(8,10)}</small><s class="kptri kdl" style="${x.dl.length?'':'visibility:hidden'}" title="${E(x.dl.join(', '))}">▲</s></span>`;
 const tot=x=>`<span class="kwt${x.over>0?' kov':''}">${fq(x.tot)||'·'}${x.over>0?`<i>+${Math.round(x.over)}</i>`:''}</span>`;
 /* ---- planners ---- */
 const P={
@@ -2482,11 +2485,18 @@ const L={
 5:(R,w0)=>R.length?`<table class="kpl kpl5"><thead><tr><th>Day</th><th>Task</th><th>Project</th><th>h</th></tr></thead><tbody>${R.map(r=>`<tr><td>${fmt(r.d,{weekday:'short'})} ${+r.d.slice(8,10)}</td><td>${mk(r)} ${E(r.t)}</td><td>${E(sub(r)==='Deadline'?pn(r.p):pn(r.p))}</td><td>${fq(r.h)}</td></tr>`).join('')}</tbody></table>`:none};
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
  return `<div class="wk28 w${v}">${hd(w0)}${P[v](D)}</div>`+Q10.ohs(w0<=T&&T<=H.add(w0,6)?T:w0)+Q4.qhead('Queue',Lq)+Q4.cards(Lq,{one:1,max:3})}
+if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
+ const go=el=>{const v=el.closest('.qc')&&el.closest('.qc').dataset.v;if(v)H.U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
+ document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.qc,.kws6 b');if(!el)return;fired=0;x0=e.clientX;y0=e.clientY;clearTimeout(t);t=setTimeout(()=>{go(el);fired=1;setTimeout(()=>{fired=0},900)},550)},true);
+ const cancel=()=>clearTimeout(t);document.addEventListener('pointerup',cancel,true);document.addEventListener('pointercancel',cancel,true);
+ document.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8)cancel()},true);
+ document.addEventListener('click',e=>{if(fired){fired=0;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.qc,.kws6 b'))e.preventDefault()},true)}
 return{week,act}})();
 </script><script>
 document.body.classList.add('min13','cmp');Q10.setV({});
 const S=()=>Q6.catSet('2');
-Q4.start({key:'hw-wp01',name:'Stacked slots',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act),drop:(v,w0)=>Q7.bookW(v,w0),
+Q4.start({key:'hw-wp01',name:'Week planner',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act),drop:(v,w0)=>Q7.bookW(v,w0),
  init(){const X=H.S.h10;if(!(X.ui&&X.ui.tab))H.U.tab='w'},
  render(tab){const T=H.td(),s=S();
   if(tab==='p')return Q4.plan({list:()=>Q6.planCats(s)});
