@@ -2064,7 +2064,7 @@ Object.assign(H.ICON,{
  opl:sv('<rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="10" rx="1"/><rect x="16" y="4" width="4" height="13" rx="1"/>'),
  obk:sv('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect class="f" x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'),
  ogear:sv('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'),
- o2w:sv('<rect x="2.5" y="6" width="5.5" height="5" rx="1.5"/><rect x="9.25" y="6" width="5.5" height="5" rx="1.5"/><rect class="f" x="16" y="6" width="5.5" height="5" rx="1.5"/><rect x="2.5" y="13" width="5.5" height="5" rx="1.5"/><rect x="9.25" y="13" width="5.5" height="5" rx="1.5"/><rect x="16" y="13" width="5.5" height="5" rx="1.5"/>'),
+ o2w:sv('<path fill-rule="evenodd" d="M5.5 4.5h13A2 2 0 0 1 20.5 6.5v12a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2Zm.5 5.5v8h12v-8Z"/><rect x="7" y="2.5" width="2" height="4" rx="1"/><rect x="15" y="2.5" width="2" height="4" rx="1"/><rect x="8" y="12" width="3" height="3" rx=".6"/>'),
  o16:sv('<rect x="3.5" y="3.5" width="17" height="3.2" rx="1.2"/><rect class="f" x="3.5" y="8.6" width="17" height="3.2" rx="1.2"/><rect x="3.5" y="13.7" width="17" height="3.2" rx="1.2"/><path d="M4.5 20h15"/>'),
  otri:sv('<path d="M12 4.5l8.5 14.5h-17z"/><path class="f" d="M12 11.5l3 5h-6z"/>'),
  ost:sv('<path d="M5 20v-6M10 20V5M15 20v-9M20 20v-4"/>'),
@@ -2556,7 +2556,7 @@ const pn=p=>{const P=H.P(p);return P?P.name:'—'};
 function weeks(){const y=Q12.ayY(),T=H.td(),M=H.dow(T)>=6?H.add(H.mon(T),7):H.mon(T),end=`${y+1}-06-30`,W=[];let st=H.mon(`${y}-07-01`);if(st<`${y}-07-01`)st=H.add(st,7);
  for(let w=st;w<=end;w=H.add(w,7)){const D=[];let tot=0,wk=0;
   for(let k=0;k<5;k++){const d=H.add(w,k),c=Q12.hoursIn(d,d).c,t=sum5(c);tot+=t;D.push({d,c,t,off:off(d),today:d===T,past:d<T})}
-  for(let k=5;k<7;k++){const d=H.add(w,k);wk+=sum5(Q12.hoursIn(d,d).c)}
+  for(let k=5;k<7;k++){const d=H.add(w,k);wk+=Q12.hoursIn(d,d).c.reduce((a,b)=>a+b,0)}
   tot+=wk;const m=+w.slice(5,7)-1;W.push({w0:w,D,tot,wk,cur:w===M,m,d:+w.slice(8,10),grey:m===6||m===7})}
  return W}
 function cell(z){const c=dom(z.c.slice(0,5)),col=c<0?'':CC[c],a=` data-d="${z.d}"`;
@@ -2564,7 +2564,7 @@ function cell(z){const c=dom(z.c.slice(0,5)),col=c<0?'':CC[c],a=` data-d="${z.d}
  if(z.t>0){const sh=(z.past||z.today)?' ci':' sq';return `<i class="dy on${sh}${z.past?'':' pl'}${z.t>CAP+.05?' ov':''}${z.today?' td':''}"${a} style="background:${col}">${fq(z.t)}</i>`}
  return `<i class="dy${z.today?' td':''}"${a}></i>`}
 function row(x){const cls=x.tot>30?' p':x.tot>24?' r':'';
- return `<div class="wr2${x.cur?' cur':''}${x.grey?' gr':''}" style="flex:1 1 0"><span class="dn" data-wk="${x.w0}">${x.d}</span>${x.D.map(cell).join('')}<span class="tt${cls}"><b>${rd(x.tot)}</b>${x.wk>0?`<em>${Math.round(x.wk)}W</em>`:''}</span></div>`}
+ return `<div class="wr2${x.cur?' cur':''}${x.grey?' gr':''}" style="flex:1 1 0"><span class="dn" data-wk="${x.w0}">${x.d}</span>${x.D.map(cell).join('')}<span class="tt${cls}"><b>${rd(x.tot)}</b>${x.wk>0?`<em>${Math.max(1,Math.round(x.wk))}W</em>`:''}</span></div>`}
 const UM=.85;
 function colHtml(ws,title){const t=ws.reduce((a,x)=>a+x.tot,0);let pm=-1,h='',u=0;
  ws.forEach(x=>{if(x.m!==pm){h+=`<div class="mhl${x.grey?' fr':''}" data-mo="${x.w0.slice(0,7)}" style="flex:${UM} 1 0"><b>${MA[x.m]}</b><i></i></div>`;pm=x.m;u+=UM}h+=row(x);u+=1});return{h,u}}
