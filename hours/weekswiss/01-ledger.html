@@ -1664,12 +1664,18 @@ html,body{background:#F7F6F2!important}
 
 .kpl{display:inline-block;flex:none;background:var(--c);color:#fff;font-size:10px;font-weight:800;line-height:1;padding:3px 6px;border-radius:99px;text-decoration:none;margin-right:6px;letter-spacing:.02em}
 .qc .nu{font-size:13px;font-weight:800;color:#17181C}
-body.cmp #mn:has(.pg2){display:flex;flex-direction:column}
-body.cmp #mn .pg2{display:flex;flex-direction:column;flex:1;min-height:0;padding-bottom:10px}
-body.cmp #mn .pg2 .cg{margin-bottom:10px}
-body.cmp #mn .pg2 .cg:last-child{margin-bottom:0}
-body.cmp #mn .pg2 .cr{justify-content:stretch}
-body.cmp #mn .pg2 .pr{flex:1 1 0;min-height:0;max-height:64px}body.cmp #mn .pg2 .cr{gap:4px}body.cmp #mn:has(.pg2){overflow:hidden}
+body.cmp #mn:has(.pg2){display:flex;flex-direction:column;overflow:hidden}
+body.cmp #mn .pg2{display:grid;flex:1;min-height:0;row-gap:4px;padding:8px 12px 12px}
+body.cmp #mn .pg2 .cg{display:grid;grid-template-columns:22px 1fr;gap:0 10px;margin:0;min-height:0}
+body.cmp #mn .pg2 .cr{display:grid;row-gap:4px;min-height:0}
+body.cmp #mn .pg2 .pr{min-height:0;height:100%;grid-template-columns:44px 1fr 34px;gap:8px}
+body.cmp #mn .pg2 .cs{border:0;border-radius:2px;width:22px;font:800 9.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;gap:4px}
+body.cmp #mn .pg2 .cs small{font:800 9px Inter;letter-spacing:0;opacity:.85}
+body.cmp #mn .pg2 .pr b{font:800 12px Inter,sans-serif;letter-spacing:-.01em;color:#17181C}
+body.cmp #mn .pg2 .pr small{font:700 12px Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right;color:#17181C}
+body.cmp #mn .pg2 .pr.park b,body.cmp #mn .pg2 .pr.park small{color:#17181C80}
+body.cmp #mn .pg2 .sbar{height:100%;border-radius:2px;gap:1px}
+body.cmp #mn .pg2 .sbar i{border-radius:0;font-size:9px}
 .qg.one .qc{display:flex!important;align-items:center;gap:8px}
 .qg.one .qc b{flex:1;min-width:0}
 .qg.one .qc .kpl{margin-right:0}
@@ -2339,12 +2345,16 @@ function legend(S,F,o){o=o||{};const w0=H.fw0(),by={};F=F||Q4.pv2();F.dlm=F.dlm|
 function prow(p,a){const X=H.S.h10,St=H.stg(p),cs=H.curStage(p),tot=H.sum(St,s=>H.sum((s.t||[]).filter(t=>!t.mx),t=>+t.h||0)),park=H.isRes(p)&&!X.act.includes(p.id);
  const bar=tot?St.map(s=>{const T=(s.t||[]).filter(t=>!t.mx),sh=H.sum(T,t=>+t.h||0),sd=H.sum(T,t=>Math.min(+t.d||0,+t.h||0)),dn=sh>0&&sd>=sh-1e-9;return sh?`<i class="${s===cs?'cu':''}${dn?' dn':''}" style="--w:${Math.max(sh,tot*.08)};--d:${!dn?sd/sh*100:0}%"><u></u><span>${E(s.n)}</span></i>`:''}).join(''):`<i style="--w:1" class="dn"><span>✓</span></i>`;
  return `<button class="pr${park?' park':''}" data-a="${a||'pp'}" data-p="${p.id}" style="--c:${H.col(p)}"><b>${E(H.lab(p))}</b><span class="sbar">${bar}</span><small>${Math.round(H.pLeft(p))||'✓'}</small></button>`}
-function planCats(S){if(S.proj)return C.plan({a:'pp'});const G=S.n.map((n,i)=>({n,c:S.c[i],L:[]}));H.live().forEach(p=>G[S.of(p)]&&G[S.of(p)].L.push(p));
- return '<div class="pg2">'+G.filter(g=>g.L.length).map(g=>`<div class="cg" style="flex:${g.L.length} 1 auto"><div class="cs" style="--c:${g.c}">${E(g.n)}</div><div class="cr">${g.L.map(p=>prow(p)).join('')}</div></div>`).join('')+'</div>'}
+function planCats(S){if(S.proj)return C.plan({a:'pp'});const X=H.S.h10,U2=(X.ui=X.ui||{}),sh=U2.shp||{},G=S.n.map((n,i)=>({n,c:S.c[i],L:[],hid:0}));H.live().forEach(p=>G[S.of(p)]&&G[S.of(p)].L.push(p));
+ const vis=g=>S.hp&&!sh[g.n]?g.L.filter(p=>!(H.isRes(p)&&!X.act.includes(p.id))):g.L;
+ const GG=G.filter(g=>g.L.length).map(g=>{const v=vis(g);g.hid=g.L.length-v.length;g.V=v;return g}).filter(g=>g.V.length||g.hid);
+ const tot=GG.reduce((a,g)=>a+Math.max(1,g.V.length),0);
+ return `<div class="pg2" style="grid-template-rows:repeat(${tot},1fr)">`+GG.map(g=>{const n=Math.max(1,g.V.length);return `<div class="cg" style="grid-row:span ${n}"><button class="cs" data-a="pcs" data-v="${E2(g.n)}" style="--c:${g.c}">${E2(g.n)}${g.hid?`<small>+${g.hid}</small>`:''}</button><div class="cr" style="grid-template-rows:repeat(${n},1fr)">${g.V.map(p=>prow(p)).join('')}</div></div>`}).join('')+'</div>'}
 /* ---------- queue grouped by colour ---------- */
 function qByCat(L,S,mx){const G=S.proj?null:S.n.map((n,i)=>({n,c:S.c[i],I:[]}));if(!G)return Q4.cards(L,{one:1,max:mx});L.forEach(c=>G[S.of(c.p)].I.push(c));const ng=G.filter(g=>g.I.length).length,per=Math.max(1,Math.floor((mx||7)/Math.max(1,ng)));let out='',no=0;
  G.forEach(g=>{if(!g.I.length)return;const sh=g.I.slice(0,per),n0=no;no+=sh.length;out+=`<div class="qcat" style="--c:${g.c}"><i></i>${E(g.n)}<span>□ ${H.fq(H.sum(g.I,c=>c.u))} h${g.I.length>sh.length?` · +${g.I.length-sh.length}`:''}</span></div>`+Q4.cards(sh,{one:1,max:99,badge:(c,i)=>n0+i+1})});return `<div class="qcx">${out||'<div class="qm">Mark squares in the Planner with □</div>'}</div>`}
-const act={cs:d=>{H.S.h10.ui=H.S.h10.ui||{};H.S.h10.ui.cs=d.v;H.save();H.draw()}};
+const E2=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const act={pcs:d=>{const X=H.S.h10;X.ui=X.ui||{};X.ui.shp=X.ui.shp||{};X.ui.shp[d.v]=!X.ui.shp[d.v];H.save();H.draw()},cs:d=>{H.S.h10.ui=H.S.h10.ui||{};H.S.h10.ui.cs=d.v;H.save();H.draw()}};
 return{catSet,cur,split,shell,ENC,band,hours,bars,sess,rowsX,rcol,w2,w16,legend,planCats,prow,qByCat,act}})();
 /* ---------- Q7: the week as one row of 20 hours ---------- */
 const Q7=(()=>{const U=H.U,E=H.esc,T0=()=>H.td(),N=20;
@@ -2904,9 +2914,9 @@ if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
 return{week,act,RN,EM,HABRX}})();
 </script><script>
 document.body.classList.add('min13','cmp');Q27.setHB(5);Q10.setV({});
-const S=()=>Q6.catSet('4');
+const S=()=>Object.assign(Q6.catSet('4'),{hp:1});
 Q4.start({key:'hw-ws01',name:'Ledger',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act,Q29.act),drop:(v,w0)=>Q7.bookW(v,w0),
- init(){const X=H.S.h10;if(!(X.ui&&X.ui.tab))H.U.tab='w'},
+ init(){const X=H.S.h10;X.ui=X.ui||{};if(!X.ui.bbpA){const b=H.live().find(p=>H.lab(p)==='BBP');if(b&&!X.act.includes(b.id))X.act.push(b.id);X.ui.bbpA=1;H.save()};if(!(X.ui&&X.ui.tab))H.U.tab='w'},
  render(tab){const T=H.td(),s=S();
   if(tab==='p')return Q4.plan({list:()=>Q6.planCats(s)});
   if(tab==='y'){const y=T.slice(5,7)>='09'?+T.slice(0,4):+T.slice(0,4)-1;return{hd:Q4.hd('Academic year',y+'–'+(y+1)+' · tap a day',Q4.ur()),mn:Q27.page(),ft:Q4.status()+Q13.link}}
