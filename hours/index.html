@@ -3069,10 +3069,10 @@ return{btn,act,page,startLive,endLive,dedupe,mergeT,schedule,validate,exec}})();
 </script><script>
 document.body.classList.add('min13','cmp');Q27.setHB(5);Q10.setV({});
 const S=()=>Object.assign(Q6.catSet('4'),{hp:1});
-Q4.start({key:'hw-ws01',name:'Ledger',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'},{id:'v',l:'Voice',ic:'opl'}],act:Object.assign({},Q6.act,Q7.act,Q9.act,Q29.act,Q31.act),drop:(v,w0)=>Q7.bookW(v,w0),
+Q4.start({key:'hw-ws01',name:'Ledger',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act,Q29.act,Q31.act),drop:(v,w0)=>Q7.bookW(v,w0),
  init(){const X=H.S.h10;X.ui=X.ui||{};if(!X.ui.bbpA){const b=H.live().find(p=>H.lab(p)==='BBP');if(b&&!X.act.includes(b.id))X.act.push(b.id);X.ui.bbpA=1;H.save()};if(!(X.ui&&X.ui.tab))H.U.tab='w'},
  render(tab){const T=H.td(),s=S();
-  if(tab==='p')return Q4.plan({list:()=>Q6.planCats(s),right:Q31.btn()+Q4.gear()+Q4.ur()});
+  if(tab==='p')return Q4.plan({list:()=>Q6.planCats(s),right:Q4.gear()+Q4.ur()});
   if(tab==='y'){const y=T.slice(5,7)>='09'?+T.slice(0,4):+T.slice(0,4)-1;return{hd:Q4.hd('Academic year',y+'–'+(y+1)+' · tap a day',Q4.ur()),mn:Q27.page(),ft:Q4.status()+Q13.link}}
   if(tab==='v')return{hd:Q4.hd('Voice','Plan hands-free by talking',Q4.ur()),mn:Q31.page(),ft:''};
   return{hd:Q4.hd('Week',H.fdm(H.fw0())+' – '+H.fdm(H.add(H.fw0(),6)),Q4.r2()),mn:Q29.week({v:11,r:1}),ft:Q4.status()+Q13.link}}});
