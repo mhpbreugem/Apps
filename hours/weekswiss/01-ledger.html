@@ -2958,7 +2958,7 @@ function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.
  const stp=()=>{const i=selInfo(),h=i&&!i.er?amt(i):0;return `<span class="kst${i?'':' kdim'}"><button data-a="q28st" data-s="-1" aria-label="Less">−</button><em>${i?H.fq(h)+' h':'tap a day'}</em><button data-a="q28st" data-s="1" aria-label="More">+</button></span>`};
  const qhOnly=Q4.qhead('Tasks',Lq).replace('data-a="qadd"','data-a="q28qa"').replace(/<em class="[^"]*">[^<]*<\/em>/,(()=>{let al=0,bo=0;D.forEach(x=>x.segs.forEach(g=>{if(g.k==='p')bo+=g.h;else al+=g.h}));return `${H.fq(al)} h allocated + ${H.fq(bo)} h booked`})());
  const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Tasks',Lq).replace('data-a="qadd"','data-a="q28qa"').replace(/<em class="[^"]*">[^<]*<\/em>/,(()=>{let al=0,bo=0;D.forEach(x=>x.segs.forEach(g=>{if(g.k==='p')bo+=g.h;else al+=g.h}));return `${H.fq(al)} h allocated + ${H.fq(bo)} h booked`})())+qrow(),qc=Q4.cards(Lq,{one:1,max:4,right:c=>c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:'',pill:1});
- const top=`<div class="kctl kt">${cats()}${U.qa?`<div class="kadd">${qpart()}</div>`:''}</div>`,bot=`<div class="kctl kb">${stp()}${U.qa?pbtn():''}</div>`;
+ const top=`<div class="kctl kt">${cats()}${U.qa?`<div class="kadd">${qpart()}</div>`:''}</div>`,bot=U.qa?`<div class="kctl kb">${pbtn()}</div>`:'';
  if(v>=11)return `<div class="ksw ks${v-10}">`+pg+top+qhOnly+qc+bot+'</div>';
  return pg+top+qhOnly+qc+bot}
 const planGo=v=>{if(v)U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
