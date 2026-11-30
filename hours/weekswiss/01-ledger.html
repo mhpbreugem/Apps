@@ -1685,6 +1685,7 @@ body.cmp #mn .pg2 .sbar i{border-radius:0;font-size:9px}
 body.cmp #mn .pg2 .cg{grid-template-rows:minmax(0,1fr)}body.cmp #mn .pg2 .cr{height:100%;align-self:stretch}
 body.cmp #mn .pg2 .pr{display:grid;align-items:stretch;grid-template-rows:minmax(0,1fr)}body.cmp #mn .pg2 .pr b,body.cmp #mn .pg2 .pr small{align-self:center}body.cmp #mn .pg2 .sbar{height:auto;min-height:0;align-self:stretch;display:flex}
 #kd28 .kdx{color:#C0152B!important;border-color:#C0152B66!important}
+.kqa select{flex:1;min-width:0;border:1.5px solid #17181C;border-radius:8px;background:#fff;padding:8px 6px;font:600 13px Inter,sans-serif;color:#17181C}.kqa .kqm{flex:none;border:1px solid #17181C55;background:none;border-radius:8px;padding:0 8px;font:700 11px Inter,sans-serif;color:#17181C}
 #mn .vxw{display:flex;flex-direction:column;height:calc(100dvh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#17181C}
 .vxw .vxl{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .vxw .vxe{margin:auto 0;font-size:16px;line-height:1.45;color:#17181Ccc}
@@ -2815,7 +2816,9 @@ function wkSel(){const sw=(H.S.h10.ui||{}).sw;return /^\d{4}-\d\d-\d\d$/.test(sw
 const WARN={key:null,t:0};
 const HABRX=[/sport|fitness|gym|run/i,/persian|farsi|kashi|kāshi/i,/home|thuis/i];
 const act={q28qa:()=>{U.qa=!U.qa;H.draw();if(U.qa)setTimeout(()=>{const i=document.querySelector('.kqa input');if(i)i.focus()},60)},
-q28qadd:d=>{const n=(U.qn||'').trim();if(!n)return H.toast('Type a task first',false);const p=H.P(U.qp)||H.OH()[0];U.qn='';H.act('+ '+n,()=>{H.S.qk.unshift({id:H.uid(),n,h:+d.h||.25,d:0,p:p.id})});setTimeout(()=>{const i=document.querySelector('.kqa input');if(i)i.focus()},60)},
+q28qpl:()=>{U.qpl=!U.qpl;H.draw()},
+q28qadd:d=>{if(U.qpl){const s=document.querySelector('.kqa select'),id=s?s.value:U.qpt;U.qpt=id;if(!id)return H.toast('Pick a planner task first',false);const f=H.findT(id);if(!f)return;const h=+d.h||.25,bk=H.sum(H.S.bk.filter(b=>b.t===id),b=>b.h),cap=bk+Math.max(0,H.left(f.t)),cur=+f.t.sq||0;if(cur>=cap-1e-6)return H.toast('Nothing left to plan on this task',false);H.act('+ '+f.t.n,()=>{f.t.sq=Math.min(cap,cur+h)});return}
+ const n=(U.qn||'').trim();if(!n)return H.toast('Type a task first',false);const p=H.P(U.qp)||H.OH()[0];U.qn='';H.act('+ '+n,()=>{H.S.qk.unshift({id:H.uid(),n,h:+d.h||.25,d:0,p:p.id})});setTimeout(()=>{const i=document.querySelector('.kqa input');if(i)i.focus()},60)},
 q28hab:d=>{const rx=HABRX[+d.i],pr=H.live().concat(H.row()).find(p=>p&&rx.test(p.name));if(!pr)return H.toast('No project for this habit yet',false);
  const w0=H.fw0(),sat=H.add(w0,5),sun=H.add(w0,6),T=H.td(),ov=H.S.fn.ov,cur=[sat,sun].reduce((a,dy)=>a+(ov[dy]||[]).filter(e=>e[0]===pr.id&&e[1]===0).reduce((x,e)=>x+(e[3]&&e[3].length?e[3].length*.25:(+e[2]||0)),0)+H.S.bk.filter(b=>b.d===dy&&b.p===pr.id&&!b.ok).reduce((x,b)=>x+b.h,0),0);
  if(cur>=3-1e-6)return H.toast('3 h is the maximum · long press to reset',false);
@@ -2913,7 +2916,8 @@ function rows(D,v){const o=RO[v-1],T=T0(),ci=D.findIndex(x=>x.d>=T);let h='';
  if(o.we3){h+=wk3(D,o,T,ci)}else if(o.wm){h+=`<div class="krw">${D.slice(5).map((x,j)=>rrow(x,5+j,o,T,5+j===ci,1)).join('')}</div>`}else D.slice(5).forEach((x,j)=>{h+=rrow(x,5+j,o,T,5+j===ci)});
  return `<div class="krg kr${v}${U.pk?' kpick':''}">${h}</div>`}
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
- const qrow=()=>{if(!U.qa)return '';const p=H.P(U.qp)||H.OH()[0];return `<div class="kqa"><input data-i="qn" data-enter="q28qadd" placeholder="New task" value="${E(U.qn||'')}" aria-label="New task"><button class="kqp" data-a="qpick" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button><button data-a="q28qadd" data-h=".25">¼</button><button data-a="q28qadd" data-h=".5">½</button><button data-a="q28qadd" data-h="1">1</button></div>`};
+ const qrow=()=>{if(!U.qa)return '';const p=H.P(U.qp)||H.OH()[0];if(U.qpl){const g=H.live().map(pp=>{const o=H.tasks(pp).filter(({t})=>H.open(t)).map(({s,t})=>`<option value="${t.id}"${U.qpt===t.id?' selected':''}>${E(t.n)} · ${H.fq(H.left(t))} h left</option>`).join('');return o?`<optgroup label="${E(H.lab(pp)+' · '+pp.name)}">${o}</optgroup>`:''}).join('');return `<div class="kqa"><select aria-label="Task from the planner"><option value="">Pick a task from the planner…</option>${g}</select><button class="kqm" data-a="q28qpl">Type</button><button data-a="q28qadd" data-h=".25">¼</button><button data-a="q28qadd" data-h=".5">½</button><button data-a="q28qadd" data-h="1">1</button></div>`}
+ return `<div class="kqa"><input data-i="qn" data-enter="q28qadd" placeholder="New task" value="${E(U.qn||'')}" aria-label="New task"><button class="kqp" data-a="qpick" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button><button class="kqm" data-a="q28qpl">Planner</button><button data-a="q28qadd" data-h=".25">¼</button><button data-a="q28qadd" data-h=".5">½</button><button data-a="q28qadd" data-h="1">1</button></div>`};
  const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Tasks',Lq).replace('data-a="qadd"','data-a="q28qa"').replace(/<em class="[^"]*">[^<]*<\/em>/,(()=>{let al=0,bo=0;D.forEach(x=>x.segs.forEach(g=>{if(g.k==='p')bo+=g.h;else al+=g.h}));return `${H.fq(al)} h allocated + ${H.fq(bo)} h booked`})())+qrow(),qc=Q4.cards(Lq,{one:1,max:4,right:c=>c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:'',pill:1});
  if(v>=11)return `<div class="ksw ks${v-10}">`+pg+(v===15?qh+ctl():ctl()+qh)+qc+'</div>';
  return pg+ctl()+qh+qc}
