@@ -2846,7 +2846,7 @@ function rows(D,v){const o=RO[v-1],T=T0(),ci=D.findIndex(x=>x.d>=T);let h='';
  return `<div class="krg kr${v}${U.pk?' kpick':''}">${h}</div>`}
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
  const qrow=()=>{if(!U.qa)return '';const p=H.P(U.qp)||H.OH()[0];return `<div class="kqa"><input data-i="qn" data-enter="q28qadd" placeholder="New task" value="${E(U.qn||'')}" aria-label="New task"><button class="kqp" data-a="qpick" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button><button data-a="q28qadd" data-h=".25">¼</button><button data-a="q28qadd" data-h=".5">½</button><button data-a="q28qadd" data-h="1">1</button></div>`};
- const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Tasks',Lq).replace('data-a="qadd"','data-a="q28qa"')+qrow(),qc=Q4.cards(Lq,{one:1,max:4,right:dots});
+ const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Tasks',Lq).replace('data-a="qadd"','data-a="q28qa"').replace(/<em class="[^"]*">[^<]*<\/em>/,(()=>{let al=0,bo=0;D.forEach(x=>x.segs.forEach(g=>{if(g.k==='p')bo+=g.h;else al+=g.h}));return `${H.fq(al)} h allocated + ${H.fq(bo)} h booked`})())+qrow(),qc=Q4.cards(Lq,{one:1,max:4,right:dots});
  if(v>=11)return `<div class="ksw ks${v-10}">`+pg+(v===15?qh+ctl():ctl()+qh)+qc+'</div>';
  return pg+ctl()+qh+qc}
 const planGo=v=>{if(v)U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
@@ -2884,5 +2884,5 @@ Q4.start({key:'hw-ws01',name:'Ledger',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'
  render(tab){const T=H.td(),s=S();
   if(tab==='p')return Q4.plan({list:()=>Q6.planCats(s)});
   if(tab==='y'){const y=T.slice(5,7)>='09'?+T.slice(0,4):+T.slice(0,4)-1;return{hd:Q4.hd('Academic year',y+'–'+(y+1)+' · tap a day',Q4.ur()),mn:Q27.page(),ft:Q4.status()+Q13.link}}
-  return{hd:Q4.hd('Week',Q4.sub2(),Q4.r2()),mn:Q29.week({v:11,r:1}),ft:Q4.status()+Q13.link}}});
+  return{hd:Q4.hd('Week',H.fdm(H.fw0())+' – '+H.fdm(H.add(H.fw0(),6)),Q4.r2()),mn:Q29.week({v:11,r:1}),ft:Q4.status()+Q13.link}}});
 </script></body></html>
