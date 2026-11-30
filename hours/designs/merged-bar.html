@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merged bar · 10 designs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F5F4EF;color:#16171B;font:500 14px Inter,system-ui,sans-serif;padding:18px 14px 40px}
+h1{font:800 22px Inter,sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:#6B6B66;font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #DCDBD4;padding:12px}
+.card h2{font:800 12px Inter,sans-serif;margin:0 0 10px;letter-spacing:.02em}
+.frame{width:336px;max-width:100%}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+button,input{font:inherit;color:inherit}
+.chip{border:0;border-radius:6px;background:#E9E8E3;height:28px;padding:0 9px;font-weight:700;font-size:12px;display:inline-flex;align-items:center}
+.stp{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.stp b{width:26px;height:26px;border-radius:6px;background:#E9E8E3;display:inline-flex;align-items:center;justify-content:center}
+.stp em{font-style:normal;font-size:12px;color:#8A8A84;min-width:50px;text-align:center}
+.ink{background:#16171B;color:#fff}
+.tx{flex:1;min-width:0;border:0;background:transparent;height:28px;padding:0 4px;font-weight:600;font-size:13px;outline:none;color:#16171B}
+.tx::placeholder{color:#8A8A84;font-weight:500}
+.y{background:#FFE15A}
+.line{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+</style></head><body>
+<h1>Merged bar · 10 designs</h1>
+<div class="sub">Admin, Chair, task entry, erase and the day-size stepper in one bar. Each card is a 336 px mock.</div>
+<div class="grid">
+
+<div class="card"><h2>1 · Grey tray</h2><div class="frame" style="background:#E9E8E3;border-radius:10px;padding:5px;display:flex;align-items:center;gap:4px">
+<button class="chip"><i class="dot" style="background:#8FA7D6"></i>Admin</button><button class="chip"><i class="dot" style="background:#5B8FD0"></i>Chair</button><button class="chip" style="background:#fff">⌫</button><input class="tx" placeholder="New task"><span class="stp"><b>−</b><em>tap a day</em><b>+</b></span></div></div>
+
+<div class="card"><h2>2 · Hairline segments</h2><div class="frame" style="display:flex;align-items:stretch;border:1.5px solid #16171B;height:36px">
+<button style="border:0;border-right:1px solid #16171B;background:none;padding:0 10px;font-weight:800;font-size:12px"><i class="dot" style="background:#8FA7D6"></i>Admin</button><button style="border:0;border-right:1px solid #16171B;background:none;padding:0 10px;font-weight:800;font-size:12px"><i class="dot" style="background:#5B8FD0"></i>Chair</button><button style="border:0;border-right:1px solid #16171B;background:none;padding:0 9px;font-weight:800;font-size:12px">⌫</button><input class="tx" style="padding:0 8px" placeholder="New task"><button style="border:0;border-left:1px solid #16171B;background:none;padding:0 9px;font-weight:800">−</button><button style="border:0;border-left:1px solid #16171B;background:none;padding:0 9px;font-weight:800">+</button></div></div>
+
+<div class="card"><h2>3 · Ink bar</h2><div class="frame ink" style="border-radius:8px;padding:6px;display:flex;align-items:center;gap:5px">
+<button class="chip" style="background:#2A2B30;color:#fff"><i class="dot" style="background:#8FA7D6"></i>Admin</button><button class="chip y">Chair</button><button class="chip" style="background:#2A2B30;color:#fff">⌫</button><input class="tx" style="color:#fff" placeholder="New task"><span class="stp" style="color:#fff"><b style="background:#2A2B30;color:#fff">−</b><b style="background:#2A2B30;color:#fff">+</b></span></div></div>
+
+<div class="card"><h2>4 · Underline</h2><div class="frame" style="display:flex;align-items:center;gap:10px;border-bottom:2px solid #16171B;padding:4px 0">
+<button style="border:0;background:none;font-weight:800;font-size:13px;padding:0"><i class="dot" style="background:#8FA7D6"></i>Admin</button><button style="border:0;background:none;font-weight:800;font-size:13px;padding:0"><i class="dot" style="background:#5B8FD0"></i>Chair</button><button style="border:0;background:none;font-weight:800;font-size:13px;padding:0">⌫</button><input class="tx" placeholder="New task"><button style="border:0;background:none;font-weight:800;font-size:13px;padding:0">−</button><button style="border:0;background:none;font-weight:800;font-size:13px;padding:0">+</button></div></div>
+
+<div class="card"><h2>5 · Dots only</h2><div class="frame" style="display:flex;align-items:center;gap:8px;background:#F5F4EF;padding:6px 8px;border-radius:999px;border:1px solid #DCDBD4">
+<span style="width:26px;height:26px;border-radius:50%;background:#8FA7D6;display:inline-block"></span><span style="width:26px;height:26px;border-radius:50%;background:#5B8FD0;display:inline-block"></span><span style="width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #16171B;display:inline-flex;align-items:center;justify-content:center;font-size:12px">⌫</span><input class="tx" placeholder="New task"><span class="stp"><b style="width:24px;height:24px;border-radius:50%">−</b><b style="width:24px;height:24px;border-radius:50%">+</b></span></div></div>
+
+<div class="card"><h2>6 · Dial stepper</h2><div class="frame" style="display:flex;align-items:center;gap:6px">
+<button class="chip"><i class="dot" style="background:#8FA7D6"></i>Admin</button><button class="chip"><i class="dot" style="background:#5B8FD0"></i>Chair</button><button class="chip">⌫</button><input class="tx" style="background:#E9E8E3;border-radius:6px;padding:0 8px;height:28px" placeholder="New task"><span style="width:30px;height:30px;border-radius:50%;background:conic-gradient(#16171B 0 25%,#DAD9D2 0);display:inline-block;box-shadow:inset 0 0 0 5px #fff"></span></div></div>
+
+<div class="card"><h2>7 · Yellow active</h2><div class="frame" style="display:flex;align-items:center;gap:6px">
+<button class="chip y">Admin</button><button class="chip">Chair</button><button class="chip">⌫</button><input class="tx" style="border-bottom:1.5px solid #16171B" placeholder="New task"><button class="chip">−</button><button class="chip">+</button></div></div>
+
+<div class="card"><h2>8 · Swiss cells</h2><div class="frame" style="display:grid;grid-template-columns:1fr 1fr 34px 2fr 30px 30px;border:1px solid #16171B;height:34px">
+<button style="border:0;border-right:1px solid #16171B;background:none;font-weight:800;font-size:12px">Admin</button><button style="border:0;border-right:1px solid #16171B;background:none;font-weight:800;font-size:12px">Chair</button><button style="border:0;border-right:1px solid #16171B;background:none;font-weight:800">⌫</button><input style="border:0;border-right:1px solid #16171B;padding:0 6px;font-size:13px;min-width:0;outline:none" placeholder="New task"><button style="border:0;border-right:1px solid #16171B;background:none;font-weight:800">−</button><button style="border:0;background:none;font-weight:800">+</button></div></div>
+
+<div class="card"><h2>9 · Floating bar</h2><div class="frame" style="display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 6px 18px #16171B22">
+<button class="chip"><i class="dot" style="background:#8FA7D6"></i>Admin</button><button class="chip"><i class="dot" style="background:#5B8FD0"></i>Chair</button><button class="chip">⌫</button><input class="tx" placeholder="New task"><button class="chip" style="background:#16171B;color:#fff">−</button><button class="chip" style="background:#16171B;color:#fff">+</button></div></div>
+
+<div class="card"><h2>10 · Two-row wrap</h2><div class="frame" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;background:#E9E8E3;border-radius:10px;padding:6px">
+<button class="chip"><i class="dot" style="background:#8FA7D6"></i>Admin</button><button class="chip"><i class="dot" style="background:#5B8FD0"></i>Chair</button><button class="chip">⌫</button><input class="tx" style="background:#fff;border-radius:6px;padding:0 8px;flex:1 1 120px" placeholder="New task"><span class="stp" style="margin-left:auto"><b>−</b><em>tap a day</em><b>+</b></span></div></div>
+
+</div></body></html>
