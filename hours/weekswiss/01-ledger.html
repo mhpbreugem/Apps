@@ -1412,6 +1412,9 @@ body.fsx .zw{height:calc(100vh - 68px)}
 .q23 .hbm{font-size:7.2px!important;gap:4px!important}.q23 .hmi{gap:1.5px}.q23 .hmi .hcd{width:6px;height:6px}.q23 .mhl{gap:3px}.q23 .mhl>i:last-child{min-width:4px}
 .q23 .hsum em{font-weight:800;font-size:8.5px}
 .q23 .dy.off{background:repeating-linear-gradient(45deg,#17181C30 0 2px,transparent 2px 5px)!important}
+.kooo{display:block;width:calc(100% - 0px);margin-top:10px;height:34px;border:0;border-radius:6px;background:#E9E8E3;font:700 12px Inter,sans-serif;color:#16171B;text-align:center}
+.kooo.on{background:#FFE15A}
+.kooo:active{background:#17181C;color:#fff}
 .wk28{padding:0 10px;font-family:Inter,sans-serif;color:#17181C}
 .wk28 .kwh{display:flex;align-items:center;gap:6px;margin:4px 0 4px}
 .wk28 .kwh div{flex:1;line-height:1.1}.wk28 .kwh b{font-size:13px;font-weight:700;display:block}.wk28 .kwh span{font-size:10px;color:#777}
@@ -2706,7 +2709,7 @@ const PC=['#17181C','#4C6F5B','#8FB19E'];
 const RPR=()=>{const g=(H.S.h10&&H.S.h10.ui&&H.S.h10.ui.goals)||{},DG=[300,200,120];return(H.live?H.live():[]).filter(p=>p&&p.cat==='Research').slice(0,3).map((p,i)=>({id:p.id,name:p.name,ab:(p.name.replace(/[^A-Za-z ]/g,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)||'R').toUpperCase(),goal:+g[p.id]||DG[i]}))};
 const FL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>';
 const hbDay=d=>{const o=[0,0,0],R=(typeof Q29!=="undefined"&&Q29.HABRX)||[];((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]).forEach(e=>{if(e[1]===2||e[1]===3)return;const P=H.P(e[0]),nm=P?P.name:'';const i=R.findIndex(r=>r.test(nm));if(i>=0)o[i]+=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0)});return o};
-const hsq=h=>{const q=Math.min(4,Math.round(h/.25));return `<b class="hq${q>=4?' f4':''}" style="${q>0&&q<4?`background:conic-gradient(from 0deg,#17181C 0 ${q*25}%,#DAD9D2 0)`:''}">${h>1.01?`<u>${Math.round(h)}</u>`:''}</b>`};
+const hsq=h=>{const q=Math.min(4,Math.round(h/.25));return `<b class="hq${q>=4?' f4':''}" style="${q>0&&q<4?`background:conic-gradient(from 0deg,#DAD9D2 0 ${100-q*25}%,#17181C 0)`:''}">${h>1.01?`<u>${Math.round(h)}</u>`:''}</b>`};
 const HI=i=>{const E=(typeof Q29!=="undefined"&&Q29.EM)||[];const k=[2,1,0][i];return E[k]?E[k][1]:''};
 const rd=h=>h>0.25?String(Math.round(h)):'';
 const off=d=>!!H.S.h10.off[d]||((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]).some(e=>e[1]===2||e[1]===3);
@@ -2797,7 +2800,8 @@ function render(d,anchor){const I=info(d);let h='';
  else h=`<div class="qpk" data-qc="1"></div><div class="qpc qm4"><i class="qgp"></i><div class="qpn"><button data-go="${nxt(d,-1)}" aria-label="Previous day">‹</button><div><span class="qpd">${E(dayName(d))}</span><b class="qpdt">${E(dayLong(d))}</b></div><button data-go="${nxt(d,1)}" aria-label="Next day">›</button><button class="qpx" data-qc="1" aria-label="Close">×</button></div>${strip(d)}${bar(I)}${body(I)}<button class="qwb" data-wk="${H.mon(d)}">Open this week ›</button></div>`;
  return h}
 function popPos(r){if(!r)return'left:10%;top:20%';const W=innerWidth,Hh=innerHeight,w=210;let l=Math.max(6,Math.min(W-w-6,r.left+r.width/2-w/2)),below=r.bottom+8+260<Hh,top=below?r.bottom+8:Math.max(6,r.top-8-260);return `left:${l}px;${below?'top':'top'}:${top}px;width:${w}px;--ax:${Math.max(10,Math.min(w-10,r.left+r.width/2-l))}px;--ab:${below?1:0}`}
-function open(d,anchor){close(true);const el=document.createElement('div');el.id='pp26';el.className='qp v'+V;el.dataset.d=d;el.innerHTML=render(d,anchor);el._a=anchor;document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('qin'))}
+function open(d,anchor){close(true);const el=document.createElement('div');el.id='pp26';el.className='qp v'+V;el.dataset.d=d;el.innerHTML=render(d,anchor);el._a=anchor;document.body.appendChild(el);addOoo(el,d);requestAnimationFrame(()=>el.classList.add('qin'))}
+function addOoo(el,d){if(!el||H.dow(d)>4)return;const on=!!H.S.h10.off[d];const pc=el.querySelector('.qpc')||el;pc.insertAdjacentHTML('beforeend',`<button class="kooo${on?' on':''}" data-ooo="${d}">${on?'Back in office':'Out of office'}</button>`)}
 function close(now){const el=document.getElementById('pp26');if(!el)return;if(now){el.remove();return}el.classList.remove('qin');setTimeout(()=>el.remove(),180)}
 
 function gotoWeek(w){const X=H.S.h10;X.ui=X.ui||{};X.ui.sw=w;H.save();close(true);const b=[...document.querySelectorAll('#nv button')].find(x=>/week/i.test(x.textContent));if(b)b.click()}
@@ -2815,7 +2819,8 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  const pc=t.closest('[data-qc]');if(pc&&document.getElementById('pp26')){close();return}
  const wk=t.closest('[data-wk]');if(wk){gotoWeek(wk.dataset.wk);return}
  const mo=t.closest('[data-mo]');if(mo){const el=document.getElementById('pp26');if(el){el.innerHTML=monthHtml(mo.dataset.mo)}else openMonth(mo.dataset.mo);return}
- const go=t.closest('[data-go]');if(go){const el=document.getElementById('pp26');if(el){el.dataset.d=go.dataset.go;el.innerHTML=render(go.dataset.go,el._a)}return}
+ const go=t.closest('[data-go]');if(go){const el=document.getElementById('pp26');if(el){el.dataset.d=go.dataset.go;el.innerHTML=render(go.dataset.go,el._a);addOoo(el,go.dataset.go)}return}
+ const oo=t.closest('[data-ooo]');if(oo){const d=oo.dataset.ooo,el=document.getElementById('pp26');H.act(H.S.h10.off[d]?'Back in office · '+d:'Out of office · '+d,()=>{if(H.S.h10.off[d])delete H.S.h10.off[d];else H.S.h10.off[d]=1});if(el){const a=el._a;setTimeout(()=>{if(!document.getElementById('pp26'))open(d,a)},60)}return}
  const c=t.closest('.dy[data-d]');if(c&&H.U.yoff){const d=c.dataset.d;if(H.dow(d)<5)H.act(H.S.h10.off[d]?'Work day again':'Day off',()=>{if(H.S.h10.off[d])delete H.S.h10.off[d];else H.S.h10.off[d]=1});return}if(c){const r=c.getBoundingClientRect();open(c.dataset.d,{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width})}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const hdr=`<div class="dh"><span></span>${['M','T','W','T','F'].map(d=>`<i>${d}</i>`).join('')}<span></span></div>`;
