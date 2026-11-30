@@ -1684,6 +1684,7 @@ body.cmp #mn .pg2 .sbar i{border-radius:0;font-size:9px}
 .qg.one .qc>em{flex:none;width:20px;text-align:left}.qg.one .qc .kpl{flex:none}
 body.cmp #mn .pg2 .cg{grid-template-rows:minmax(0,1fr)}body.cmp #mn .pg2 .cr{height:100%;align-self:stretch}
 body.cmp #mn .pg2 .pr{display:grid;align-items:stretch;grid-template-rows:minmax(0,1fr)}body.cmp #mn .pg2 .pr b,body.cmp #mn .pg2 .pr small{align-self:center}body.cmp #mn .pg2 .sbar{height:auto;min-height:0;align-self:stretch;display:flex}
+#kd28 .kdx{color:#C0152B!important;border-color:#C0152B66!important}
 #mn .vxw{display:flex;flex-direction:column;height:calc(100dvh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#17181C}
 .vxw .vxl{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .vxw .vxe{margin:auto 0;font-size:16px;line-height:1.45;color:#17181Ccc}
@@ -2918,13 +2919,14 @@ function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.
  return pg+ctl()+qh+qc}
 const planGo=v=>{if(v)U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
 const row=(a,b)=>`<div class="kdr"><span>${a}</span><b>${b}</b></div>`;
-const sheet=(title,sub,rows,plan)=>{let s=document.getElementById('kd28');if(!s){s=document.createElement('div');s.id='kd28';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-kclose]'))s.classList.remove('on');const g=e.target.closest('[data-kplan]');if(g){s.classList.remove('on');planGo(g.dataset.kplan)}})}
- s.innerHTML=`<div class="kdc"><h4>${E(title)}</h4><small>${E(sub||'')}</small>${rows}<div class="kdb">${plan!=null?`<button data-kplan="${E(plan)}">Open in Planning</button>`:''}<button data-kclose="1">Close</button></div></div>`;s.classList.add('on')};
+const sheet=(title,sub,rows,plan,del)=>{let s=document.getElementById('kd28');if(!s){s=document.createElement('div');s.id='kd28';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-kclose]'))s.classList.remove('on');const g=e.target.closest('[data-kplan]');if(g){s.classList.remove('on');planGo(g.dataset.kplan)}const x=e.target.closest('[data-kdel]');if(x){s.classList.remove('on');delTask(x.dataset.kdel)}})}
+ s.innerHTML=`<div class="kdc"><h4>${E(title)}</h4><small>${E(sub||'')}</small>${rows}<div class="kdb">${plan!=null?`<button data-kplan="${E(plan)}">Open in Planning</button>`:''}${del?`<button class="kdx" data-kdel="${E(del)}">Delete task</button>`:''}<button data-kclose="1">Close</button></div></div>`;s.classList.add('on')};
+function delTask(v){const c=H.cand(v);if(!c)return;H.act('Deleted '+c.n,()=>{if(c.k==='t'){const f=H.findT(c.id);if(f){const i=f.s.t.indexOf(f.t);if(i>=0)f.s.t.splice(i,1)}H.S.bk=H.S.bk.filter(b=>b.t!==c.id||b.ok)}else{H.S.qk=(H.S.qk||[]).filter(q=>q.id!==c.id);H.S.bk=H.S.bk.filter(b=>b.q!==c.id||b.ok)}})}
 function detCard(v){const c=H.cand(v);if(!c)return;let rows='';
  if(c.k==='t'){const f=H.findT(c.id),t=f.t,it=Q.items().find(x=>Q.key(x)===v),bk=H.S.bk.filter(b=>b.t===c.id&&!b.ok).sort((x,y)=>x.d<y.d?-1:1);
   rows=row('Hours left to book',fq(it?it.u:0)||'0')+row('Left in task',fq(c.h)||'0')+row('Total',fq(+t.h||0))+row('Done',fq(+t.d||0)||'0')+(bk.length?row('Booked',bk.map(b=>H.fwd(b.d)+' '+fq(b.h)).join(', ')):'')+(t.dl?row('Deadline','▲ '+H.fwd(t.dl)):'')}
  else rows=row('Time',fq(c.h));
- sheet(c.n,H.lab(c.p),rows,v)}
+ sheet(c.n,H.lab(c.p),rows,v,v)}
 function detSlot(el){const dy=el.dataset.d,pid=el.dataset.p;if(!pid)return;const P0=H.P(pid),bk=H.S.bk.filter(b=>b.d===dy&&b.p===pid),lg=H.hOn(dy,H.fP(pid)),dl=H.allOpen().filter(x=>x.t.dl===dy&&(x.p&&x.p.id?x.p.id:x.p)===pid);
  sheet(P0?P0.name:'Task',H.fwd(dy),bk.map(b=>row(E(b.n||''),fq(b.h)+(b.ok?' · done':' · planned'))).join('')+(lg>0?row('Logged',fq(lg)):'')+dl.map(x=>row('▲ Deadline',E(x.t.n))).join(''),null)}
 if(!window.__sw28){window.__sw28=1;let sx=0,sy=0,on=0;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.wk28');on=!!t;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
