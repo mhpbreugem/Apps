@@ -1660,6 +1660,19 @@ body.cmp #nv button{justify-content:center!important;gap:0!important}
 html,body{background:#F7F6F2!important}
 #hd{box-shadow:0 -120px 0 0 #17181C}
 
+.kpl{display:inline-block;flex:none;background:var(--c);color:#fff;font-size:10px;font-weight:800;line-height:1;padding:3px 6px;border-radius:99px;text-decoration:none;margin-right:6px;letter-spacing:.02em}
+.qc .nu{font-size:13px;font-weight:800;color:#17181C}
+body.cmp #mn:has(.pg2){display:flex;flex-direction:column}
+body.cmp #mn .pg2{display:flex;flex-direction:column;flex:1;min-height:0;padding-bottom:10px}
+body.cmp #mn .pg2 .cg{margin-bottom:10px}
+body.cmp #mn .pg2 .cg:last-child{margin-bottom:0}
+body.cmp #mn .pg2 .cr{justify-content:stretch}
+body.cmp #mn .pg2 .pr{flex:1 1 0;min-height:0;max-height:64px}body.cmp #mn .pg2 .cr{gap:4px}body.cmp #mn:has(.pg2){overflow:hidden}
+.qg.one .qc{display:flex!important;align-items:center;gap:8px}
+.qg.one .qc b{flex:1;min-width:0}
+.qg.one .qc .kpl{margin-right:0}
+.qg.one .qc>span{margin-left:auto;display:flex;align-items:center;gap:8px}
+
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
 <script>/* Hours ×10 — shared core. Keeps its own copy of the Hours data (format v3). Never writes 'hours-v4'. */
@@ -2208,7 +2221,7 @@ function daySheet(d){U.dsd=d;H.sheet(()=>H.shHead(H.fd(U.dsd),freeT(U.dsd))+`<di
 /* ---------- queue ---------- */
 const qhead=(t,L)=>{const fr=free2();return `<div class="qh"><b>${t||'Queue'}</b><span>□ ${H.fq(H.sum(L,c=>c.u))} h · <em class="${fr<.25?'r':''}">${fr>=.25?H.fq(fr)+' h free':'2w full'}</em></span><button class="qa" data-a="qadd" aria-label="New quick task">${SV.plus}</button></div>`};
 function cards(L,o){o=o||{};const pk=U.pk||'',mx=o.max||12,bp=pk.startsWith('b:'),sq=n=>Array.from({length:Math.min(7,Math.ceil(n))},()=>'<u></u>').join('')+(n>7?`<small>+${Math.ceil(n)-7}</small>`:'');
- return `<div class="qg${o.one?' one':''}${bp?' back':''}"${bp?' data-a="wback"':''}>`+L.slice(0,mx).map((c,i)=>`<div class="qc${pk===Q.key(c)?' on':''}" data-v="${Q.key(c)}" data-a="${o.a||'qsel'}" style="--c:${H.col(c.p)}"><em>${o.badge?o.badge(c,i):i+1}</em><i class="k${c.k==='q'?' c':''}"></i><b>${E(c.n)}</b><span>${sq(c.u)}${o.right?o.right(c):c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:`<small class="d m">${E(H.lab(c.p))}</small>`}</span></div>`).join('')+(L.length>mx?`<div class="qm">+${L.length-mx}</div>`:'')+(L.length?'':'<div class="qm">Mark squares in the Planner with □</div>')+'</div>'}
+ return `<div class="qg${o.one?' one':''}${bp?' back':''}"${bp?' data-a="wback"':''}>`+L.slice(0,mx).map((c,i)=>`<div class="qc${pk===Q.key(c)?' on':''}" data-v="${Q.key(c)}" data-a="${o.a||'qsel'}" style="--c:${H.col(c.p)}"><em>${o.badge?o.badge(c,i):i+1}</em>${o.pill?`<s class="kpl">${E(H.lab(c.p).slice(0,2).toUpperCase())}</s>`:`<i class="k${c.k==='q'?' c':''}"></i>`}<b>${E(c.n)}</b><span>${o.pill?`<small class="nu">${H.fq(c.u)}</small>`:sq(c.u)}${o.right?o.right(c):c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:`<small class="d m">${E(H.lab(c.p))}</small>`}</span></div>`).join('')+(L.length>mx?`<div class="qm">+${L.length-mx}</div>`:'')+(L.length?'':'<div class="qm">Mark squares in the Planner with □</div>')+'</div>'}
 function chip(c){const pk=U.pk||'';return `<div class="qc qch${pk===Q.key(c)?' on':''}" data-v="${Q.key(c)}" data-a="qsel" style="--c:${H.col(c.p)}"><i class="k${c.k==='q'?' c':''}"></i><b>${E(c.n)}</b><small>${c.dl?'▲ '+H.fwd(c.dl):'□'+H.fq(c.u)}</small></div>`}
 function chips(L,mx){mx=mx||10;return `<div class="gcs c2 pad">${L.slice(0,mx).map(chip).join('')}${L.length>mx?`<div class="qm">+${L.length-mx}</div>`:''}${L.length?'':'<div class="qm">Mark squares in the Planner with □</div>'}</div>`}
 function byProject(L){const by={},R=[...H.act2(),...H.row().filter(p=>!H.OH().includes(p)&&!H.isRes(p)&&!H.isOH(p))],w0=H.fw0(),w1=H.add(w0,13),pk=U.pk||'',bk=ids=>H.sum(H.S.bk.filter(b=>ids.includes(b.p)&&b.d>=w0&&b.d<=w1),b=>b.h);
@@ -2322,8 +2335,8 @@ function legend(S,F,o){o=o||{};const w0=H.fw0(),by={};F=F||Q4.pv2();F.dlm=F.dlm|
 function prow(p,a){const X=H.S.h10,St=H.stg(p),cs=H.curStage(p),tot=H.sum(St,s=>H.sum((s.t||[]).filter(t=>!t.mx),t=>+t.h||0)),park=H.isRes(p)&&!X.act.includes(p.id);
  const bar=tot?St.map(s=>{const T=(s.t||[]).filter(t=>!t.mx),sh=H.sum(T,t=>+t.h||0),sd=H.sum(T,t=>Math.min(+t.d||0,+t.h||0)),dn=sh>0&&sd>=sh-1e-9;return sh?`<i class="${s===cs?'cu':''}${dn?' dn':''}" style="--w:${Math.max(sh,tot*.08)};--d:${!dn?sd/sh*100:0}%"><u></u><span>${E(s.n)}</span></i>`:''}).join(''):`<i style="--w:1" class="dn"><span>✓</span></i>`;
  return `<button class="pr${park?' park':''}" data-a="${a||'pp'}" data-p="${p.id}" style="--c:${H.col(p)}"><b>${E(H.lab(p))}</b><span class="sbar">${bar}</span><small>${Math.round(H.pLeft(p))||'✓'}</small></button>`}
-function planCats(S){if(S.proj||S.k==='4')return C.plan({a:'pp'});const G=S.n.map((n,i)=>({n,c:S.c[i],L:[]}));H.live().forEach(p=>G[S.of(p)]&&G[S.of(p)].L.push(p));
- return '<div class="pg2">'+G.filter(g=>g.L.length).map(g=>`<div class="cg"><div class="cs" style="--c:${g.c}">${E(g.n)}</div><div class="cr">${g.L.map(p=>prow(p)).join('')}</div></div>`).join('')+'</div>'}
+function planCats(S){if(S.proj)return C.plan({a:'pp'});const G=S.n.map((n,i)=>({n,c:S.c[i],L:[]}));H.live().forEach(p=>G[S.of(p)]&&G[S.of(p)].L.push(p));
+ return '<div class="pg2">'+G.filter(g=>g.L.length).map(g=>`<div class="cg" style="flex:${g.L.length} 1 auto"><div class="cs" style="--c:${g.c}">${E(g.n)}</div><div class="cr">${g.L.map(p=>prow(p)).join('')}</div></div>`).join('')+'</div>'}
 /* ---------- queue grouped by colour ---------- */
 function qByCat(L,S,mx){const G=S.proj?null:S.n.map((n,i)=>({n,c:S.c[i],I:[]}));if(!G)return Q4.cards(L,{one:1,max:mx});L.forEach(c=>G[S.of(c.p)].I.push(c));const ng=G.filter(g=>g.I.length).length,per=Math.max(1,Math.floor((mx||7)/Math.max(1,ng)));let out='',no=0;
  G.forEach(g=>{if(!g.I.length)return;const sh=g.I.slice(0,per),n0=no;no+=sh.length;out+=`<div class="qcat" style="--c:${g.c}"><i></i>${E(g.n)}<span>□ ${H.fq(H.sum(g.I,c=>c.u))} h${g.I.length>sh.length?` · +${g.I.length-sh.length}`:''}</span></div>`+Q4.cards(sh,{one:1,max:99,badge:(c,i)=>n0+i+1})});return `<div class="qcx">${out||'<div class="qm">Mark squares in the Planner with □</div>'}</div>`}
@@ -2855,7 +2868,7 @@ function rows(D,v){const o=RO[v-1],T=T0(),ci=D.findIndex(x=>x.d>=T);let h='';
  return `<div class="krg kr${v}${U.pk?' kpick':''}">${h}</div>`}
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
  const qrow=()=>{if(!U.qa)return '';const p=H.P(U.qp)||H.OH()[0];return `<div class="kqa"><input data-i="qn" data-enter="q28qadd" placeholder="New task" value="${E(U.qn||'')}" aria-label="New task"><button class="kqp" data-a="qpick" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button><button data-a="q28qadd" data-h=".25">¼</button><button data-a="q28qadd" data-h=".5">½</button><button data-a="q28qadd" data-h="1">1</button></div>`};
- const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Tasks',Lq).replace('data-a="qadd"','data-a="q28qa"').replace(/<em class="[^"]*">[^<]*<\/em>/,(()=>{let al=0,bo=0;D.forEach(x=>x.segs.forEach(g=>{if(g.k==='p')bo+=g.h;else al+=g.h}));return `${H.fq(al)} h allocated + ${H.fq(bo)} h booked`})())+qrow(),qc=Q4.cards(Lq,{one:1,max:4,right:dots});
+ const pg=`<div class="wk28 w${v}">${o.r?rows(D,v):P[v](D)}</div>`,qh=Q4.qhead('Tasks',Lq).replace('data-a="qadd"','data-a="q28qa"').replace(/<em class="[^"]*">[^<]*<\/em>/,(()=>{let al=0,bo=0;D.forEach(x=>x.segs.forEach(g=>{if(g.k==='p')bo+=g.h;else al+=g.h}));return `${H.fq(al)} h allocated + ${H.fq(bo)} h booked`})())+qrow(),qc=Q4.cards(Lq,{one:1,max:4,right:c=>c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:'',pill:1});
  if(v>=11)return `<div class="ksw ks${v-10}">`+pg+(v===15?qh+ctl():ctl()+qh)+qc+'</div>';
  return pg+ctl()+qh+qc}
 const planGo=v=>{if(v)U.pk=v;const b=[...document.querySelectorAll('#nv button')].find(b=>/plan/i.test(b.textContent));if(b)b.click()};
@@ -2887,7 +2900,7 @@ if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
 return{week,act,RN,EM,HABRX}})();
 </script><script>
 document.body.classList.add('min13','cmp');Q27.setHB(5);Q10.setV({});
-const S=()=>Q6.catSet('2');
+const S=()=>Q6.catSet('4');
 Q4.start({key:'hw-ws01',name:'Ledger',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act,Q29.act),drop:(v,w0)=>Q7.bookW(v,w0),
  init(){const X=H.S.h10;if(!(X.ui&&X.ui.tab))H.U.tab='w'},
  render(tab){const T=H.td(),s=S();
