@@ -1404,6 +1404,7 @@ body.fsx .zw{height:calc(100vh - 68px)}
 .mst .s20 span{font-size:10px;font-weight:800;margin:2px 0}.mst .s20 .up{color:#17181C}.mst .s20 .dn{color:#A82424}.mst .s20 .sb{display:flex;align-items:flex-end;gap:2px;height:22px;margin-top:4px;width:100%}.mst .s20 .sb i,.mst .s20 .sb u{flex:1;display:block}.mst .s20 .sb u{opacity:.35;margin-left:-100%;width:0}
 .mst .s20 .sb{gap:4px}.mst .s20 .sb .g{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%}.mst .s20 .sb .g i,.mst .s20 .sb .g u{flex:1;margin:0;width:auto}.mst .s20 .sb .g u{opacity:.35}
 .mst .ktc{display:flex;min-width:0;min-height:0;gap:1px}.mst .s19{gap:0}.mst .s19.tcr{display:flex}.mst .s19 i{flex:1;min-width:0;min-height:0}.mst .ktc>i{flex:1}.mst .s19 em{font-size:8px;font-weight:700;color:#fff;position:static}
+.q23 .hbm{gap:4px!important}.q23 .hcd{width:6px;height:6px;border-radius:1px;display:block}
 .wk28{padding:0 10px;font-family:Inter,sans-serif;color:#17181C}
 .wk28 .kwh{display:flex;align-items:center;gap:6px;margin:4px 0 4px}
 .wk28 .kwh div{flex:1;line-height:1.1}.wk28 .kwh b{font-size:13px;font-weight:700;display:block}.wk28 .kwh span{font-size:10px;color:#777}
@@ -2630,7 +2631,7 @@ function cell(z){const c=dom(z.c.slice(0,5)),col=c<0?'':CC[c],a=` data-d="${z.d}
  return `<i class="dy${z.today?' td':''}"${a}></i>`}
 const celh=z=>{const c=cell(z);if(HB===1&&z.hb.some(v=>v>0)||HB===1){return c.replace(/<\/i>$/,`<s class="hp">${z.hb.map(v=>`<b class="${v>0?'f':''}"></b>`).join('')}</s></i>`)}
  if(HB===2){const v=z.hb.reduce((a,b)=>a+b,0);return v>0?c.replace(/<\/i>$/,`<u class="hbar" style="--w:${Math.min(1,v)}"></u></i>`):c}return c};
-const mhx=(x,ws)=>{const mw=ws.filter(z=>z.m===x.m),hb=[0,1,2].map(i=>{const v=mw.reduce((a,z)=>a+z.hw[i],0);return `<span class="hmi">${HI(i)}<em>${v>0?(Math.round(v*4)/4):'·'}</em></span>`}).join(''),rs=mw.reduce((a,z)=>a+z.res,0);let ex='';const R=RPR();
+const mhx=(x,ws)=>{const mw=ws.filter(z=>z.m===x.m),hb=[0,1].map(i=>{const v=mw.reduce((a,z)=>a+z.hw[i],0);return `<span class="hmi">${HI(i)}<em>${v>0?(Math.round(v*4)/4):'·'}</em></span>`}).join('')+(()=>{const c=[0,0,0,0,0];mw.forEach(w=>w.D.forEach(z=>z.c.slice(0,5).forEach((v,i)=>c[i]+=v)));return [[c[2]+c[3],CC[2]],[c[0],CC[0]],[c[1],CC[1]]].map(a=>`<span class="hmi"><i class="hcd" style="background:${a[1]}"></i><em>${a[0]>0?(Math.round(a[0]*4)/4):'·'}</em></span>`).join('')})(),rs=mw.reduce((a,z)=>a+z.res,0);let ex='';const R=RPR();
  if(GV===3){const l=mw[mw.length-1];ex=R.map((r,i)=>`<span class="hmi" style="color:${PC[i]}"><em>${Math.round(Math.min(1.99,l.cum[i]/r.goal)*100)}%</em></span>`).join('')}
  else if(GV===10){ex=R.map((r,i)=>{const v=mw.reduce((a,z)=>a+z.rp[i].d+z.rp[i].p,0),pace=r.goal/10,c=v<pace*.5?'#A82424':v>pace*1.5?'#62309A':'#17181C';return `<span class="hmi" style="color:${c}"><em>${r.ab}${v>0?Math.round(v):'·'}</em></span>`}).join('')}
  else ex=`<span class="hmi">${FL}<em>${rs>0?(Math.round(rs*4)/4):'·'}</em></span>`;
