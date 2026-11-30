@@ -1665,10 +1665,10 @@ html,body{background:#F7F6F2!important}
 .kpl{display:inline-block;flex:none;background:var(--c);color:#fff;font-size:10px;font-weight:800;line-height:1;padding:3px 6px;border-radius:99px;text-decoration:none;margin-right:6px;letter-spacing:.02em}
 .qc .nu{font-size:13px;font-weight:800;color:#17181C}
 body.cmp #mn:has(.pg2){display:flex;flex-direction:column;overflow:hidden}
-body.cmp #mn .pg2{display:grid;flex:1;min-height:0;row-gap:4px;padding:8px 12px 12px}
+body.cmp #mn .pg2{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;padding:8px 12px 12px}
 body.cmp #mn .pg2 .cg{display:grid;grid-template-columns:22px 1fr;gap:0 10px;margin:0;min-height:0}
-body.cmp #mn .pg2 .cr{display:grid;row-gap:4px;min-height:0}
-body.cmp #mn .pg2 .pr{min-height:0;height:100%;grid-template-columns:44px 1fr 34px;gap:8px}
+body.cmp #mn .pg2 .cr{display:flex;flex-direction:column;gap:4px;min-height:0}
+body.cmp #mn .pg2 .pr{min-height:0;overflow:hidden;grid-template-columns:44px 1fr 34px;gap:8px}
 body.cmp #mn .pg2 .cs{border:0;border-radius:2px;width:22px;font:800 9.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;gap:4px}
 body.cmp #mn .pg2 .cs small{font:800 9px Inter;letter-spacing:0;opacity:.85}
 body.cmp #mn .pg2 .pr b{font:800 12px Inter,sans-serif;letter-spacing:-.01em;color:#17181C}
@@ -1682,6 +1682,8 @@ body.cmp #mn .pg2 .sbar i{border-radius:0;font-size:9px}
 .qg.one .qc>span{margin-left:auto;display:flex;align-items:center;gap:8px}
 .qg.one .qc .kpl{width:32px;box-sizing:border-box;text-align:center;padding:3px 0}.qg.one .qc>span{min-width:34px;justify-content:flex-end}
 .qg.one .qc>em{flex:none;width:20px;text-align:left}.qg.one .qc .kpl{flex:none}
+body.cmp #mn .pg2 .cg{grid-template-rows:minmax(0,1fr)}body.cmp #mn .pg2 .cr{height:100%;align-self:stretch}
+body.cmp #mn .pg2 .pr{display:grid;align-items:stretch;grid-template-rows:minmax(0,1fr)}body.cmp #mn .pg2 .pr b,body.cmp #mn .pg2 .pr small{align-self:center}body.cmp #mn .pg2 .sbar{height:auto;min-height:0;align-self:stretch;display:flex}
 #mn .vxw{display:flex;flex-direction:column;height:calc(100dvh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#17181C}
 .vxw .vxl{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .vxw .vxe{margin:auto 0;font-size:16px;line-height:1.45;color:#17181Ccc}
@@ -2377,8 +2379,8 @@ function prow(p,a){const X=H.S.h10,St=H.stg(p),cs=H.curStage(p),tot=H.sum(St,s=>
 function planCats(S){if(S.proj)return C.plan({a:'pp'});const X=H.S.h10,U2=(X.ui=X.ui||{}),sh=U2.shp||{},G=S.n.map((n,i)=>({n,c:S.c[i],L:[],hid:0}));H.live().forEach(p=>G[S.of(p)]&&G[S.of(p)].L.push(p));
  const vis=g=>S.hp&&!sh[g.n]?g.L.filter(p=>!(H.isRes(p)&&!X.act.includes(p.id))):g.L;
  const GG=G.filter(g=>g.L.length).map(g=>{const v=vis(g);g.hid=g.L.length-v.length;g.V=v;return g}).filter(g=>g.V.length||g.hid);
- const tot=GG.reduce((a,g)=>a+Math.max(1,g.V.length),0);
- return `<div class="pg2" style="grid-template-rows:repeat(${tot},1fr)">`+GG.map(g=>{const n=Math.max(1,g.V.length);return `<div class="cg" style="grid-row:span ${n}"><button class="cs" data-a="pcs" data-v="${E2(g.n)}" style="--c:${g.c}">${E2(g.n)}${g.hid?`<small>+${g.hid}</small>`:''}</button><div class="cr" style="grid-template-rows:repeat(${n},1fr)">${g.V.map(p=>prow(p)).join('')}</div></div>`}).join('')+'</div>'}
+ const W=p=>{const St=H.stg(p);return Math.max(45,H.sum(St,s=>H.sum((s.t||[]).filter(t=>!t.mx),t=>+t.h||0)))};
+ return `<div class="pg2">`+GG.map(g=>{const n=Math.max(1,g.V.length),Wg=g.V.reduce((a,p)=>a+W(p),0)||45;return `<div class="cg" style="flex:${Wg} 1 ${(n-1)*4}px"><button class="cs" data-a="pcs" data-v="${E2(g.n)}" style="--c:${g.c}">${E2(g.n)}${g.hid?`<small>+${g.hid}</small>`:''}</button><div class="cr">${g.V.map(p=>prow(p).replace('style="--c:','style="flex:'+W(p)+' 1 0;--c:')).join('')}</div></div>`}).join('')+'</div>'}
 /* ---------- queue grouped by colour ---------- */
 function qByCat(L,S,mx){const G=S.proj?null:S.n.map((n,i)=>({n,c:S.c[i],I:[]}));if(!G)return Q4.cards(L,{one:1,max:mx});L.forEach(c=>G[S.of(c.p)].I.push(c));const ng=G.filter(g=>g.I.length).length,per=Math.max(1,Math.floor((mx||7)/Math.max(1,ng)));let out='',no=0;
  G.forEach(g=>{if(!g.I.length)return;const sh=g.I.slice(0,per),n0=no;no+=sh.length;out+=`<div class="qcat" style="--c:${g.c}"><i></i>${E(g.n)}<span>□ ${H.fq(H.sum(g.I,c=>c.u))} h${g.I.length>sh.length?` · +${g.I.length-sh.length}`:''}</span></div>`+Q4.cards(sh,{one:1,max:99,badge:(c,i)=>n0+i+1})});return `<div class="qcx">${out||'<div class="qm">Mark squares in the Planner with □</div>'}</div>`}
