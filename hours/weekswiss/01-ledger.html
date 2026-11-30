@@ -1682,6 +1682,40 @@ body.cmp #mn .pg2 .sbar i{border-radius:0;font-size:9px}
 .qg.one .qc>span{margin-left:auto;display:flex;align-items:center;gap:8px}
 .qg.one .qc .kpl{width:32px;box-sizing:border-box;text-align:center;padding:3px 0}.qg.one .qc>span{min-width:34px;justify-content:flex-end}
 .qg.one .qc>em{flex:none;width:20px;text-align:left}.qg.one .qc .kpl{flex:none}
+#vx{position:fixed;inset:0;z-index:9000;background:#F7F6F2;display:flex;flex-direction:column;height:100dvh;font-family:Inter,system-ui,sans-serif;color:#17181C}
+#vx .vxh{background:#17181C;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 12px 12px 16px;flex:none}
+#vx .vxh b{white-space:nowrap;font-size:17px;font-weight:800;letter-spacing:-.01em}
+#vx .vxh span{display:flex;gap:4px}
+#vx .vxh button{height:30px;min-width:30px;padding:0 7px;border:0;border-radius:8px;background:#ffffff2e;color:#fff;font:700 11px Inter,sans-serif;cursor:pointer}
+#vx .vxh button.on{background:#FFE15A;color:#17181C}
+#vx .vxl{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+#vx .vxe{margin:auto 0;font-size:15px;line-height:1.4;color:#17181Ccc}
+#vx .vxc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#vx .vxc button{border:1.5px solid #17181C;background:none;border-radius:2px;padding:9px 12px;font:700 13px Inter,sans-serif;color:#17181C;cursor:pointer}
+#vx .vxm{max-width:88%;font-size:15px;line-height:1.4;padding:10px 12px;border-radius:2px}
+#vx .vxm.u{align-self:flex-end;background:#17181C;color:#fff}
+#vx .vxm.a{align-self:flex-start;background:#fff;border:1px solid #17181C22}
+#vx .vxd{display:inline-block;width:8px;height:8px;border-radius:99px;background:#17181C;animation:vxp 1s infinite alternate}
+@keyframes vxp{to{opacity:.2}}
+#vx .vxp{border-top:2px solid #17181C;padding-top:8px;display:flex;flex-direction:column;gap:6px}
+#vx .vxph{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+#vx .vxph button,#vx .vxpr button{border:0;background:#17181C;color:#fff;border-radius:2px;padding:7px 11px;font:700 12px Inter,sans-serif;cursor:pointer}
+#vx .vxpr{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #17181C22;padding:8px 8px 8px 10px;font-size:13.5px;line-height:1.3}
+#vx .vxpr span{flex:1}#vx .vxpr small{display:block;color:#17181C99;font-size:11.5px;margin-top:2px}
+#vx .vxpr button.x,#vx .vxk button.x{background:none;color:#17181C;border:1px solid #17181C33}
+#vx .vxa{font-size:12px;color:#17181C99}
+#vx .vxk{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #17181C22;padding:10px}
+#vx .vxk small{font-size:11.5px;color:#17181C99}
+#vx .vxk input{border:1px solid #17181C55;border-radius:2px;padding:9px;font:14px Inter,sans-serif}
+#vx .vxk button{border:0;background:#17181C;color:#fff;border-radius:2px;padding:9px;font:700 13px Inter,sans-serif}
+#vx .vxs{flex:none;min-height:16px;padding:0 16px 4px;font-size:12px;color:#A82424}
+#vx .vxi{flex:none;display:grid;grid-template-columns:1fr 52px 64px;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid #17181C22;background:#F7F6F2}
+#vx textarea{grid-column:1/4;border:1.5px solid #17181C;border-radius:2px;background:#fff;padding:10px;font:16px/1.35 Inter,sans-serif;resize:none;color:#17181C;min-height:62px}
+#vx .mic,#vx .snd{height:46px;border:0;border-radius:2px;font:800 14px Inter,sans-serif;cursor:pointer}
+#vx .mic{grid-column:2;grid-row:2;background:#17181C;color:#fff;display:flex;align-items:center;justify-content:center}
+#vx .mic.rec{background:#C0152B;animation:vxp 1s infinite alternate}
+#vx .snd{grid-column:3;grid-row:2;background:#FFE15A;color:#17181C}
+#vx .snd:disabled{opacity:.4}
 
 </style></head><body>
 <div id="app"></div><div id="sh"></div><div id="to" role="status" aria-live="polite"></div>
@@ -2912,13 +2946,109 @@ if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
  document.body.appendChild(g)};
  if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
 return{week,act,RN,EM,HABRX}})();
+/* ---------- Q31: plan by voice (speech recognition -> editable text -> Haiku with tools -> proposals you approve) ---------- */
+const Q31=(()=>{const E=H.esc,U=H.U,KEY='planner-key',MODEL='claude-haiku-5-5',WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const st={open:0,log:[],props:[],pid:0,busy:0,rec:null,lang:'en-GB',base:'',hist:[],keyOpen:0,err:''};
+try{st.lang=localStorage.getItem('hw-vx-lang')||'en-GB'}catch(e){}
+const getKey=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return ''}};
+const MIC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const btn=()=>`<button class="ob" data-a="vox" aria-label="Plan by voice">${MIC}</button>`;
+/* ----- speech: Android Chrome repeats words and re-sends earlier results, so rebuild each session from all results and remove repeats ----- */
+const nrm=x=>x.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function dedupe(s){let w=s.trim().split(/\s+/).filter(Boolean);for(let go=1;go;){go=0;for(let i=1;i*2<=w.length;i++){let ok=1;for(let k=0;k<i;k++)if(nrm(w[k])!==nrm(w[i+k])){ok=0;break}if(ok){w=w.slice(i);go=1;break}}}return w.join(' ')}
+function mergeT(a,b){a=(a||'').trim();b=(b||'').trim();if(!a)return dedupe(b);if(!b)return a;const A=a.split(/\s+/),B=b.split(/\s+/);for(let k=Math.min(A.length,B.length);k>0;k--){let ok=1;for(let m=0;m<k;m++)if(nrm(A[A.length-k+m])!==nrm(B[m])){ok=0;break}if(ok)return dedupe(A.slice(0,A.length-k).concat(B).join(' '))}if(B.length<=A.length&&nrm(a).includes(nrm(b)))return a;return dedupe(a+' '+b)}
+const $=id=>document.getElementById(id);
+function setMic(on){const b=$('vxm');if(b){b.classList.toggle('rec',!!on);b.setAttribute('aria-label',on?'Stop':'Speak')}const s=$('vxs');if(s)s.textContent=on?'Listening… speak, then check the text':st.err||''}
+function listen(){if(st.rec){try{st.rec.stop()}catch(e){}return}
+ const ta=$('vxt');if(!SRC){st.err='This browser has no speech recognition. Tap the text box and use the microphone key on your keyboard.';setMic(0);if(ta)ta.focus();return}
+ st.err='';const r=new SRC();st.rec=r;r.lang=st.lang;r.continuous=false;r.interimResults=true;r.maxAlternatives=1;st.base=ta?ta.value.trim():'';let got=false;
+ r.onstart=()=>setMic(1);
+ r.onresult=e=>{let f='',it='';for(let i=0;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)f+=x[0].transcript+' ';else it+=x[0].transcript}const cur=dedupe((f+it).replace(/\s+/g,' '));if(cur){got=true;if(ta)ta.value=mergeT(st.base,cur)}};
+ r.onerror=e=>{const er=e.error;if(er==='not-allowed'||er==='service-not-allowed')st.err='Microphone blocked. Allow it in the site settings of your browser.';else if(er==='network')st.err='The speech service is unreachable. Type instead, or use the keyboard microphone.';else if(er==='language-not-supported'){st.lang='en-US';st.err='That language is not supported here; switched to US English. Tap the mic again.'}else if(er==='no-speech')st.err='Heard nothing. Tap the mic and try again.'};
+ r.onend=()=>{st.rec=null;setMic(0);const t=ta&&ta.value.trim();if(got&&t&&autoOn())send()};
+ try{r.start()}catch(e){st.rec=null;st.err='Could not start the microphone.';setMic(0)}}
+const autoOn=()=>{try{return localStorage.getItem('hw-vx-auto')==='1'}catch(e){return false}};
+/* ----- plan data for Haiku ----- */
+const wd=d=>WD[H.dow(d)],dl=d=>wd(d)+' '+(+d.slice(8))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5,7)-1];
+function projects(){return H.live().map(p=>({id:p.id,label:H.lab(p),name:p.name,category:p.cat,active:H.isRes(p)?H.S.h10.act.includes(p.id):true,hours_left:Math.round(H.pLeft(p)*4)/4}))}
+function schedule(){const T=H.td(),days=[];for(let i=0;i<14;i++){const d=H.add(T,i),ov=((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]),off=!!H.S.h10.off[d]||ov.some(e=>e[1]===2||e[1]===3);
+ days.push({date:d,label:dl(d),weekend:H.dow(d)>4||undefined,off:off||undefined,free_h:Q.capL(d),fixed:ov.filter(e=>e[1]!==2&&e[1]!==3).map(e=>({project:(H.P(e[0])||{}).name||'?',hours:e[3]&&e[3].length?e[3].length*.25:+e[2]||0})).filter(x=>x.hours),
+  booked:H.S.bk.filter(b=>b.d===d).map(b=>({block_id:b.id,project:H.lab(H.P(b.p)||{}),name:b.n,hours:b.h,done:b.ok?true:undefined}))})}
+ const wk0=H.mon(T),wk1=H.add(wk0,6);
+ return{today:T,today_label:dl(T),daily_cap_h:H.capDay(),days,queue:Q.items().map(c=>({ref:Q.key(c),project:H.lab(c.p),name:c.n,unbooked_h:c.u,deadline:c.dl||undefined})),projects:projects(),
+  this_week:{free_h_left:Math.round(H.sum(days.filter(x=>x.date<=wk1),x=>x.free_h)*4)/4,booked_h:Math.round(H.sum(H.S.bk.filter(b=>b.d>=wk0&&b.d<=wk1),b=>b.h)*4)/4}}}
+const findP=s=>{s=String(s||'');const n=nrm(s);return H.live().find(p=>p.id===s)||H.live().find(p=>nrm(H.lab(p))===n)||H.live().find(p=>nrm(p.name)===n)||H.live().find(p=>nrm(p.name).includes(n)&&n.length>2)};
+const isWd=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')&&H.dow(d)<=4&&!H.S.h10.off[d];
+const used=(d,but)=>H.sum(st.props.filter(p=>!p.done&&p!==but&&((p.kind==='book'||p.kind==='move'||p.kind==='add_quick')&&p.date===d)),p=>+p.hours||(p.kind==='move'?((H.S.bk.find(b=>b.id===p.block_id)||{}).h||0):.25));
+function validate(p){const q4=x=>Math.round(x*4)/4;
+ if(p.kind==='book'){const c=Q.items().find(x=>Q.key(x)===p.ref);if(!c)throw new Error('unknown ref '+p.ref);if(!isWd(p.date))throw new Error(p.date+' is not a free weekday');const h=q4(+p.hours||c.u);if(!(h>=.25))throw new Error('hours must be at least 0.25');if(h>c.u+1e-6)throw new Error('only '+c.u+' h unbooked on that item');if(h>Q.capL(p.date)-used(p.date,p)+1e-6)throw new Error(dl(p.date)+' has only '+Math.max(0,Q.capL(p.date)-used(p.date,p))+' h free');p.hours=h}
+ else if(p.kind==='unbook'){const b=H.S.bk.find(x=>x.id===p.block_id);if(!b||b.ok)throw new Error('block not found or already done')}
+ else if(p.kind==='move'){const b=H.S.bk.find(x=>x.id===p.block_id);if(!b||b.ok)throw new Error('block not found or already done');if(!isWd(p.date))throw new Error(p.date+' is not a free weekday');if(b.h>Q.capL(p.date)-used(p.date,p)+1e-6)throw new Error(dl(p.date)+' has too little free time');p.hours=b.h}
+ else if(p.kind==='add_quick'){if(!String(p.name||'').trim())throw new Error('name required');const pr=findP(p.project);if(!pr)throw new Error('unknown project '+p.project+'; use an id or label from get_schedule');p.pid=pr.id;p.hours=q4(+p.hours||.25);if(!(p.hours>=.25&&p.hours<=6))throw new Error('hours 0.25 to 6');if(p.date){if(!isWd(p.date))throw new Error(p.date+' is not a free weekday');if(p.hours>Q.capL(p.date)-used(p.date,p)+1e-6)throw new Error(dl(p.date)+' has too little free time')}}
+ else throw new Error('unknown kind')}
+function describe(p){try{if(p.kind==='book'){const c=Q.items().find(x=>Q.key(x)===p.ref);return`Book ${H.fq(p.hours)} h ${H.lab(c.p)} · ${c.n} on ${dl(p.date)}`}
+ const b=H.S.bk.find(x=>x.id===p.block_id);if(p.kind==='unbook')return`Unbook ${H.fq(b.h)} h ${H.lab(H.P(b.p))} · ${b.n} (${dl(b.d)})`;if(p.kind==='move')return`Move ${H.lab(H.P(b.p))} · ${b.n} from ${dl(b.d)} to ${dl(p.date)}`;
+ if(p.kind==='add_quick')return`Add task "${p.name}" (${H.fq(p.hours)} h, ${H.lab(H.P(p.pid))})${p.date?' and book it on '+dl(p.date):''}`}catch(e){}return p.kind}
+function applyOne(p){if(p.kind==='book')Q.book(p.ref,p.date,p.hours);else if(p.kind==='unbook'){const i=H.S.bk.findIndex(x=>x.id===p.block_id);if(i>=0)H.S.bk.splice(i,1)}
+ else if(p.kind==='move'){const b=H.S.bk.find(x=>x.id===p.block_id);if(b)b.d=p.date}
+ else if(p.kind==='add_quick'){const id=H.uid();H.S.qk.unshift({id,n:String(p.name).trim(),h:p.hours,d:0,p:p.pid});if(p.date)Q.book('q:'+id,p.date,p.hours)}}
+function check(p){const q=Object.assign({},p);try{validate(q);return''}catch(e){return e.message}}
+function apply(ids){const L=st.props.filter(p=>!p.done&&ids.includes(p.id));if(!L.length)return;let ok=0,bad=[];H.act('Voice plan: '+L.length+' change'+(L.length>1?'s':''),()=>{L.forEach(p=>{const er=check(p);if(er){bad.push(er);p.done='failed';p.err=er}else{applyOne(p);p.done='applied';ok++}})});if(bad.length)H.toast(bad.length+' could not be applied: '+bad[0],false);render()}
+/* ----- Haiku ----- */
+const INSTR="You are the voice planning assistant inside the user's Hours app. The user speaks; the text you get is machine speech recognition and contains errors: near-homophones, wrong word breaks, project codes spelled out (for example 'bee bee pee' is BBP, 'tea ess eye' is TSI). First match what you heard to the projects returned by get_schedule (label and name). If a word cannot be matched with confidence, ask one short question instead of guessing. Start every reply with 'Heard: ' followed by the cleaned-up request in at most 12 words.\nRules:\n1. Call get_schedule before answering anything about the plan and use only its numbers.\n2. Use only the tasks, projects, dates and hours that get_schedule returns. Never invent tasks, projects, deadlines or hours. The only new item you may create is a quick task the user names (add_quick).\n3. Changes are only proposals (propose); the user approves each one. Hours are in quarters (0.25). Weekdays only, never on off days, never more than free_h of a day, never more than unbooked_h of an item. A proposal that is refused returns an error: fix it and try again.\n4. Asked what is left: answer from get_schedule: free hours left this week, unbooked hours in the queue, deadlines coming up.\n5. Asked to plan the week or a day: spread queue items over the remaining days, deadlines first, then active projects, at most 3 h of one item on a day, and keep every day within free_h. One propose call per booking.\n6. Asked to go to the schedule, week, planning or year: call go.\n7. Reply in plain short sentences, at most 4 lines, no markdown, no emoji. Write dates like 'Wed 2 Dec'.";
+const TOOLS=[{name:'get_schedule',description:"Returns today's date, the next 14 days (free hours, fixed hours, booked blocks with ids), the queue of tasks still to book (ref, project, unbooked hours, deadline), all projects (id, label, name, hours left, active) and the free and booked hours of this week.",input_schema:{type:'object',properties:{}}},
+{name:'go',description:'Open a tab of the app: planning, year (academic year) or week (the schedule).',input_schema:{type:'object',properties:{tab:{type:'string',enum:['planning','year','week']}},required:['tab']}},
+{name:'propose',description:'Propose one change for the user to approve. kind: book (ref from queue, date YYYY-MM-DD, hours), unbook (block_id), move (block_id, date), add_quick (name, project id or label, hours, optional date to book it on). Give a short reason using the numbers.',input_schema:{type:'object',properties:{kind:{type:'string',enum:['book','unbook','move','add_quick']},ref:{type:'string'},block_id:{type:'string'},date:{type:'string'},hours:{type:'number'},name:{type:'string'},project:{type:'string'},reason:{type:'string'}},required:['kind','reason']}}];
+const TABS={planning:'p',year:'y',week:'w'};
+function exec(name,inp){if(name==='get_schedule')return schedule();if(name==='go'){const t=TABS[inp.tab];if(!t)throw new Error('unknown tab');H.U.tab=t;st.went=1;setTimeout(()=>{H.draw()},0);return{ok:true,note:'opened '+inp.tab}}
+ if(name==='propose'){validate(inp);const p=Object.assign({id:++st.pid,done:0},inp);st.props.push(p);return{ok:true,note:'shown to the user for approval, not applied yet'}}throw new Error('unknown tool')}
+async function ask(text){text=String(text||'').trim();if(!text||st.busy)return;const key=getKey();st.log.push({r:'u',t:text});if(!key){st.log.push({r:'a',t:'Add your Anthropic API key first (key button, top right). It stays in this browser.'});st.keyOpen=1;render();return}
+ const first=st.hist.length===0;st.hist.push({role:'user',content:(first?'Today is '+H.td()+' ('+dl(H.td())+'). ':'')+'(Spoken, speech-recognised text) '+text});const cur={r:'a',t:'',pend:1};st.log.push(cur);st.busy=1;render();
+ const m=st.hist.slice(-12);while(m.length&&m[0].role!=='user')m.shift();let out='';
+ try{for(let n=0;n<8;n++){const body=JSON.stringify({model:MODEL,max_tokens:2000,system:INSTR,messages:m,tools:TOOLS});if(body.length>150000)throw new Error('the request is too long; tap New');
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body});
+  if(!r.ok)throw new Error(r.status===401?'the API key was refused':r.status===429?'rate limit reached, try again in a minute':'HTTP '+r.status);const j=await r.json(),tx=j.content.filter(c=>c.type==='text').map(c=>c.text).join('');if(tx){out=tx;cur.t=tx;cur.pend=0;render()}
+  if(j.stop_reason!=='tool_use')break;m.push({role:'assistant',content:j.content});const res=[];for(const c of j.content)if(c.type==='tool_use'){let o,er=false;try{o=exec(c.name,c.input||{})}catch(e){o={error:e.message};er=true}res.push({type:'tool_result',tool_use_id:c.id,content:JSON.stringify(o),is_error:er})}m.push({role:'user',content:res})}
+  st.hist.push({role:'assistant',content:out||'(done)'});cur.t=out||(st.props.some(p=>!p.done)?'Here are the changes I propose.':'Done.')}
+ catch(e){cur.t='Could not answer: '+(e&&e.message||'error');st.hist.pop()}
+ cur.pend=0;st.busy=0;render();if(st.went){st.went=0;if(!st.props.some(p=>!p.done))setTimeout(close,700)}}
+function send(){const ta=$('vxt');if(!ta)return;const t=ta.value.trim();if(!t)return;ta.value='';st.base='';if(st.rec){try{st.rec.stop()}catch(e){}}ask(t)}
+/* ----- sheet ----- */
+const CH=["What's left this week?","Plan my week","Plan today","Go to my schedule"];
+function propHtml(){const L=st.props.filter(p=>!p.done);const A=st.props.filter(p=>p.done);if(!L.length&&!A.length)return'';
+ return`<div class="vxp">${L.length?`<div class="vxph"><b>${L.length} proposed</b><button data-vx="all">Apply all</button></div>`+L.map(p=>`<div class="vxpr"><span>${E(describe(p))}${p.reason?`<small>${E(p.reason)}</small>`:''}</span><button data-vx="ap" data-id="${p.id}">Apply</button><button class="x" data-vx="sk" data-id="${p.id}" aria-label="Skip">✕</button></div>`).join(''):''}${A.length?`<div class="vxa">${A.filter(p=>p.done==='applied').length} applied${A.some(p=>p.done==='failed')?' · '+A.filter(p=>p.done==='failed').length+' failed':''}</div>`:''}</div>`}
+function render(){let el=$('vx');if(!st.open){if(el)el.remove();return}
+ const keep=el&&$('vxt')?$('vxt').value:'';if(!el){el=document.createElement('div');el.id='vx';document.body.appendChild(el)}
+ const key=getKey();
+ el.innerHTML=`<div class="vxh"><b>Voice plan</b><span><button data-vx="lang" aria-label="Language">${st.lang.startsWith('nl')?'NL':'EN'}</button><button data-vx="auto" class="${autoOn()?'on':''}" aria-label="Send when I stop talking">Auto</button><button data-vx="key" aria-label="API key">Key</button><button data-vx="new" aria-label="New conversation">New</button><button data-vx="x" aria-label="Close">✕</button></span></div>
+ <div class="vxl" id="vxl">${st.keyOpen||!key?`<div class="vxk"><small>Anthropic API key (shared with the Planner app, stored only in this browser)</small><input id="vxk" type="password" placeholder="sk-ant-…" autocomplete="off" value=""><button data-vx="ks">Save</button>${key?`<button data-vx="kd" class="x">Remove</button>`:''}</div>`:''}
+ ${st.log.length?'':`<div class="vxe">Tap the microphone, say what you need, check the text, then Send.<div class="vxc">${CH.map(c=>`<button data-vx="ch" data-t="${E(c)}">${E(c)}</button>`).join('')}</div></div>`}
+ ${st.log.map(m=>`<div class="vxm ${m.r}">${m.pend?'<i class="vxd"></i>':E(m.t).replace(/\n/g,'<br>')}</div>`).join('')}${propHtml()}</div>
+ <div class="vxs" id="vxs">${E(st.err||'')}</div>
+ <div class="vxi"><textarea id="vxt" rows="2" placeholder="${st.rec?'Listening…':'Say or type here; you can correct the text before sending'}" aria-label="What you want to plan"></textarea><button id="vxm" class="mic${st.rec?' rec':''}" data-vx="mic" aria-label="Speak">${MIC}</button><button class="snd" data-vx="send" ${st.busy?'disabled':''}>Send</button></div>`;
+ const ta=$('vxt');if(ta)ta.value=keep;const l=$('vxl');if(l)l.scrollTop=l.scrollHeight}
+function open(){st.open=1;st.err='';render();setTimeout(()=>{const t=$('vxt');if(t&&!SRC)t.focus()},50)}
+function close(){if(st.rec){try{st.rec.abort()}catch(e){}st.rec=null}st.open=0;render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vx]');if(!b)return;e.stopPropagation();const a=b.dataset.vx;
+ if(a==='x')close();else if(a==='mic')listen();else if(a==='send')send();else if(a==='new'){st.log=[];st.props=[];st.hist=[];st.err='';render()}
+ else if(a==='lang'){st.lang=st.lang.startsWith('nl')?'en-GB':'nl-NL';try{localStorage.setItem('hw-vx-lang',st.lang)}catch(x){}render()}
+ else if(a==='auto'){try{localStorage.setItem('hw-vx-auto',autoOn()?'0':'1')}catch(x){}render()}
+ else if(a==='key'){st.keyOpen=!st.keyOpen;render()}
+ else if(a==='ks'){const v=($('vxk')||{}).value.trim();if(v){try{localStorage.setItem(KEY,v)}catch(x){}st.keyOpen=0;render()}}
+ else if(a==='kd'){try{localStorage.removeItem(KEY)}catch(x){}st.keyOpen=1;render()}
+ else if(a==='ch'){const t=$('vxt');if(t)t.value=b.dataset.t;send()}
+ else if(a==='ap')apply([+b.dataset.id]);else if(a==='all')apply(st.props.filter(p=>!p.done).map(p=>p.id));
+ else if(a==='sk'){const p=st.props.find(x=>x.id===+b.dataset.id);if(p)p.done='skipped';render()}},true);
+const act={vox:()=>open()};
+return{btn,act,open,close,dedupe,mergeT,schedule,validate,exec}})();
 </script><script>
 document.body.classList.add('min13','cmp');Q27.setHB(5);Q10.setV({});
 const S=()=>Object.assign(Q6.catSet('4'),{hp:1});
-Q4.start({key:'hw-ws01',name:'Ledger',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act,Q29.act),drop:(v,w0)=>Q7.bookW(v,w0),
+Q4.start({key:'hw-ws01',name:'Ledger',tabs:[{id:'p',l:'Planning',ic:'opl'},{id:'y',l:'Academic year',ic:'o16'},{id:'w',l:'Week',ic:'o2w'}],act:Object.assign({},Q6.act,Q7.act,Q9.act,Q29.act,Q31.act),drop:(v,w0)=>Q7.bookW(v,w0),
  init(){const X=H.S.h10;X.ui=X.ui||{};if(!X.ui.bbpA){const b=H.live().find(p=>H.lab(p)==='BBP');if(b&&!X.act.includes(b.id))X.act.push(b.id);X.ui.bbpA=1;H.save()};if(!(X.ui&&X.ui.tab))H.U.tab='w'},
  render(tab){const T=H.td(),s=S();
-  if(tab==='p')return Q4.plan({list:()=>Q6.planCats(s)});
+  if(tab==='p')return Q4.plan({list:()=>Q6.planCats(s),right:Q31.btn()+Q4.gear()+Q4.ur()});
   if(tab==='y'){const y=T.slice(5,7)>='09'?+T.slice(0,4):+T.slice(0,4)-1;return{hd:Q4.hd('Academic year',y+'–'+(y+1)+' · tap a day',Q4.ur()),mn:Q27.page(),ft:Q4.status()+Q13.link}}
   return{hd:Q4.hd('Week',H.fdm(H.fw0())+' – '+H.fdm(H.add(H.fw0(),6)),Q4.r2()),mn:Q29.week({v:11,r:1}),ft:Q4.status()+Q13.link}}});
 </script></body></html>
