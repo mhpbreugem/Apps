@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planner · 10 refinements of "everything combined"</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#E9E8E3;font:500 12px Inter,system-ui,sans-serif;color:#17181C;padding:16px 10px 40px}
+h1{font:800 20px Inter,sans-serif;letter-spacing:-.02em;margin:0 6px 4px}.lead{color:#6B6B66;margin:0 6px 16px;max-width:66ch}
+.wrap{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.ph{flex:none;width:340px;height:700px;background:#F6F5F1;border:1px solid #D8D6CE;display:flex;flex-direction:column;scroll-snap-align:start}
+.top{background:#17181C;color:#fff;padding:10px 12px}.top h2{font:800 20px Inter,sans-serif;letter-spacing:-.02em}.top small{color:#A9A9A3;font-size:11px}
+.bd{flex:1;overflow:hidden;padding:4px 12px 8px}
+.nav{display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #DDD;font:700 13px Inter,sans-serif;color:#9A9A94;background:#fff}.nav b{color:#17181C}
+.cap{padding:10px 12px 12px;background:#fff;border-top:1px solid #D8D6CE;min-height:84px}.cap b{font:800 13px Inter,sans-serif}.cap p{color:#6B6B66;margin-top:3px;line-height:1.35}
+h3{font:800 10.5px Inter,sans-serif;display:flex;justify-content:space-between;border-bottom:2px solid #17181C;padding:4px 0 2px;margin-top:2px}h3 span{color:#6B6B66}
+.r{display:grid;grid-template-columns:8px 46px 1fr 34px 30px;align-items:center;gap:7px;height:25px;border-bottom:1px solid #E4E2DC;padding:0 4px;margin:0 -4px}
+.r i{width:8px;height:8px;border-radius:50%;background:var(--c)}.r b{font:700 12px Inter,sans-serif}.r small{color:#6B6B66;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.r em{font:800 13px Inter,sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.q{background:#FFE15A}.o{background:#F59A3C}
+.dl{font:800 12px/1 Inter,sans-serif;text-align:right}.dl.r2{color:#C0152B}.dl s{font:600 7px Inter,sans-serif;color:#6B6B66;text-decoration:none;display:block}
+.o .dl.r2{color:#17181C}
+.mb{height:3px;border-radius:2px;background:#ECEAE4;overflow:hidden;margin-top:1px}.mb u{display:block;height:100%;background:var(--c)}
+.sd{display:flex;gap:2px;margin-top:2px}.sd u{width:9px;height:3px;border-radius:2px;background:#E1DED7}.sd u.f{background:var(--c)}.sd u.c{background:var(--c);opacity:.45}
+.pkl{font:600 10.5px Inter,sans-serif;color:#8A8A84;padding:4px 0;border-bottom:1px solid #E4E2DC;line-height:1.45}
+.pill{font:800 10px Inter,sans-serif;background:#17181C;color:#fff;border-radius:999px;padding:2px 6px;justify-self:end;white-space:nowrap}.pill.r2{background:#C0152B}
+.ch{display:inline-block;font:700 10px Inter,sans-serif;border:1px solid #CFCDC5;border-radius:999px;padding:1px 6px;margin:2px 3px 0 0;color:#8A8A84}
+.dark{background:#17181C;color:#F1F0EB}.dark .r{border-color:#2C2D32}.dark h3{border-color:#F1F0EB}.dark .r small,.dark h3 span,.dark .pkl{color:#9A9A94}.dark .pkl,.dark .r{border-color:#2C2D32}.dark .mb{background:#2C2D32}.dark .q{background:#4A410F}.dark .o{background:#6B3A10}.dark .dl s{color:#9A9A94}
+</style></head><body>
+<h1>Planner · 10 refinements of "everything combined"</h1>
+<p class="lead">Each keeps the ledger list with parked research folded, queue colours, progress, hours left and days left. Deadlines, this-week hours and queue states are sample values. Scroll sideways.</p>
+<div class="wrap" id="w"></div>
+<script>
+const P=[{"n": "MIZN", "name": "MIZN", "cat": "Research", "c": "#2E7D4F", "left": 231, "tot": 250, "act": true, "cur": "Initial model", "st": ["Question", "Initial model", "Story", "Numerics and extensions", "Submit and revise"]}, {"n": "TSI", "name": "TSI", "cat": "Research", "c": "#5AA469", "left": 197, "tot": 200, "act": true, "cur": "Initial model", "st": ["Question", "Initial model", "Story", "Numerics and extensions", "Submit and revise"]}, {"n": "IRR", "name": "IRR", "cat": "Research", "c": "#1B5E3A", "left": 150, "tot": 150, "act": false, "cur": "Question", "st": ["Question", "Initial model", "Story", "Numerics and extensions", "Submit and revise"]}, {"n": "KEZ", "name": "KEZ", "cat": "Research", "c": "#14482C", "left": 150, "tot": 150, "act": false, "cur": "Question", "st": ["Question", "Initial model", "Story", "Numerics and extensions", "Submit and revise"]}, {"n": "BBP", "name": "BBP", "cat": "Research", "c": "#7DBE8A", "left": 100, "tot": 100, "act": true, "cur": "Submit and revise", "st": ["Question", "Initial model", "Story", "Numerics and extensions", "Submit and revise"]}, {"n": "WP0", "name": "WP0", "cat": "Research", "c": "#9BCB7C", "left": 100, "tot": 100, "act": false, "cur": "Submit and revise", "st": ["Question", "Initial model", "Story", "Numerics and extensions", "Submit and revise"]}, {"n": "WP1", "name": "WP1", "cat": "Research", "c": "#3C9C86", "left": 150, "tot": 150, "act": false, "cur": "Initial model", "st": ["Question", "Initial model", "Story", "Numerics and extensions", "Submit and revise"]}, {"n": "PhD", "name": "PhD supervision", "cat": "Research", "c": "#3FAF72", "left": 20, "tot": 20, "act": false, "cur": "Ongoing", "st": ["Ongoing"]}, {"n": "BT", "name": "BT", "cat": "Teaching", "c": "#CB7239", "left": 47, "tot": 75, "act": true, "cur": "Prepare", "st": ["Prepare", "Teach", "Exam and grading"]}, {"n": "EEOD", "name": "EEOD", "cat": "Teaching", "c": "#CB7239", "left": 46, "tot": 60, "act": true, "cur": "Prepare", "st": ["Prepare", "Teach", "Exam and grading"]}, {"n": "Thes", "name": "Theses", "cat": "Teaching", "c": "#CB7239", "left": 50, "tot": 74, "act": true, "cur": "Supervision", "st": ["Supervision", "Reading", "Defences"]}, {"n": "Rec", "name": "Recruitment", "cat": "Chair & Admin", "c": "#6F90C4", "left": 22, "tot": 30, "act": true, "cur": "Applications", "st": ["Profile", "Applications", "Fly-outs", "Decide", "Offer"]}, {"n": "Alloc", "name": "Teaching allocation", "cat": "Chair & Admin", "c": "#6F90C4", "left": 20, "tot": 20, "act": true, "cur": "Supply and demand", "st": ["Supply and demand", "Draft", "Agree"]}, {"n": "NMsc", "name": "New master", "cat": "Chair & Admin", "c": "#6F90C4", "left": 24, "tot": 30, "act": true, "cur": "Proposal", "st": ["Proposal", "Partner talks", "Curriculum", "Approval"]}, {"n": "Staff", "name": "Staff and MT", "cat": "Chair & Admin", "c": "#6F90C4", "left": 56, "tot": 60, "act": true, "cur": "Ongoing", "st": ["Ongoing"]}, {"n": "Admin", "name": "Admin", "cat": "Chair & Admin", "c": "#8AA6D1", "left": 50, "tot": 50, "act": true, "cur": "Ongoing", "st": ["Ongoing"]}, {"n": "Pers", "name": "Persian", "cat": "Personal", "c": "#7C8B7A", "left": 60, "tot": 60, "act": true, "cur": "Ongoing", "st": ["Ongoing"]}, {"n": "Sport", "name": "Sport", "cat": "Personal", "c": "#7C8B7A", "left": 100, "tot": 100, "act": true, "cur": "Ongoing", "st": ["Ongoing"]}, {"n": "Home", "name": "Home", "cat": "Personal", "c": "#7C8B7A", "left": 40, "tot": 40, "act": true, "cur": "Ongoing", "st": ["Ongoing"]}];const CATS=['Research','Teaching','Chair & Admin','Personal'],CC={'Research':'#25589A','Teaching':'#B85A1E','Chair & Admin':'#5B8FD0','Personal':'#2E7D4F'};
+const DL={MIZN:18,TSI:41,BBP:6,BT:2,EEOD:12,Thes:27,Rec:0,NMsc:9,Staff:null,Admin:null,Alloc:4,Sport:null,Pers:null,Home:null};
+const NX={MIZN:'Draft section 3',TSI:'Calibrate model',BBP:'Referee reply',BT:'Write the exam',EEOD:'Slides week 6',Thes:'Second readers',Rec:'Fly-out schedule',NMsc:'Curriculum draft',Alloc:'Send overview'};
+const WK={MIZN:6,TSI:3,BBP:2,BT:5,EEOD:3,Thes:1,Rec:2,NMsc:1,Staff:3,Admin:4,Alloc:1,Sport:3,Pers:0,Home:1};
+const QU={BT:'o',BBP:'q',Rec:'q',Admin:'q'},QH={BT:4,BBP:3,Rec:1,Admin:2};
+const by=(c,s)=>{const L=P.filter(p=>p.cat===c&&p.act);return s==='dl'?L.sort((a,b)=>(DL[a.n]??999)-(DL[b.n]??999)):L.sort((a,b)=>b.left-a.left)};
+const park=c=>P.filter(p=>p.cat===c&&!p.act);
+const pct=p=>p.tot?Math.round((1-p.left/p.tot)*100):100,si=p=>Math.max(0,p.st.indexOf(p.cur));
+const tot=c=>by(c).reduce((a,p)=>a+p.left,0);
+const dlc=p=>DL[p.n]==null?'<span></span>':`<span class="dl${DL[p.n]<=3?' r2':''}">${DL[p.n]}<s>days</s></span>`;
+const mb=p=>`<div class="mb"><u style="width:${pct(p)}%"></u></div>`;
+const pk=c=>park(c).length?`<div class="pkl">Parked · ${park(c).map(p=>p.n+' '+p.left).join(' · ')}</div>`:'';
+const H3=c=>`<h3>${c}<span>${tot(c)} h</span></h3>`;
+const base=p=>`<div class="r ${QU[p.n]||''}" style="--c:${p.c}"><i></i><b>${p.n}</b><div><small>${p.cur}</small>${mb(p)}</div><em>${p.left}</em>${dlc(p)}</div>`;
+const L=(row,o={})=>CATS.map(c=>(o.h||H3)(c)+by(c,o.sort).map(row).join('')+(o.nopk?'':pk(c))).join('')+(o.end||'');
+const V=[
+['1 · Tidied','The combined version with the progress line spanning under the stage and the days column tightened. Baseline for the others.',L(base)],
+['2 · Queue as side stripe','Queue state is a 4 px yellow or orange stripe on the left of the row instead of a full fill, so the list stays calm.',
+ L(p=>base(p).replace('class="r '+(QU[p.n]||'')+'"','class="r"').replace('style="--c:'+p.c+'"','style="--c:'+p.c+';box-shadow:inset 4px 0 '+(QU[p.n]==='o'?'#F59A3C':QU[p.n]?'#FFE15A':'transparent')+'"'))],
+['3 · Days as pill','Days left as a small black pill ("6d"), red within 3 days, "today" at 0. More compact than the stacked number.',
+ L(p=>`<div class="r ${QU[p.n]||''}" style="--c:${p.c};grid-template-columns:8px 46px 1fr 30px 44px"><i></i><b>${p.n}</b><div><small>${p.cur}</small>${mb(p)}</div><em>${p.left}</em>${DL[p.n]==null?'<span></span>':`<span class="pill${DL[p.n]<=3?' r2':''}">${DL[p.n]===0?'today':DL[p.n]+'d'}</span>`}</div>`)],
+['4 · Stage dashes','The progress line becomes five stage dashes (done, current, to come), which says where in the project you are rather than percent.',
+ L(p=>`<div class="r ${QU[p.n]||''}" style="--c:${p.c}"><i></i><b>${p.n}</b><div><small>${p.cur}</small><span class="sd">${p.st.map((s,k)=>`<u class="${k<si(p)?'f':k===si(p)?'c':''}"></u>`).join('')}</span></div><em>${p.left}</em>${dlc(p)}</div>`)],
+['5 · Richer headers','Category headers in their own colour with three totals: hours left, queued and booked this week.',
+ L(base,{h:c=>`<h3 style="color:${CC[c]};border-color:${CC[c]}">${c}<span>${tot(c)} left · ${by(c).reduce((a,p)=>a+(QH[p.n]||0),0)} queued · ${by(c).reduce((a,p)=>a+(WK[p.n]||0),0)} wk</span></h3>`})],
+['6 · Sorted by deadline','Within each category, the nearest deadline comes first, so the top row is always the most urgent.',L(base,{sort:'dl'})],
+['7 · Next task line','Instead of the stage, the row shows the next open task, so you know what to do, not only where the project is.',
+ L(p=>base(p).replace('<small>'+p.cur+'</small>','<small style="color:#17181C">'+(NX[p.n]||p.cur)+'</small>'))],
+['8 · Column labels','Small labels over the number columns ("h left", "days") at the top, so the two numbers are never confused.',
+ '<div class="r" style="height:16px;border:0;grid-template-columns:8px 46px 1fr 34px 30px"><span></span><span></span><span></span><small style="text-align:right;font-weight:700">h left</small><small style="text-align:right;font-weight:700">days</small></div>'+L(base)],
+['9 · Dark','The same list on a dark background, closer to the black header and easier at night. Queue colours darkened.',L(base)],
+['10 · Parked as chips','Parked research becomes tappable chips under the Research block (tap to activate), and rows get a little more air.',
+ L(p=>base(p).replace('style="--c','style="height:26px;--c'),{nopk:1,h:c=>H3(c)}).replace('<h3>Teaching','<div style="padding:3px 0 4px">'+park('Research').map(p=>`<span class="ch">+ ${p.n} ${p.left}</span>`).join('')+'</div><h3>Teaching')]];
+document.getElementById('w').innerHTML=V.map(([t,d,b],i)=>`<div class="ph"><div class="top"><h2>Planner</h2><small>${P.filter(p=>p.act).length} active · ${P.reduce((a,p)=>a+(p.act?p.left:0),0)} h left</small></div><div class="bd${i===8?' dark':''}">${b}</div><div class="nav"><b>Planner</b><span>Week</span><span>Year</span></div><div class="cap"><b>${t}</b><p>${d}</p></div></div>`).join('');
+</script></body></html>
