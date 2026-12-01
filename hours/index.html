@@ -1415,6 +1415,8 @@ body.fsx .zw{height:calc(100vh - 68px)}
 .kooo{display:block;width:calc(100% - 0px);margin-top:10px;height:34px;border:0;border-radius:6px;background:#E9E8E3;font:700 12px Inter,sans-serif;color:#16171B;text-align:center}
 .kooo.on{background:#FFE15A}
 .kooo:active{background:#17181C;color:#fff}
+/* year design 4: planned future days = pale project tint, no number */
+.q23 .dy.fut4{background:color-mix(in srgb,var(--tc) 30%,#F6F5F1)!important;border:0!important;box-shadow:none!important;color:transparent!important}
 .wk28{padding:0 10px;font-family:Inter,sans-serif;color:#17181C}
 .wk28 .kwh{display:flex;align-items:center;gap:6px;margin:4px 0 4px}
 .wk28 .kwh div{flex:1;line-height:1.1}.wk28 .kwh b{font-size:13px;font-weight:700;display:block}.wk28 .kwh span{font-size:10px;color:#777}
@@ -2762,6 +2764,7 @@ function weeks(){const y=Q12.ayY(),T=H.td(),M=H.dow(T)>=6?H.add(H.mon(T),7):H.mo
  return W}
 function cell(z){const c=dom(z.c.slice(0,5)),col=c<0?'':CC[c],a=` data-d="${z.d}"`;
  if(z.off&&!(z.t>0))return `<i class="dy off"${a}></i>`;
+ if(z.t>0&&!(z.past||z.today))return `<i class="dy fut4${z.off?' off':''}"${a} style="--tc:${col||'#8E9096'}"></i>`;
  if(z.t>0){const sh=(z.past||z.today)?' ci':' sq';return `<i class="dy on${sh}${z.past?'':' pl'}${z.t>CAP+.05?' ov':''}${z.today?' td':''}"${a} style="background:${col}">${fq(z.t)}</i>`}
  return `<i class="dy${z.today?' td':''}"${a}></i>`}
 const celh=z=>{const c=cell(z);if(HB===1&&z.hb.some(v=>v>0)||HB===1){return c.replace(/<\/i>$/,`<s class="hp">${z.hb.map(v=>`<b class="${v>0?'f':''}"></b>`).join('')}</s></i>`)}
