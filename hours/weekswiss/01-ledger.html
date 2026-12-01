@@ -1727,6 +1727,7 @@ body.cmp #nv button,body.cmp #nv button span{font-size:13.5px!important;font-wei
 .kpm button:active{background:#FFE15A}
 /* planner rows: horizontal swipe reaches the page */
 .pr{touch-action:pan-y}
+.tn2,.tc2{touch-action:pan-y}
 #mn .vxw{display:flex;flex-direction:column;height:calc(100dvh - 148px - env(safe-area-inset-top) - env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#17181C}
 .vxw .vxl{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .vxw .vxe{margin:auto 0;font-size:16px;line-height:1.45;color:#17181Ccc}
@@ -2852,7 +2853,8 @@ return{page,setHB,setG,setS,sub}})();
 const addQ=p=>{const X=H.S.h10;X.act=X.act||[];if(!X.act.includes(p.id))X.act.push(p.id);H.save();H.toast(H.lab(p)+' added to Week',true);H.draw()};
 document.addEventListener('dblclick',e=>{const r=e.target.closest&&e.target.closest('.pr[data-p]');if(!r)return;const p=H.P(r.dataset.p);if(p)addQ(p)});
 let sw=null,swOff=false;
-document.addEventListener('pointerdown',e=>{const r=e.target.closest&&e.target.closest('.pr[data-p]');sw=r?{x:e.clientX,y:e.clientY,p:r.dataset.p}:null},{passive:true});
+const swProj=el=>{if(!el)return null;const r=el.closest('.pr[data-p]');if(r)return r.dataset.p;const t=el.closest('[data-a=task][data-t]');if(t){const f=H.findT(t.dataset.t);return f&&f.p?f.p.id:null}return null};
+document.addEventListener('pointerdown',e=>{const id=swProj(e.target);sw=id?{x:e.clientX,y:e.clientY,p:id}:null},{passive:true});
 document.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y,id=sw.p;sw=null;if(dx>60&&Math.abs(dy)<30){const p=H.P(id);if(p){swOff=true;setTimeout(()=>{swOff=false},400);addQ(p)}}},{passive:true});
 document.addEventListener('click',e=>{if(swOff){swOff=false;e.stopPropagation();e.preventDefault()}},true);
 const Q29=(()=>{const CC=['#25589A','#5B8FD0','#B85A1E','#D98E3F','#2E7D4F','#8E9096'],CN=Q12.CATN,E=H.esc,U=H.U,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
