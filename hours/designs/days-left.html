@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Days left · 5 project-page designs</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#E9E8E3;font:500 13px Inter,system-ui,sans-serif;color:#17181C;padding:16px 10px 40px}
+h1{font:800 20px Inter,sans-serif;letter-spacing:-.02em;margin:0 6px 4px}
+.lead{color:#6B6B66;margin:0 6px 16px;max-width:60ch}
+.wrap{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.ph{flex:none;width:340px;background:#F6F5F1;scroll-snap-align:start;border:1px solid #D8D6CE}
+.cap{padding:10px 12px 12px;background:#fff;border-top:1px solid #D8D6CE}
+.cap b{font:800 13px Inter,sans-serif}.cap p{color:#6B6B66;font-size:12px;margin-top:3px;line-height:1.35}
+.top{background:#17181C;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.top .bk{width:28px;height:28px;border-radius:50%;background:#2A2B30;display:grid;place-items:center}
+.top h2{font:800 22px Inter,sans-serif;letter-spacing:-.02em}
+.top small{display:block;color:#A9A9A3;font-size:11px}
+.tools{margin-left:auto;display:flex;gap:4px}.tools i{width:26px;height:26px;border-radius:7px;background:#3A3B40}.tools i:first-child{background:#FFE15A}
+.st{display:grid;grid-template-columns:16px 1fr;gap:6px;padding:8px 10px 4px}
+.sl{writing-mode:vertical-rl;transform:rotate(180deg);font:800 10px Inter,sans-serif;color:#C0703A;border-left:3px solid #C0703A;padding-right:3px;text-align:center}
+.tk{display:grid;grid-template-columns:16px 82px 1fr auto;gap:6px;align-items:start;padding:5px;border-radius:9px}
+.tk.q{background:#FFE15A}.tk.o{background:#F59A3C}
+.tc{width:15px;height:15px;border-radius:50%;border:2px solid #B9B8B1;margin-top:2px}.tc.f{background:#C0703A;border-color:#C0703A}
+.tn b{display:block;font:700 12px/1.2 Inter,sans-serif}.tn small{color:#6B6B66;font-size:11px}
+.dn b{text-decoration:line-through;color:#8A8A84}
+.dots{display:flex;flex-wrap:wrap;gap:3px}.dots u{width:13px;height:13px;border-radius:50%;border:1.5px solid #E7C6AE}.dots u.f{background:#C0703A;border-color:#C0703A}.dots u.s{border-radius:3px;border:2px solid #C0703A}
+.end{align-self:center;justify-self:end}
+.add{margin:10px;height:34px;border-radius:9px;background:#EFEDE7;display:grid;place-items:center;font-weight:800}
+/* variants */
+.tri{position:relative;width:30px;height:26px}
+.tri::before{content:"";position:absolute;inset:0;background:#C0703A;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tri span{position:absolute;left:0;right:0;bottom:3px;text-align:center;color:#fff;font:800 10px Inter,sans-serif}
+.tri.r::before{background:#C0152B}
+.num{font:800 20px/1 Inter,sans-serif;text-align:right}.num small{display:block;font:600 9px Inter,sans-serif;color:#6B6B66}
+.num.r{color:#C0152B}
+.pill{font:800 11px Inter,sans-serif;padding:3px 7px;border-radius:999px;background:#17181C;color:#fff;white-space:nowrap}.pill.r{background:#C0152B}
+.bar{width:46px}.bar i{display:block;height:5px;background:#E4E2DC;border-radius:3px;overflow:hidden}.bar i b{display:block;height:100%;background:#C0703A}.bar span{font:800 11px Inter,sans-serif;display:block;text-align:right;margin-bottom:3px}
+.cal{width:34px;border:1.5px solid #17181C;border-radius:5px;text-align:center;overflow:hidden}.cal em{display:block;font:800 8px Inter,sans-serif;font-style:normal;background:#17181C;color:#fff;padding:1px 0}.cal b{font:800 14px/1.3 Inter,sans-serif}
+/* full redesign (5) */
+.v5 .st{grid-template-columns:1fr;padding:6px 12px 2px}
+.v5 .sl{writing-mode:horizontal-tb;transform:none;border:0;border-bottom:2px solid #C0703A;padding:0 0 3px;text-align:left;font-size:11px}
+.v5 .tk{grid-template-columns:16px 1fr auto;border-radius:0;border-bottom:1px solid #E4E2DC;padding:8px 4px}
+.v5 .tk.q{box-shadow:inset 4px 0 #FFE15A;background:#FFFBE0}.v5 .tk.o{box-shadow:inset 4px 0 #F59A3C;background:#FDEBD8}
+.v5 .tn b{font-size:13px}
+.v5 .meter{grid-column:2/3;height:6px;background:#EDE9E2;border-radius:3px;display:flex;overflow:hidden;margin-top:5px}
+.v5 .meter b{background:#C0703A}.v5 .meter s{background:repeating-linear-gradient(90deg,#C0703A 0 2px,transparent 2px 4px);opacity:.6;text-decoration:none}
+.v5 .sum{display:flex;gap:6px;padding:10px 12px 4px}.v5 .sum div{flex:1;background:#fff;border-radius:8px;padding:6px 8px}.v5 .sum b{font:800 16px Inter,sans-serif;display:block}.v5 .sum small{color:#6B6B66;font-size:10px}
+</style></head><body>
+<h1>Days left · 5 designs</h1>
+<p class="lead">BT project page. "Write the exam" is due in 3 days and queued (yellow); "Lectures" is due today (orange, 0 days). Scroll sideways. Design 5 reworks the whole page.</p>
+<div class="wrap" id="w"></div>
+<script>
+const T=[ // stage, name, done, total, squares, days, state
+ ['Prepare','Plan the sessions',10,10,0,null,'d'],
+ ['Prepare','Syllabus and materials',12,20,0,12,''],
+ ['Teach','Lectures',6,25,2,0,'o'],
+ ['Exam and grading','Write the exam',0,7,7,3,'q'],
+ ['Exam and grading','Grade the exams',0,13,0,24,'']];
+const dots=t=>{let h='';const n=Math.min(t[3],16);for(let k=0;k<n;k++)h+=`<u class="${k<t[2]?'f':k<t[2]+t[4]?'s':''}"></u>`;return `<div class="dots">${h}${t[3]>16?`<small style="font-size:10px;color:#6B6B66">+${t[3]-16}</small>`:''}</div>`};
+const urg=d=>d!=null&&d<=3;
+const V=[
+ ['1 · Triangle with days','The existing deadline triangle, but the number inside is days left instead of the date. Red when 3 days or less.',
+  t=>t[5]==null?'':`<div class="tri${urg(t[5])?' r':''}"><span>${t[5]}</span></div>`],
+ ['2 · Big number at the end','A bold count with a small "days" label, right-aligned like the week totals. Red when close.',
+  t=>t[5]==null?'':`<div class="num${urg(t[5])?' r':''}">${t[5]}<small>${t[5]===1?'day':'days'}</small></div>`],
+ ['3 · Black pill','A compact "▲ 3d" pill. Black normally, red when close; "today" for 0.',
+  t=>t[5]==null?'':`<span class="pill${urg(t[5])?' r':''}">▲ ${t[5]===0?'today':t[5]+'d'}</span>`],
+ ['4 · Countdown bar','Days left over a small bar that empties as the deadline nears (full = 4 weeks).',
+  t=>t[5]==null?'':`<div class="bar"><span>${t[5]}d</span><i><b style="width:${Math.min(100,t[5]/28*100)}%"></b></i></div>`],
+ ['5 · Whole-page rework','Stage names as horizontal headers, one line per task with a progress meter instead of 25 dots, queue state as a side stripe, days-left calendar tile at the end, and a summary strip on top.',
+  t=>t[5]==null?'':`<div class="cal"><em>${t[5]===0?'TODAY':'DAYS'}</em><b>${t[5]}</b></div>`,1]];
+const w=document.getElementById('w');
+V.forEach(([title,desc,end,five])=>{
+ let h=`<div class="ph${five?' v5':''}"><div class="top"><div class="bk">‹</div><div><h2>BT</h2><small>28/75 · □9</small></div><div class="tools"><i></i><i></i><i></i><i></i></div></div>`;
+ if(five)h+=`<div class="sum"><div><b>47 h</b><small>left</small></div><div><b>9 h</b><small>queued</small></div><div><b>0 d</b><small>next ▲</small></div></div>`;
+ let cur='';
+ T.forEach(t=>{if(t[0]!==cur){if(cur)h+='</div></div>';cur=t[0];h+=`<div class="st"><div class="sl">${cur}</div><div>`}
+  const cls=t[6]==='q'?' q':t[6]==='o'?' o':'';
+  const body=five?`<div class="meter"><b style="width:${t[2]/t[3]*100}%"></b><s style="width:${t[4]/t[3]*100}%"></s></div>`:dots(t);
+  h+=`<div class="tk${cls}${t[6]==='d'?' dn':''}"><div class="tc${t[6]==='d'?' f':''}"></div><div class="tn"><b>${t[1]}</b><small>${t[2]}/${t[3]}${t[4]?' · □'+t[4]:''}</small>${five?body:''}</div>${five?'':body}<div class="end">${end(t)}</div></div>`});
+ h+=`</div></div><div class="add">+</div><div class="cap"><b>${title}</b><p>${desc}</p></div></div>`;
+ w.insertAdjacentHTML('beforeend',h)});
+</script></body></html>
