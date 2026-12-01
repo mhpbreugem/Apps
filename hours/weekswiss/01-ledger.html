@@ -1729,6 +1729,14 @@ body.cmp #nv button,body.cmp #nv button span{font-size:13.5px!important;font-wei
 .pr{touch-action:pan-y}
 .tn2,.tc2{touch-action:pan-y}
 .tk2.qd{background:#FFE15A}
+/* project page: yellow = queued; current-task tint off; '+' button flat (the drag-ghost rule tilted it) */
+.tk2{transition:background .15s}
+.tk2.cur{background:none}
+.tk2.qd{background:#FFE15A}
+.tk2.swr{background:#FFE15A}
+.tk2.swl,.qc.swl{background:#E4E2DC}
+.tk2,.qg .qc{touch-action:pan-y}
+.btn.ghost{transform:none!important;box-shadow:none!important;opacity:1!important}
 #mn .vxw{display:flex;flex-direction:column;height:calc(100dvh - 148px - env(safe-area-inset-top) - env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#17181C}
 .vxw .vxl{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .vxw .vxe{margin:auto 0;font-size:16px;line-height:1.45;color:#17181Ccc}
@@ -1887,7 +1895,7 @@ function load(){let o=null;try{o=JSON.parse(localStorage.getItem(A.key)||'null')
 function prep(){S.p=S.p||[];S.fn=S.fn||{};S.fn.ov=S.fn.ov||{};S.bk=S.bk||[];S.qk=S.qk||[];S.bud=Object.assign({Research:14,Teaching:12,'Chair & Admin':10,Personal:4},S.bud||{});
  const X=S.h10=S.h10||{src:'demo',at:td()};['dn','ap','ss','ui','off','pdn'].forEach(k=>{if(!X[k]||typeof X[k]!=='object')X[k]={}});if(!Array.isArray(X.feed))X.feed=[];
  if(!live().some(p=>/^chair$/i.test(p.name)))S.p.push({id:uid(),name:'Chair',cat:'Chair & Admin',c:'#5B7DB8',st:[{n:'Chair work',t:[{id:uid(),n:'Chair work',h:0,d:0,mx:1}]}]});
- const R=live().filter(isRes);if(!Array.isArray(X.act)||X.act.length!==Math.min(2,R.length)||!X.act.every(id=>R.some(p=>p.id===id))){const a=['MIZN','TSI'].map(n=>R.find(p=>p.name===n)).filter(Boolean);R.filter(p=>!/phd|supervis/i.test(p.name)).sort((x,y)=>pLeft(y)-pLeft(x)).forEach(p=>{if(a.length<2&&!a.includes(p))a.push(p)});X.act=a.slice(0,2).map(p=>p.id)}
+ const R=live().filter(isRes);if(!Array.isArray(X.act)||(!X.act.length&&R.length)||X.act.length>3||!X.act.every(id=>R.some(p=>p.id===id))){const a=['MIZN','TSI'].map(n=>R.find(p=>p.name===n)).filter(Boolean);R.filter(p=>!/phd|supervis/i.test(p.name)).sort((x,y)=>pLeft(y)-pLeft(x)).forEach(p=>{if(a.length<2&&!a.includes(p))a.push(p)});X.act=a.slice(0,2).map(p=>p.id)}
  if(!Array.isArray(X.row)||!X.row.length||!X.row.every(id=>P(id)&&!P(id).dt))X.row=pickRow();syncRow();if(X.split==null)X.split=.5;LC=null}
 function pickRow(){const L=live(),o=[];['BT','EEOD','Theses','Recruitment','New master','Chair','Admin','Home'].forEach(n=>{const p=L.find(x=>x.name===n);if(p&&o.length<8)o.push(p.id)});['Teaching','Chair & Admin','Personal'].forEach(c=>L.filter(p=>p.cat===c).forEach(p=>{if(o.length<8&&!o.includes(p.id))o.push(p.id)}));return o}
 function syncRow(){const X=S.h10,ord=p=>CATS.indexOf(p.cat);let o=X.row.filter(id=>!isRes(P(id)));if(o.length>8)o=o.slice(0,8);if(o.length<8)live().filter(p=>!isRes(p)).forEach(p=>{if(o.length<8&&!o.includes(p.id))o.push(p.id)});o=o.map(P).sort((a,b)=>ord(a)-ord(b)).map(p=>p.id);X.row=[...X.act,...o]}
@@ -2130,7 +2138,7 @@ const Q=(()=>{const U=H.U,E=H.esc,X=()=>H.S.h10,T0=()=>H.td();let supp=0,D=null;
 const ohRes=()=>H.bud('Chair & Admin')/5;
 const bOf=tid=>H.S.bk.filter(b=>b.t===tid&&!b.ok);
 const booked=tid=>H.sum(bOf(tid),b=>b.h);
-const unb=t=>Math.max(0,H.left(t)-booked(t.id));
+const unb=t=>Math.max(0,(+t.sq||0)-booked(t.id));
 H.unbT=unb;
 const dayB=d=>H.S.bk.filter(b=>b.d===d&&!H.isOH(H.P(b.p)));
 const ohB=d=>H.sum(H.S.bk.filter(b=>b.d===d&&H.isOH(H.P(b.p))),b=>b.h);
@@ -2161,7 +2169,7 @@ function grid(L,o){o=o||{};const pk=U.pk||'',mx=o.max||14,bp=pk.startsWith('b:')
 /* ---------- plan: original-style project page with □ ▲ ● ⌫ tools ---------- */
 function projPage(pid){const p=H.P(pid),c=H.col(p),cur=H.cur(p),tool=U.tool||'sq';if(!p)return '';
  return `<div class="pp">`+H.stg(p).map(s=>{const T=(s.t||[]).filter(t=>!t.mx);if(!T.length)return '';return `<div class="st" style="--c:${c}"><div class="stl"><span>${E(s.n)}</span></div><div class="stt">${T.map(t=>{const h=Math.ceil(+t.h||0),d=Math.floor(+t.d||0),sq=Math.round(+t.sq||0),bk=Math.round(sq-unb(t)),mx=Math.min(h,40);let dots='';for(let k=0;k<mx;k++){const cl=k<d?'f':k<d+bk?'b':k<d+sq?'s':'';dots+=`<button class="dt ${cl}" data-a="dot" data-t="${t.id}" data-k="${k}" aria-label="hour ${k+1}"></button>`}
-  return `<div class="tk2${cur&&cur.t===t?' cur':''}${H.open(t)?'':' dn'}${(()=>{const f=H.findT(t.id);return f&&f.p&&H.S.h10.act.includes(f.p.id)&&H.open(t)&&H.unbT(t)>0.24?' qd':''})()}"><button class="tc2${H.open(t)?'':' ok'}" data-a="tick" data-t="${t.id}" aria-label="Done"></button><button class="tn2" data-a="task" data-t="${t.id}"><b>${E(t.n)}</b><small>${H.fq(t.d||0)}/${H.fq(t.h||0)}${sq?' · □'+sq:''}</small></button><div class="dts">${dots}${h>mx?`<span class="dm">+${h-mx}</span>`:''}${t.dl?`<button class="dtr" data-a="dot" data-t="${t.id}" data-k="dl">${H.pd(t.dl).getDate()}</button>`:''}</div></div>`}).join('')}</div></div>`}).join('')+`<button class="btn ghost wide" data-a="newtask" data-p="${p.id}">+</button></div>`}
+  return `<div class="tk2${cur&&cur.t===t?' cur':''}${H.open(t)?'':' dn'}${H.open(t)&&unb(t)>=.25?' qd':''}"><button class="tc2${H.open(t)?'':' ok'}" data-a="tick" data-t="${t.id}" aria-label="Done"></button><button class="tn2" data-a="task" data-t="${t.id}"><b>${E(t.n)}</b><small>${H.fq(t.d||0)}/${H.fq(t.h||0)}${unb(t)>=.25?' · □'+H.fq(unb(t)):''}</small></button><div class="dts">${dots}${h>mx?`<span class="dm">+${h-mx}</span>`:''}${t.dl?`<button class="dtr" data-a="dot" data-t="${t.id}" data-k="dl">${H.pd(t.dl).getDate()}</button>`:''}</div></div>`}).join('')}</div></div>`}).join('')+`<button class="btn ghost wide" data-a="newtask" data-p="${p.id}">+</button></div>`}
 const tools=()=>C.pills([['sq','□'],['dl','▲'],['ok','●'],['er','⌫']],U.tool||'sq','tool');
 function planTab(o){o=o||{};if(U.pp&&H.P(U.pp)){const p=H.P(U.pp),T=H.tasks(p);return{hd:`<button class="ib" data-a="ppb" aria-label="Back">‹</button>`+C.hd(E(p.name),H.fq(H.sum(T,x=>Math.min(+x.t.d||0,+x.t.h||0)))+'/'+H.fq(H.sum(T,x=>+x.t.h||0))+' · □'+H.fq(H.sum(T,x=>unb(x.t))),tools()),mn:projPage(U.pp)}}
  return{hd:C.hd(o.title||'Plan','□ '+H.fq(H.sum(items(),c=>c.u))+' in the queue'),mn:o.list?o.list():C.plan({a:'pp'})}}
@@ -2421,7 +2429,7 @@ function legend(S,F,o){o=o||{};const w0=H.fw0(),by={};F=F||Q4.pv2();F.dlm=F.dlm|
 /* ---------- planner grouped by the colour set ---------- */
 function prow(p,a){const X=H.S.h10,St=H.stg(p),cs=H.curStage(p),tot=H.sum(St,s=>H.sum((s.t||[]).filter(t=>!t.mx),t=>+t.h||0)),park=H.isRes(p)&&!X.act.includes(p.id);
  const bar=tot?St.map(s=>{const T=(s.t||[]).filter(t=>!t.mx),sh=H.sum(T,t=>+t.h||0),sd=H.sum(T,t=>Math.min(+t.d||0,+t.h||0)),dn=sh>0&&sd>=sh-1e-9;return sh?`<i class="${s===cs?'cu':''}${dn?' dn':''}" style="--w:${Math.max(sh,tot*.08)};--d:${!dn?sd/sh*100:0}%"><u></u><span>${E(s.n)}</span></i>`:''}).join(''):`<i style="--w:1" class="dn"><span>✓</span></i>`;
- return `<button class="pr${park?' park':''}" data-a="${a||'pp'}" data-p="${p.id}" style="--c:${H.col(p)}"><b>${E(H.lab(p))}</b><span class="sbar">${bar}</span><small>${H.fq(H.sum((H.tasks(p)||[]).filter(({t})=>H.open(t)),({t})=>H.unbT(t)))||'✓'}</small></button>`}
+ return `<button class="pr${park?' park':''}" data-a="${a||'pp'}" data-p="${p.id}" style="--c:${H.col(p)}"><b>${E(H.lab(p))}</b><span class="sbar">${bar}</span><small>${Math.round(H.pLeft(p))||'✓'}</small></button>`}
 function planCats(S){if(S.proj)return C.plan({a:'pp'});const X=H.S.h10,U2=(X.ui=X.ui||{}),sh=U2.shp||{},G=S.n.map((n,i)=>({n,c:S.c[i],L:[],hid:0}));H.live().forEach(p=>G[S.of(p)]&&G[S.of(p)].L.push(p));
  const vis=g=>S.hp&&!sh[g.n]?g.L.filter(p=>!(H.isRes(p)&&!X.act.includes(p.id))):g.L;
  const GG=G.filter(g=>g.L.length).map(g=>{const v=vis(g);g.hid=g.L.length-v.length;g.V=v;return g}).filter(g=>g.V.length||g.hid);
@@ -2852,15 +2860,18 @@ function page(){close(true);const W=weeks();WALL=W;const y=Q12.ayY(),L=colHtml(W
  return `<div class="zw">${gate}<div class="fz q23 sw"><div class="zc"><div class="cw">${hdr}<div class="gs">${L.h}${sp(L.u)}</div></div><div class="cw">${hdr}<div class="gs">${R.h}${sp(R.u)}</div></div></div></div></div>${goalPanel(W)}`}
 return{page,setHB,setG,setS,sub}})();
 /* ---------- Q29: week planner (Mon–Sun, 6 h per day) + plan for the week ---------- */
-const dropQ=p=>{const X=H.S.h10;if(!(X.act||[]).includes(p.id))return;H.act('Removed from queue · '+H.lab(p),()=>{X.act=X.act.filter(i=>i!==p.id)})};
-const addQ=p=>{const X=H.S.h10;X.act=X.act||[];if(!X.act.includes(p.id))X.act.push(p.id);H.save();H.toast(H.lab(p)+' added to Week',true);H.draw()};
-document.addEventListener('dblclick',e=>{const r=e.target.closest&&e.target.closest('.pr[data-p]');if(!r)return;const p=H.P(r.dataset.p);if(p)addQ(p)});
-let sw=null,swOff=false;
-const swProj=el=>{if(!el)return null;const r=el.closest('.pr[data-p]');if(r)return r.dataset.p;const t=el.closest('[data-a=task][data-t]');if(t){const f=H.findT(t.dataset.t);return f&&f.p?f.p.id:null}return null};
-let tsx=null;
-document.addEventListener('touchstart',e=>{const id=swProj(e.target);const t=e.touches[0];tsx=id&&t?{x:t.clientX,y:t.clientY,p:id}:null},{passive:true});
-document.addEventListener('touchcancel',()=>{tsx=null},{passive:true});
-document.addEventListener('touchend',e=>{if(!tsx)return;const t=e.changedTouches[0];const dx=t.clientX-tsx.x,dy=t.clientY-tsx.y,id=tsx.p;tsx=null;if(Math.abs(dy)<40&&Math.abs(dx)>50){const p=H.P(id);if(p){swOff=true;setTimeout(()=>{swOff=false},500);if(dx>0)addQ(p);else dropQ(p)}}},{passive:true});
+/* queue = planned squares not yet booked (t.sq − booked). Right swipe queues all remaining hours, left swipe takes the unbooked part out. */
+const qT=(id,on)=>{const f=H.findT(id);if(!f)return;const t=f.t;if(!H.open(t))return H.toast('That task is done',false);const u=H.unbT(t),mx=Math.max(0,Math.ceil(+t.h||0)-Math.floor(+t.d||0));
+ if(on){if((+t.sq||0)>=mx)return H.toast('Already in the queue',false);H.act('Queued · '+t.n,()=>{t.sq=mx})}
+ else{if(u<.25)return H.toast('Not in the queue',false);H.act('Out of the queue · '+t.n,()=>{t.sq=Math.max(0,(+t.sq||0)-u)})}};
+const qOut=v=>{const c=H.cand(v);if(!c)return;if(c.k==='t')qT(c.id,false);else Q29.delTask(v)};
+let SW=null,swOff=false;
+const swEl=el=>el&&el.closest?(el.closest('.tk2')||el.closest('.qg .qc[data-v]')):null;
+document.addEventListener('touchstart',e=>{const r=swEl(e.target),t=e.touches[0];SW=r&&t&&e.touches.length===1?{r,x:t.clientX,y:t.clientY,dx:0,lock:''}:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(!SW)return;const t=e.touches[0],dx=t.clientX-SW.x,dy=t.clientY-SW.y;if(!SW.lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;SW.lock=Math.abs(dx)>Math.abs(dy)*1.3?'x':'y'}if(SW.lock!=='x')return;SW.dx=dx;const r=SW.r;r.style.transition='none';r.style.transform=`translateX(${Math.max(-96,Math.min(96,dx))}px)`;r.classList.toggle('swr',dx>60&&r.classList.contains('tk2'));r.classList.toggle('swl',dx<-60)},{passive:true});
+document.addEventListener('touchend',()=>{if(!SW)return;const {r,dx,lock}=SW;SW=null;r.style.transition='transform .18s';r.style.transform='';r.classList.remove('swr','swl');if(lock!=='x'||Math.abs(dx)<60)return;swOff=true;setTimeout(()=>{swOff=false},450);
+ if(r.classList.contains('tk2')){const b=r.querySelector('[data-t]');if(b)qT(b.dataset.t,dx>0)}else if(dx<0)qOut(r.dataset.v)},{passive:true});
+document.addEventListener('touchcancel',()=>{if(SW){SW.r.style.transform='';SW.r.classList.remove('swr','swl');SW=null}},{passive:true});
 document.addEventListener('click',e=>{if(swOff){swOff=false;e.stopPropagation();e.preventDefault()}},true);
 const Q29=(()=>{const CC=['#25589A','#5B8FD0','#B85A1E','#D98E3F','#2E7D4F','#8E9096'],CN=Q12.CATN,E=H.esc,U=H.U,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const fq=h=>h>0.01?H.fq(h):'';
@@ -3015,7 +3026,7 @@ if(!window.__lp28){window.__lp28=1;let t=0,x0=0,y0=0,fired=0;
  x.onclick=()=>{document.body.classList.remove('fsx');try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}x.remove();document.body.appendChild(g)};
  document.body.appendChild(g)};
  if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk)})();
-return{week,act,RN,EM,HABRX}})();
+return{week,act,RN,EM,HABRX,delTask}})();
 /* ---------- Q31: plan by voice (hands-free conversation: speech recognition -> Haiku with tools -> spoken answer -> listen again) ---------- */
 const Q31=(()=>{const E=H.esc,U=H.U,KEY='planner-key',MODEL='claude-haiku-5-5',WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -3141,7 +3152,7 @@ return{btn,act,page,startLive,endLive,dedupe,mergeT,schedule,validate,exec}})();
 document.body.classList.add('min13','cmp');Q27.setHB(5);Q10.setV({});
 const S=()=>Object.assign(Q6.catSet('4'),{hp:1});
 Q4.start({key:'hw-ws01',name:'Ledger',tabs:[{id:'p',l:'Planner',ic:'opl'},{id:'w',l:'Week',ic:'o2w'},{id:'y',l:'Year',ic:'o16'}],act:Object.assign({},Q6.act,Q7.act,Q9.act,Q29.act,Q31.act),drop:(v,w0)=>Q7.bookW(v,w0),
- init(){const X=H.S.h10;X.ui=X.ui||{};if(!X.ui.offReset){const ov=(H.S.fn&&H.S.fn.ov)||{};X.ui.offBak={};Object.keys(ov).forEach(d=>{const k=ov[d].filter(e=>e[1]===2||e[1]===3);if(k.length){X.ui.offBak[d]=k;ov[d]=ov[d].filter(e=>!(e[1]===2||e[1]===3));if(!ov[d].length)delete ov[d]}});X.ui.offBak.h10=Object.assign({},X.off);X.off={};X.ui.offReset=1;H.save()};if(!X.ui.qRst){X.act=[];X.ui.qRst=1;X.ui.bbpA=1;H.save()};if(!X.ui.bbpA){const b=H.live().find(p=>H.lab(p)==='BBP');if(b&&!X.act.includes(b.id))X.act.push(b.id);X.ui.bbpA=1;H.save()};if(!(X.ui&&X.ui.tab))H.U.tab='w'},
+ init(){const X=H.S.h10;X.ui=X.ui||{};if(!X.ui.offReset){const ov=(H.S.fn&&H.S.fn.ov)||{};X.ui.offBak={};Object.keys(ov).forEach(d=>{const k=ov[d].filter(e=>e[1]===2||e[1]===3);if(k.length){X.ui.offBak[d]=k;ov[d]=ov[d].filter(e=>!(e[1]===2||e[1]===3));if(!ov[d].length)delete ov[d]}});X.ui.offBak.h10=Object.assign({},X.off);X.off={};X.ui.offReset=1;H.save()};if(!X.ui.q2){const R=H.live().filter(p=>H.isRes(p)),id=n=>(R.find(p=>p.name===n||H.lab(p)===n)||{}).id;const a=['MIZN','TSI','BBP'].map(id).filter(Boolean);if(a.length)X.act=a;X.ui.sqBak={};H.live().forEach(p=>H.tasks(p).forEach(({t})=>{if(+t.sq){X.ui.sqBak[t.id]=+t.sq;t.sq=Math.max(0,+t.sq-H.unbT(t))}}));X.ui.q2=1;X.ui.qRst=1;X.ui.bbpA=1;H.save()};if(!X.ui.bbpA){const b=H.live().find(p=>H.lab(p)==='BBP');if(b&&!X.act.includes(b.id))X.act.push(b.id);X.ui.bbpA=1;H.save()};if(!(X.ui&&X.ui.tab))H.U.tab='w'},
  render(tab){const T=H.td(),s=S();
   if(tab==='p')return Q4.plan({list:()=>Q6.planCats(s),right:Q4.gear()+Q4.ur()});
   if(tab==='y'){const y=T.slice(5,7)>='09'?+T.slice(0,4):+T.slice(0,4)-1;return{hd:Q4.hd('Academic year',y+'–'+(y+1)+(H.U.yoff?' · tap days to mark off':' · tap a day'),`<button class="ob koffm${H.U.yoff?' on':''}" data-a="q28yoffm">Off days</button>`+Q4.ur()),mn:Q27.page(),ft:Q4.status()+Q13.link}}
