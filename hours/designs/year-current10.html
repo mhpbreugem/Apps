@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year · 10 refinements of the current view</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#E9E8E3;font:500 12px Inter,system-ui,sans-serif;color:#17181C;padding:16px 10px 40px}
+h1{font:800 20px Inter,sans-serif;letter-spacing:-.02em;margin:0 6px 4px}.lead{color:#6B6B66;margin:0 6px 16px;max-width:70ch}
+.wrap{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.ph{flex:none;width:360px;height:740px;background:#F6F5F1;border:1px solid #D8D6CE;display:flex;flex-direction:column;scroll-snap-align:start}
+.top{background:#17181C;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}.top h2{font:800 20px/1 Inter,sans-serif;letter-spacing:-.02em}.top small{color:#A9A9A3;font-size:10.5px}.top .ob{font:700 10.5px Inter,sans-serif;background:#2A2B30;border-radius:6px;padding:5px 8px}
+.bd{flex:1;overflow:hidden;display:flex;gap:10px;padding:4px 4px 2px}
+.col{flex:1;display:flex;flex-direction:column;min-width:0}
+.dh{display:grid;grid-template-columns:18px repeat(5,1fr) 18px;gap:2px;font:700 7.5px Inter,sans-serif;font-style:italic;text-align:center;height:11px}
+.mh{display:flex;align-items:center;gap:3px;font:800 9px Inter,sans-serif;height:15px;white-space:nowrap}
+.mh i{flex:1;height:1px;background:#17181C}.mh .s{font:700 8px Inter,sans-serif;display:flex;gap:4px}
+.wk{display:grid;grid-template-columns:18px repeat(5,1fr) 18px;gap:2px;flex:1 1 0;min-height:0;margin-bottom:2px;align-items:stretch}
+.wk .n{font:700 8.5px Inter,sans-serif;color:#17181C;align-self:center}
+.wk .t{font:800 9px Inter,sans-serif;align-self:center;text-align:right}
+.c{border-radius:2px;background:#ECEBE6;color:#fff;font:800 8.5px Inter,sans-serif;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.wk.now{background:#FFE15A;border-radius:3px}
+.fut .n{color:#9A9A94}
+.nav{display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #DDD;font:700 13px Inter,sans-serif;color:#9A9A94;background:#fff}.nav b{color:#17181C}
+.cap{padding:9px 12px 11px;background:#fff;border-top:1px solid #D8D6CE;min-height:80px}.cap b{font:800 13px Inter,sans-serif}.cap p{color:#6B6B66;margin-top:3px;line-height:1.35}
+.today{box-shadow:inset 0 0 0 1.5px #17181C}
+.off{background:repeating-linear-gradient(45deg,#C0152B55 0 1px,#F6F5F1 1px 4px)!important}
+</style></head><body>
+<h1>Year · 10 refinements of the current view</h1>
+<p class="lead">Same structure as the app now: two columns (Jul–Dec, Jan–Jun), weekday rows, week total on the right, month line with Σ, ف, sport and research. Hours on past days are sample values. Scroll sideways.</p>
+<div class="wrap" id="w"></div>
+<script>
+const TODAY='2026-12-02';let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const pd=d=>new Date(d+'T12:00:00'),f=d=>d.toISOString().slice(0,10),add=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return f(x)};
+const PC=[['BT','#C0703A','T'],['EE','#C0703A','T'],['MI','#2E7D4F','R'],['TS','#5FA272','R'],['Ch','#25589A','A'],['Re','#5B8FD0','A'],['Ad','#8FA7D6','A']];
+const OFF=['2026-08-03','2026-08-04','2026-08-05','2026-08-06','2026-08-07','2026-12-24','2026-12-25','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-04-27','2027-05-05'];
+const D={};for(let d='2026-07-06';d<='2027-07-02';d=add(d,1)){const w=pd(d).getDay();if(w==0||w==6)continue;let h=0,segs=[];
+ if(d<=TODAY&&d>='2026-08-24'&&!OFF.includes(d)){h=Math.round((3+rnd()*7)*4)/4;let r=h;while(r>0){const p=PC[Math.floor(rnd()*PC.length)],x=Math.min(r,Math.ceil(rnd()*4));segs.push([p,x]);r-=x}}
+ else if(d>TODAY&&rnd()<.12&&!OFF.includes(d)){h=Math.round(rnd()*4*4)/4;segs=[[PC[Math.floor(rnd()*PC.length)],h]]}
+ D[d]={h,segs,off:OFF.includes(d)}}
+const MN=['JUL','AUG','SEP','OCT','NOV','DEC','JAN','FEB','MAR','APR','MAY','JUN'];
+const weeksOf=(y,m)=>{const L=[];let d=f(new Date(y,m,1,12));while(pd(d).getDay()!==1)d=add(d,1);for(;pd(d).getMonth()===m;d=add(d,7))L.push(d);return L};
+const MON=MN.map((n,i)=>{const y=i<6?2026:2027,m=(i+6)%12,W=weeksOf(y,m);const days=W.flatMap(w=>[0,1,2,3,4].map(k=>add(w,k))).filter(d=>D[d]);
+ const cat=c=>Math.round(days.reduce((a,d)=>a+D[d].segs.filter(s=>s[0][2]===c).reduce((x,s)=>x+s[1],0),0));
+ return{n,W,sum:Math.round(days.reduce((a,d)=>a+D[d].h,0)),res:cat('R'),fa:Math.round(days.length*.3*(days[0]<=TODAY?1:0)),sp:Math.round(days.length*.4*(days[0]<=TODAY?1:0))}});
+const fq=h=>{const w=Math.floor(h),q=Math.round((h-w)*4);return (w||'')+(['','¼','½','¾'][q]||'')||'0'};
+const wt=w=>[0,1,2,3,4].reduce((a,k)=>a+(D[add(w,k)]||{h:0}).h,0);
+const topS=c=>c.segs.slice().sort((a,b)=>b[1]-a[1])[0];
+const isNow=w=>TODAY>=w&&TODAY<=add(w,6);
+const SV={fa:'<b style="font-family:serif">ف</b>',sp:'⊢⊣',re:'⚗'};
+function cal(o){const C=[MON.slice(0,6),MON.slice(6)];
+ return C.map(L=>`<div class="col"><div class="dh"><span></span><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><span></span></div>`+L.map(M=>o.mh(M)+M.W.map(w=>{const t=wt(w),fut=w>TODAY;
+  return `<div class="wk${isNow(w)&&o.now!==false?' now':''}${fut?' fut':''}"${o.wkS?` style="${o.wkS(w)}"`:''}><span class="n">${pd(w).getDate()}</span>${[0,1,2,3,4].map(k=>{const d=add(w,k),z=D[d];if(!z)return '<i class="c" style="visibility:hidden"></i>';return o.cell(d,z)}).join('')}<span class="t"${o.tS?` style="${o.tS(t)}"`:''}>${t?o.tot?o.tot(t):Math.round(t):''}</span></div>`}).join('')).join('')+'</div>').join('')}
+const mhBase=(M,x)=>`<div class="mh"${x||''}><span>${M.n}</span><i></i><span class="s"><b>Σ${M.sum||'·'}</b>${SV.fa}${M.fa||'·'} ${SV.sp}${M.sp||'·'} ${SV.re}${M.res||'·'}</span><i></i></div>`;
+const cellBase=(d,z,extra)=>{const tp=z.segs.length?topS(z):null;return `<i class="c${d===TODAY?' today':''}${z.off?' off':''}" style="${tp?'background:'+tp[0][1]:''};${extra||''}">${z.h?fq(z.h):''}</i>`};
+const V=[];
+V.push(['1 · Lighter empty days','As now, but empty days are faint outlines instead of grey blocks, so the hours you worked stand out more.',
+ {mh:M=>mhBase(M),cell:(d,z)=>z.h||z.off?cellBase(d,z):`<i class="c${d===TODAY?' today':''}" style="background:none;box-shadow:inset 0 0 0 1px #E1DFD8"></i>`}]);
+V.push(['2 · Split cells by project','Each day is split into vertical stripes per project in proportion to the hours, instead of one dominant colour.',
+ {mh:M=>mhBase(M),cell:(d,z)=>z.segs.length?`<i class="c${d===TODAY?' today':''}" style="background:linear-gradient(90deg,${(()=>{let a=0,o=[];z.segs.forEach(s=>{const b=a+s[1]/z.h*100;o.push(s[0][1]+' '+a+'% '+b+'%');a=b});return o.join(',')})()})">${fq(z.h)}</i>`:cellBase(d,z)}]);
+V.push(['3 · Fill height = hours','Cells fill from the bottom in proportion to hours (full = 8 h), with the number on top. Reads like a bar chart per day.',
+ {mh:M=>mhBase(M),cell:(d,z)=>{const tp=z.segs.length?topS(z):null;return `<i class="c${d===TODAY?' today':''}${z.off?' off':''}" style="background:linear-gradient(0deg,${tp?tp[0][1]:'#ECEBE6'} ${Math.min(100,z.h/8*100)}%,#ECEBE6 0);color:${z.h>4?'#fff':'#17181C'}">${z.h?fq(z.h):''}</i>`}}]);
+V.push(['4 · Numbers only past, colour only future','Past days show the hour number on the project colour; future planned days are a light tint without numbers so the plan reads quieter.',
+ {mh:M=>mhBase(M),cell:(d,z)=>d>TODAY&&z.h?`<i class="c" style="background:${topS(z)[0][1]}44"></i>`:cellBase(d,z)}]);
+V.push(['5 · Month line as a header bar','Month name and totals sit in a solid black bar instead of a hairline, which gives the grid a clearer rhythm.',
+ {mh:M=>`<div class="mh" style="background:#17181C;color:#fff;border-radius:3px;padding:0 5px;margin:2px 0;height:14px"><span>${M.n}</span><span class="s" style="margin-left:auto"><b>Σ${M.sum||'·'}</b>${SV.fa}${M.fa||'·'} ${SV.sp}${M.sp||'·'} ${SV.re}${M.res||'·'}</span></div>`,cell:cellBase}]);
+V.push(['6 · Week total coloured','The week total turns red above 25 h and purple above 30 h (your rule). Everything else as now.',
+ {mh:M=>mhBase(M),cell:cellBase,tS:t=>`color:${t>30?'#62309A':t>25?'#A82424':'#17181C'}`}]);
+V.push(['7 · Rounded dots','Days as rounded chips with a small gap, softer than the square tiles. Today is a black ring, days off hatched.',
+ {mh:M=>mhBase(M),cell:(d,z)=>cellBase(d,z,'border-radius:6px')}]);
+V.push(['8 · Muted past months','Months that are over fade to 55%, so the current month and what is coming are what you see first.',
+ {mh:M=>{const past=M.W[M.W.length-1]<add(TODAY,-6);return mhBase(M,past?' style="opacity:.5"':'')},cell:(d,z)=>cellBase(d,z,d<add(TODAY,-30)?'opacity:.55':''),wkS:w=>w<add(TODAY,-30)?'':''}]);
+V.push(['9 · Hours on hover only, totals bigger','No numbers inside cells; colour shows the project, the week total is larger. Tap a day for the details.',
+ {mh:M=>mhBase(M),cell:(d,z)=>cellBase(d,z).replace(/>[^<]*<\/i>$/,'></i>'),tS:()=>'font-size:11px'}]);
+V.push(['10 · Combined','Lighter empty days (1), split cells (2), coloured week totals (6) and the black month bar (5).',
+ {mh:M=>`<div class="mh" style="background:#17181C;color:#fff;border-radius:3px;padding:0 5px;margin:2px 0;height:14px"><span>${M.n}</span><span class="s" style="margin-left:auto"><b>Σ${M.sum||'·'}</b>${SV.fa}${M.fa||'·'} ${SV.sp}${M.sp||'·'} ${SV.re}${M.res||'·'}</span></div>`,
+  cell:(d,z)=>z.segs.length?V[1][2].cell(d,z):z.off?cellBase(d,z):`<i class="c${d===TODAY?' today':''}" style="background:none;box-shadow:inset 0 0 0 1px #E1DFD8"></i>`,tS:t=>`color:${t>30?'#62309A':t>25?'#A82424':'#17181C'}`}]);
+document.getElementById('w').innerHTML=V.map(([t,dsc,o])=>`<div class="ph"><div class="top"><div><h2>Academic year</h2><small>2026–2027 · tap a day</small></div><span class="ob">Off days</span></div><div class="bd">${cal(o)}</div><div class="nav"><span>Planner</span><span>Week</span><b>Year</b></div><div class="cap"><b>${t}</b><p>${dsc}</p></div></div>`).join('');
+</script></body></html>
