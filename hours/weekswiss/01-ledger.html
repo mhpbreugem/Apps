@@ -1737,6 +1737,9 @@ body.cmp #nv button,body.cmp #nv button span{font-size:13.5px!important;font-wei
 .tk2.swl,.qc.swl{background:#E4E2DC}
 .tk2,.qg .qc{touch-action:pan-y}
 .btn.ghost{transform:none!important;box-shadow:none!important;opacity:1!important}
+/* second right swipe: due today = orange */
+.tk2.qd.tdy,.tk2.tdy.swr{background:#F59A3C}
+.qg .qc.tdy{background:#F59A3C!important}
 #mn .vxw{display:flex;flex-direction:column;height:calc(100dvh - 148px - env(safe-area-inset-top) - env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#17181C}
 .vxw .vxl{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .vxw .vxe{margin:auto 0;font-size:16px;line-height:1.45;color:#17181Ccc}
@@ -2144,10 +2147,10 @@ const dayB=d=>H.S.bk.filter(b=>b.d===d&&!H.isOH(H.P(b.p)));
 const ohB=d=>H.sum(H.S.bk.filter(b=>b.d===d&&H.isOH(H.P(b.p))),b=>b.h);
 const capL=d=>H.dow(d)>4||H.S.h10.off[d]?0:Math.max(0,H.capDay()-Math.max(ohRes(),ohB(d))-H.sum(dayB(d),b=>b.h));
 const key=c=>c.k+':'+c.id;
-function items(){const x=X(),o=[];H.live().forEach(p=>H.tasks(p).forEach(({t})=>{if(!H.open(t))return;const u=unb(t);if(u>=.25)o.push({k:'t',id:t.id,p,t,n:t.n,u,h:H.left(t),dl:t.dl||null})}));
+function items(){const x=X(),o=[];H.live().forEach(p=>H.tasks(p).forEach(({t})=>{if(!H.open(t))return;const u=unb(t);if(u>=.25)o.push({k:'t',id:t.id,p,t,n:t.n,u,h:H.left(t),dl:t.dl||null,tdy:t.tdy===T0()})}));
  (H.S.qk||[]).filter(q=>!q.at&&!H.S.bk.some(b=>b.q===q.id)).forEach(q=>{const p=H.P(q.p);if(p)o.push({k:'q',id:q.id,p,q,n:q.n,u:+q.h||.25,dl:null})});
  const ord=x.qo||[],pos=k=>{const i=ord.indexOf(k);return i<0?1e6:i},R=H.row().map(p=>p.id),pr=c=>(c.dl?H.dd(T0(),c.dl):400)*20+(R.indexOf(c.p.id)<0?15:R.indexOf(c.p.id))+(c.k==='q'?.5:0);
- return o.sort((a,b)=>pos(key(a))-pos(key(b))||pr(a)-pr(b))}
+ return o.sort((a,b)=>(b.tdy?1:0)-(a.tdy?1:0)||pos(key(a))-pos(key(b))||pr(a)-pr(b))}
 function book(v,d,h,auto){const [k,id]=v.split(':');if(k==='q'){const q=H.S.qk.find(x=>x.id===id);if(q&&!H.S.bk.some(b=>b.q===q.id))H.S.bk.push({id:H.uid(),d,h:+q.h||.25,p:q.p,n:q.n,t:null,q:q.id});return}
  const f=H.findT(id);if(!f)return;h=Math.min(h||1,unb(f.t));if(h<.25)return;const e=H.S.bk.find(b=>b.t===id&&b.d===d&&!b.ok);if(e){e.h+=h;if(!auto)delete e.auto}else H.S.bk.push({id:H.uid(),d,h,p:f.p.id,n:f.t.n,t:id,auto:auto?1:undefined})}
 function tick(bid){const b=H.S.bk.find(x=>x.id===bid);if(!b)return;const p=H.P(b.p),T=T0(),ld=b.d<=T?b.d:T;H.act(b.ok?'↺ '+H.lab(p):'✓ '+H.fh(b.h)+' '+H.lab(p),()=>{const f=b.t&&H.findT(b.t),q=b.q&&H.S.qk.find(x=>x.id===b.q);
@@ -2169,7 +2172,7 @@ function grid(L,o){o=o||{};const pk=U.pk||'',mx=o.max||14,bp=pk.startsWith('b:')
 /* ---------- plan: original-style project page with □ ▲ ● ⌫ tools ---------- */
 function projPage(pid){const p=H.P(pid),c=H.col(p),cur=H.cur(p),tool=U.tool||'sq';if(!p)return '';
  return `<div class="pp">`+H.stg(p).map(s=>{const T=(s.t||[]).filter(t=>!t.mx);if(!T.length)return '';return `<div class="st" style="--c:${c}"><div class="stl"><span>${E(s.n)}</span></div><div class="stt">${T.map(t=>{const h=Math.ceil(+t.h||0),d=Math.floor(+t.d||0),sq=Math.round(+t.sq||0),bk=Math.round(sq-unb(t)),mx=Math.min(h,40);let dots='';for(let k=0;k<mx;k++){const cl=k<d?'f':k<d+bk?'b':k<d+sq?'s':'';dots+=`<button class="dt ${cl}" data-a="dot" data-t="${t.id}" data-k="${k}" aria-label="hour ${k+1}"></button>`}
-  return `<div class="tk2${cur&&cur.t===t?' cur':''}${H.open(t)?'':' dn'}${H.open(t)&&unb(t)>=.25?' qd':''}"><button class="tc2${H.open(t)?'':' ok'}" data-a="tick" data-t="${t.id}" aria-label="Done"></button><button class="tn2" data-a="task" data-t="${t.id}"><b>${E(t.n)}</b><small>${H.fq(t.d||0)}/${H.fq(t.h||0)}${unb(t)>=.25?' · □'+H.fq(unb(t)):''}</small></button><div class="dts">${dots}${h>mx?`<span class="dm">+${h-mx}</span>`:''}${t.dl?`<button class="dtr" data-a="dot" data-t="${t.id}" data-k="dl">${H.pd(t.dl).getDate()}</button>`:''}</div></div>`}).join('')}</div></div>`}).join('')+`<button class="btn ghost wide" data-a="newtask" data-p="${p.id}">+</button></div>`}
+  return `<div class="tk2${cur&&cur.t===t?' cur':''}${H.open(t)?'':' dn'}${H.open(t)&&unb(t)>=.25?(t.tdy===T0()?' qd tdy':' qd'):''}"><button class="tc2${H.open(t)?'':' ok'}" data-a="tick" data-t="${t.id}" aria-label="Done"></button><button class="tn2" data-a="task" data-t="${t.id}"><b>${E(t.n)}</b><small>${H.fq(t.d||0)}/${H.fq(t.h||0)}${unb(t)>=.25?' · □'+H.fq(unb(t)):''}</small></button><div class="dts">${dots}${h>mx?`<span class="dm">+${h-mx}</span>`:''}${t.dl?`<button class="dtr" data-a="dot" data-t="${t.id}" data-k="dl">${H.pd(t.dl).getDate()}</button>`:''}</div></div>`}).join('')}</div></div>`}).join('')+`<button class="btn ghost wide" data-a="newtask" data-p="${p.id}">+</button></div>`}
 const tools=()=>C.pills([['sq','□'],['dl','▲'],['ok','●'],['er','⌫']],U.tool||'sq','tool');
 function planTab(o){o=o||{};if(U.pp&&H.P(U.pp)){const p=H.P(U.pp),T=H.tasks(p);return{hd:`<button class="ib" data-a="ppb" aria-label="Back">‹</button>`+C.hd(E(p.name),H.fq(H.sum(T,x=>Math.min(+x.t.d||0,+x.t.h||0)))+'/'+H.fq(H.sum(T,x=>+x.t.h||0))+' · □'+H.fq(H.sum(T,x=>unb(x.t))),tools()),mn:projPage(U.pp)}}
  return{hd:C.hd(o.title||'Plan','□ '+H.fq(H.sum(items(),c=>c.u))+' in the queue'),mn:o.list?o.list():C.plan({a:'pp'})}}
@@ -2316,7 +2319,7 @@ function daySheet(d){U.dsd=d;H.sheet(()=>H.shHead(H.fd(U.dsd),freeT(U.dsd))+`<di
 /* ---------- queue ---------- */
 const qhead=(t,L)=>{const fr=free2();return `<div class="qh"><b>${t||'Queue'}</b><span>□ ${H.fq(H.sum(L,c=>c.u))} h · <em class="${fr<.25?'r':''}">${fr>=.25?H.fq(fr)+' h free':'2w full'}</em></span><button class="qa" data-a="qadd" aria-label="New quick task">${SV.plus}</button></div>`};
 function cards(L,o){o=o||{};const pk=U.pk||'',mx=o.max||12,bp=pk.startsWith('b:'),sq=n=>Array.from({length:Math.min(7,Math.ceil(n))},()=>'<u></u>').join('')+(n>7?`<small>+${Math.ceil(n)-7}</small>`:'');
- return `<div class="qg${o.one?' one':''}${bp?' back':''}"${bp?' data-a="wback"':''}>`+L.slice(0,mx).map((c,i)=>`<div class="qc${pk===Q.key(c)?' on':''}" data-v="${Q.key(c)}" data-a="${o.a||'qsel'}" style="--c:${H.col(c.p)}"><em>${o.badge?o.badge(c,i):i+1}</em>${o.pill?(o.pillH?o.pillH(c):`<s class="kpl">${E(H.lab(c.p).slice(0,2).toUpperCase())}</s>`):`<i class="k${c.k==='q'?' c':''}"></i>`}<b>${E(c.n)}</b><span>${o.pill?`<small class="nu">${H.fq(c.u)}</small>`:sq(c.u)}${o.right?o.right(c):c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:`<small class="d m">${E(H.lab(c.p))}</small>`}</span></div>`).join('')+(L.length>mx?`<div class="qm">+${L.length-mx}</div>`:'')+(L.length?'':'<div class="qm">Mark squares in the Planner with □</div>')+'</div>'}
+ return `<div class="qg${o.one?' one':''}${bp?' back':''}"${bp?' data-a="wback"':''}>`+L.slice(0,mx).map((c,i)=>`<div class="qc${pk===Q.key(c)?' on':''}${c.tdy?' tdy':''}" data-v="${Q.key(c)}" data-a="${o.a||'qsel'}" style="--c:${H.col(c.p)}"><em>${o.badge?o.badge(c,i):i+1}</em>${o.pill?(o.pillH?o.pillH(c):`<s class="kpl">${E(H.lab(c.p).slice(0,2).toUpperCase())}</s>`):`<i class="k${c.k==='q'?' c':''}"></i>`}<b>${E(c.n)}</b><span>${o.pill?`<small class="nu">${H.fq(c.u)}</small>`:sq(c.u)}${o.right?o.right(c):c.dl?`<small class="d">▲ ${H.fwd(c.dl)}</small>`:`<small class="d m">${E(H.lab(c.p))}</small>`}</span></div>`).join('')+(L.length>mx?`<div class="qm">+${L.length-mx}</div>`:'')+(L.length?'':'<div class="qm">Mark squares in the Planner with □</div>')+'</div>'}
 function chip(c){const pk=U.pk||'';return `<div class="qc qch${pk===Q.key(c)?' on':''}" data-v="${Q.key(c)}" data-a="qsel" style="--c:${H.col(c.p)}"><i class="k${c.k==='q'?' c':''}"></i><b>${E(c.n)}</b><small>${c.dl?'▲ '+H.fwd(c.dl):'□'+H.fq(c.u)}</small></div>`}
 function chips(L,mx){mx=mx||10;return `<div class="gcs c2 pad">${L.slice(0,mx).map(chip).join('')}${L.length>mx?`<div class="qm">+${L.length-mx}</div>`:''}${L.length?'':'<div class="qm">Mark squares in the Planner with □</div>'}</div>`}
 function byProject(L){const by={},R=[...H.act2(),...H.row().filter(p=>!H.OH().includes(p)&&!H.isRes(p)&&!H.isOH(p))],w0=H.fw0(),w1=H.add(w0,13),pk=U.pk||'',bk=ids=>H.sum(H.S.bk.filter(b=>ids.includes(b.p)&&b.d>=w0&&b.d<=w1),b=>b.h);
@@ -2862,9 +2865,10 @@ return{page,setHB,setG,setS,sub}})();
 /* ---------- Q29: week planner (Mon–Sun, 6 h per day) + plan for the week ---------- */
 /* queue = planned squares not yet booked (t.sq − booked). Right swipe queues all remaining hours, left swipe takes the unbooked part out. */
 const qT=(id,on)=>{const f=H.findT(id);if(!f)return;const t=f.t;if(!H.open(t))return H.toast('That task is done',false);const u=H.unbT(t),mx=Math.max(0,Math.ceil(+t.h||0)-Math.floor(+t.d||0));
- if(on){if((+t.sq||0)>=mx)return H.toast('Already in the queue',false);H.act('Queued · '+t.n,()=>{t.sq=mx})}
- else{if(u<.25)return H.toast('Not in the queue',false);H.act('Out of the queue · '+t.n,()=>{t.sq=Math.max(0,(+t.sq||0)-u)})}};
-const qOut=v=>{const c=H.cand(v);if(!c)return;if(c.k==='t')qT(c.id,false);else Q29.delTask(v)};
+ const td=H.td(),isT=t.tdy===td;
+ if(on){if(u>=.25){if(isT)return H.toast('Already due today',false);return H.act('Due today · '+t.n,()=>{t.tdy=td})}H.act('Queued · '+t.n,()=>{t.sq=mx;delete t.tdy})}
+ else{if(isT)return H.act('Not due today · '+t.n,()=>{delete t.tdy});if(u<.25)return H.toast('Not in the queue',false);H.act('Out of the queue · '+t.n,()=>{t.sq=Math.max(0,(+t.sq||0)-u);delete t.tdy})}};
+const qOut=v=>{const c=H.cand(v);if(!c)return;if(c.k==='t'){const f=H.findT(c.id);if(f)delete f.t.tdy;qT(c.id,false);return}else Q29.delTask(v)};
 let SW=null,swOff=false;
 const swEl=el=>el&&el.closest?(el.closest('.tk2')||el.closest('.qg .qc[data-v]')):null;
 document.addEventListener('touchstart',e=>{const r=swEl(e.target),t=e.touches[0];SW=r&&t&&e.touches.length===1?{r,x:t.clientX,y:t.clientY,dx:0,lock:''}:null},{passive:true});
