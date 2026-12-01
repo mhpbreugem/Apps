@@ -2852,6 +2852,7 @@ function page(){close(true);const W=weeks();WALL=W;const y=Q12.ayY(),L=colHtml(W
  return `<div class="zw">${gate}<div class="fz q23 sw"><div class="zc"><div class="cw">${hdr}<div class="gs">${L.h}${sp(L.u)}</div></div><div class="cw">${hdr}<div class="gs">${R.h}${sp(R.u)}</div></div></div></div></div>${goalPanel(W)}`}
 return{page,setHB,setG,setS,sub}})();
 /* ---------- Q29: week planner (Mon–Sun, 6 h per day) + plan for the week ---------- */
+const dropQ=p=>{const X=H.S.h10;if(!(X.act||[]).includes(p.id))return;H.act('Removed from queue · '+H.lab(p),()=>{X.act=X.act.filter(i=>i!==p.id)})};
 const addQ=p=>{const X=H.S.h10;X.act=X.act||[];if(!X.act.includes(p.id))X.act.push(p.id);H.save();H.toast(H.lab(p)+' added to Week',true);H.draw()};
 document.addEventListener('dblclick',e=>{const r=e.target.closest&&e.target.closest('.pr[data-p]');if(!r)return;const p=H.P(r.dataset.p);if(p)addQ(p)});
 let sw=null,swOff=false;
@@ -2859,7 +2860,7 @@ const swProj=el=>{if(!el)return null;const r=el.closest('.pr[data-p]');if(r)retu
 let tsx=null;
 document.addEventListener('touchstart',e=>{const id=swProj(e.target);const t=e.touches[0];tsx=id&&t?{x:t.clientX,y:t.clientY,p:id}:null},{passive:true});
 document.addEventListener('touchcancel',()=>{tsx=null},{passive:true});
-document.addEventListener('touchend',e=>{if(!tsx)return;const t=e.changedTouches[0];const dx=t.clientX-tsx.x,dy=t.clientY-tsx.y,id=tsx.p;tsx=null;if(dx>50&&Math.abs(dy)<40){const p=H.P(id);if(p){swOff=true;setTimeout(()=>{swOff=false},500);addQ(p)}}},{passive:true});
+document.addEventListener('touchend',e=>{if(!tsx)return;const t=e.changedTouches[0];const dx=t.clientX-tsx.x,dy=t.clientY-tsx.y,id=tsx.p;tsx=null;if(Math.abs(dy)<40&&Math.abs(dx)>50){const p=H.P(id);if(p){swOff=true;setTimeout(()=>{swOff=false},500);if(dx>0)addQ(p);else dropQ(p)}}},{passive:true});
 document.addEventListener('click',e=>{if(swOff){swOff=false;e.stopPropagation();e.preventDefault()}},true);
 const Q29=(()=>{const CC=['#25589A','#5B8FD0','#B85A1E','#D98E3F','#2E7D4F','#8E9096'],CN=Q12.CATN,E=H.esc,U=H.U,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const fq=h=>h>0.01?H.fq(h):'';
