@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year view · 5 sleek designs</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#E9E8E3;font:500 12px Inter,system-ui,sans-serif;color:#17181C;padding:16px 10px 40px}
+h1{font:800 20px Inter,sans-serif;letter-spacing:-.02em;margin:0 6px 4px}.lead{color:#6B6B66;margin:0 6px 16px;max-width:64ch}
+.wrap{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.ph{flex:none;width:340px;height:700px;background:#F6F5F1;border:1px solid #D8D6CE;display:flex;flex-direction:column;scroll-snap-align:start}
+.top{background:#17181C;color:#fff;padding:10px 12px;display:flex;align-items:flex-end;justify-content:space-between}
+.top h2{font:800 20px Inter,sans-serif;letter-spacing:-.02em}.top small{color:#A9A9A3;font-size:11px;display:block}
+.top .ob{font:700 11px Inter,sans-serif;background:#2A2B30;border-radius:6px;padding:5px 9px}
+.bd{flex:1;overflow:hidden;padding:8px 10px}
+.cap{padding:10px 12px 12px;background:#fff;border-top:1px solid #D8D6CE}.cap b{font:800 13px Inter,sans-serif}.cap p{color:#6B6B66;margin-top:3px;line-height:1.35}
+.nav{display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #DDD;font:700 13px Inter,sans-serif;color:#9A9A94;background:#fff}.nav b{color:#17181C}
+/* 1 */
+.v1 .m{display:grid;grid-template-columns:30px repeat(7,1fr) 64px;gap:1.5px 2px;align-items:center;margin-bottom:4px}
+.v1 .ml{font:800 10px Inter,sans-serif;grid-row:span 6;align-self:start;padding-top:2px}
+.v1 i{height:5px;border-radius:2px;background:#E4E2DC}.v1 i.x{background:transparent}
+.v1 .s{font:700 9px Inter,sans-serif;color:#6B6B66;text-align:right;grid-column:9;grid-row:1}
+/* 2 heat ring months */
+.v2 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.v2 .mm{background:#fff;border-radius:10px;padding:7px}
+.v2 .mm h4{font:800 11px Inter,sans-serif;display:flex;justify-content:space-between}.v2 .mm h4 span{color:#6B6B66;font-weight:700}
+.v2 .cd{display:grid;grid-template-columns:repeat(7,1fr);gap:1.5px;margin-top:5px}.v2 .cd i{aspect-ratio:1;border-radius:50%;background:#ECEAE4}.v2 .cd i.x{background:none}
+.v2 .mm.now{outline:2px solid #FFE15A}
+/* 3 bars */
+.v3 .r{display:grid;grid-template-columns:28px 1fr 34px;gap:6px;align-items:center;height:40px;border-bottom:1px solid #E4E2DC}
+.v3 .r b{font:800 11px Inter,sans-serif}.v3 .r em{font:800 13px Inter,sans-serif;font-style:normal;text-align:right}
+.v3 .bars{display:flex;align-items:flex-end;gap:1px;height:30px}.v3 .bars i{flex:1;background:#17181C;min-height:1px;border-radius:1px 1px 0 0}.v3 .bars i.w{background:#D0CEC6}
+.v3 .bars i.o{background:repeating-linear-gradient(45deg,#C0152B 0 1px,transparent 1px 3px);height:30px!important}
+.v3 .r.now{background:#FFF6C2}
+/* 4 week strips */
+.v4 .w{display:grid;grid-template-columns:24px repeat(7,1fr) 26px;gap:2px;height:8.6px;margin-bottom:.4px;align-items:stretch}
+.v4 .w span{font:700 7.5px/9px Inter,sans-serif;color:#9A9A94}.v4 .w span.m{color:#17181C;font-weight:800}
+.v4 .w i{border-radius:2px;background:#ECEAE4}.v4 .w em{font:800 8px/9px Inter,sans-serif;font-style:normal;text-align:right}
+.v4 .w.now{background:#FFE15A;border-radius:3px}
+/* 5 calendar cards stacked */
+.v5 .hd{display:flex;gap:6px;margin-bottom:8px}.v5 .hd div{flex:1;background:#fff;border-radius:8px;padding:6px 8px}.v5 .hd b{font:800 17px Inter,sans-serif;display:block}.v5 .hd small{color:#6B6B66;font-size:10px}
+.v5 .q{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.v5 .mm{background:#fff;border-radius:8px;padding:5px 5px 6px}
+.v5 .mm h4{font:800 10px Inter,sans-serif;margin-bottom:3px}
+.v5 .cd{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5px}.v5 .cd i{height:9px;border-radius:2px;background:#ECEAE4}.v5 .cd i.x{background:none}
+.v5 .mm p{font:700 9px Inter,sans-serif;color:#6B6B66;margin-top:4px;display:flex;justify-content:space-between}.v5 .mm p b{color:#17181C}
+.v5 .mm.now{box-shadow:inset 0 0 0 2px #FFE15A}
+.tday{outline:2px solid #17181C;outline-offset:-1px}
+</style></head><body>
+<h1>Year · 5 sleek designs</h1>
+<p class="lead">Academic year Sep 2026 – Aug 2027 on a 360 px phone, all on one screen without scrolling. Daily hours here are sample numbers (the test data is almost empty); darker = more hours, red hatch = day off. Scroll sideways.</p>
+<div class="wrap" id="w"></div>
+<script>
+const P=[{"n": "MIZN", "name": "MIZN", "cat": "Research", "c": "#2E7D4F", "left": 231, "tot": 250, "act": true, "cur": "Initial model"}, {"n": "TSI", "name": "TSI", "cat": "Research", "c": "#5AA469", "left": 197, "tot": 200, "act": true, "cur": "Initial model"}, {"n": "IRR", "name": "IRR", "cat": "Research", "c": "#1B5E3A", "left": 150, "tot": 150, "act": false, "cur": "Question"}, {"n": "KEZ", "name": "KEZ", "cat": "Research", "c": "#14482C", "left": 150, "tot": 150, "act": false, "cur": "Question"}, {"n": "BBP", "name": "BBP", "cat": "Research", "c": "#7DBE8A", "left": 100, "tot": 100, "act": true, "cur": "Submit and revise"}, {"n": "WP0", "name": "WP0", "cat": "Research", "c": "#9BCB7C", "left": 100, "tot": 100, "act": false, "cur": "Submit and revise"}, {"n": "WP1", "name": "WP1", "cat": "Research", "c": "#3C9C86", "left": 150, "tot": 150, "act": false, "cur": "Initial model"}, {"n": "PhD", "name": "PhD supervision", "cat": "Research", "c": "#3FAF72", "left": 20, "tot": 20, "act": false, "cur": "Ongoing"}, {"n": "BT", "name": "BT", "cat": "Teaching", "c": "#CB7239", "left": 47, "tot": 75, "act": true, "cur": "Prepare"}, {"n": "EEOD", "name": "EEOD", "cat": "Teaching", "c": "#CB7239", "left": 46, "tot": 60, "act": true, "cur": "Prepare"}, {"n": "Thes", "name": "Theses", "cat": "Teaching", "c": "#CB7239", "left": 50, "tot": 74, "act": true, "cur": "Supervision"}, {"n": "Rec", "name": "Recruitment", "cat": "Chair & Admin", "c": "#6F90C4", "left": 22, "tot": 30, "act": true, "cur": "Applications"}, {"n": "Alloc", "name": "Teaching allocation", "cat": "Chair & Admin", "c": "#6F90C4", "left": 20, "tot": 20, "act": true, "cur": "Supply and demand"}, {"n": "NMsc", "name": "New master", "cat": "Chair & Admin", "c": "#6F90C4", "left": 24, "tot": 30, "act": true, "cur": "Proposal"}, {"n": "Staff", "name": "Staff and MT", "cat": "Chair & Admin", "c": "#6F90C4", "left": 56, "tot": 60, "act": true, "cur": "Ongoing"}, {"n": "Admin", "name": "Admin", "cat": "Chair & Admin", "c": "#8AA6D1", "left": 50, "tot": 50, "act": true, "cur": "Ongoing"}, {"n": "Pers", "name": "Persian", "cat": "Personal", "c": "#7C8B7A", "left": 60, "tot": 60, "act": true, "cur": "Ongoing"}, {"n": "Sport", "name": "Sport", "cat": "Personal", "c": "#7C8B7A", "left": 100, "tot": 100, "act": true, "cur": "Ongoing"}, {"n": "Home", "name": "Home", "cat": "Personal", "c": "#7C8B7A", "left": 40, "tot": 40, "act": true, "cur": "Ongoing"}], TODAY='2026-12-02';
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const pd=d=>new Date(d+'T12:00:00'),f=d=>d.toISOString().slice(0,10),add=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return f(x)};
+const D={};for(let i=0;i<365;i++){const d=add('2026-09-01',i),w=pd(d).getDay();let h=0;
+ if(w>0&&w<6){h=d<=TODAY?Math.round((2+rnd()*7)*4)/4:(rnd()<.35?Math.round(rnd()*5*4)/4:0)}else h=d<=TODAY&&rnd()<.3?Math.round(rnd()*3*4)/4:0;
+ D[d]={h,off:['2026-12-21','2026-12-22','2026-12-23','2026-12-24','2026-12-25','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-04-26','2027-05-05','2027-07-26','2027-07-27','2027-07-28','2027-07-29','2027-07-30','2027-08-02','2027-08-03','2027-08-04','2027-08-05','2027-08-06'].includes(d)}}
+const MN=['Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+const months=MN.map((n,i)=>{const y=i<4?2026:2027,m=(i+8)%12,first=f(new Date(y,m,1,12)),L=[];for(let d=first;pd(d).getMonth()===m;d=add(d,1))L.push(d);return{n,L,first,now:L.includes(TODAY)}});
+const sum=L=>Math.round(L.reduce((a,d)=>a+D[d].h,0));
+const shade=h=>h<=0?'#ECEAE4':h<2?'#C9D3E6':h<4?'#8FA7D6':h<6?'#4D73B5':h<8?'#25589A':'#13305E';
+const dow=d=>(pd(d).getDay()+6)%7;
+const ph=(cls,title,desc,body,sub)=>`<div class="ph ${cls}"><div class="top"><div><h2>Academic year</h2><small>${sub||'2026–2027 · tap a day'}</small></div><span class="ob">Off days</span></div><div class="bd">${body}</div><div class="nav"><span>Planner</span><span>Week</span><b>Year</b></div><div class="cap"><b>${title}</b><p>${desc}</p></div></div>`;
+const cell=(d,extra)=>{const z=D[d];return `<i class="${d===TODAY?'tday ':''}${extra||''}" style="background:${z.off?'repeating-linear-gradient(45deg,#C0152B66 0 1px,#F6F5F1 1px 3px)':shade(z.h)}"></i>`};
+const out=[];
+// 1 month rows with day pills
+out.push(ph('v1','1 · Quiet grid','Each month is a 7-column block, days as slim pills coloured by hours. Month total sits on the right; no icons, just numbers.',
+ months.map(M=>{let h=`<div class="m"><div class="ml">${M.n}</div>`,pad=dow(M.first);for(let k=0;k<pad;k++)h+='<i class="x"></i>';M.L.forEach(d=>h+=cell(d));return h+`<div class="s">${sum(M.L)} h</div></div>`}).join('')));
+// 2 small-multiple month cards
+out.push(ph('v2','2 · Month cards','Twelve small calendars in a 3×4 grid with dot days and the month total in the header. Current month outlined in yellow. Tap a card to zoom.',
+ '<div class="g">'+months.map(M=>{let h='';for(let k=0;k<dow(M.first);k++)h+='<i class="x"></i>';M.L.forEach(d=>h+=cell(d));return `<div class="mm${M.now?' now':''}"><h4>${M.n}<span>${sum(M.L)}</span></h4><div class="cd">${h}</div></div>`}).join('')+'</div>'));
+// 3 bar sparklines
+out.push(ph('v3','3 · Hour bars','One row per month; every day is a bar whose height is its hours, weekends grey, days off hatched red. Reads like a pulse; big total on the right.',
+ months.map(M=>`<div class="r${M.now?' now':''}"><b>${M.n}</b><div class="bars">${M.L.map(d=>{const z=D[d];return `<i class="${z.off?'o':dow(d)>4?'w':''}" style="height:${Math.min(30,z.h*3.2)}px"></i>`}).join('')}</div><em>${sum(M.L)}</em></div>`).join('')));
+// 4 week strips
+let ws='',d0=add('2026-09-01',-dow('2026-09-01'));for(let w=0;w<53;w++){const wd=[...Array(7)].map((_,i)=>add(d0,w*7+i)),inY=wd.filter(d=>D[d]),fm=wd.find(d=>D[d]&&pd(d).getDate()<=7&&dow(d)===dow(wd[0])&&pd(d).getDate()===1)||(wd.find(d=>D[d]&&pd(d).getDate()===1));
+ ws+=`<div class="w${wd.includes(TODAY)?' now':''}"><span class="${fm?'m':''}">${fm?MN[(pd(fm).getMonth()+4)%12]:pd(wd[0]).getDate()}</span>${wd.map(d=>D[d]?cell(d):'<i style="background:none"></i>').join('')}<em>${Math.round(inY.reduce((a,d)=>a+D[d].h,0))||''}</em></div>`}
+out.push(ph('v4','4 · 53 week strips','The whole year as one continuous column of weeks, Monday to Sunday, week total on the right. Months are marked where they start; the current week is the yellow band.',ws));
+// 5 summary + 4x3 cards
+const done=Object.keys(D).filter(d=>d<=TODAY).reduce((a,d)=>a+D[d].h,0),wk=Math.round(done/13);
+out.push(ph('v5','5 · Dashboard year','A summary strip (hours so far, weekly average, days off) above twelve compact weekday-only month cards with total and average per workday.',
+ `<div class="hd"><div><b>${Math.round(done)}</b><small>hours so far</small></div><div><b>${wk}</b><small>avg per week</small></div><div><b>${Object.values(D).filter(z=>z.off).length}</b><small>days off</small></div></div><div class="q">`+months.map(M=>{const W=M.L.filter(d=>dow(d)<5);let h='';for(let k=0;k<Math.min(dow(W[0]),4);k++)h+='<i class="x"></i>';W.forEach(d=>h+=cell(d));const t=sum(M.L);return `<div class="mm${M.now?' now':''}"><h4>${M.n}</h4><div class="cd">${h}</div><p><b>${t} h</b><span>${W.length?Math.round(t/W.length*10)/10:0}/d</span></p></div>`}).join('')+'</div>'));
+document.getElementById('w').innerHTML=out.join('');
+</script></body></html>
