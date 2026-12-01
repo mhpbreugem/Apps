@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planner · 5 sleek designs</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#E9E8E3;font:500 12px Inter,system-ui,sans-serif;color:#17181C;padding:16px 10px 40px}
+h1{font:800 20px Inter,sans-serif;letter-spacing:-.02em;margin:0 6px 4px}.lead{color:#6B6B66;margin:0 6px 16px;max-width:64ch}
+.wrap{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.ph{flex:none;width:340px;height:700px;background:#F6F5F1;border:1px solid #D8D6CE;display:flex;flex-direction:column;scroll-snap-align:start}
+.top{background:#17181C;color:#fff;padding:10px 12px}.top h2{font:800 20px Inter,sans-serif;letter-spacing:-.02em}.top small{color:#A9A9A3;font-size:11px}
+.bd{flex:1;overflow:hidden;padding:8px 10px;display:flex;flex-direction:column}
+.nav{display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #DDD;font:700 13px Inter,sans-serif;color:#9A9A94;background:#fff}.nav b{color:#17181C}
+.cap{padding:10px 12px 12px;background:#fff;border-top:1px solid #D8D6CE}.cap b{font:800 13px Inter,sans-serif}.cap p{color:#6B6B66;margin-top:3px;line-height:1.35}
+/* 1 refined current */
+.v1 .cg{display:flex;gap:6px;flex:var(--w) 1 0;min-height:0;margin-bottom:5px;overflow:hidden}
+.v1 .cs{width:20px;border-radius:10px;background:var(--c);color:#fff;font:800 10px Inter,sans-serif;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.v1 .cr{flex:1;display:flex;flex-direction:column;gap:3px;min-height:0}
+.v1 .pr{flex:var(--w) 1 0;min-height:0;display:grid;grid-template-columns:44px 1fr 30px;align-items:center;gap:6px;background:#fff;border-radius:7px;padding:0 8px}
+.v1 .pr b{font:800 11px Inter,sans-serif}.v1 .pr em{font:800 13px Inter,sans-serif;font-style:normal;text-align:right}
+.v1 .bar{height:5px;border-radius:3px;background:#ECEAE4;overflow:hidden}.v1 .bar i{display:block;height:100%;background:var(--c)}
+.v1 .pk{display:flex;gap:4px;flex-wrap:wrap;margin:-2px 0 6px 26px}.v1 .pk span{font:700 10px Inter,sans-serif;color:#8A8A84;border:1px solid #D0CEC6;border-radius:999px;padding:1px 7px}
+/* 2 rings */
+.v2 h3{font:800 11px Inter,sans-serif;margin:5px 0 4px;display:flex;justify-content:space-between;color:var(--c)}.v2 h3 span{color:#6B6B66}
+.v2 .gr{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.v2 .t{background:#fff;border-radius:9px;padding:5px 2px 4px;text-align:center}
+.v2 .rg{width:38px;height:38px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center}
+.v2 .rg b{width:29px;height:29px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 12px Inter,sans-serif}
+.v2 .t small{font:700 10px Inter,sans-serif}.v2 .t.pk{opacity:.4}
+/* 3 treemap */
+.v3 .tm{flex:1;display:flex;flex-direction:column;gap:4px}
+.v3 .row{display:flex;gap:4px;min-height:0}
+.v3 .bx{background:var(--c);color:#fff;border-radius:6px;padding:5px 6px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;overflow:hidden}
+.v3 .bx b{font:800 11px Inter,sans-serif}.v3 .bx em{font:800 16px Inter,sans-serif;font-style:normal}.v3 .bx.pk{background:repeating-linear-gradient(45deg,var(--c) 0 3px,#0000 3px 6px);color:#17181C;border:1px solid var(--c)}
+.v3 .lg{display:flex;justify-content:space-between;font:700 10px Inter,sans-serif;color:#6B6B66;margin-bottom:6px}
+/* 4 ledger list */
+.v4 h3{font:800 10.5px Inter,sans-serif;display:flex;justify-content:space-between;border-bottom:2px solid #17181C;padding:6px 0 3px;margin-top:4px}.v4 h3 span{color:#6B6B66}
+.v4 .r{display:grid;grid-template-columns:8px 50px 1fr 40px;align-items:center;gap:7px;height:25px;border-bottom:1px solid #E4E2DC}
+.v4 .r i{width:8px;height:8px;border-radius:50%;background:var(--c)}.v4 .r b{font:700 12px Inter,sans-serif}.v4 .r small{color:#6B6B66;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v4 .r em{font:800 14px Inter,sans-serif;font-style:normal;text-align:right}
+.v4 .r.pk{opacity:.4}
+/* 5 budget */
+.v5 .cat{background:#fff;border-radius:12px;padding:9px 10px;margin-bottom:7px}
+.v5 .hd{display:flex;justify-content:space-between;align-items:baseline}.v5 .hd b{font:800 14px Inter,sans-serif}.v5 .hd span{font:700 11px Inter,sans-serif;color:#6B6B66}
+.v5 .wk{height:8px;border-radius:4px;background:#ECEAE4;margin:6px 0 8px;overflow:hidden}.v5 .wk i{display:block;height:100%;background:var(--c)}
+.v5 .ch{display:flex;flex-wrap:wrap;gap:5px}.v5 .ch span{display:inline-flex;align-items:center;gap:5px;background:#F3F2ED;border-radius:999px;padding:4px 9px 4px 6px;font:700 11px Inter,sans-serif}
+.v5 .ch span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc)}.v5 .ch span em{font-style:normal;color:#6B6B66}.v5 .ch span.pk{opacity:.4}
+</style></head><body>
+<h1>Planner · 5 sleek designs</h1>
+<p class="lead">The main Planner tab with your projects and hours left. Faded = parked research. Hours per week in design 5 are sample numbers. Scroll sideways.</p>
+<div class="wrap" id="w"></div>
+<script>
+const P=[{"n": "MIZN", "name": "MIZN", "cat": "Research", "c": "#2E7D4F", "left": 231, "tot": 250, "act": true, "cur": "Initial model"}, {"n": "TSI", "name": "TSI", "cat": "Research", "c": "#5AA469", "left": 197, "tot": 200, "act": true, "cur": "Initial model"}, {"n": "IRR", "name": "IRR", "cat": "Research", "c": "#1B5E3A", "left": 150, "tot": 150, "act": false, "cur": "Question"}, {"n": "KEZ", "name": "KEZ", "cat": "Research", "c": "#14482C", "left": 150, "tot": 150, "act": false, "cur": "Question"}, {"n": "BBP", "name": "BBP", "cat": "Research", "c": "#7DBE8A", "left": 100, "tot": 100, "act": true, "cur": "Submit and revise"}, {"n": "WP0", "name": "WP0", "cat": "Research", "c": "#9BCB7C", "left": 100, "tot": 100, "act": false, "cur": "Submit and revise"}, {"n": "WP1", "name": "WP1", "cat": "Research", "c": "#3C9C86", "left": 150, "tot": 150, "act": false, "cur": "Initial model"}, {"n": "PhD", "name": "PhD supervision", "cat": "Research", "c": "#3FAF72", "left": 20, "tot": 20, "act": false, "cur": "Ongoing"}, {"n": "BT", "name": "BT", "cat": "Teaching", "c": "#CB7239", "left": 47, "tot": 75, "act": true, "cur": "Prepare"}, {"n": "EEOD", "name": "EEOD", "cat": "Teaching", "c": "#CB7239", "left": 46, "tot": 60, "act": true, "cur": "Prepare"}, {"n": "Thes", "name": "Theses", "cat": "Teaching", "c": "#CB7239", "left": 50, "tot": 74, "act": true, "cur": "Supervision"}, {"n": "Rec", "name": "Recruitment", "cat": "Chair & Admin", "c": "#6F90C4", "left": 22, "tot": 30, "act": true, "cur": "Applications"}, {"n": "Alloc", "name": "Teaching allocation", "cat": "Chair & Admin", "c": "#6F90C4", "left": 20, "tot": 20, "act": true, "cur": "Supply and demand"}, {"n": "NMsc", "name": "New master", "cat": "Chair & Admin", "c": "#6F90C4", "left": 24, "tot": 30, "act": true, "cur": "Proposal"}, {"n": "Staff", "name": "Staff and MT", "cat": "Chair & Admin", "c": "#6F90C4", "left": 56, "tot": 60, "act": true, "cur": "Ongoing"}, {"n": "Admin", "name": "Admin", "cat": "Chair & Admin", "c": "#8AA6D1", "left": 50, "tot": 50, "act": true, "cur": "Ongoing"}, {"n": "Pers", "name": "Persian", "cat": "Personal", "c": "#7C8B7A", "left": 60, "tot": 60, "act": true, "cur": "Ongoing"}, {"n": "Sport", "name": "Sport", "cat": "Personal", "c": "#7C8B7A", "left": 100, "tot": 100, "act": true, "cur": "Ongoing"}, {"n": "Home", "name": "Home", "cat": "Personal", "c": "#7C8B7A", "left": 40, "tot": 40, "act": true, "cur": "Ongoing"}];const CATS=['Research','Teaching','Chair & Admin','Personal'],CC={'Research':'#25589A','Teaching':'#B85A1E','Chair & Admin':'#5B8FD0','Personal':'#2E7D4F'};
+const by=c=>P.filter(p=>p.cat===c).sort((a,b)=>(b.act-a.act)||(b.left-a.left));
+const ph=(cls,title,desc,body)=>`<div class="ph ${cls}"><div class="top"><h2>Planner</h2><small>${P.filter(p=>p.act).length} active · ${P.reduce((a,p)=>a+(p.act?p.left:0),0)} h left</small></div><div class="bd">${body}</div><div class="nav"><b>Planner</b><span>Week</span><span>Year</span></div><div class="cap"><b>${title}</b><p>${desc}</p></div></div>`;
+const pct=p=>p.tot?Math.round((1-p.left/p.tot)*100):100;
+const o=[];
+o.push(ph('v1','1 · Refined current','Same four category bars on the left, but each project is a white row with a thin progress line and hours left in bold. Parked research shrinks to small chips under the block.',
+ CATS.map(c=>{const L=by(c),A=L.filter(p=>p.act),K=L.filter(p=>!p.act),W=A.reduce((a,p)=>a+Math.round(Math.sqrt(p.left)*10),0);
+  return `<div class="cg" style="--w:${W};--c:${CC[c]}"><div class="cs">${c}</div><div class="cr">${A.map(p=>`<div class="pr" style="--w:${Math.round(Math.sqrt(p.left)*10)};--c:${p.c}"><b>${p.n}</b><div class="bar"><i style="width:${pct(p)}%"></i></div><em>${p.left}</em></div>`).join('')}</div></div>`+(K.length?`<div class="pk">${K.map(p=>`<span>${p.n} ${p.left}</span>`).join('')}</div>`:'')}).join('')));
+o.push(ph('v2','2 · Progress rings','Each project is a tile with a ring that fills as it gets done and hours left in the centre. Four tiles per row, grouped by category.',
+ CATS.map(c=>{const L=by(c);return `<h3 style="--c:${CC[c]}">${c}<span>${L.filter(p=>p.act).reduce((a,p)=>a+p.left,0)} h</span></h3><div class="gr">${L.map(p=>`<div class="t${p.act?'':' pk'}"><div class="rg" style="background:conic-gradient(${p.c} 0 ${pct(p)}%,#ECEAE4 0)"><b>${p.left}</b></div><small>${p.n}</small></div>`).join('')}</div>`}).join('')));
+const act=P.filter(p=>p.act),tot=act.reduce((a,p)=>a+p.left,0);
+o.push(ph('v3','3 · Treemap of work left','Box size is hours left, so the biggest job is the biggest block. One row per category, sized by its share. Parked research in a hatched strip at the bottom.',
+ `<div class="lg"><span>Area = hours left</span><span>${tot} h active</span></div><div class="tm">`+CATS.map(c=>{const L=by(c).filter(p=>p.act),s=L.reduce((a,p)=>a+p.left,0);return `<div class="row" style="flex:${s} 1 0">${L.map(p=>`<div class="bx" style="flex:${Math.max(p.left,8)} 1 0;--c:${p.c}"><b>${p.n}</b><em>${p.left}</em></div>`).join('')}</div>`}).join('')+`<div class="row" style="flex:0 0 34px">${P.filter(p=>!p.act).map(p=>`<div class="bx pk" style="flex:1;--c:${p.c}"><b>${p.n}</b></div>`).join('')}</div></div>`));
+o.push(ph('v4','4 · Ledger list','A plain typographic list: category header with its total, then one line per project with its current stage and hours left right-aligned. Densest and calmest.',
+ CATS.map(c=>{const L=by(c);return `<h3>${c}<span>${L.filter(p=>p.act).reduce((a,p)=>a+p.left,0)} h</span></h3>`+L.map(p=>`<div class="r${p.act?'':' pk'}" style="--c:${p.c}"><i></i><b>${p.n}</b><small>${p.cur||p.name}</small><em>${p.left}</em></div>`).join('')}).join('')));
+const wkB={'Research':[11,16],'Teaching':[9,8],'Chair & Admin':[12,12],'Personal':[3,4]};
+o.push(ph('v5','5 · Week budget','Each category is a card showing hours spent this week against its budget, with projects as chips underneath. Focuses on balance this week, not just what is left.',
+ CATS.map(c=>{const [u,b]=wkB[c];return `<div class="cat" style="--c:${CC[c]}"><div class="hd"><b>${c}</b><span>${u} of ${b} h this week</span></div><div class="wk"><i style="width:${Math.min(100,u/b*100)}%"></i></div><div class="ch">${by(c).map(p=>`<span class="${p.act?'':'pk'}" style="--pc:${p.c}">${p.n} <em>${p.left}</em></span>`).join('')}</div></div>`}).join('')));
+document.getElementById('w').innerHTML=o.join('');
+</script></body></html>
