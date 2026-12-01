@@ -2839,6 +2839,7 @@ function page(){close(true);const W=weeks();WALL=W;const y=Q12.ayY(),L=colHtml(W
  return `<div class="zw">${gate}<div class="fz q23 sw"><div class="zc"><div class="cw">${hdr}<div class="gs">${L.h}${sp(L.u)}</div></div><div class="cw">${hdr}<div class="gs">${R.h}${sp(R.u)}</div></div></div></div></div>${goalPanel(W)}`}
 return{page,setHB,setG,setS,sub}})();
 /* ---------- Q29: week planner (Mon–Sun, 6 h per day) + plan for the week ---------- */
+document.addEventListener('dblclick',e=>{const r=e.target.closest&&e.target.closest('.pr[data-p]');if(!r)return;const p=H.P(r.dataset.p);if(!p)return;const X=H.S.h10;X.act=X.act||[];if(!X.act.includes(p.id))X.act.push(p.id);H.save();H.toast(H.lab(p)+' added to Week',true);H.draw()});
 const Q29=(()=>{const CC=['#25589A','#5B8FD0','#B85A1E','#D98E3F','#2E7D4F','#8E9096'],CN=Q12.CATN,E=H.esc,U=H.U,CAP=6,DL=['M','T','W','T','F','S','S'],DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const fq=h=>h>0.01?H.fq(h):'';
 const cat=p=>{const P=H.P(p);return P?Q12.c5(P):4};
@@ -2851,7 +2852,7 @@ const HABRX=[/sport|fitness|gym|run/i,/persian|farsi|kashi|kāshi/i,/home|thuis/
 const act={q28qa:()=>{U.qa=!U.qa;H.draw();if(U.qa)setTimeout(()=>{const i=document.querySelector('.kqa input');if(i)i.focus()},60)},
 q28day:d=>daySheet(d.d),
 q28yoffm:()=>{U.yoff=!U.yoff;H.draw()},
-q28qpl:()=>{U.qpl=!U.qpl;H.draw()},
+q28qpl:()=>{const b=document.querySelectorAll('#nv button')[0];if(b)b.click()},
 q28qadd:d=>{if(U.qpl){const s=document.querySelector('.kqa select'),id=s?s.value:U.qpt;U.qpt=id;if(!id)return H.toast('Pick a planner task first',false);const f=H.findT(id);if(!f)return;const h=+d.h||.25,bk=H.sum(H.S.bk.filter(b=>b.t===id),b=>b.h),cap=bk+Math.max(0,H.left(f.t)),cur=+f.t.sq||0;if(cur>=cap-1e-6)return H.toast('Nothing left to plan on this task',false);H.act('+ '+f.t.n,()=>{f.t.sq=Math.min(cap,cur+h)});return}
  const n=(U.qn||'').trim();if(!n)return H.toast('Type a task first',false);const p=H.P(U.qp)||H.OH()[0];U.qn='';H.act('+ '+n,()=>{H.S.qk.unshift({id:H.uid(),n,h:+d.h||.25,d:0,p:p.id})});setTimeout(()=>{const i=document.querySelector('.kqa input');if(i)i.focus()},60)},
 q28hab:d=>{const rx=HABRX[+d.i],pr=H.live().concat(H.row()).find(p=>p&&rx.test(p.name));if(!pr)return H.toast('No project for this habit yet',false);
@@ -2951,9 +2952,9 @@ function rows(D,v){const o=RO[v-1],T=T0(),ci=D.findIndex(x=>x.d>=T);let h='';
  if(o.we3){h+=wk3(D,o,T,ci)}else if(o.wm){h+=`<div class="krw">${D.slice(5).map((x,j)=>rrow(x,5+j,o,T,5+j===ci,1)).join('')}</div>`}else D.slice(5).forEach((x,j)=>{h+=rrow(x,5+j,o,T,5+j===ci)});
  return `<div class="krg kr${v}${U.pk?' kpick':''}">${h}</div>`}
 function week(o){const v=o.v,w0=H.fw0(),D=days(w0),R=items(w0),Lq=Q.items(),T=H.td();
- const qpart=()=>{const p=H.P(U.qp)||H.OH()[0];if(U.qpl){const g=H.live().map(pp=>{const o=H.tasks(pp).filter(({t})=>H.open(t)).map(({s,t})=>`<option value="${t.id}"${U.qpt===t.id?' selected':''}>${E(t.n)} · ${H.fq(H.left(t))} h left</option>`).join('');return o?`<optgroup label="${E(H.lab(pp)+' · '+pp.name)}">${o}</optgroup>`:''}).join('');return `<select aria-label="Task from the planner"><option value="">Pick a task…</option>${g}</select>`}
+ const qpart=()=>{const p=H.P(U.qp)||H.OH()[0];if(false){const g=H.live().map(pp=>{const o=H.tasks(pp).filter(({t})=>H.open(t)).map(({s,t})=>`<option value="${t.id}"${U.qpt===t.id?' selected':''}>${E(t.n)} · ${H.fq(H.left(t))} h left</option>`).join('');return o?`<optgroup label="${E(H.lab(pp)+' · '+pp.name)}">${o}</optgroup>`:''}).join('');return `<select aria-label="Task from the planner"><option value="">Pick a task…</option>${g}</select>`}
   return `<input data-i="qn" data-enter="q28qadd" placeholder="New task" value="${E(U.qn||'')}" aria-label="New task">`};
- const pbtn=()=>`<button class="kqm" data-a="q28qpl">${U.qpl?'Type':'Planner'}</button>`;
+ const pbtn=()=>`<button class="kqm" data-a="q28qpl">Planner</button>`;
  const qrow=()=>{if(!U.qa)return '';const p=H.P(U.qp)||H.OH()[0];return `<div class="kqa">${qpart()}<button class="kqp" data-a="qpick" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button>${pbtn()}</div>`};
  const cats=()=>H.OH().map(p=>`<button class="koc${U.pk==='o:'+p.id?' ksel':''}" data-a="qsel" data-v="o:${p.id}" style="--c:${H.col(p)}"><i></i>${E(p.name)}</button>`).join('')+`<button class="koc kerase${U.pk==='er'?' ksel':''}" data-a="qsel" data-v="er" aria-label="Eraser">⌫</button>`;
  const stp=()=>{const i=selInfo(),h=i&&!i.er?amt(i):0;return `<span class="kst${i?'':' kdim'}"><button data-a="q28st" data-s="-1" aria-label="Less">−</button><em>${i?H.fq(h)+' h':'tap a day'}</em><button data-a="q28st" data-s="1" aria-label="More">+</button></span>`};
