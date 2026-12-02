@@ -1752,6 +1752,28 @@ body.cmp #nv button,body.cmp #nv button span{font-size:13.5px!important;font-wei
 .qg.one .qc>span{min-width:0;gap:10px}
 .qg.one .qc>span .nu{width:22px;text-align:right}
 .tk2.tdy .dln.r,.qc.tdy .dln.r{color:#17181C}
+/* Planner: ledger list (design 2) with this week as circles (done) and squares (booked) */
+.lg2{padding:2px 14px 12px;overflow-y:auto;height:100%}
+.lgh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #17181C;padding:9px 0 3px;font:800 12px Inter,sans-serif}
+.lgh span{font:700 11px Inter,sans-serif;color:#6B6B66}
+.lgr{all:unset;box-sizing:border-box;width:calc(100% + 8px);margin:0 -4px;padding:5px 4px;display:grid;grid-template-columns:9px 50px minmax(0,1fr) 36px 46px;column-gap:8px;align-items:center;min-height:34px;border-bottom:1px solid #E4E2DC;cursor:pointer}
+.lgr>i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.lgr>b{font:700 13.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgs{min-width:0;display:flex;flex-direction:column;gap:3px}
+.lgs small{font:500 11.5px Inter,sans-serif;color:#6B6B66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgb{height:3px;border-radius:2px;background:#E4E2DC;overflow:hidden}.lgb u{display:block;height:100%;background:var(--c)}
+.lgr>em{font:800 15px Inter,sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.lgd{display:grid;grid-template-columns:repeat(5,7px);gap:2px;justify-content:start;align-content:center}
+.lgd u{width:7px;height:7px;box-sizing:border-box}.lgd u.c{border-radius:50%;background:var(--c)}.lgd u.s{border-radius:1.5px;border:1.5px solid var(--c)}
+.lgd b{grid-column:1/-1;font:800 9px Inter,sans-serif;color:#6B6B66}
+.lgr.lqq{box-shadow:inset 4px 0 #FFE15A}.lgr.lqo{box-shadow:inset 4px 0 #F59A3C}
+.lgk{font:600 11.5px Inter,sans-serif;color:#8A8A84;padding:6px 0;border-bottom:1px solid #E4E2DC;line-height:1.6}
+.lgk button{all:unset;cursor:pointer;color:#8A8A84}
+.lg2 .lgr .lgd{display:grid!important;grid-template-columns:repeat(5,7px)!important;grid-auto-rows:7px;gap:2px!important;flex-direction:unset!important;width:43px;justify-self:end}
+.lg2 .lgr .lgd u{display:block!important;margin:0!important}
+.lg2 .lgr>b{color:#17181C!important}
+.lg2 .lgr .lgs{align-items:stretch!important;text-align:left!important}
+.lg2 .lgr .lgs small{text-align:left!important}
 #mn .vxw{display:flex;flex-direction:column;height:calc(100dvh - 148px - env(safe-area-inset-top) - env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#17181C}
 .vxw .vxl{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .vxw .vxe{margin:auto 0;font-size:16px;line-height:1.45;color:#17181Ccc}
@@ -2446,11 +2468,15 @@ function legend(S,F,o){o=o||{};const w0=H.fw0(),by={};F=F||Q4.pv2();F.dlm=F.dlm|
 function prow(p,a){const X=H.S.h10,St=H.stg(p),cs=H.curStage(p),tot=H.sum(St,s=>H.sum((s.t||[]).filter(t=>!t.mx),t=>+t.h||0)),park=H.isRes(p)&&!X.act.includes(p.id);
  const bar=tot?St.map(s=>{const T=(s.t||[]).filter(t=>!t.mx),sh=H.sum(T,t=>+t.h||0),sd=H.sum(T,t=>Math.min(+t.d||0,+t.h||0)),dn=sh>0&&sd>=sh-1e-9;return sh?`<i class="${s===cs?'cu':''}${dn?' dn':''}" style="--w:${Math.max(sh,tot*.08)};--d:${!dn?sd/sh*100:0}%"><u></u><span>${E(s.n)}</span></i>`:''}).join(''):`<i style="--w:1" class="dn"><span>✓</span></i>`;
  return `<button class="pr${park?' park':''}" data-a="${a||'pp'}" data-p="${p.id}" style="--c:${H.col(p)}"><b>${E(H.lab(p))}</b><span class="sbar">${bar}</span><small>${Math.round(H.pLeft(p))||'✓'}</small></button>`}
-function planCats(S){if(S.proj)return C.plan({a:'pp'});const X=H.S.h10,U2=(X.ui=X.ui||{}),sh=U2.shp||{},G=S.n.map((n,i)=>({n,c:S.c[i],L:[],hid:0}));H.live().forEach(p=>G[S.of(p)]&&G[S.of(p)].L.push(p));
- const vis=g=>S.hp&&!sh[g.n]?g.L.filter(p=>!(H.isRes(p)&&!X.act.includes(p.id))):g.L;
- const GG=G.filter(g=>g.L.length).map(g=>{const v=vis(g);g.hid=g.L.length-v.length;g.V=v;return g}).filter(g=>g.V.length||g.hid);
- const W=p=>{const St=H.stg(p);return Math.max(45,H.sum(St,s=>H.sum((s.t||[]).filter(t=>!t.mx),t=>+t.h||0)))};
- return `<div class="pg2">`+GG.map(g=>{const n=Math.max(1,g.V.length),Wg=g.V.reduce((a,p)=>a+W(p),0)||45;return `<div class="cg" style="flex:${Wg} 1 ${(n-1)*4}px"><button class="cs" data-a="pcs" data-v="${E2(g.n)}" style="--c:${g.c}">${E2(g.n)}${g.hid?`<small>+${g.hid}</small>`:''}</button><div class="cr">${g.V.map(p=>prow(p).replace('style="--c:','style="flex:'+W(p)+' 1 0;--c:')).join('')}</div></div>`}).join('')+'</div>'}
+function planCats(S){if(S.proj)return C.plan({a:'pp'});const X=H.S.h10,G=S.n.map((n,i)=>({n,c:S.c[i],L:[]}));H.live().forEach(p=>G[S.of(p)]&&G[S.of(p)].L.push(p));
+ const td=H.td(),w0=H.mon(td),WD=[0,1,2,3,4,5,6].map(i=>H.add(w0,i));
+ const wk=p=>{let dn=0,pl=0;WD.forEach(d=>{((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]).forEach(e=>{if(e[0]===p.id&&e[1]!==2&&e[1]!==3)dn+=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0)});H.S.bk.forEach(k=>{if(k.d===d&&k.p===p.id&&!k.ok)pl+=+k.h||0})});return{dn:Math.round(dn),pl:Math.round(pl)}};
+ const qs=p=>{let q='';H.tasks(p).forEach(({t})=>{if(!H.open(t))return;if(t.tdy===td)q='o';else if(!q&&H.unbT(t)>=.25)q='q'});return q};
+ const dots=(p,w)=>{const n=w.dn+w.pl;if(!n)return '<span class="lgd"></span>';const mx=15,k=Math.min(n,mx);let h='';for(let i=0;i<k;i++)h+=`<u class="${i<w.dn?'c':'s'}"></u>`;return `<span class="lgd">${h}${n>mx?`<b>+${n-mx}</b>`:''}</span>`};
+ const row=p=>{const St=H.stg(p),cs=H.curStage(p),tot=H.sum(St,s=>H.sum((s.t||[]).filter(t=>!t.mx),t=>+t.h||0)),left=Math.round(H.pLeft(p)),pc=tot?Math.max(0,Math.min(100,(1-H.pLeft(p)/tot)*100)):100,q=qs(p),w=wk(p);
+  return `<button class="lgr${q?' lq'+q:''}" data-a="pp" data-p="${p.id}" style="--c:${H.col(p)}"><i></i><b>${E2(H.lab(p))}</b><span class="lgs"><small>${E2(cs?cs.n:'')}</small><span class="lgb"><u style="width:${pc}%"></u></span></span><em>${left||'✓'}</em>${dots(p,w)}</button>`};
+ return `<div class="lg2">`+G.filter(g=>g.L.length).map(g=>{const A=g.L.filter(p=>!(H.isRes(p)&&!X.act.includes(p.id))),K=g.L.filter(p=>H.isRes(p)&&!X.act.includes(p.id));A.sort((a,b)=>H.pLeft(b)-H.pLeft(a));
+  return `<div class="lgh" style="--c:${g.c}"><b>${E2(g.n)}</b><span>${Math.round(H.sum(A,p=>H.pLeft(p)))} h</span></div>`+A.map(row).join('')+(K.length?`<div class="lgk">Parked · ${K.map(p=>`<button data-a="pp" data-p="${p.id}">${E2(H.lab(p))} ${Math.round(H.pLeft(p))}</button>`).join(' · ')}</div>`:'')}).join('')+'</div>'}
 /* ---------- queue grouped by colour ---------- */
 function qByCat(L,S,mx){const G=S.proj?null:S.n.map((n,i)=>({n,c:S.c[i],I:[]}));if(!G)return Q4.cards(L,{one:1,max:mx});L.forEach(c=>G[S.of(c.p)].I.push(c));const ng=G.filter(g=>g.I.length).length,per=Math.max(1,Math.floor((mx||7)/Math.max(1,ng)));let out='',no=0;
  G.forEach(g=>{if(!g.I.length)return;const sh=g.I.slice(0,per),n0=no;no+=sh.length;out+=`<div class="qcat" style="--c:${g.c}"><i></i>${E(g.n)}<span>□ ${H.fq(H.sum(g.I,c=>c.u))} h${g.I.length>sh.length?` · +${g.I.length-sh.length}`:''}</span></div>`+Q4.cards(sh,{one:1,max:99,badge:(c,i)=>n0+i+1})});return `<div class="qcx">${out||'<div class="qm">Mark squares in the Planner with □</div>'}</div>`}
