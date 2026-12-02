@@ -1774,6 +1774,10 @@ body.cmp #nv button,body.cmp #nv button span{font-size:13.5px!important;font-wei
 .lg2 .lgr>b{color:#17181C!important}
 .lg2 .lgr .lgs{align-items:stretch!important;text-align:left!important}
 .lg2 .lgr .lgs small{text-align:left!important}
+/* deadlines column replaces the week dots */
+.lg2 .lgr{grid-template-columns:9px 50px minmax(0,1fr) 36px 66px}
+.lg2 .lgr .lgl{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:1px;justify-self:end;font:600 10px/1.25 Inter,sans-serif;color:#6B6B66;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lg2 .lgr .lgl .hot{color:#C0152B;font-weight:800}
 #mn .vxw{display:flex;flex-direction:column;height:calc(100dvh - 148px - env(safe-area-inset-top) - env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;color:#17181C}
 .vxw .vxl{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .vxw .vxe{margin:auto 0;font-size:16px;line-height:1.45;color:#17181Ccc}
@@ -2473,8 +2477,10 @@ function planCats(S){if(S.proj)return C.plan({a:'pp'});const X=H.S.h10,G=S.n.map
  const wk=p=>{let dn=0,pl=0;WD.forEach(d=>{((H.S.fn&&H.S.fn.ov&&H.S.fn.ov[d])||[]).forEach(e=>{if(e[0]===p.id&&e[1]!==2&&e[1]!==3)dn+=e[3]&&e[3].length?e[3].length*.25:(+e[2]||0)});H.S.bk.forEach(k=>{if(k.d===d&&k.p===p.id&&!k.ok)pl+=+k.h||0})});return{dn:Math.round(dn),pl:Math.round(pl)}};
  const qs=p=>{let q='';H.tasks(p).forEach(({t})=>{if(!H.open(t))return;if(t.tdy===td)q='o';else if(!q&&H.unbT(t)>=.25)q='q'});return q};
  const dots=(p,w)=>{const n=w.dn+w.pl;if(!n)return '<span class="lgd"></span>';const mx=15,k=Math.min(n,mx);let h='';for(let i=0;i<k;i++)h+=`<u class="${i<w.dn?'c':'s'}"></u>`;return `<span class="lgd">${h}${n>mx?`<b>+${n-mx}</b>`:''}</span>`};
+ const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const dls=p=>{const L=H.tasks(p).map(x=>x.t).filter(t=>H.open(t)&&t.dl).sort((a,b)=>a.dl<b.dl?-1:1).slice(0,3);return `<span class="lgl">${L.map(t=>{const n=H.dd(td,t.dl),d=H.pd(t.dl);return `<span class="${n<=3?'hot':''}">${H.fq(H.left(t))} @ ${d.getDate()} ${MO[d.getMonth()]}</span>`}).join('')}</span>`};
  const row=p=>{const St=H.stg(p),cs=H.curStage(p),tot=H.sum(St,s=>H.sum((s.t||[]).filter(t=>!t.mx),t=>+t.h||0)),left=Math.round(H.pLeft(p)),pc=tot?Math.max(0,Math.min(100,(1-H.pLeft(p)/tot)*100)):100,q=qs(p),w=wk(p);
-  return `<button class="lgr${q?' lq'+q:''}" data-a="pp" data-p="${p.id}" style="--c:${H.col(p)}"><i></i><b>${E2(H.lab(p))}</b><span class="lgs"><small>${E2(cs?cs.n:'')}</small><span class="lgb"><u style="width:${pc}%"></u></span></span><em>${left||'✓'}</em>${dots(p,w)}</button>`};
+  return `<button class="lgr${q?' lq'+q:''}" data-a="pp" data-p="${p.id}" style="--c:${H.col(p)}"><i></i><b>${E2(H.lab(p))}</b><span class="lgs"><small>${E2(cs?cs.n:'')}</small><span class="lgb"><u style="width:${pc}%"></u></span></span><em>${left||'✓'}</em>${dls(p)}</button>`};
  return `<div class="lg2">`+G.filter(g=>g.L.length).map(g=>{const A=g.L.filter(p=>!(H.isRes(p)&&!X.act.includes(p.id))),K=g.L.filter(p=>H.isRes(p)&&!X.act.includes(p.id));A.sort((a,b)=>H.pLeft(b)-H.pLeft(a));
   return `<div class="lgh" style="--c:${g.c}"><b>${E2(g.n)}</b><span>${Math.round(H.sum(A,p=>H.pLeft(p)))} h</span></div>`+A.map(row).join('')+(K.length?`<div class="lgk">Parked · ${K.map(p=>`<button data-a="pp" data-p="${p.id}">${E2(H.lab(p))} ${Math.round(H.pLeft(p))}</button>`).join(' · ')}</div>`:'')}).join('')+'</div>'}
 /* ---------- queue grouped by colour ---------- */
