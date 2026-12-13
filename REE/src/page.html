@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FDFDFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>REE</title>
+<meta name="description" content="Build and solve noisy rational-expectations equilibrium models with CARA investors and normal shocks: place payoffs, noisy supply, signals, assets and investor types on a board, and the linear prices re-solve live. Landmark models can be loaded from a paper library.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+@@BASE@@
+@@VCSS@@
+.mk{width:10px;height:10px}.mk.use{width:9px;height:9px;border-width:2px}.mk.sol{width:9px;height:9px}.sh .d i{width:4px;height:4px}.sh b{font:700 16px var(--serif)}.rl b{font:italic 15px var(--math)}.mx{border-radius:8px;background:none}.sheet{border-radius:10px}.sheet h2{font-size:19px}.bpv-bar button{border-radius:8px;min-height:36px}
+
+:root{--bg:light-dark(#FDFDFB,#131416);--card:light-dark(#FDFDFB,#131416);--ink:light-dark(#17181C,#ECECEF);--mute:light-dark(#5C5D63,#9A9BA0);--line:light-dark(#DDDCD6,#33343A);--soft:light-dark(#F1F0EC,#222327);--acc:#CB7239;--acc2:light-dark(#FFF6CC,#3A3413);--yl:#F5C518;--grn:#2E7D4F;--fail:#D92D20;--blue:light-dark(#3B6FB6,#7FA6E0);--vio:light-dark(#7A5AA6,#B39AD6);--cD:light-dark(#1E3A70,#8FAEE6);--cZ:light-dark(#1F5C3D,#74C29A);--cE:light-dark(#7A1F2E,#E0919C);
+--serif:KaTeX_Main,"Latin Modern Roman","CMU Serif",Georgia,"Times New Roman",serif;--math:KaTeX_Math,"Latin Modern Math",Georgia,serif}
+body{font:500 14.5px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:0}
+.m{font-family:var(--math);font-style:italic;font-weight:400;font-size:1.12em}
+.n,output{font-family:var(--serif);font-variant-numeric:tabular-nums}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+header{background:var(--bg);color:var(--ink);padding:14px 16px 0}
+header .in{max-width:1240px;margin:0 auto;display:flex;gap:10px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:8px}
+header h1{font-size:25px;line-height:1}header p{margin:3px 0 0;color:var(--mute);font:italic 14px var(--serif)}
+.seg{display:flex;gap:2px;background:var(--soft);border-radius:9px;padding:2px;flex:none}
+.seg button{border:0;background:none;color:var(--mute);border-radius:7px;padding:5px 12px;min-height:36px;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hr{display:flex;gap:6px;align-items:center;flex:none}
+.fitb{border:1px solid var(--line);background:none;color:var(--mute);border-radius:9px;padding:5px 9px;min-height:40px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px}.fitb::before{content:"";width:11px;height:11px;border:1.5px solid currentColor;border-radius:2px;box-sizing:border-box;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px currentColor}
+.fitb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dtabs{display:none}
+.desk nav{display:none}.desk .dtabs{display:flex}
+.desk .wrap,.desk header .in{max-width:1680px}
+.desk main{display:grid;grid-template-columns:300px minmax(0,1fr) 370px;gap:32px;align-items:start;padding-bottom:30px}
+.desk #v-blueprint{grid-column:1/-1}
+.desk #v-library{grid-column:1;grid-row:1}.desk #v-build{grid-column:2;grid-row:1}.desk #v-results{grid-column:3;grid-row:1}
+.desk #v-library{position:sticky;top:8px;max-height:calc(100vh - 96px);overflow:auto;padding-right:6px}
+.desk .rcols{grid-template-columns:minmax(0,1fr)!important}
+.desk .dock{position:static;margin-top:16px}
+.desk .insp{position:fixed;width:356px;max-height:76vh;border:1px solid var(--ink);border-radius:10px;padding:12px 16px 10px;background:var(--bg);box-shadow:0 10px 34px rgb(0 0 0/.18);z-index:40}
+nav{position:fixed;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:12;padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;padding:7px 2px 8px;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);min-height:52px}
+nav button[aria-selected=true]{color:var(--ink);font-weight:700}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{padding-block:8px 130px}
+@media(max-width:600px){main.wrap{padding-inline:14px}}
+.view{display:none}.view.on{display:block}
+.card{margin-bottom:20px}
+.card h2{font-size:18px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--ink)}.card h2 small{font:italic 400 13.5px var(--serif);color:var(--mute);margin-left:6px}
+.btn2{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 11px;min-height:38px;font-size:13px;font-weight:600}
+.btn2[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn2.danger{color:var(--fail);border-color:var(--fail)}
+input[type=text],input[type=search]{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;width:100%;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--ink);height:26px;margin:0}
+.sl{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3.2em;gap:8px;align-items:center;min-height:40px;font-size:14px}
+.sl output{font-size:15px;text-align:right}
+.dotc{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block}
+/* hosted page: start screen, full-screen button, safe areas */
+#gate{position:fixed;inset:0;z-index:9999;border:0;margin:0;padding:24px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer}
+#gate[hidden]{display:none}
+#gate b{font:700 44px/1 var(--serif);border-bottom:2px solid var(--ink);padding:0 6px 8px}
+#gate span{border-radius:99px;background:var(--ink);color:var(--bg);font:600 16px Inter,system-ui,sans-serif;padding:14px 28px}
+.fsb{border:1px solid var(--line);background:none;color:var(--mute);border-radius:9px;min-height:40px;width:40px;padding:0;display:inline-grid;place-items:center}.fsb[hidden]{display:none}.fsb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fsb .out{display:none}.fs .fsb .in{display:none}.fs .fsb .out{display:inline}
+header{padding-top:calc(14px + env(safe-area-inset-top))}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+</style>
+</head>
+<body>
+<button id="gate" type="button" aria-label="Open REE in full screen"><b>REE</b><span>Click to use</span></button>
+<header><div class="in"><div><h1>REE</h1><p id="mname"></p></div>
+<div class="hr"><div class="seg dtabs" aria-label="View"><button data-t="build">Model</button><button data-t="blueprint">Blueprint</button></div><button class="fitb" id="fitb" aria-pressed="false" title="Zoom out so the whole diagram fits one screen">Fit</button><button class="fsb" id="fsb" aria-pressed="false" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><div class="seg" id="dseg" aria-label="Input design"><button data-d="board">Board</button><button data-d="story">Story</button></div></div></div></header>
+<nav role="tablist">
+<button role="tab" data-t="library"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5.5l3.8-1 4 14.5-3.8 1z" transform="scale(.92) translate(0 1)"/></svg>Library</button>
+<button role="tab" data-t="build"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>Build</button>
+<button role="tab" data-t="results"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Results</button>
+<button role="tab" data-t="blueprint"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="var(--card)"/><circle cx="15" cy="12" r="2" fill="var(--card)"/><circle cx="18" cy="18" r="2" fill="var(--card)"/></svg>Blueprint</button>
+</nav>
+<main class="wrap">
+
+<style>
+.note{font:15px/1.4 var(--serif);color:var(--mute);margin:0 0 12px;max-width:70ch}
+.bcols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media(min-width:900px){.bcols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.bd{display:grid;--u:38px;--pu:32px;--lw:38px;column-gap:0;row-gap:0;align-items:center}
+.bdw{overflow-x:auto;scrollbar-width:none}.bdw::-webkit-scrollbar{display:none}.bdw.fit{overflow:hidden}
+.hbar{display:flex;align-items:center;gap:6px;margin:4px 0 0}.hbar div{flex:1;height:2px;border-radius:1px;background:var(--soft);position:relative}.hbar div i{position:absolute;top:0;bottom:0;border-radius:1px;background:var(--mute)}
+.hbar[hidden]{display:none}
+.cline{justify-self:center;align-self:stretch;width:0;border-left:1.5px solid color-mix(in srgb,var(--c,var(--line)) 42%,var(--bg));pointer-events:none}.cline.p{border-left:1px dashed var(--line)}
+.rline{align-self:center;height:1px;background:var(--line);pointer-events:none}
+.spine{border-radius:2px;align-self:stretch;position:sticky;left:0;z-index:3}
+.sect{font:700 14.5px var(--serif);border-bottom:1px solid var(--ink);padding:4px 0 0;margin-bottom:2px;display:flex;align-items:center;justify-content:space-between}
+._unused{}.sect button{all:unset;cursor:pointer;height:26px;padding:0 4px 0 10px;display:grid;place-items:center;color:var(--mute);font:500 12px Inter,sans-serif;position:sticky;right:0;background:var(--bg)}
+.shp{display:grid;place-items:center;width:32px;height:32px;font:italic 15.5px var(--math);box-sizing:border-box;background:var(--bg);color:var(--ink)}
+.shp sub{font-size:.62em;font-style:normal}.shp span{white-space:nowrap}
+.circ{border-radius:50%;border:1.5px solid var(--ink)}.nz .circ{border-style:dashed;border-color:var(--mute)}
+.sq{width:23px;height:23px;border-radius:3px;border:1.5px solid var(--ink);font:13px var(--serif)}
+.hex{clip-path:polygon(24% 2%,76% 2%,100% 50%,76% 98%,24% 98%,0 50%);background:var(--c);color:var(--bg)}
+.dia{width:21px;height:21px;border:1.5px solid var(--ink);border-radius:3px;transform:rotate(45deg)}.dia span{transform:rotate(-45deg);font:12px var(--serif);white-space:nowrap}
+.lab{all:unset;cursor:pointer;display:grid;place-items:center;height:var(--u);position:sticky;left:3px;z-index:3;background:var(--bg);border-radius:8px}
+.colh{all:unset;cursor:pointer;display:grid;justify-items:center;gap:2px;padding:4px 0 5px;border-radius:8px;align-self:end}
+.colh small{font:11px var(--serif);color:var(--mute);line-height:1}.sp{display:block;height:3px;border-radius:2px;margin-top:1px}
+.colh.pr{padding-bottom:17px}
+.lab.on,.colh.on{background:var(--acc2);box-shadow:inset 0 0 0 2px var(--yl)}
+.plusb{all:unset;cursor:pointer;justify-self:end;align-self:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 20px/1 Inter,sans-serif;position:sticky;right:0;z-index:4}
+.lab.y{font:italic 15px var(--math);color:var(--mute);height:30px;place-items:center end;padding-right:9px;box-sizing:border-box}.lab.y sub{font-size:.62em;font-style:normal}.lab.y.on{color:var(--ink)}
+.lab.y~.cell{height:30px}
+
+.cell.tc:empty::after,.cell.tc::after{display:none}
+.tv{font:15px var(--serif);color:var(--cE);font-variant-numeric:tabular-nums;padding:1px 5px;border-radius:6px}.tv.sel{background:var(--acc2);box-shadow:0 0 0 2px var(--yl)}
+.newsig{all:unset;cursor:pointer;align-self:center;font:13px var(--serif);color:var(--mute);padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:var(--u);display:flex;align-items:center;gap:6px}.newsig>*{background:var(--bg);padding:1px 4px}.newsig b{font:600 13px Inter,sans-serif;color:var(--ink)}.newsig i{font:500 11.5px Inter,sans-serif;font-style:normal;border:1px dashed var(--line);border-radius:6px;padding:2px 6px}
+.addg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0}.addg button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13.5px;font-weight:600;min-height:28px}.addg button small{display:block;font:12.5px var(--serif);color:var(--mute);font-weight:400}.addg .mk3,.addg .shp{flex:none}
+.addrv{display:flex;gap:3px;justify-self:center;align-self:center}
+.addrv button{all:unset;cursor:pointer;position:relative;width:26px;height:30px;display:grid;place-items:center;font:600 12px Inter,sans-serif}
+.addrv svg{position:absolute;inset:3px 1px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:4 3}.addrv span{position:relative}.addrv .z span{transform:translateY(-3px)}
+.cell{all:unset;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:1px;height:var(--u);box-sizing:border-box;border-radius:8px}
+.cell small{font:10px var(--serif);color:var(--mute);line-height:1;background:var(--bg);padding:0 2px}
+.cell:has(.mk3+small){grid-auto-flow:column;gap:3px;justify-content:center;align-items:center}
+.cell:empty::after{content:"";width:3px;height:3px;border-radius:50%;background:color-mix(in srgb,var(--mute) 55%,var(--bg))}
+.rline.hl{height:2.5px;background:var(--ink)}
+.rline.sg{height:1.5px;background:var(--mute)}.rline.sg.hl{height:2.5px;background:var(--ink)}
+.rline.dsh,.rline.dsh.hl{background:repeating-linear-gradient(90deg,var(--mute) 0 5px,transparent 5px 9px)}.rline.dsh.hl{background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 10px)}
+.cline.hl{border-left:2.5px solid var(--c)}
+.bwrap{position:relative}
+.sa{flex:none;font:400 13px/1 var(--serif);font-style:normal;color:var(--mute);width:8px;text-align:center}.sa.off{visibility:hidden}
+.mask{position:sticky;left:0;z-index:3;background:var(--bg);align-self:stretch}
+.sect>span{position:sticky;left:0}
+.useg{float:right;display:flex;gap:2px;background:var(--soft);border-radius:8px;padding:2px;margin-top:6px}.useg button{all:unset;cursor:pointer;font:12.5px var(--serif);color:var(--mute);padding:4px 9px;border-radius:6px;min-height:22px}.useg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.key{margin-top:8px}.key summary{cursor:pointer;font:italic 13px var(--serif);color:var(--mute);min-height:28px;display:inline-flex;align-items:center;gap:4px;list-style:none}.key summary::-webkit-details-marker{display:none}.key summary::before{content:"▸";font-style:normal;font-size:10px}.key[open] summary::before{content:"▾"}
+.rv{position:relative;display:grid;place-items:center;width:34px;height:34px;color:var(--ink)}.rv svg{position:absolute;inset:0;fill:var(--bg);stroke:currentColor;stroke-width:1.6}.rv.un svg{stroke-dasharray:3 3;opacity:.6}
+.rv span{position:relative;font:italic 15px var(--math);color:currentColor;white-space:nowrap}.rv sub{font-size:.62em;font-style:normal}.rv .kZ{transform:translateY(-4.5px);font-size:12.5px;line-height:1}.rv .kD,.rv .kE{line-height:1}.rv .kE{transform:translateY(1.5px);font-size:13px}
+.mk3{display:block;touch-action:none;overflow:visible}.mk3 .f{fill:currentColor}.mk3 .o{fill:var(--bg)}.mk3 .r{fill:none;stroke:currentColor;stroke-width:3}.mk3 text{fill:var(--bg);font:700 21px var(--serif);pointer-events:none}.tb .pn{grid-area:1/1;align-self:start;justify-self:end;font:700 10px var(--serif);color:var(--cE);background:var(--bg);line-height:1;padding:1px;z-index:2}.mk3.sel{filter:drop-shadow(0 0 1.5px var(--yl)) drop-shadow(0 0 1.5px var(--yl)) drop-shadow(0 0 1px var(--yl))}
+.key2 .mk3{display:inline-block;vertical-align:-1px;margin-right:4px}
+.cell.drop{background:var(--acc2);box-shadow:inset 0 0 0 2px var(--yl)}
+.cell:focus-visible,.tb:focus-visible{box-shadow:inset 0 0 0 2px var(--yl)}
+.mk2{box-sizing:border-box;display:grid;place-items:center;touch-action:none}
+.sqf{border-radius:3px;background:var(--grn);color:#fff;font:9px var(--serif)}
+.sqh{width:17px;height:17px;border-radius:3px;border:1px solid var(--mute);background:repeating-linear-gradient(135deg,var(--mute) 0 2px,var(--bg) 2px 5px)}
+.ring{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--c);background:var(--bg)}
+.ring i{display:block;width:calc(var(--f)*100%);height:calc(var(--f)*100%);border-radius:50%;background:var(--c)}
+.ring.pv{border-style:dashed;font:italic 10px var(--math);color:var(--c)}
+.mk2.sel{box-shadow:0 0 0 3px var(--yl)}
+.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.9;box-shadow:0 6px 18px rgb(0 0 0/.3)}
+.tb{all:unset;cursor:pointer;display:grid;place-items:center;height:var(--u)}.tb>*{grid-area:1/1}
+.pring{display:block;width:27px;height:27px;border-radius:50%;border:2.5px solid var(--c);box-sizing:border-box;background:var(--bg)}.pring.sel{box-shadow:0 0 0 3px var(--yl)}
+.tb .dm{position:relative;z-index:1}
+.own{display:grid;place-items:center}
+.dm{display:block;width:12px;height:12px;transform:rotate(45deg);border-radius:2px;box-sizing:border-box;background:var(--bg)}
+.dm.sel{box-shadow:0 0 0 3px var(--yl)}.dm.t{background:var(--ink)}.dm.s{border:1.5px solid var(--ink)}.dm.n{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.own .dm{width:7px;height:7px;background:var(--mute)}
+.key2{display:flex;flex-wrap:wrap;gap:2px 11px;font:13px var(--serif);color:var(--mute);margin-top:2px;align-items:center}
+.key2 b{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:5px;box-sizing:border-box}.key2 .d{transform:rotate(45deg) scale(.8)}
+.st p{margin:0 0 10px;font:17px/2.05 var(--serif)}
+.chip{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:1px 8px;font:16px var(--serif);min-height:28px;white-space:nowrap}
+.chip.sel{background:var(--acc2);box-shadow:inset 0 0 0 2px var(--yl);border-color:var(--yl)}.chip.plus{border-style:dashed;color:var(--mute);background:none;font:600 12.5px Inter,sans-serif}
+.insp h3{font-size:17px;padding-bottom:5px;border-bottom:1px solid var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.insp .rw{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0;font-size:14px}
+.insp .rw>span:first-child{min-width:5.2em}
+.dock{position:fixed;inset-inline:0;bottom:calc(53px + env(safe-area-inset-bottom));z-index:10;background:var(--bg)}
+.dock>*{max-width:1240px;margin-inline:auto}
+.insp{border-top:1.5px solid var(--ink);padding:8px 16px 6px;max-height:46vh;overflow:auto;position:relative}
+.insp h3{padding-right:120px}.insp .ex{font:15px/1.4 var(--serif);margin:6px 0 8px;color:var(--ink)}.insp .ex .katex{font-size:1em}.insp .dl{position:absolute;top:7px;right:52px;min-height:32px;padding:3px 10px}
+.insp .x{position:absolute;top:4px;right:10px;width:38px;height:38px;border:0;background:none;font-size:18px;color:var(--mute);cursor:pointer}
+.strip{border-top:1.5px solid var(--ink);padding:5px 16px 6px;font-size:11.5px}
+.insp:not([hidden])+.strip{border-top:1px solid var(--line)}
+.strip .eqn{font:16px/1.45 var(--serif)}.strip .eqn .katex{font-size:1.02em}
+.strip.bad .eqn{color:var(--fail);font-weight:700}.strip small{color:var(--mute)}.strip small:empty{display:none}
+</style>
+<section class="view" id="v-build">
+  <div id="design"></div>
+</section>
+
+<style>
+.inf{width:100%;border-collapse:collapse;font-size:14px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}.inf tr:first-child th{border-bottom:1px solid var(--ink)}
+.inf th{font:italic 14px var(--serif);color:var(--ink);padding-right:2px;text-align:right;padding:4px 0}.inf th:first-child,.inf td:first-child{text-align:left}
+.inf td{padding:5px 0;text-align:right;font:15.5px var(--serif);font-variant-numeric:tabular-nums}.inf td:first-child{font:inherit;font-size:14px}
+.inf .grp td{font:italic 14px var(--serif);text-align:left;border-top:1px solid var(--line);padding-top:7px}
+.lb{display:flex;height:5px;border-radius:3px;background:var(--soft);overflow:hidden;margin:3px 8px 2px 0;max-width:12em}.lb i{display:block;height:100%}
+.cl2{list-style:none;margin:0;padding:0;font-size:14px}
+.cl2 li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:6px;padding:7px 0;border-top:1px solid var(--line)}.cl2 li:first-child{border-top:0}
+.cl2 b{font-weight:600}.cl2 .s{font-weight:600}.cl2 .s.issue,.cl2 .s.fail{color:var(--acc)}.cl2 p{margin:0;color:var(--mute);font-size:13px}
+.peq{font:16px var(--serif);margin:0 0 6px;overflow-x:auto}
+.rcols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px}@media(min-width:900px){.rcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-results"><div class="rcols">
+  <div class="card"><h2>Prices</h2><div id="peq"></div></div>
+  <div class="card"><h2>What is learned <small>share of the payoff's variance removed</small></h2><div style="overflow-x:auto"><table class="inf" id="inf"></table></div><p class="hint" style="margin:6px 0 0">Private: from the type's own signals alone. From prices: what seeing the prices adds on top. Bar: coloured is private, black is from prices.</p></div>
+  <div class="card"><h2>Checks</h2><ul class="cl2" id="chk"></ul></div>
+  <div class="card"><h2>Export</h2><button class="btn2" id="cm">Copy model JSON</button> <span class="hint" id="cmsg"></span><p class="hint" style="margin:8px 0 0">A model file is what the library loads. Add it to a paper as its <code>model</code> field.</p></div>
+</div></section>
+
+<section class="view" id="v-blueprint"><div id="bpv"></div><p class="hint" id="nobp"></p></section>
+
+<style>
+.lib-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.lf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.lf label.btn2{display:inline-flex;align-items:center}.lf label input{position:absolute;opacity:0;width:1px;height:1px}
+.pl{list-style:none;margin:0;padding:0}
+.pl li{border-top:1px solid var(--line)}
+.pl button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 2px;width:100%;box-sizing:border-box;align-items:center}
+.pl button:disabled{cursor:default}
+.pl b{font:700 16px var(--serif)}.pl span.t{font:italic 14.5px var(--serif)!important}.pl span.t{display:block;font-size:13.5px;color:var(--mute)}
+.pl em{font-style:normal;font-size:12px;font-weight:600;border-radius:7px;padding:5px 11px;background:var(--ink);color:var(--bg)}
+.pl small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+</style>
+<section class="view" id="v-library">
+  <div class="lib-top"><input type="search" id="q" placeholder="Search author, title, year or topic" aria-label="Search papers"></div>
+  <div class="lf"><button class="btn2" data-f="model" aria-pressed="true">With a model</button><button class="btn2" data-f="all" aria-pressed="false">All papers</button><label class="btn2">Open library or models JSON<input type="file" id="lfile" accept=".json,application/json"></label><span class="hint" id="lcount"></span></div>
+  <ul class="pl" id="pl"></ul>
+</section>
+</main>
+<div class="dock"><div class="insp" id="insp" hidden></div><div class="strip" id="strip"><div class="in"><div class="eqn" id="eqn"></div><small id="stat"></small></div></div></div>
+
+<script type="application/json" id="idx">@@IDX@@</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+@@GJS@@
+@@MJS@@
+@@VJS@@
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const TC=['light-dark(#26272C,#E4E4E8)','light-dark(#6A6C74,#A6A8B0)','light-dark(#A2A3A8,#6E7078)','light-dark(#4A413A,#CFC6BC)','light-dark(#8A7F73,#9C9288)','light-dark(#BDB6AC,#5E5850)'],NT=TC.length,RC={D:'var(--cD)',Z:'var(--cZ)',E:'var(--cE)'};
+let INDEX=JSON.parse($('#idx').textContent),LM={...MODELS};
+const cite=k=>{const p=INDEX.find(e=>e[0]===k);return p?`${p[1]} (${p[2]})`:k};
+function norm(m){const z=new Set(m.assets.flatMap(a=>Object.keys(a.supply||{})));m.shocks.forEach(s=>{if(s.kind!=='D'&&s.kind!=='Z')s.kind=z.has(s.k)?'Z':'D'});m.types.forEach(t=>{t.signals=(t.signals||[]).map(g=>g.on?g:{on:g.shock?{[g.shock]:1}:{...((m.assets.find(a=>a.k===g.asset)||{}).pays||{})},tau:g.tau})});m.assets.forEach(a=>{a.pays=a.pays||{};a.supply=a.supply||{};for(const k in a.pays)if(m.shocks.find(s=>s.k===k)?.kind==='Z'){a.supply[k]=1;delete a.pays[k]}for(const k in a.supply)if(m.shocks.find(s=>s.k===k)?.kind==='D'){a.pays[k]=1;delete a.supply[k]}});return m}
+function load(k){const m=norm(clone(LM[k]));m.name=cite(k);m.key=k;return m}
+let M=load('grossman1980impossibility'),TAB='build',DES='board',SEL=null,SOL=null,FILT='model',view=null,FIT=false,DESK=false,KEY=false,XY=[200,200],UNIT='tau';
+try{const s=JSON.parse(localStorage.getItem('ree-studio-model'));if(s&&s.shocks&&s.assets&&s.types)M=norm(s);const d=localStorage.getItem('ree-studio-design');if(['board','story'].includes(d))DES=d;FIT=localStorage.getItem('ree-studio-fit')==='1';if(localStorage.getItem('ree-studio-unit')==='var')UNIT='var'}catch(e){}
+const save=()=>{try{localStorage.setItem('ree-studio-model',JSON.stringify(M));localStorage.setItem('ree-studio-design',DES);localStorage.setItem('ree-studio-fit',FIT?'1':'0');localStorage.setItem('ree-studio-unit',UNIT)}catch(e){}};
+const f2=x=>(+x).toFixed(2);
+const GK={'θ':'\\theta','ε':'\\varepsilon','δ':'\\delta','μ':'\\mu','σ':'\\sigma','τ':'\\tau','γ':'\\gamma','λ':'\\lambda'};
+function tx(n){n=String(n);if(!/^[A-Za-z0-9θεδμστγλ]+$/.test(n)||[...n].length>3)return '\\text{'+n.replace(/[\\{}$%#&_^~]/g,'')+'}';const ch=[...n],b=GK[ch[0]]||ch[0],r=ch.slice(1).map(c=>GK[c]||c).join('');return r?`${b}_{${/^[0-9]+$/.test(r)?r:'\\mathrm{'+r+'}'}}`:b}
+function ktx(t,plain){try{return katex.renderToString(t,{throwOnError:false})}catch(e){return esc(plain)}}
+function priceK(a,i,d=3){const t=SOL.C[i].map((v,j)=>[v,M.shocks[j].name]).filter(q=>Math.abs(q[0])>5e-7).map(([v,n],k)=>(v<0?'-':k?'+':'')+Math.abs(v).toFixed(d)+'\\,'+tx(n)).join('\\,')||'0';return ktx(`P_{${/^[0-9]+$/.test(a.name)?a.name:'\\mathrm{'+a.name.replace(/[^A-Za-z0-9]/g,'')+'}'}}=${t}`,`P${a.name} = ${GEN.priceEq(M,SOL,i,d)}`)}
+const mth=n=>`<span class="m">${esc(n)}</span>`;
+const pv=t=>t===null?(UNIT==='tau'?'∞':'0'):String(+(UNIT==='tau'?t:1/t).toFixed(2)),usym=()=>UNIT==='tau'?'τ':'σ²';
+function abbr(){const out={},used={};M.types.forEach(t=>{const w=t.name.trim().split(/\s+/).filter(Boolean);let a=w.length>1?w.map(x=>[...x][0]).join('').slice(0,3):[...(w[0]||'?')].slice(0,1).join('');a=a[0].toUpperCase()+a.slice(1);
+    if(used[a]){const full=[...(w.join(''))];let n=2;a=(full.slice(0,2).join(''));a=a[0].toUpperCase()+a.slice(1);while(used[a])a=full[0].toUpperCase()+(n++)}used[a]=1;out[t.k]=a});return out}
+const uid=p=>{let i=1;const all=[...M.shocks,...M.assets,...M.types].map(o=>o.k);while(all.includes(p+i))i++;return p+i};
+const sh=k=>M.shocks.find(s=>s.k===k),as=k=>M.assets.find(a=>a.k===k),ty=k=>M.types.find(t=>t.k===k);
+const sigOn=g=>Object.keys(g.on||{}).filter(sh);
+const sigName=g=>sigOn(g).map(k=>sh(k).name).join(' + ')||'nothing yet';
+const yName=(t,j)=>`<i>Y</i>${t.signals.length>1?'<sub>'+(j+1)+'</sub>':''}`;
+const sigTxt=s=>s.tau===null?'exactly':'τ '+f2(s.tau);
+const isSel=(kind,a,b)=>SEL&&SEL.kind===kind&&SEL.a===a&&(b===undefined||SEL.b===b);
+// ---- model edits
+function add(kind){
+  if((kind==='D'||kind==='Z')&&M.shocks.length<10){const k=uid('s');let n=1;while(M.shocks.some(s=>s.name===kind+n))n++;M.shocks.push({k,name:kind+n,tau:kind==='Z'?5:1,kind});SEL={kind:'shock',a:k}}
+  if(kind==='asset'&&M.assets.length<3){const k=uid('a'),n=String(M.assets.length+1),d=uid('s');M.shocks.push({k:d,name:'D'+n,tau:1,kind:'D'});const z=uid('s');M.shocks.push({k:z,name:'Z'+n,tau:5,kind:'Z'});
+    M.assets.push({k,name:n,pays:{[d]:1},supply:{[z]:1}});M.types.forEach(t=>{t.sees.push(k);t.trades.push(k)});SEL={kind:'asset',a:k}}
+  if(kind==='type'&&M.types.length<6){const k=uid('t');M.types.push({k,name:'ABCDEF'[M.types.length]||'T',share:.5,g:1,signals:[],sees:M.assets.map(a=>a.k),trades:M.assets.map(a=>a.k)});SEL={kind:'type',a:k}}}
+function del(){const {kind,a,b}=SEL;
+  if(kind==='shock'){M.shocks=M.shocks.filter(s=>s.k!==a);M.assets.forEach(x=>{delete x.pays[a];delete x.supply[a]});M.types.forEach(t=>t.signals.forEach(g=>delete g.on[a]))}
+  if(kind==='asset'){M.assets=M.assets.filter(s=>s.k!==a);M.types.forEach(t=>{t.sees=t.sees.filter(k=>k!==a);t.trades=t.trades.filter(k=>k!==a)})}
+  if(kind==='type')M.types=M.types.filter(s=>s.k!==a);
+  if(kind==='signal'){const t=ty(a);t.signals.splice(b,1)}
+  if(kind==='pay')setRole(a,b,'none');
+  SEL=null}
+function role(a,s){const x=as(a);return s in x.pays?'pays':s in x.supply?'supply':'none'}
+function setRole(a,s,r){const x=as(a);delete x.pays[s];delete x.supply[s];if(r==='pays')x.pays[s]=1;if(r==='supply')x.supply[s]=1}
+const kindRole=s=>sh(s)?.kind==='Z'?'supply':'pays';
+function addSig(t,on){const T=ty(t);if(T.signals.length>=4)return;T.signals.push({on:on||{},tau:.5});SEL={kind:'signal',a:t,b:T.signals.length-1}}
+function toggleTrade(t,a){const T=ty(t);if(T.trades.includes(a))T.trades=T.trades.filter(k=>k!==a);else{T.trades.push(a);if(!T.sees.includes(a))T.sees.push(a)}}
+// ---- design A: canvas
+// ---- design: board (rows on a fixed grid, blocks you tap or drag between cells)
+const SHP={D:'<circle cx="18" cy="18" r="15"/>',Z:'<path d="M2.5 4h31L18 33z" stroke-linejoin="round"/>',E:'<path d="M18 3.5 32.5 14 27 31H9L3.5 14z" stroke-linejoin="round"/>'};
+const rvShape=(k,lab,cls='',col='')=>`<b class="rv ${cls}"${col?` style="color:${col}"`:''}><svg viewBox="0 0 36 36" aria-hidden="true">${SHP[k]}</svg><span class="k${k}">${lab}</span></b>`;
+let PIE=0;
+function rvMark(k,c,px,cls='',extra='',frac=null){const id='pc'+(++PIE);let inner=SHP[k].replace('/>',' class="f"/>');
+  if(frac!==null&&frac<.999){const f=Math.max(frac,.02),a=2*Math.PI*f,x=(18+30*Math.sin(a)).toFixed(2),y=(18-30*Math.cos(a)).toFixed(2);
+    inner=`<defs><clipPath id="${id}">${SHP[k]}</clipPath></defs>${SHP[k].replace('/>',' class="o"/>')}<path class="f" clip-path="url(#${id})" d="M18 18L18 -12A30 30 0 ${f>.5?1:0} 1 ${x} ${y}Z"/>${SHP[k].replace('/>',' class="r"/>')}`}
+  return `<svg class="mk3 ${cls}" viewBox="0 0 36 36" style="width:${px}px;height:${px}px;color:${c}" ${extra} aria-hidden="true">${inner}</svg>`}
+// random variables, one category: payoffs D, noisy supply Z, signal errors ε (one per noisy signal)
+function rvCols(){const used=new Set(M.assets.flatMap(a=>[...Object.keys(a.supply),...Object.keys(a.pays)]));
+  return [...M.shocks.filter(s=>s.kind!=='Z').map(s=>({k:'D',s,un:!used.has(s.k)})),...M.shocks.filter(s=>s.kind==='Z').map(s=>({k:'Z',s,un:!used.has(s.k)}))]}
+function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread=(c)=>`<i class="sp" style="width:${Math.round(4+26*Math.sqrt((1/c.s.tau)/mxv))}px;background:${RC[c.k]}"></i>`;
+  const vr=k=>1/sh(k).tau,payV=a=>Object.keys(a.pays).filter(sh).reduce((q,k)=>q+a.pays[k]**2*vr(k),0),supV=a=>Object.keys(a.supply).filter(sh).reduce((q,k)=>q+a.supply[k]**2*vr(k),0),sigV=g=>sigOn(g).reduce((q,k)=>q+g.on[k]**2*vr(k),0)+(g.tau===null?0:1/g.tau);
+  const CL=rvCols(),N=CL.length,NA=M.assets.length,tot=M.types.reduce((q,x)=>q+x.share,0),AB=abbr(),showP=needP(),NAc=showP?NA:0,hasE=M.types.some(t=>t.signals.length)?1:0;
+  const at=(r,c,span)=>`grid-row:${r};grid-column:${c}${span?' / span '+span:''}`,C0=3,CE=C0+N,CP=CE+hasE,CX=CP+NAc,W=N+hasE+NAc,rA=3,rSI=rA+NA,sub=x=>{const c=[...String(x)];return c.length>1&&c.length<=3?esc(c[0])+'<sub>'+esc(c.slice(1).join(''))+'</sub>':esc(x)};
+  let r=rSI+1;const rows=M.types.map(t=>{const o={t,r,sig:t.signals.map((g,j)=>r+1+j)};r+=1+t.signals.length;return o}),last=r,selSig=SEL&&SEL.kind==='signal'?ty(SEL.a)?.signals[SEL.b]:null;
+  let h=`<div class="bwrap"><div class="bdw${FIT?' fit':''}" id="bdw"><div class="bd" id="bd" style="grid-template-columns:3px var(--lw) ${N?`repeat(${N},minmax(var(--u),1fr))`:''} ${hasE?'44px':''} ${NAc?`repeat(${NAc},var(--pu))`:''} 36px">`;
+  CL.forEach((c,j)=>h+=`<i class="cline${isSel('shock',c.s.k)||(selSig&&c.s.k in selSig.on)?' hl':''}" style="--c:${RC[c.k]};${at(`2 / ${last}`,C0+j)}"></i>`);
+  
+  if(hasE&&UNIT==='var')h+=`<i class="cline${selSig&&selSig.tau!==null?' hl':''}" style="--c:${RC.E};${at(`${rSI+1} / ${last}`,CE)}"></i>`;
+  for(let j=0;j<NAc;j++)h+=`<i class="cline p" style="${at(`2 / ${last}`,CP+j)}"></i>`;
+  h+=`<span class="mask" style="${at(1,'1 / 3')}"></span>`;
+  h+=CL.map((c,j)=>`<button class="colh${isSel('shock',c.s.k)?' on':''}" style="${at(1,C0+j)}" data-sel="shock|${esc(c.s.k)}" title="${c.k==='Z'?'Noisy supply':'Fundamental'} ${esc(c.s.name)}">${rvShape(c.k,sub(c.s.name),c.un?'un':'',RC[c.k])}${spread(c)}<small>${pv(c.s.tau)}</small></button>`).join('');
+  if(hasE)h+=UNIT==='var'?`<button class="colh${isSel('err')?' on':''}" style="${at(1,CE)}" data-sel="err|x" title="Idiosyncratic error">${rvShape('E','ε','',RC.E)}<i class="sp" style="width:0"></i><small>&nbsp;</small></button>`
+    :`<button class="colh tauh${isSel('prec')?' on':''}" style="${at(1,CE)}" data-sel="prec|x" title="Precision of each signal"><b class="rv" style="color:var(--cE)"><span style="font-size:19px">τ</span></b><i class="sp" style="width:0"></i><small>&nbsp;</small></button>`;
+  if(showP)h+=M.assets.map((a,j)=>`<button class="colh pr${isSel('price',a.k)?' on':''}" style="${at(1,CP+j)}" data-sel="price|${esc(a.k)}"><b class="shp dia"><span>${esc(a.name)}</span></b></button>`).join('');
+  h+=`<button class="plusb" style="${at(1,CX)}" data-addmenu title="Add" aria-label="Add something">+</button>`;
+  h+=`<div class="sect" style="${at(2,'1 / -1')}"><span>Assets</span></div>${NA?`<div class="spine" style="background:var(--ink);${at(`${rA} / ${rSI}`,1)}"></div>`:''}`;
+  M.assets.forEach((a,i)=>{const r=rA+i;h+=`<i class="rline${isSel('asset',a.k)||isSel('pay',a.k)?' hl':''}" style="${at(r,C0,N)}"></i><button class="lab${isSel('asset',a.k)?' on':''}" style="${at(r,2)}" data-sel="asset|${esc(a.k)}" title="Asset ${esc(a.name)}"><b class="shp sq"><span>${esc(a.name)}</span></b></button>`+
+    CL.map((c,j)=>{const s=c.s,ro=role(a.k,s.k),w=a.pays[s.k],sel=isSel('pay',a.k,s.k)?'sel':'',d=`data-blk="A|${esc(a.k)}|${esc(s.k)}"`;
+      return `<button class="cell" style="${at(r,C0+j)}" data-cell="A|${esc(a.k)}|${esc(s.k)}" aria-label="Asset ${esc(a.name)}, ${esc(s.name)}: ${ro}">${ro==='pays'?rvMark('D',RC.D,20,sel,d,w*w*vr(s.k)/payV(a))+(w!==1?`<small>×${+w.toFixed(1)}</small>`:''):ro==='supply'?rvMark('Z',RC.Z,20,sel,d,vr(s.k)/supV(a)):''}</button>`}).join('')});
+  h+=`<div class="sect" style="${at(rSI,'1 / -1')}"><span>Investors and their signals</span></div>${M.types.length?`<div class="spine" style="background:var(--mute);${at(`${rSI+1} / ${last}`,1)}"></div>`:''}`;
+  rows.forEach(({t,r,sig},i)=>{const c=TC[i%NT],hx=Math.round(20+12*Math.sqrt(t.share/tot));
+    h+=`<button class="lab${isSel('type',t.k)?' on':''}" style="${at(r,2)}" data-sel="type|${esc(t.k)}" title="${esc(t.name)}: ${Math.round(100*t.share/tot)}% of investors, risk aversion ${f2(t.g)}"><b class="shp hex" style="--c:${c};width:${hx}px;height:${Math.round(hx*.87)}px;font-size:${hx>27?13:11}px"><span>${esc(AB[t.k]).replace(/^(\D+)(\d+)$/,'$1<sub>$2</sub>')}</span></b></button><button class="newsig" style="${at(r,C0,N+hasE)}" data-newsig="${esc(t.k)}" title="Add a signal for ${esc(t.name)}"><b>${esc(t.name)}</b>${t.signals.length?'':'<span>no private signal</span>'}<i>+ signal</i></button>`+
+    (!showP?'':M.assets.map((a,j)=>{const tr=t.trades.includes(a.k),se=t.sees.includes(a.k);return `<button class="tb" style="${at(r,CP+j)}" data-cell="X|${esc(t.k)}|${esc(a.k)}" aria-label="${esc(t.name)}, asset ${esc(a.name)}: ${tr?'trades':se?'sees price only':'neither'}"><b class="dm ${tr?'t':se?'s':'n'}${isSel('trade',t.k,a.k)?' sel':''}"></b></button>`}).join(''));
+    t.signals.forEach((g,j)=>{const rr=sig[j],on=isSel('signal',t.k,j);
+      h+=`<i class="rline sg${g.tau===null?'':' dsh'}${on?' hl':''}" style="${at(rr,C0,N+(UNIT==='var'&&g.tau!==null?1:0))}"></i><button class="lab y${on?' on':''}" style="${at(rr,2)}" data-sel="signal|${esc(t.k)}|${j}" title="Signal ${j+1} of ${esc(t.name)}"><span>${yName(t,j)}</span></button>`+
+      CL.map((cl,q)=>`<button class="cell" style="${at(rr,C0+q)}" data-cell="S|${esc(t.k)}|${j}|${esc(cl.s.k)}" aria-label="${esc(t.name)} signal ${j+1}, ${esc(cl.s.name)}: ${cl.s.k in g.on?'in':'not in'} the signal">${cl.s.k in g.on?rvMark(cl.k,RC[cl.k],19,on?'sel':'',`data-blk="S|${esc(t.k)}|${j}|${esc(cl.s.k)}"`,g.on[cl.s.k]**2*vr(cl.s.k)/sigV(g)):''}</button>`).join('')+
+      (UNIT==='var'?`<button class="cell" style="${at(rr,CE)}" data-cell="E|${esc(t.k)}|${j}" aria-label="${esc(t.name)} signal ${j+1}: ${g.tau===null?'no error':'error with variance '+f2(1/g.tau)}">${g.tau===null?'':rvMark('E',RC.E,20,on?'sel':'','',(1/g.tau)/sigV(g))+`<small>${pv(g.tau)}</small>`}</button>`
+        :`<button class="cell tc" style="${at(rr,CE)}" data-cell="P|${esc(t.k)}|${j}" aria-label="${esc(t.name)} signal ${j+1}: ${g.tau===null?'exact':'precision '+f2(g.tau)}"><span class="tv${on?' sel':''}">${pv(g.tau)}</span></button>`)})});
+  h+=`</div></div></div><div class="hbar" id="hbar" hidden><i class="sa" id="sal">‹</i><div><i id="hth"></i></div><i class="sa" id="sar">›</i></div>
+  <div class="useg" role="group" aria-label="Show precision or variance"><button data-unit="tau" aria-pressed="${UNIT==='tau'}">precision <i>τ</i></button><button data-unit="var" aria-pressed="${UNIT==='var'}">variance <i>σ</i>²</button></div><details class="key" id="key"${KEY?' open':''}><summary>Key</summary><div class="key2"><span>${rvMark('D',RC.D,12)}<i>D</i> fundamental</span><span>${rvMark('Z',RC.Z,12)}<i>Z</i> noisy supply</span><span>each <i>Y</i> row is one signal: the sum of its marks</span><span>each mark is a pie: the share of that row's variance the variable adds</span><span>solid row: exact signal</span><span>dashed row: seen with error${UNIT==='var'?' '+rvMark('E',RC.E,12)+'<i>ε</i>, whose slice is its share':'; the red number is its precision <i>τ</i>'}</span><span>bar under a shape: its spread; number: its ${UNIT==='tau'?'precision':'variance'}</span>${showP?`<span><b class="d" style="background:var(--ink)"></b>trades at that price, hollow: sees it only</span>`:''}</div></details>`;
+  const el=$('#design'),sl=$('#bdw')?.scrollLeft||0;el.innerHTML=h;$('#bdw').scrollLeft=sl;$('#bdw').onscroll=fitBoard;$('#key').ontoggle=e=>{KEY=e.target.open;fitBoard()};fitBoard();
+  if(!el.onpointerdown){let dn=null,ghost=null,tgt=null;
+    const valid=(c)=>{if(!c||!dn)return false;const [k,a,b]=c.dataset.cell.split('|'),src=dn.id.split('|');const cc=c.dataset.cell.split('|')[3];if(k!==src[0])return false;if(k==='A')return role(a,b)==='none'&&sh(b)?.kind===sh(src[2])?.kind;if(k==='S')return a===src[1]&&b===src[2]&&!(cc in ty(a).signals[+b].on);return false};
+    el.onpointerdown=e=>{const b=e.target.closest('[data-blk]');if(!b)return;dn={id:b.dataset.blk,el:b,x:e.clientX,y:e.clientY,moved:false}};
+    el.onpointermove=e=>{if(!dn)return;if(!dn.moved){if(Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<7)return;dn.moved=true;el.setPointerCapture(e.pointerId);const r=dn.el.getBoundingClientRect();ghost=dn.el.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';document.body.append(ghost);dn.el.style.opacity=.3}
+      ghost.style.left=e.clientX-ghost.offsetWidth/2+'px';ghost.style.top=e.clientY-ghost.offsetHeight/2+'px';
+      const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-cell]');tgt?.classList.remove('drop');tgt=valid(c)?c:null;tgt?.classList.add('drop')};
+    const end=e=>{const d=dn,t=tgt;dn=null;tgt=null;ghost?.remove();ghost=null;if(!d||!d.moved)return;el.dataset.skip='1';setTimeout(()=>delete el.dataset.skip,0);
+      if(t){const [k,a,b]=t.dataset.cell.split('|'),src=d.id.split('|');
+        if(k==='A'){const x=as(src[1]),r=role(src[1],src[2]),w=x.pays[src[2]];setRole(src[1],src[2],'none');setRole(a,b,r);if(r==='pays'&&w)as(a).pays[b]=w;SEL=null}
+        else{const g=ty(a).signals[+b],cc=t.dataset.cell.split('|')[3];delete g.on[src[3]];g.on[cc]=1;SEL={kind:'signal',a,b:+b}}}
+      update()};
+    el.onpointerup=end;el.onpointercancel=end}}
+// ---- design: story
+function drawStory(){const chip=(txt,sel,on)=>`<button class="chip${on?' sel':''}" data-sel="${esc(sel)}">${txt}</button>`;
+  let h=`<div class="st"><p>The random variables are ${M.shocks.map(s=>chip(`${mth(s.name)} <span class="hint"><i>τ</i> = ${f2(s.tau)}</span>`,'shock|'+s.k,isSel('shock',s.k))).join(' ')} <button class="chip plus" data-add="D">+ fundamental</button> <button class="chip plus" data-add="Z">+ noisy supply</button></p>`;
+  M.assets.forEach(a=>{const p=Object.keys(a.pays).filter(sh),z=Object.keys(a.supply).filter(sh);
+    h+=`<p>${chip('Asset '+esc(a.name),'asset|'+a.k,isSel('asset',a.k))} pays ${p.length?p.map(k=>chip((a.pays[k]!==1?a.pays[k]+'·':'')+mth(sh(k).name),'shock|'+k,isSel('shock',k))).join(' + '):'<span class="hint">nothing yet</span>'}. Its supply moves with ${z.length?z.map(k=>chip(mth(sh(k).name),'shock|'+k,isSel('shock',k))).join(' + '):'<span class="hint">nothing yet</span>'}.</p>`});
+  M.types.forEach((t,i)=>{const tot=M.types.reduce((q,x)=>q+x.share,0);
+    h+=`<p><i class="dotc" style="background:${TC[i%NT]}"></i> ${chip(esc(t.name),'type|'+t.k,isSel('type',t.k))}, ${chip(Math.round(100*t.share/tot)+'%','type|'+t.k)} of investors with risk aversion ${chip(f2(t.g),'type|'+t.k)}, ${t.signals.length?'see '+t.signals.map((s,j)=>chip(`${esc(sigName(s))} <span class="hint">${sigTxt(s)}</span>`,`signal|${t.k}|${j}`,isSel('signal',t.k,j))).join(' and '):'have no private signal'} and the price of ${t.sees.filter(as).map(k=>esc(as(k).name)).join(', ')||'no asset'}. They trade ${t.trades.filter(as).map(k=>'asset '+esc(as(k).name)).join(' and ')||'nothing'}.</p>`});
+  h+=`<p><button class="chip plus" data-add="asset">+ asset</button> <button class="chip plus" data-add="type">+ investor type</button></p></div>`;const el=$('#design');el.innerHTML=h}
+// ---- inspector
+const uslider=(key,t,lo,hi)=>UNIT==='tau'?slider(key,'Precision <i>τ</i>',t,lo,hi,.05):slider('v'+key,'Variance <i>σ</i>²',+(1/t).toFixed(2),+(1/hi).toFixed(2),+(1/lo).toFixed(2),.05);
+const slider=(key,label,v,min,max,step)=>`<label class="sl"><span>${label}</span><input type="range" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${v}"><output>${f2(v)}</output></label>`;
+function drawInsp(){const el=$('#insp');el.hidden=!SEL||TAB==='blueprint'||(!DESK&&TAB!=='build');if(!SEL){el.innerHTML='';return}
+  const {kind,a,b}=SEL;let h='';
+  if(kind==='shock'){const s=sh(a);if(!s)return SEL=null,drawInsp();h=`<h3>${s.kind==='Z'?'Noisy supply':'Fundamental'} ${mth(s.name)}</h3><div class="rw"><span>Name</span><input type="text" data-name="shock" value="${esc(s.name)}" maxlength="8" style="max-width:9em"></div>${uslider('tau',s.tau,.1,20)}`}
+  if(kind==='asset'){const x=as(a);if(!x)return SEL=null,drawInsp();h=`<h3>Asset ${esc(x.name)}</h3><div class="rw"><span>Name</span><input type="text" data-name="asset" value="${esc(x.name)}" maxlength="6" style="max-width:7em"></div>`+M.shocks.map(s=>{const r=role(a,s.k);const kr=kindRole(s.k);return `<div class="rw"><span>${mth(s.name)}</span><button class="btn2" data-role="${esc(s.k)}|${r==='none'?kr:'none'}" aria-pressed="${r!=='none'}">${kr==='pays'?'pays it':'supply moves with it'}</button></div>${r==='pays'?slider('w|'+s.k,'loading',x.pays[s.k],.1,2,.1):''}`}).join('')}
+  if(kind==='type'){const t=ty(a);if(!t)return SEL=null,drawInsp();const i=M.types.indexOf(t);h=`<h3><i class="dotc" style="background:${TC[i%NT]}"></i>Investor type</h3><div class="rw"><span>Name</span><input type="text" data-name="type" value="${esc(t.name)}" maxlength="14" style="max-width:11em"></div>${slider('share','Share',t.share,.05,1,.05)}${slider('g','Risk av. <i>γ</i>',t.g,.2,5,.1)}`+
+    M.assets.map(x=>`<div class="rw"><span>Asset ${esc(x.name)}</span><button class="btn2" data-see="${esc(x.k)}" aria-pressed="${t.sees.includes(x.k)}">sees price</button><button class="btn2" data-trd="${esc(t.k)}|${esc(x.k)}" aria-pressed="${t.trades.includes(x.k)}">trades</button></div>`).join('')+
+    `<div class="rw"><button class="chip plus" data-newsig="${esc(t.k)}">+ signal</button></div>`}
+  if(kind==='add'){h=`<h3>Add</h3><div class="addg"><button data-add="D">${rvMark('D',RC.D,20)}<span>Fundamental<small>something assets pay</small></span></button><button data-add="Z">${rvMark('Z',RC.Z,20)}<span>Noisy supply<small>hides information in the price</small></span></button>${M.types.map(t=>`<button data-newsig="${esc(t.k)}"><b class="m" style="color:var(--cE);font-size:20px;width:20px;text-align:center">Y</b><span>Signal for ${esc(t.name)}<small>with its own precision <i>τ</i></small></span></button>`).join('')}<button data-add="asset"><b class="shp sq" style="width:20px;height:20px"></b><span>Asset<small>with its own <i>D</i> and <i>Z</i></small></span></button><button data-add="type"><b class="shp hex" style="--c:var(--ink);width:22px;height:19px"></b><span>Investor type<small>a group of investors</small></span></button></div>`}
+  if(kind==='err'){h=`<h3>Idiosyncratic error <span class="m">ε</span></h3>`}
+  if(kind==='prec'){h=`<h3>Precision <span class="m">τ</span> of a signal</h3>`}
+  if(kind==='price'){const x=as(a);if(!x)return SEL=null,drawInsp();h=`<h3>Price of asset ${esc(x.name)}</h3>`}
+  if(kind==='pay'){const x=as(a),s=sh(b);if(!x||!s||role(a,b)==='none')return SEL=null,drawInsp();const r=role(a,b);h=`<h3>Asset ${esc(x.name)} and ${mth(s.name)}</h3>${r==='pays'?slider('w|'+b,'Loading',x.pays[b],.1,2,.1):''}`}
+  if(kind==='trade'){const t=ty(a),x=as(b);if(!t||!x)return SEL=null,drawInsp();const i=M.types.indexOf(t);h=`<h3><i class="dotc" style="background:${TC[i%NT]}"></i>${esc(t.name)} and asset ${esc(x.name)}</h3><div class="rw"><button class="btn2" data-see="${esc(b)}" aria-pressed="${t.sees.includes(b)}">sees price</button><button class="btn2" data-trd="${esc(a)}|${esc(b)}" aria-pressed="${t.trades.includes(b)}">trades</button></div>`}
+  if(kind==='signal'){const t=ty(a),s=t?.signals[b];if(!s)return SEL=null,drawInsp();h=`<h3>Signal ${yName(t,b)} of ${esc(t.name)}</h3><div class="rw"><button class="btn2" data-exact aria-pressed="${s.tau===null}">Exact, no error</button></div>${s.tau===null?'':uslider('stau',s.tau,.05,5)}`}
+  const ex=explain(),hd=h.indexOf('</h3>')+5;
+  el.innerHTML=`${kind==='trade'||kind==='price'||kind==='add'||kind==='err'||kind==='prec'?'':`<button class="btn2 danger dl" data-del>${kind==='signal'||kind==='pay'?'Remove':'Delete'}</button>`}<button class="x" data-close aria-label="Close">✕</button>`+h.slice(0,hd)+`<p class="ex">${ex}</p>`+h.slice(hd);
+  if(DESK){el.style.left=Math.max(8,Math.min(XY[0]+16,innerWidth-372))+'px';el.style.top=Math.max(8,Math.min(XY[1]+16,innerHeight-el.offsetHeight-12))+'px'}else el.style.left=el.style.top=''}
+// ---- results, blueprint, library, strip
+function strip(){const s=SOL,el=$('#strip');el.classList.toggle('bad',!s.ok);
+  if(!s.ok){$('#eqn').textContent='No equilibrium';$('#stat').textContent=s.msg;return}
+  $('#eqn').innerHTML=M.assets.map((a,i)=>priceK(a,i)).join('<br>');$('#stat').textContent=''}
+function drawResults(){const s=SOL;$('#chk').innerHTML=GEN.checks(M,s).map(c=>`<li><span class="s ${c.status}">${{pass:'✓',issue:'!',fail:'✗'}[c.status]}</span><div><b>${esc(c.name)}</b><p>${esc(c.text)}</p></div></li>`).join('');
+  if(!s.ok){$('#peq').innerHTML=`<p style="margin:0">${esc(s.msg)}</p>`;$('#inf').innerHTML='';return}
+  $('#peq').innerHTML=M.assets.map((a,i)=>`<p class="peq">${priceK(a,i,4)}</p>`).join('');
+  const pct=v=>(100*v).toFixed(1)+'%';let h=`<tr><th></th><th>private</th><th>from prices</th><th>total</th></tr>`;
+  M.assets.forEach((a,j)=>{if(M.assets.length>1)h+=`<tr class="grp"><td colspan="4">Payoff of asset ${esc(a.name)}</td></tr>`;
+    h+=`<tr><td>Prices alone</td><td>–</td><td>${pct(s.learnPub[j])}</td><td>${pct(s.learnPub[j])}</td></tr>`+M.types.map((t,i)=>{const p=s.learnPriv[i][j],tt=s.learn[i][j];
+      return `<tr><td><i class="dotc" style="background:${TC[i%NT]};margin-right:6px"></i>${esc(t.name)}<span class="lb"><i style="width:${100*p}%;background:${TC[i%NT]}"></i><i style="width:${100*Math.max(0,tt-p)}%;background:var(--ink)"></i></span></td><td>${pct(p)}</td><td>${pct(Math.max(0,tt-p))}</td><td>${pct(tt)}</td></tr>`}).join('')});
+  $('#inf').innerHTML=h}
+function drawBlueprint(){if(!SOL.ok){$('#bpv').hidden=true;$('#nobp').textContent='No blueprint: '+SOL.msg;return}$('#bpv').hidden=false;$('#nobp').textContent='';const bp=GEN.blueprint(M,SOL);if(view)view.set(bp);else view=BPV.mount($('#bpv'),bp,{})}
+function drawLibrary(){const q=$('#q').value.trim().toLowerCase(),rows=INDEX.filter(p=>(FILT==='all'||p[0] in LM||p[0] in OUTSIDE)&&(!q||(p[1]+' '+p[2]+' '+p[3]+' '+(p[4]||[]).join(' ')).toLowerCase().includes(q)));
+  rows.sort((a,b)=>((b[0] in LM)-(a[0] in LM))||(a[2]-b[2]));
+  $('#lcount').textContent=`${rows.length} shown · ${INDEX.filter(p=>p[0] in LM).length} of ${INDEX.length} papers have a model`;
+  $('#pl').innerHTML=rows.slice(0,400).map(p=>{const k=p[0],has=k in LM;return `<li><button data-load="${esc(k)}"${has?'':' disabled'}><span><b>${esc(p[1])} (${esc(p[2])})</b><span class="t">${esc(p[3])}</span></span>${has?'<em>Load</em>':''}${has?`<small>${esc(LM[k].note||'')}</small>`:k in OUTSIDE?`<small>Outside this solver: ${esc(OUTSIDE[k])}</small>`:''}</button></li>`}).join('')||'<li style="padding:10px 0">No paper matches.</li>'}
+function needP(){return M.types.some(t=>M.assets.some(a=>!t.trades.includes(a.k)||!t.sees.includes(a.k)))||(SEL&&(SEL.kind==='trade'||SEL.kind==='price'))}
+const pc1=v=>(100*v).toFixed(0)+'%',list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function explain(){const {kind,a,b}=SEL,tot=M.types.reduce((q,x)=>q+x.share,0);
+  if(kind==='add')return 'Choose what to add. Fundamentals, noisy supply and errors are the random variables; a signal is a sum of them that one investor sees.';
+  if(kind==='err')return `<i>ε</i> is idiosyncratic error (red pentagon): the noise in one investor’s own signal, independent across investors and signals. A dashed <i>Y</i> row has one; a solid row is exact and has none. Tap an empty crossing in this column to give a signal an error.`;
+  if(kind==='prec')return `<i>τ</i> is the precision of each signal's own error (∞ when the signal is exact). Switch to variance under the board to see the error <i>ε</i> itself as a slice of the signal's variance. Tap a red number to change it.`;
+  if(kind==='shock'){const s=sh(a),pay=M.assets.filter(x=>a in x.pays).map(x=>'asset '+esc(x.name)),sup=M.assets.filter(x=>a in x.supply).map(x=>'asset '+esc(x.name)),see=[...new Set(M.types.filter(t=>t.signals.some(g=>a in g.on)).map(t=>esc(t.name)))];
+    const pv=`It is normal with mean 0 and precision <i>τ</i> = ${f2(s.tau)} (variance ${f2(1/s.tau)}). `;
+    if(s.kind==='Z')return `${mth(s.name)} is noisy supply (green triangle): supply nobody can predict, which keeps prices from revealing everything. `+(sup.length?`It moves the supply of ${list(sup)}. `:'It is not linked yet: tap its crossing with an asset. ')+pv+(see.length?`${list(see)} ${see.length>1?'have':'has'} a signal on it.`:'');
+    return `${mth(s.name)} is a fundamental (blue circle): something assets pay. `+(pay.length?`It is part of the payoff of ${list(pay)}. `:'It is not linked yet: tap its crossing with an asset. ')+pv+(see.length?`${list(see)} ${see.length>1?'have':'has'} a private signal on it.`:'Nobody has a private signal on it.')}
+  if(kind==='asset'||kind==='price'){const x=as(a),i=M.assets.indexOf(x),p=Object.keys(x.pays).filter(sh).map(k=>(x.pays[k]!==1?x.pays[k]+'·':'')+mth(sh(k).name)),z=Object.keys(x.supply).filter(sh).map(k=>mth(sh(k).name));
+    return `Asset ${esc(x.name)} pays ${p.join(' + ')||'nothing yet'}. Its supply moves with ${z.join(' + ')||'nothing yet'}. `+(SOL.ok?`Its price is what the solver finds:<br>${priceK(x,i)}.${kind==='price'?' The diamonds in this column show who trades at this price and who only sees it.':''}`:'')}
+  if(kind==='type'){const t=ty(a),i=M.types.indexOf(t),sg=t.signals.map((g,j)=>`<br>${yName(t,j)} = ${sigOn(g).map(k=>mth(sh(k).name)).join(' + ')||'…'}${g.tau===null?' (exact)':` + <i>ε</i>, precision ${f2(g.tau)}`}`),tr=t.trades.filter(as).map(k=>esc(as(k).name));
+    return `${esc(t.name)}: ${pc1(t.share/tot)} of investors, risk aversion <i>γ</i> = ${f2(t.g)}. `+(sg.length?`${sg.length} private signal${sg.length>1?'s':''}:${sg.join('')}<br>`:'No private signal. ')+`Trades ${tr.length?'asset '+list(tr):'nothing'}. `+(SOL.ok?M.assets.map((x,j)=>`Learns ${pc1(SOL.learn[i][j])} of payoff ${esc(x.name)}: ${pc1(SOL.learnPriv[i][j])} privately, ${pc1(Math.max(0,SOL.learn[i][j]-SOL.learnPriv[i][j]))} from prices.`).join(' '):'')}
+  if(kind==='signal'){const t=ty(a),g=t.signals[b],ks=sigOn(g),one=ks.length===1?sh(ks[0]):null;
+    if(!ks.length)return `An empty signal for ${esc(t.name)}. Tap the crossings in its row to choose what it is a signal on.`;
+    return `${esc(t.name)} sees ${yName(t,b)} = ${ks.map(k=>mth(sh(k).name)).join(' + ')}${g.tau===null?'':' + <i>ε</i>'}. `+(g.tau===null?'It is exact: <i>τ</i> = ∞, no error. ':`The error <i>ε</i> is this investor’s own, with precision <i>τ</i> = ${f2(g.tau)} (variance ${f2(1/g.tau)}). `)+(one&&g.tau!==null?`On its own it removes ${pc1(g.tau/(g.tau+one.tau))} of the variance of ${mth(one.name)}. `:'')+(()=>{const tot=ks.reduce((q,k)=>q+g.on[k]**2/sh(k).tau,0)+(g.tau===null?0:1/g.tau);return ks.length>1||g.tau!==null?`Variance of the signal: ${ks.map(k=>`${mth(sh(k).name)} ${pc1(g.on[k]**2/sh(k).tau/tot)}`).join(', ')}${g.tau===null?'':`, <i>ε</i> ${pc1(1/g.tau/tot)}`}. `:''})()+`Tap a crossing in the row to add or remove a variable.`}
+  if(kind==='pay'){const x=as(a),s=sh(b),r=role(a,b);const pvv=Object.keys(x.pays).filter(sh).reduce((q,k)=>q+x.pays[k]**2/sh(k).tau,0);return r==='pays'?`Asset ${esc(x.name)} pays ${mth(s.name)}: one unit of ${mth(s.name)} adds ${f2(x.pays[b])} to its payoff. The pie shows that ${mth(s.name)} is ${pc1(x.pays[b]**2/s.tau/pvv)} of the payoff's variance.`:r==='supply'?`${mth(s.name)} moves the supply of asset ${esc(x.name)}. Without noisy supply the price would reveal the investors' signals exactly.`:''}
+  if(kind==='trade'){const t=ty(a),x=as(b),tr=t.trades.includes(b),se=t.sees.includes(b);return `${esc(t.name)} and asset ${esc(x.name)}: ${tr?'trades it and sees its price (filled diamond)':se?'sees its price and learns from it, but does not trade it (hollow diamond)':'neither trades it nor sees its price (dot)'}.`}
+  return ''}
+function fitBoard(){const w=$('#bdw'),b=$('#bd'),bar=$('#hbar');if(!w)return;b.style.zoom=1;
+  if(FIT){const bottom=DESK?innerHeight-70:$('.dock').getBoundingClientRect().top,k=Math.min(1,w.clientWidth/b.scrollWidth,(bottom-w.getBoundingClientRect().top-($('.key2')?.offsetHeight||0)-16)/b.offsetHeight);b.style.zoom=Math.max(.3,k);bar.hidden=true}
+  else{const over=w.scrollWidth>w.clientWidth+1;bar.hidden=!over;$('#sal').classList.toggle('off',!(w.scrollLeft>2));$('#sar').classList.toggle('off',!(w.scrollLeft+w.clientWidth<w.scrollWidth-2));if(over){$('#hth').style.width=100*w.clientWidth/w.scrollWidth+'%';$('#hth').style.left=100*w.scrollLeft/w.scrollWidth+'%'}}}
+function drawDesign(){({board:drawBoard,story:drawStory})[DES]()}
+function render(){
+  if(DESK&&TAB!=='blueprint')TAB='build';
+  const on=id=>DESK?(TAB==='blueprint')===(id==='blueprint'):id===TAB;
+  document.querySelectorAll('nav [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===TAB));
+  document.querySelectorAll('.dtabs [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===TAB));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',on(v.id.slice(2))));
+  $('#strip').style.display=on('build')||on('results')?'':'none';$('#dseg').style.display=on('build')?'':'none';$('#fitb').style.display=on('build')&&DES==='board'?'':'none';$('#fitb').setAttribute('aria-pressed',FIT);
+  $('#mname').textContent=M.name||'Your model';drawInsp();
+  if(on('build')){document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===DES));drawDesign()}
+  if(on('results'))drawResults();if(on('blueprint'))drawBlueprint();if(on('library'))drawLibrary()}
+function place(){DESK=matchMedia('(min-width:1000px)').matches;KEY=DESK;document.documentElement.classList.toggle('desk',DESK);const dock=$('.dock'),insp=$('#insp');
+  if(DESK){$('#v-build').append(dock);document.body.append(insp)}else{dock.prepend(insp);document.body.append(dock)}}
+function update(light){SOL=GEN.solve(M);strip();save();if(light){drawDesign();if(DESK)drawResults()}else render()}
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='q')return drawLibrary();
+  if(t.dataset.name){const o={shock:sh,asset:as,type:ty}[t.dataset.name](SEL.a);o.name=t.value||'?';return update(true)}
+  const k=t.dataset.k;if(!k)return;const v=+t.value;t.nextElementSibling.textContent=f2(v);
+  if(k==='vtau')sh(SEL.a).tau=1/Math.max(v,.01);else if(k==='vstau')ty(SEL.a).signals[SEL.b].tau=1/Math.max(v,.01);else if(k==='tau')sh(SEL.a).tau=v;else if(k==='share'||k==='g')ty(SEL.a)[k]=v;else if(k==='stau')ty(SEL.a).signals[SEL.b].tau=v;else if(k.startsWith('w|'))as(SEL.a).pays[k.slice(2)]=v;
+  update(true)});
+document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let t;if(!q('#insp'))XY=[e.clientX,e.clientY];
+  if(t=q('[data-t]')){TAB=t.dataset.t;return render()}
+  if(t=q('[data-d]')){DES=t.dataset.d;save();return render()}
+  if(q('#fitb')){FIT=!FIT;save();return render()}
+  if(t=q('[data-unit]')){UNIT=t.dataset.unit;save();return render()}
+  if(t=q('[data-f]')){FILT=t.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===FILT));return drawLibrary()}
+  if(t=q('[data-load]')){M=load(t.dataset.load);SEL=null;TAB='build';return update()}
+  if(q('#cm')){try{const m=clone(M);delete m.layout;await navigator.clipboard.writeText(JSON.stringify(m,null,1));$('#cmsg').textContent='Copied.'}catch(x){$('#cmsg').textContent='Copy was blocked here.'}return}
+  if((TAB!=='build'&&!DESK)||$('#design').dataset.skip)return;
+  if(q('[data-close]')){SEL=null;return render()}
+  if(q('[data-addmenu]')){SEL={kind:'add'};return render()}
+  if(t=q('[data-newsig]')){addSig(t.dataset.newsig);return update()}
+  if(t=q('[data-cell]')){const [k,a,b,c]=t.dataset.cell.split('|');if(k==='E'){const g=ty(a).signals[+b];if(g.tau===null)g.tau=.5;SEL={kind:'signal',a,b:+b}}else if(k==='P')SEL={kind:'signal',a,b:+b};else if(k==='S'){const g=ty(a).signals[+b];if(c in g.on)delete g.on[c];else g.on[c]=1;SEL={kind:'signal',a,b:+b}}else if(k==='A'){if(role(a,b)==='none')setRole(a,b,kindRole(b));SEL={kind:'pay',a,b}}else SEL={kind:'trade',a,b};return update()}
+  if(t=q('[data-add]')){add(t.dataset.add);return update()}
+  if(q('[data-del]')){del();return update()}
+  if(q('[data-exact]')){const s=ty(SEL.a).signals[SEL.b];s.tau=s.tau===null?1:null;return update()}
+  if(t=q('[data-role]')){const [s,r]=t.dataset.role.split('|');setRole(SEL.a,s,r);if(SEL.kind==='pay'&&r==='none')SEL=null;return update()}
+  if(t=q('[data-see]')){const T=ty(SEL.a),a=t.dataset.see;if(T.sees.includes(a)){T.sees=T.sees.filter(k=>k!==a);T.trades=T.trades.filter(k=>k!==a)}else T.sees.push(a);return update()}
+  if(t=q('[data-trd]')){const [k,a]=t.dataset.trd.split('|');toggleTrade(k,a);return update()}
+  if(t=q('[data-sel]')){const [kind,a,b]=t.dataset.sel.split('|');SEL={kind,a,b:b===undefined?undefined:+b};return render()}});
+$('#lfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const ps=Array.isArray(j)?j:j.papers;let n=0;
+    if(ps){INDEX=ps.map(p=>Array.isArray(p)?p:[p.bibkey,(p.authors||[]).map(a=>a.split(' ').pop()).slice(0,2).join(' & ')+((p.authors||[]).length>2?' et al.':''),p.year,p.title,p.topics||[]]);ps.forEach(p=>{if(p.model&&p.model.shocks){LM[p.bibkey]=p.model;n++}})}
+    else for(const k in j)if(j[k]&&j[k].shocks){LM[k]=j[k];n++;if(!INDEX.some(p=>p[0]===k))INDEX.push([k,j[k].name||k,j[k].year||'',j[k].title||'',[]])}
+    drawLibrary();$('#lcount').textContent+=` · file added ${n} model${n===1?'':'s'}`}catch(x){$('#lcount').textContent='That file is not a library or models JSON file.'}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL){SEL=null;render()}});
+matchMedia('(min-width:1000px)').addEventListener('change',()=>{place();render()});addEventListener('resize',()=>fitBoard());
+place();update();
+}
+</script>
+<script>
+// Start screen and full screen. The first tap asks the browser for full screen (a browser only grants it on a tap).
+// Phone or tablet: no button in the header; when full screen ends the start screen returns, the model stays as it was.
+// Mouse: a button in the header enters and leaves full screen, and the app also works outside it.
+// Skipped when the app runs from the home screen (already full screen) or the browser has no full-screen mode.
+(function(){
+  const de=document.documentElement,gate=document.getElementById('gate'),fsb=document.getElementById('fsb');
+  const mm=q=>{try{return matchMedia(q).matches}catch(e){return false}};
+  const installed=mm('(display-mode: fullscreen)')||mm('(display-mode: standalone)')||navigator.standalone===true;
+  const can=!!((de.requestFullscreen&&document.fullscreenEnabled)||(de.webkitRequestFullscreen&&document.webkitFullscreenEnabled));
+  const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+  const enter=()=>{try{const p=de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+  const leave=()=>{try{const p=document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+  const lock=on=>document.querySelectorAll('header,nav,main').forEach(el=>on?el.setAttribute('inert',''):el.removeAttribute('inert'));
+  const sync=()=>{document.body.classList.toggle('fs',isFs());fsb.setAttribute('aria-pressed',isFs());fsb.title=isFs()?'Leave full screen':'Full screen';fsb.setAttribute('aria-label',fsb.title)};
+  const touch=mm('(pointer: coarse)')&&!mm('(any-pointer: fine)');
+  const show=()=>{gate.hidden=false;lock(true);gate.focus()},hide=()=>{gate.hidden=true;lock(false)};
+  const change=()=>{sync();if(touch&&can&&!installed&&!isFs())show()};
+  if(installed||!can){gate.remove();fsb.hidden=true}
+  else{show();gate.addEventListener('click',()=>{enter();hide()});if(touch)fsb.hidden=true}
+  fsb.addEventListener('click',()=>isFs()?leave():enter());
+  document.addEventListener('fullscreenchange',change);document.addEventListener('webkitfullscreenchange',change);
+})();
+</script>
+</body>
+</html>

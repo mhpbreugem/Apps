@@ -1,0 +1,10 @@
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f7f7f8,#1d1e21);--ink:light-dark(#0b0b0c,#ececee);--mute:light-dark(#5b5d63,#9a9ca3);--line:light-dark(#cfd1d5,#2e3035);--acc:#ff4f00;--acc2:light-dark(#fff0e8,#3a1d10);--fail:#d4262d;--blue:light-dark(#2357e8,#7a9cff);--vio:light-dark(#7a3cd6,#b48cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+code,pre{font:13px/1.45 "Geist Mono",ui-monospace,monospace}pre{overflow-x:auto}code{overflow-wrap:anywhere}
+button,label.btn{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label.btn:focus-within,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
