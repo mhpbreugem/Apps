@@ -30,12 +30,11 @@ header{background:var(--bg);color:var(--ink);padding:14px 16px 0}
 header .in{max-width:1240px;margin:0 auto;display:flex;gap:10px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:8px}
 header h1{font-size:25px;line-height:1}header p{margin:3px 0 0;color:var(--mute);font:italic 14px var(--serif)}
 .seg,.useg{display:flex;gap:0 20px;background:none;border-radius:0;padding:0;flex:none}
-.seg button,.useg button,.imw button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding-top:10px;min-height:40px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--mute);white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.seg button::before,.useg button::before,.imw button::before{content:"";position:absolute;left:0;top:4px;width:0;height:2px;background:var(--ink);transition:width .16s}
-.seg button[aria-pressed=true],.useg button[aria-pressed=true],.imw button[aria-pressed=true]{color:var(--ink);font-weight:700}
-.seg button[aria-pressed=true]::before,.useg button[aria-pressed=true]::before,.imw button[aria-pressed=true]::before{width:16px}
-.seg button:focus-visible,.useg button:focus-visible,.imw button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.imw button:disabled{color:color-mix(in srgb,var(--mute) 42%,var(--bg));cursor:default}
+.seg button,.useg button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding-top:10px;min-height:40px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--mute);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.seg button::before,.useg button::before{content:"";position:absolute;left:0;top:4px;width:0;height:2px;background:var(--ink);transition:width .16s}
+.seg button[aria-pressed=true],.useg button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true]::before,.useg button[aria-pressed=true]::before{width:16px}
+.seg button:focus-visible,.useg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 .hr{display:flex;gap:6px;align-items:center;flex:none}.hr .dtabs{margin-right:10px}
 .fitb{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding-top:10px;min-height:40px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--mute);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.fitb::after{content:"";width:11px;height:11px;border:1.5px solid currentColor;border-radius:1px;box-sizing:border-box;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px currentColor;order:-1;margin-top:-1px}
@@ -131,20 +130,23 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 
 .cell.tc:empty::after,.cell.tc::after{display:none}
 .acq{color:var(--acc)!important}.tv.acq sup{font-size:.7em}.acqm{font:600 12px Inter,sans-serif;color:var(--acc);margin-left:1px;align-self:center}
-.iband{grid-column:1 / -1;align-self:stretch;background:var(--bg);border-bottom:1px solid var(--line);z-index:1;pointer-events:none}
-.ilab,.klab{justify-self:end;position:sticky;left:3px;z-index:3;background:var(--bg);color:var(--mute);padding-right:9px}
-.ilab{align-self:stretch;display:flex;align-items:center;justify-content:flex-end;padding-top:10px;font:italic 13px/1.2 var(--serif)}
-.klab{align-self:end;padding-bottom:5px;font:italic 15.5px/1 var(--math);color:var(--ink)}
-.imodes{align-self:stretch;z-index:2;min-width:0}.imodes,.ilab,.klab,.ktrack,.kv{margin-bottom:1px}
-.imw{position:sticky;left:41px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(calc(var(--vw,100%) - 41px),430px)}
-.ktrack{position:relative;height:44px;margin:0 8px 1px;cursor:pointer;touch-action:none;z-index:2;background:var(--bg);outline:none;-webkit-tap-highlight-color:transparent;align-self:stretch}
-.ktrack small{position:absolute;left:0;top:7px;font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--mute);white-space:nowrap}
+.imenu{display:grid;grid-template-columns:41px minmax(0,1fr) 56px;align-items:center;margin:0 0 16px}
+.imenu .ilab{grid-column:1;justify-self:end;padding-right:9px;font:italic 13px/1.2 var(--serif);color:var(--mute)}
+.imw{grid-column:2 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink)}
+.imw button{all:unset;box-sizing:border-box;display:flex;align-items:center;min-height:40px;padding:0 11px;cursor:pointer;font:600 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.imw button+button{border-left:1px solid var(--ink)}
+.imw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.imw button:disabled{color:color-mix(in srgb,var(--mute) 42%,var(--bg));cursor:default}
+.imw button:focus-visible{outline:2px solid var(--acc);outline-offset:-5px}
+@media(max-width:400px){.imw button{padding:0 7px;font-size:12px}}@media(max-width:340px){.imw button{padding:0 5px;font-size:11px}}
+.imenu .klab{grid-column:1;justify-self:end;align-self:end;padding:0 9px 5px 0;font:italic 15.5px/1 var(--math);color:var(--ink)}
+.ktrack{grid-column:2;position:relative;height:44px;margin:0 10px 0 5px;cursor:pointer;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
+.ktrack small{position:absolute;left:-5px;top:7px;font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--mute);white-space:nowrap}
 .ktrack .rail{position:absolute;left:0;right:0;bottom:14px;height:1px;background:var(--mute);opacity:.5}
 .ktrack .fill{position:absolute;left:0;bottom:13.5px;height:2px;background:var(--ink)}
 .ktrack .th{position:absolute;bottom:9px;width:10px;height:10px;margin-left:-5px;background:var(--ink)}
 .ktrack:focus-visible .th{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
-.kv{justify-self:center;align-self:end;z-index:2;background:var(--bg);padding:0 0 5px;font:15px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink)}
-.ist{display:grid;grid-template-columns:38px minmax(0,1fr) 44px;align-items:center;margin:0 0 16px}.ist .sect{margin-bottom:0}.ist .imw{left:0;width:min(100%,430px)}
+.imenu .kv{grid-column:3;justify-self:end;align-self:end;padding:0 0 5px;font:15px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink)}
 
 .sp1{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font:14px var(--serif);margin:3px 0}.sp1 .bar{height:3px;background:var(--line);overflow:hidden}.sp1 .bar i{display:block;height:100%;background:var(--acc)}.sp1 em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .pl .tg{font:600 10px Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-left:9px;white-space:nowrap;vertical-align:1px}.pl .tg::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;box-shadow:inset 0 0 0 1px currentColor}.pl .tg.acq{color:var(--acc)}.pl .tg.acq::before{background:currentColor}
@@ -325,8 +327,8 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
   const vr=k=>1/sh(k).tau,payV=a=>Object.keys(a.pays).filter(sh).reduce((q,k)=>q+a.pays[k]**2*vr(k),0),supV=a=>Object.keys(a.supply).filter(sh).reduce((q,k)=>q+a.supply[k]**2*vr(k),0),sigV=g=>sigOn(g).reduce((q,k)=>q+g.on[k]**2*vr(k),0)+(g.tau===null?0:1/g.tau);
   const CL=rvCols(),N=CL.length,NA=M.assets.length,tot=M.types.reduce((q,x)=>q+x.share,0),AB=abbr(),showP=needP(),NAc=showP?NA:0,hasE=M.types.some(t=>t.signals.length)?1:0;
   const at=(r,c,span)=>`grid-row:${r};grid-column:${c}${span?' / span '+span:''}`,C0=3,CE=C0+N,CP=CE+hasE,CX=CP+NAc,W=N+hasE+NAc,rA=3,rSI=rA+NA,sub=x=>{const c=[...String(x)];return c.length>1&&c.length<=3?esc(c[0])+'<sub>'+esc(c.slice(1).join(''))+'</sub>':esc(x)};
-  const I=infoState(),hasI=M.types.length>0&&N>0,hasK=hasI&&hasE&&!!I.sl;let r=rSI+1;const rM=hasI?r++:0,rK=hasK?r++:0,r0=r;const rows=M.types.map(t=>{const o={t,r,sig:t.signals.map((g,j)=>r+1+j)};r+=1+t.signals.length;return o}),last=r,selSig=SEL&&SEL.kind==='signal'?ty(SEL.a)?.signals[SEL.b]:null;
-  let h=`<div class="bwrap"><div class="bdw${FIT?' fit':''}" id="bdw"><div class="bd" id="bd" style="grid-template-columns:3px var(--lw) ${N?`repeat(${N},minmax(var(--u),1fr))`:''} ${hasE?'44px':''} ${NAc?`repeat(${NAc},var(--pu))`:''} 36px">`;
+  const I=infoState();let r=rSI+1;const rows=M.types.map(t=>{const o={t,r,sig:t.signals.map((g,j)=>r+1+j)};r+=1+t.signals.length;return o}),last=r,selSig=SEL&&SEL.kind==='signal'?ty(SEL.a)?.signals[SEL.b]:null;
+  let h=(M.types.length?infoBlock(I):'')+`<div class="bwrap"><div class="bdw${FIT?' fit':''}" id="bdw"><div class="bd" id="bd" style="grid-template-columns:3px var(--lw) ${N?`repeat(${N},minmax(var(--u),1fr))`:''} ${hasE?'44px':''} ${NAc?`repeat(${NAc},var(--pu))`:''} 36px">`;
   CL.forEach((c,j)=>h+=`<i class="cline${isSel('shock',c.s.k)||(selSig&&c.s.k in selSig.on)?' hl':''}" style="--c:${RC[c.k]};${at(`2 / ${last}`,C0+j)}"></i>`);
   
   if(hasE&&UNIT==='var')h+=`<i class="cline${selSig&&selSig.tau!==null?' hl':''}" style="--c:${RC.E};${at(`${rSI+1} / ${last}`,CE)}"></i>`;
@@ -341,8 +343,7 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
   M.assets.forEach((a,i)=>{const r=rA+i;h+=`<i class="rline${isSel('asset',a.k)||isSel('pay',a.k)?' hl':''}" style="${at(r,C0,N)}"></i><button class="lab${isSel('asset',a.k)?' on':''}" style="${at(r,2)}" data-sel="asset|${esc(a.k)}" title="Asset ${esc(a.name)}"><b class="shp sq"><span>${esc(a.name)}</span></b></button>`+
     CL.map((c,j)=>{const s=c.s,ro=role(a.k,s.k),w=a.pays[s.k],sel=isSel('pay',a.k,s.k)?'sel':'',d=`data-blk="A|${esc(a.k)}|${esc(s.k)}"`;
       return `<button class="cell" style="${at(r,C0+j)}" data-cell="A|${esc(a.k)}|${esc(s.k)}" aria-label="Asset ${esc(a.name)}, ${esc(s.name)}: ${ro}">${ro==='pays'?rvMark('D',RC.D,20,sel,d,w*w*vr(s.k)/payV(a))+(w!==1?`<small>×${+w.toFixed(1)}</small>`:''):ro==='supply'?rvMark('Z',RC.Z,20,sel,d,vr(s.k)/supV(a)):''}</button>`}).join('')});
-  h+=`<div class="sect" style="${at(rSI,'1 / -1')}"><span>Investors and their signals</span></div>${M.types.length?`<div class="spine" style="background:var(--mute);${at(`${r0} / ${last}`,1)}"></div>`:''}`;
-  if(hasI)h+=`<i class="iband" style="grid-row:${rM} / ${r0}"></i><span class="ilab" style="${at(rM,2)}">info</span>${infoModes(I,`grid-row:${rM};grid-column:${C0} / -1`)}`+(hasK?infoSlider(I,[at(rK,2),`grid-row:${rK};grid-column:${C0} / span ${N}`,at(rK,CE)]):'');
+  h+=`<div class="sect" style="${at(rSI,'1 / -1')}"><span>Investors and their signals</span></div>${M.types.length?`<div class="spine" style="background:var(--mute);${at(`${rSI+1} / ${last}`,1)}"></div>`:''}`;
   rows.forEach(({t,r,sig},i)=>{const c=TC[i%NT],hx=Math.round(20+12*Math.sqrt(SH(t)/tot));
     h+=`<button class="lab${isSel('type',t.k)?' on':''}" style="${at(r,2)}" data-sel="type|${esc(t.k)}" title="${esc(t.name)}: ${Math.round(100*SH(t)/tot)}% of investors${LINKED(t)?' (chosen)':''}, risk aversion ${f2(t.g)}"><b class="shp hex" style="--c:${c};width:${hx}px;height:${Math.round(hx*.87)}px;font-size:${hx>27?13:11}px"><span>${esc(AB[t.k]).replace(/^(\D+)(\d+)$/,'$1<sub>$2</sub>')}</span></b>${LINKED(t)?'<i class="acqm" aria-hidden="true">⇅</i>':''}</button><button class="newsig" style="${at(r,C0,N+hasE)}" data-newsig="${esc(t.k)}" title="Add a signal for ${esc(t.name)}"><b>${esc(t.name)}</b>${t.signals.length?'':'<span>no private signal</span>'}<i>+ signal</i></button>`+
     (!showP?'':M.assets.map((a,j)=>{const tr=t.trades.includes(a.k),se=t.sees.includes(a.k);return `<button class="tb" style="${at(r,CP+j)}" data-cell="X|${esc(t.k)}|${esc(a.k)}" aria-label="${esc(t.name)}, asset ${esc(a.name)}: ${tr?'trades':se?'sees price only':'neither'}"><b class="dm ${tr?'t':se?'s':'n'}${isSel('trade',t.k,a.k)?' sel':''}"></b></button>`}).join(''));
@@ -368,12 +369,12 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
     el.onpointerup=end;el.onpointercancel=end}}
 // ---- design: story
 function drawStory(){const chip=(txt,sel,on)=>`<button class="chip${on?' sel':''}" data-sel="${esc(sel)}">${txt}</button>`;
-  let h=`<div class="st">${infoStory(infoState())}<p>The random variables are ${M.shocks.map(s=>chip(`${mth(s.name)} <span class="hint"><i>τ</i> = ${f2(s.tau)}</span>`,'shock|'+s.k,isSel('shock',s.k))).join(' ')} <button class="chip plus" data-add="D">+ fundamental</button> <button class="chip plus" data-add="Z">+ noisy supply</button></p>`;
+  let h=(M.types.length?infoBlock(infoState()):'')+`<div class="st"><p>The random variables are ${M.shocks.map(s=>chip(`${mth(s.name)} <span class="hint"><i>τ</i> = ${f2(s.tau)}</span>`,'shock|'+s.k,isSel('shock',s.k))).join(' ')} <button class="chip plus" data-add="D">+ fundamental</button> <button class="chip plus" data-add="Z">+ noisy supply</button></p>`;
   M.assets.forEach(a=>{const p=Object.keys(a.pays).filter(sh),z=Object.keys(a.supply).filter(sh);
     h+=`<p>${chip('Asset '+esc(a.name),'asset|'+a.k,isSel('asset',a.k))} pays ${p.length?p.map(k=>chip((a.pays[k]!==1?a.pays[k]+'·':'')+mth(sh(k).name),'shock|'+k,isSel('shock',k))).join(' + '):'<span class="hint">nothing yet</span>'}. Its supply moves with ${z.length?z.map(k=>chip(mth(sh(k).name),'shock|'+k,isSel('shock',k))).join(' + '):'<span class="hint">nothing yet</span>'}.</p>`});
   M.types.forEach((t,i)=>{const tot=M.types.reduce((q,x)=>q+x.share,0);
     h+=`<p><i class="dotc" style="background:${TC[i%NT]}"></i> ${chip(esc(t.name),'type|'+t.k,isSel('type',t.k))}, ${chip(Math.round(100*SH(t)/tot)+'%'+(LINKED(t)?'*':''),'type|'+t.k)} of investors with risk aversion ${chip(f2(t.g),'type|'+t.k)}, ${t.signals.length?'see '+t.signals.map((s,j)=>chip(`${esc(sigName(s))} <span class="hint">${sigTxt((s.acq||s.pool)?{...s,tau:ST(t,j)}:s)}${s.pool?'* attention':s.acq?'* bought':''}</span>`,`signal|${t.k}|${j}`,isSel('signal',t.k,j))).join(' and '):'have no private signal'} and the price of ${t.sees.filter(as).map(k=>esc(as(k).name)).join(', ')||'no asset'}. They trade ${t.trades.filter(as).map(k=>'asset '+esc(as(k).name)).join(' and ')||'nothing'}.</p>`});
-  h+=`<p><button class="chip plus" data-add="asset">+ asset</button> <button class="chip plus" data-add="type">+ investor type</button></p></div>`;const el=$('#design');el.innerHTML=h}
+  h+=`<p><button class="chip plus" data-add="asset">+ asset</button> <button class="chip plus" data-add="type">+ investor type</button></p></div>`;const el=$('#design');el.innerHTML=h;if(FOCUSK){FOCUSK=false;el.querySelector('.ktrack')?.focus({preventScroll:true})}}
 // ---- inspector
 const uslider=(key,t,lo,hi)=>UNIT==='tau'?slider(key,'Precision <i>τ</i>',t,lo,hi,.05):slider('v'+key,'Variance <i>σ</i>²',+(1/t).toFixed(2),+(1/hi).toFixed(2),+(1/lo).toFixed(2),.05);
 const slider=(key,label,v,min,max,step)=>`<label class="sl"><span>${label}</span><input type="range" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${v}"><output>${f2(v)}</output></label>`;
@@ -463,8 +464,8 @@ function explain(){const {kind,a,b}=SEL,tot=M.types.reduce((q,x)=>q+x.share,0);
   if(kind==='pay'){const x=as(a),s=sh(b),r=role(a,b);const pvv=Object.keys(x.pays).filter(sh).reduce((q,k)=>q+x.pays[k]**2/sh(k).tau,0);return r==='pays'?`Asset ${esc(x.name)} pays ${mth(s.name)}: one unit of ${mth(s.name)} adds ${f2(x.pays[b])} to its payoff. The pie shows that ${mth(s.name)} is ${pc1(x.pays[b]**2/s.tau/pvv)} of the payoff's variance.`:r==='supply'?`${mth(s.name)} moves the supply of asset ${esc(x.name)}. Without noisy supply the price would reveal the investors' signals exactly.`:''}
   if(kind==='trade'){const t=ty(a),x=as(b),tr=t.trades.includes(b),se=t.sees.includes(b);return `${esc(t.name)} and asset ${esc(x.name)}: ${tr?'trades it and sees its price (filled diamond)':se?'sees its price and learns from it, but does not trade it (hollow diamond)':'neither trades it nor sees its price (dot)'}.`}
   return ''}
-function fitBoard(){const w=$('#bdw'),b=$('#bd'),bar=$('#hbar');if(!w)return;b.style.zoom=1;b.style.setProperty('--vw',FIT?'100%':w.clientWidth+'px');
-  if(FIT){const bottom=DESK?innerHeight-70:$('.dock').getBoundingClientRect().top,k=Math.min(1,w.clientWidth/b.scrollWidth,(bottom-w.getBoundingClientRect().top-($('.key2')?.offsetHeight||0)-16)/b.offsetHeight);b.style.zoom=Math.max(.3,k);bar.hidden=true}
+function fitBoard(){const w=$('#bdw'),b=$('#bd'),bar=$('#hbar');if(!w)return;b.style.zoom=1;
+  if(FIT){const bottom=DESK?innerHeight-70:$('.dock').getBoundingClientRect().top,under=Math.max(...['#key','.useg'].map(s=>$(s)?.getBoundingClientRect().bottom||0))-b.getBoundingClientRect().bottom,k=Math.min(1,w.clientWidth/b.scrollWidth,(bottom-w.getBoundingClientRect().top-under-10)/b.offsetHeight);b.style.zoom=Math.max(.3,k);bar.hidden=true}
   else{const over=w.scrollWidth>w.clientWidth+1;bar.hidden=!over;$('#sal').classList.toggle('off',!(w.scrollLeft>2));$('#sar').classList.toggle('off',!(w.scrollLeft+w.clientWidth<w.scrollWidth-2));if(over){$('#hth').style.width=100*w.clientWidth/w.scrollWidth+'%';$('#hth').style.left=100*w.scrollLeft/w.scrollWidth+'%'}}}
 function drawDesign(){({board:drawBoard,story:drawStory})[DES]()}
 // ---- the information switch: the same model with its information endowed, bought, split from a learning capacity, or its share chosen
@@ -488,10 +489,9 @@ function infoState(){const ks=acqKinds(M),cur=ks.length?(ks.length===1?ks[0]:nul
   else if(cur==='switch'){const t=M.types.find(x=>x.acq);sl={k:'gsw',sym:'c',cap:'cost of being informed',v:t.acq.c,lo:0,hi:.5,st:.005}}
   return {cur,can,sl}}
 const fk=v=>{const s=(+v).toFixed(3);return s.endsWith('0')?s.slice(0,-1):s};
-const infoModes=(I,st)=>`<div class="imodes" style="${st}"><div class="imw" role="group" aria-label="How investors get their information">${INFO.map(([k,tip])=>`<button data-info="${k}" aria-pressed="${I.cur===k}"${I.can[k]?'':' disabled'} title="${tip}">${k}</button>`).join('')}</div></div>`,
-  infoSlider=(I,sty)=>{const s=I.sl;if(!s)return '';const p=Math.max(0,Math.min(1,(s.v-s.lo)/(s.hi-s.lo)))*100;
-    return `<span class="klab" style="${sty[0]}"><i>${s.sym}</i></span><div class="ktrack" role="slider" tabindex="0" data-ks="${s.k}|${s.lo}|${s.hi}|${s.st}" aria-label="${s.cap}" aria-valuemin="${s.lo}" aria-valuemax="${s.hi}" aria-valuenow="${s.v}" style="${sty[1]}"><small>${s.cap}</small><i class="rail"></i><i class="fill" style="width:${p}%"></i><b class="th" style="left:${p}%"></b></div><output class="kv" style="${sty[2]}">${fk(s.v)}</output>`},
-  infoStory=I=>`<div class="ist"><div class="sect" style="grid-column:1 / -1"><span>Information</span></div><span class="ilab">info</span>${infoModes(I,'grid-column:2 / -1')}${infoSlider(I,['','',''])}</div>`;
+const infoBlock=I=>{const s=I.sl,p=s?Math.max(0,Math.min(1,(s.v-s.lo)/(s.hi-s.lo)))*100:0;
+  return `<div class="imenu"><span class="ilab">info</span><div class="imw" role="group" aria-label="How investors get their information">${INFO.map(([k,tip])=>`<button data-info="${k}" aria-pressed="${I.cur===k}"${I.can[k]?'':' disabled'} title="${tip}">${k}</button>`).join('')}</div>`+
+    (s?`<span class="klab"><i>${s.sym}</i></span><div class="ktrack" role="slider" tabindex="0" data-ks="${s.k}|${s.lo}|${s.hi}|${s.st}" aria-label="${s.cap}" aria-valuemin="${s.lo}" aria-valuemax="${s.hi}" aria-valuenow="${s.v}"><small>${s.cap}</small><i class="rail"></i><i class="fill" style="width:${p}%"></i><b class="th" style="left:${p}%"></b></div><output class="kv">${fk(s.v)}</output>`:'')+`</div>`};
 // one value of the block: the cost k, the capacity K or the cost c, for every signal, type or pool that has one
 function setG(k,v){if(k==='gk')M.types.forEach(t=>t.signals.forEach(g=>{if(g.acq)g.acq.k=v}));else if(k==='gcap')M.types.forEach(t=>{if(t.signals.some(g=>g.pool))t.cap=v});else if(k==='gsw')M.types.forEach(t=>{if(t.acq)t.acq.c=v});
   update(true);if(SEL)drawInsp()}
