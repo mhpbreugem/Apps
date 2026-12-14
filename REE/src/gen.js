@@ -1,14 +1,18 @@
 const GEN=(()=>{
-const T=m=>m[0].map((_,j)=>m.map(r=>r[j]));
-const mul=(a,b)=>a.map(r=>b[0].map((_,j)=>r.reduce((s,v,k)=>s+v*b[k][j],0)));
-const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const T=m=>{const n=m.length,c=m[0].length,o=new Array(c);for(let j=0;j<c;j++){const r=new Array(n);for(let i=0;i<n;i++)r[i]=m[i][j];o[j]=r}return o};
+const mul=(a,b)=>{const n=a.length,p=b.length,m=b[0].length,o=new Array(n);for(let i=0;i<n;i++){const ai=a[i],r=new Array(m).fill(0);for(let k=0;k<p;k++){const v=ai[k],bk=b[k];for(let j=0;j<m;j++)r[j]+=v*bk[j]}o[i]=r}return o};
+const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
 const norm=a=>Math.sqrt(dot(a,a));
 function lsolve(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);
   for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;
     if(!(Math.abs(M[p][i])>1e-13))throw new Error('singular');[M[i],M[p]]=[M[p],M[i]];
     for(let r=i+1;r<n;r++){const f=M[r][i]/M[i][i];for(let k=i;k<=n;k++)M[r][k]-=f*M[i][k]}}
   const x=Array(n);for(let i=n-1;i>=0;i--){let s=M[i][n];for(let k=i+1;k<n;k++)s-=M[i][k]*x[k];x[i]=s/M[i][i]}return x}
-const inv=A=>T(A.map((_,i)=>lsolve(A,A.map((_,j)=>+(i===j)))));
+const inv=A=>{const n=A.length,M=A.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>+(i===j))]);
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;
+    if(!(Math.abs(M[p][i])>1e-13))throw new Error('singular');[M[i],M[p]]=[M[p],M[i]];const d=M[i][i];for(let k=i;k<2*n;k++)M[i][k]/=d;
+    for(let r=0;r<n;r++)if(r!==i){const f=M[r][i];if(f!==0)for(let k=i;k<2*n;k++)M[r][k]-=f*M[i][k]}}
+  return M.map(r=>r.slice(n))};
 // model -> matrices. Shocks independent N(0, 1/tau). Asset a pays F[a].x, supply S[a].x.
 function setup(m){const n=m.shocks.length,ix={};m.shocks.forEach((s,i)=>ix[s.k]=i);const ax={};m.assets.forEach((a,i)=>ax[a.k]=i);
   const row=o=>{const r=Array(n).fill(0);for(const k in o||{})if(k in ix)r[ix[k]]=+o[k];return r};
@@ -27,9 +31,15 @@ function resid(C,X,s){const {n,A,F,S}=X,out=S.map(r=>r.map(v=>-v));
   X.types.forEach(t=>{if(!t.trades.length)return;const {KH,Sig}=info(C,t,s,X),Ft=t.trades.map(a=>F[a]),Vt=mul(mul(Ft,Sig),T(Ft)),mean=mul(Ft,KH).map((r,i)=>r.map((v,j)=>v-C[t.trades[i]][j])),B=mul(inv(Vt),mean);
     t.trades.forEach((a,i)=>{for(let j=0;j<n;j++)out[a][j]+=t.lam/t.g*B[i][j]})});
   return out.flat()}
-function newton(f,x,tol=1e-10){let its=0;for(;its<80;its++){const r=f(x),nr=norm(r);if(!isFinite(nr))throw new Error('diverged');if(nr<tol)return {x,its,res:nr};
-    const J=r.map(()=>Array(x.length));x.forEach((v,i)=>{const h=1e-6*Math.max(1,Math.abs(v)),a=x.slice(),b=x.slice();a[i]+=h;b[i]-=h;const fa=f(a),fb=f(b);r.forEach((_,k)=>J[k][i]=(fa[k]-fb[k])/(2*h))});
-    const dx=lsolve(J,r);let t=1,y;for(;;){y=x.map((v,i)=>v-t*dx[i]);let ny;try{ny=norm(f(y))}catch(e){ny=Infinity}if(ny<nr||t<1e-5)break;t/=2}x=y}
+function jac(f,x,r){const J=r.map(()=>Array(x.length));x.forEach((v,i)=>{const h=1e-6*Math.max(1,Math.abs(v)),a=x.slice(),b=x.slice();a[i]+=h;b[i]-=h;const fa=f(a),fb=f(b);r.forEach((_,k)=>J[k][i]=(fa[k]-fb[k])/(2*h))});return J}
+// Newton's method. J0 is an optional Jacobian from an earlier, nearby solve. After the first step the Jacobian is kept and improved by Broyden's rank-one
+// update (a fresh one is built when a step makes poor progress), so a solve that starts close to a known one costs a few residual evaluations.
+function newton(f,x,tol=1e-10,J0=null){let J=J0&&J0.length===x.length?J0:null,its=0,r=null;
+  for(;its<80;its++){r=r||f(x);const nr=norm(r);if(!isFinite(nr))throw new Error('diverged');if(nr<tol)return {x,its,res:nr,J};
+    const stale=!!J;if(!J)J=jac(f,x,r);let dx;try{dx=lsolve(J,r)}catch(e){if(!stale)throw e;J=jac(f,x,r);dx=lsolve(J,r)}
+    let t=1,y,ry,ny;for(;;){y=x.map((v,i)=>v-t*dx[i]);try{ry=f(y);ny=norm(ry)}catch(e){ry=null;ny=Infinity}if(ny<nr||t<1e-5)break;t/=2}
+    if(stale){if(ry&&t===1&&ny<.9*nr){const s=y.map((v,i)=>v-x[i]),ss=dot(s,s),Js=J.map(row=>dot(row,s));if(ss>0)J=J.map((row,k)=>row.map((v,i)=>v+(ry[k]-r[k]-Js[k])*s[i]/ss))}else J=null}
+    x=y;r=ry}
   throw new Error('no convergence')}
 function problems(m,X){const p=[];if(!m.assets.length)p.push('Add an asset.');if(!m.types.length)p.push('Add an investor type.');
   m.assets.forEach((a,i)=>{if(!X.F[i].some(v=>v))p.push(`Asset ${a.name} pays nothing: give it a payoff shock.`);if(!X.S[i].some(v=>v))p.push(`Asset ${a.name} has no supply noise: the price would reveal everything.`);if(!X.types.some(t=>t.trades.includes(i)))p.push(`Nobody trades asset ${a.name}.`)});
@@ -37,9 +47,9 @@ function problems(m,X){const p=[];if(!m.assets.length)p.push('Add an asset.');if
 function post(C,c0,X,steps,res){const {A}=X,ti=X.types.map(t=>info(C,t,1,X)),pub=info(C,{sig:[],sees:[...Array(A).keys()]},1,X),pv=X.types.map(t=>info(C,{sig:t.sig,sees:[]},1,X));
   const learn=q=>X.F.map(f=>{const pv=f.reduce((a,v,j)=>a+v*v*X.V[j],0);return 1-dot(f,q.Sig.map(r=>dot(r,f)))/pv});
   return {ok:true,C,c0,X,steps,res,types:ti,pub,learn:ti.map(learn),learnPriv:pv.map(learn),learnPub:learn(pub)}}
-function solve(m,C0){const X=setup(m),pr=problems(m,X);if(pr.length)return {ok:false,msg:pr[0],X};
+function solve(m,C0,J0){const X=setup(m),pr=problems(m,X);if(pr.length)return {ok:false,msg:pr[0],X};
   const {n,A}=X,un=x=>[...Array(A)].map((_,a)=>x.slice(a*n,a*n+n));
-  if(C0&&C0.length===A&&C0[0].length===n){try{const r=newton(x=>resid(un(x),X,1),C0.flat());return post(un(r.x),null,X,r.its,r.res)}catch(e){}}
+  if(C0&&C0.length===A&&C0[0].length===n){try{const r=newton(x=>resid(un(x),X,1),C0.flat(),1e-10,J0),s=post(un(r.x),null,X,r.its,r.res);s.J=r.J;return s}catch(e){}}
   let x=X.S.map((r,a)=>{const pv=X.F[a].reduce((q,v,j)=>q+v*v*X.V[j],0),ra=X.types.reduce((q,t)=>q+(t.trades.includes(a)?t.lam/t.g:0),0);return r.map(v=>-v*pv/ra)}).flat(),steps=0,res=0,c0;
   try{for(let k=0;k<=10;k++){const s=k/10,r=newton(x=>resid(un(x),X,s),x);x=r.x;steps+=r.its;res=r.res;if(k===0)c0=un(x)}}
   catch(e){return {ok:false,msg:c0?'Lost the equilibrium while raising information. A price may reveal a signal exactly, or no linear equilibrium exists here.':'No equilibrium found without information.',X}}
@@ -50,52 +60,93 @@ function det(A){const n=A.length,M=A.map(r=>r.slice());let d=1;for(let i=0;i<n;i
 // CE = ln(det Var(R) / det Var(R | I)) / 2γ, R = v − P on the traded assets; valid when the type sees the prices it trades
 function ceOf(C,t,X){if(!t.trades.length)return 0;const {Sig}=info(C,t,1,X),Ft=t.trades.map(a=>X.F[a]),R=t.trades.map(a=>X.F[a].map((v,j)=>v-C[a][j]));
   const VR=mul(R.map(r=>r.map((v,j)=>v*X.V[j])),T(R)),VI=mul(mul(Ft,Sig),T(Ft));return (Math.log(det(VR))-Math.log(det(VI)))/(2*t.g)}
+const TMIN=1e-3,TMAX=200;
+// marginal value of one more unit of precision on signal j for an investor of type t who takes the price C as given
+const dv=(t,j,C,X)=>{const sj=t.sig.findIndex(g=>g.j===j);if(sj<0)return 0;const tau=Math.max(t.sig[sj].tau,TMIN),h=1e-4,dev=d=>ceOf(C,{...t,sig:t.sig.map((g,k)=>k===sj?{...g,tau:d}:g)},X);
+  return (dev(tau*(1+h))-dev(tau*(1-h)))/(2*h*tau)};
+const hasOn=g=>g.on?Object.keys(g.on).length>0:!!(g.shock||g.asset);
+const poolOf=t=>(t.signals||[]).map((g,j)=>g.pool&&g.tau!==null&&hasOn(g)?j:-1).filter(j=>j>=0);
+// Learning capacity of one type: its pooled signals share a fixed capacity K. Kind 'sum' bounds the total precision of the pooled signals
+// (Kacperczyk, Van Nieuwerburgh and Veldkamp 2016); kind 'ent' bounds the ratio of generalized variances, det Var(without the pooled signals) /
+// det Var(with them), the entropy measure of Sims (2003) used by Van Nieuwerburgh and Veldkamp (2009).
+function capMath(X,i,pl){const t=X.types[i],base=t.sig.filter(q=>!pl.includes(q.j)),pq=pl.map(j=>t.sig.find(q=>q.j===j)),gv=sig=>det(info(null,{sig,sees:[]},1,X).Sig),d0=gv(base);
+  return {lgv:ta=>{const d1=gv(base.concat(pq.map((q,k)=>({...q,tau:ta[k]})).filter(q=>q.tau>0)));return d0>0&&d1>0?Math.log(d0)-Math.log(d1):0}}}
+// precisions that use up the capacity K when the pooled signals get the weights wt (sum 1)
+function capTaus(cm,K,kind,wt){if(kind!=='ent')return wt.map(v=>K*v);const target=Math.log(Math.max(K,1));if(!(target>0))return wt.map(()=>0);
+  const f=s=>cm.lgv(wt.map(v=>s*v))-target;let lo=0,flo=-target,hi=1,fhi=f(hi);for(let k=0;k<200&&fhi<0;k++){lo=hi;flo=fhi;hi*=2;fhi=f(hi)}if(!(fhi>=0))return wt.map(v=>K*v);
+  let side=0;for(let k=0;k<100;k++){const s=(lo*fhi-hi*flo)/(fhi-flo),fs=f(s);if(Math.abs(fs)<1e-14||hi-lo<1e-15*hi)return wt.map(v=>s*v);        // Illinois: lgv rises with the scale s
+    if(fs<0){lo=s;flo=fs;if(side===-1)fhi/=2;side=-1}else{hi=s;fhi=fs;if(side===1)flo/=2;side=1}}return wt.map(v=>(lo+hi)/2*v)}
+// capacity used per unit of precision on each pooled signal: 1 for the sum, d ln(variance ratio) / d τ for entropy
+const Gof=(cm,kind,ta)=>kind!=='ent'?ta.map(()=>1):ta.map((v,k)=>{const h=1e-6*Math.max(v,1e-3),up=ta.slice(),dn=ta.slice();up[k]=v+h;dn[k]=Math.max(0,v-h);return (cm.lgv(up)-cm.lgv(dn))/(up[k]-dn[k])});
+// the capacity K that the pooled signals of type i use at their current precisions, in the given kind
+function capOf(m,i,kind){const X=setup(m),t=m.types[i],pl=poolOf(t).filter(j=>X.types[i].sig.some(q=>q.j===j));if(!pl.length)return 0;const ta=pl.map(j=>Math.max(0,+t.signals[j].tau||0));
+  return kind==='ent'?Math.exp(capMath(X,i,pl).lgv(ta)):ta.reduce((a,v)=>a+v,0)}
+// items to solve: a type's share against another type's (kind share), a bought precision (tau), or the split of a capacity between two pooled signals (cap)
 function acqItems(m){const it=[],used=new Set();m.types.forEach((t,i)=>{if(t.acq&&t.acq.vs!=null){const u=m.types.findIndex(x=>x.k===t.acq.vs);
     if(u>=0&&u!==i&&!used.has(i)&&!used.has(u)){used.add(i);used.add(u);it.push({kind:'share',i,u,cost:Math.max(0,+t.acq.c||0)})}}
-  (t.signals||[]).forEach((g,j)=>{if(g.acq&&g.tau!==null)it.push({kind:'tau',i,j,cost:Math.max(0,+g.acq.k||0)})})});return it}
-function solveAcq(m){const items=acqItems(m);if(!items.length){const s=solve(m);s.acq=[];s.model=m;return s}
-  const w=JSON.parse(JSON.stringify(m)),TMIN=1e-3,TMAX=200;let C=null;
+  (t.signals||[]).forEach((g,j)=>{if(g.acq&&g.acq.k!=null&&!g.pool&&g.tau!==null)it.push({kind:'tau',i,j,cost:Math.max(0,+g.acq.k||0)})});
+  const pl=poolOf(t);if(pl.length>1&&+t.cap>0)for(let a=0;a<pl.length;a++)for(let b=a+1;b<pl.length;b++)it.push({kind:'cap',i,j:pl[a],k:pl[b],cost:0})});return it}
+function solveAcq(m){let items=acqItems(m);const w=JSON.parse(JSON.stringify(m)),X0=setup(w),pools=[];let C=null;
+  // capacity: each type with pooled signals starts with its capacity split in proportion to the given precisions (equally if none are given)
+  w.types.forEach((t,i)=>{const pl=poolOf(t).filter(j=>X0.types[i].sig.some(q=>q.j===j));if(!pl.length||!(+t.cap>0))return;
+    const kind=t.capKind==='ent'?'ent':'sum',K=kind==='ent'?Math.max(+t.cap,1):+t.cap,cm=capMath(X0,i,pl),ta=pl.map(j=>Math.max(0,+t.signals[j].tau||0)),S=ta.reduce((a,v)=>a+v,0);
+    pools.push({i,pl,kind,K,cm});capTaus(cm,K,kind,ta.map(v=>S>0?v/S:1/pl.length)).forEach((v,k)=>t.signals[pl[k]].tau=v)});
+  items=items.filter(q=>q.kind!=='cap'||pools.some(p=>p.i===q.i&&p.pl.includes(q.j)&&p.pl.includes(q.k)));
+  const poolsOut=s=>s.ok?pools.map(P=>{const t=s.X.types[P.i],ta=P.pl.map(j=>w.types[P.i].signals[j].tau),G=Gof(P.cm,P.kind,ta);
+    return {i:P.i,js:P.pl,K:P.K,kind:P.kind,tau:ta,mv:P.pl.map((j,k)=>dv(t,j,s.C,s.X)/G[k])}}):[];
+  if(!items.length){const s=solve(w);s.acq=[];s.pools=poolsOut(s);s.model=w;return s}
   items.forEach(q=>{if(q.kind==='share'){q.tot=(+w.types[q.i].share||0)+(+w.types[q.u].share||0);q.x=q.tot>0?w.types[q.i].share/q.tot:.5}
-    else{const t0=+w.types[q.i].signals[q.j].tau;q.x=Math.min(TMAX,Math.max(TMIN,t0>0?t0:1))}});
-  const set=(q,x)=>{if(q.kind==='share'){w.types[q.i].share=x*q.tot;w.types[q.u].share=(1-x)*q.tot}else w.types[q.i].signals[q.j].tau=x};
-  items.forEach(q=>set(q,q.x));
-  const run=()=>{const s=solve(w,C);if(!s.ok)throw new Error(s.msg);C=s.C;return s};
+    else if(q.kind==='tau'){const t0=+w.types[q.i].signals[q.j].tau;q.x=Math.min(TMAX,Math.max(TMIN,t0>0?t0:1))}else q.P=pools.find(p=>p.i===q.i)});
+  // a capacity item moves weight between two pooled signals and keeps the capacity used up; sync reads the current split
+  const sync=q=>{if(q.kind!=='cap')return;const t=w.types[q.i],pl=q.P.pl,ta=pl.map(j=>Math.max(0,+t.signals[j].tau||0)),S=ta.reduce((a,v)=>a+v,0),wt=ta.map(v=>S>0?v/S:1/pl.length);
+    q.a=pl.indexOf(q.j);q.b=pl.indexOf(q.k);q.wt=wt;q.sj=wt[q.a]+wt[q.b];q.x=q.sj>0?wt[q.a]/q.sj:.5};
+  const set=(q,x)=>{if(q.kind==='share'){w.types[q.i].share=x*q.tot;w.types[q.u].share=(1-x)*q.tot}
+    else if(q.kind==='cap'){const P=q.P,wt=q.wt.slice();wt[q.a]=q.sj*x;wt[q.b]=q.sj*(1-x);capTaus(P.cm,P.K,P.kind,wt).forEach((v,k)=>w.types[q.i].signals[P.pl[k]].tau=v)}
+    else w.types[q.i].signals[q.j].tau=x};
+  items.forEach(q=>{if(q.kind==='cap')sync(q);else set(q,q.x)});
+  let JJ=null;const run=()=>{const s=solve(w,C,JJ);if(!s.ok)throw new Error(s.msg);C=s.C;if(s.J)JJ=s.J;return s};
   const value=(q,s)=>{const X=s.X,t=X.types[q.i];if(q.kind==='share')return ceOf(s.C,t,X)-ceOf(s.C,X.types[q.u],X);
-    const sj=t.sig.findIndex(g=>g.j===q.j);if(sj<0)return 0;const tau=Math.max(t.sig[sj].tau,TMIN),h=1e-4,dev=d=>ceOf(s.C,{...t,sig:t.sig.map((g,k)=>k===sj?{...g,tau:d}:g)},X);
-    return (dev(tau*(1+h))-dev(tau*(1-h)))/(2*h*tau)};
+    if(q.kind==='cap'){const P=q.P,G=Gof(P.cm,P.kind,P.pl.map(j=>w.types[q.i].signals[j].tau));return dv(t,q.j,s.C,X)/G[q.a]-dv(t,q.k,s.C,X)/G[q.b]}
+    return dv(t,q.j,s.C,X)};
   const g=(q,x)=>{set(q,x);try{return value(q,run())-q.cost}catch(e){return NaN}};
-  const grid=q=>q.kind==='share'?[...Array(21)].map((_,i)=>i/20):[...Array(17)].map((_,i)=>TMIN*Math.pow(TMAX/TMIN,i/16));
+  const grid=q=>q.kind!=='tau'?[...Array(21)].map((_,i)=>i/20):[...Array(17)].map((_,i)=>TMIN*Math.pow(TMAX/TMIN,i/16));
   const tr=(q,x)=>q.kind==='tau'?Math.log(x):x,itr=(q,u)=>q.kind==='tau'?Math.exp(u):u;
   function root(q,a,b,fa,fb){let ua=tr(q,a),ub=tr(q,b),side=0;               // Illinois method on a bracket with fa > 0 ≥ fb
     for(let k=0;k<80;k++){let u=(ua*fb-ub*fa)/(fb-fa),fu=g(q,itr(q,u));if(!isFinite(fu)){u=(ua+ub)/2;fu=g(q,itr(q,u));if(!isFinite(fu))return itr(q,u)}
       if(Math.abs(fu)<1e-13||Math.abs(ub-ua)<1e-13)return itr(q,u);
       if((fu>0)===(fb>0)){ub=u;fb=fu;if(side===-1)fa/=2;side=-1}else{ua=u;fa=fu;if(side===1)fb/=2;side=1}}return itr(q,(ua+ub)/2)}
   function scan(q){const xs=grid(q),fs=xs.map(x=>g(q,x)),cand=[],ok=fs.map(isFinite),last=ok.lastIndexOf(true);if(last<0)throw new Error('the trading equilibrium fails on the whole grid');
-    if(ok[0]&&fs[0]<=0)cand.push(0);if(last===fs.length-1&&fs[last]>=0)cand.push(q.kind==='share'?1:TMAX);
+    if(ok[0]&&fs[0]<=0)cand.push(0);if(last===fs.length-1&&fs[last]>=0)cand.push(q.kind==='tau'?TMAX:1);
     for(let k=0;k+1<xs.length;k++)if(ok[k]&&ok[k+1]&&fs[k]>0&&fs[k+1]<=0)cand.push([xs[k],xs[k+1],fs[k],fs[k+1]]);
     if(!cand.length&&fs[last]>0)cand.push(xs[last]);return cand}
-  function pick(q,full){const x=q.x;
-    if(!full){let a,b;if(q.kind==='share'){a=Math.max(0,x-.05);b=Math.min(1,x+.05)}else{a=Math.max(TMIN,x/1.5);b=Math.min(TMAX,Math.max(x,TMIN)*1.5)}
+  function pick(q,full){const x=q.x;if(q.kind==='cap'&&q.sj<1e-12)return x;
+    if(!full){let a,b;if(q.kind!=='tau'){a=Math.max(0,x-.05);b=Math.min(1,x+.05)}else{a=Math.max(TMIN,x/1.5);b=Math.min(TMAX,Math.max(x,TMIN)*1.5)}
       const fa=g(q,a),fb=g(q,b);if(fa>0&&fb<=0&&isFinite(fb))return root(q,a,b,fa,fb);
-      if(x===0&&fa<=0)return 0;if(q.kind==='share'&&x===1&&fb>=0)return 1;if(q.kind==='tau'&&x>=TMAX&&fb>=0)return TMAX}
+      if(x===0&&fa<=0)return 0;if(q.kind!=='tau'&&x===1&&fb>=0)return 1;if(q.kind==='tau'&&x>=TMAX&&fb>=0)return TMAX}
     const cand=scan(q);if(!cand.length)return x;const mid=c=>Array.isArray(c)?(c[0]+c[1])/2:c;
     let best=cand[0];for(const c of cand)if(Math.abs(tr(q,Math.max(mid(c),TMIN))-tr(q,Math.max(x,TMIN)))<Math.abs(tr(q,Math.max(mid(best),TMIN))-tr(q,Math.max(x,TMIN))))best=c;
     return Array.isArray(best)?root(q,...best):best}
   let sweeps=0;
-  try{for(;sweeps<40;sweeps++){let mx=0;for(const q of items){const x0=q.x,x=pick(q,sweeps===0);q.x=x;set(q,x);
-        mx=Math.max(mx,q.kind==='tau'?Math.abs(Math.log((x+1e-12)/(x0+1e-12))):Math.abs(x-x0))}if(sweeps>0&&mx<1e-10)break}
-    for(const q of items){const keep=q.x;q.curve=grid(q).map(x=>[x,g(q,x)+q.cost]);q.neq=0;const f=q.curve.map(p=>p[1]-q.cost);
-      if(f[0]<=0)q.neq++;if(f[f.length-1]>=0)q.neq++;for(let k=0;k+1<f.length;k++)if(f[k]>0&&f[k+1]<=0)q.neq++;q.neq=Math.max(1,q.neq);set(q,keep)}
-    for(const q of items){q.v=g(q,q.x)+q.cost;q.gap=q.v-q.cost}}
+  try{for(;sweeps<100;sweeps++){let mx=0;for(const q of items){sync(q);const x0=q.x,x=pick(q,sweeps===0);q.x=x;set(q,x);
+        mx=Math.max(mx,q.kind==='tau'?Math.abs(Math.log((x+1e-12)/(x0+1e-12))):q.kind==='cap'?q.sj*Math.abs(x-x0):Math.abs(x-x0))}if(sweeps>0&&mx<1e-9)break}
+    for(const q of items){sync(q);const keep=q.x;q.curve=grid(q).map(x=>[x,g(q,x)+q.cost]);q.neq=0;const f=q.curve.map(p=>p[1]-q.cost);
+      if(f[0]<=0)q.neq++;if(f[f.length-1]>=0)q.neq++;for(let k=0;k+1<f.length;k++)if(f[k]>0&&f[k+1]<=0)q.neq++;q.neq=Math.max(1,q.neq);if(q.kind==='cap'&&q.sj<1e-12)q.neq=1;set(q,keep)}
+    for(const q of items){sync(q);q.v=g(q,q.x)+q.cost;q.gap=q.v-q.cost}}
   catch(e){return {ok:false,msg:'No equilibrium while solving the information choice: '+e.message,X:setup(m)}}
-  let s=solve(w);if(!s.ok&&C)s=solve(w,C);if(!s.ok)return s;s.model=w;s.sweeps=sweeps;
-  s.acq=items.map(q=>({kind:q.kind,i:q.i,u:q.u,j:q.j,cost:q.cost,x:q.x,v:q.v,gap:q.gap,neq:q.neq,curve:q.curve,cap:q.kind==='tau'&&q.x>=TMAX}));return s}
+  let s=solve(w);if(!s.ok&&C)s=solve(w,C);if(!s.ok)return s;s.model=w;s.sweeps=sweeps;s.pools=poolsOut(s);
+  s.acq=items.map(q=>({kind:q.kind,i:q.i,u:q.u,j:q.j,k:q.k,K:q.P?q.P.K:undefined,capKind:q.P?q.P.kind:undefined,cost:q.cost,x:q.x,v:q.v,gap:q.gap,neq:q.neq,curve:q.curve,cap:q.kind==='tau'&&q.x>=TMAX}));return s}
 const e=x=>x===0?'0':Math.abs(x)<1e-3?x.toExponential(1):x.toPrecision(4);
 function checks(m,s){if(!s.ok)return [{status:'fail',name:'Equilibrium',text:s.msg}];const o=[],X=s.X;
   o.push({status:s.res<1e-7?'pass':'fail',name:'Market clearing',text:`Demand minus supply loads on every shock by at most ${e(s.res)}`});
-  (s.acq||[]).forEach(q=>{const nm=m.types[q.i].name,int=q.kind==='share'?q.x>0&&q.x<1:q.x>0&&!q.cap,ok=int?Math.abs(q.gap)<1e-7:q.x===0?q.gap<=1e-9:q.gap>=-1e-9;
-    o.push({status:ok?'pass':'fail',name:q.kind==='share'?`Chosen share: ${nm}`:`Acquired precision: ${nm}`,text:(q.kind==='share'?`Share of the pair ${(100*q.x).toFixed(1)}%: gain ${e(q.v)} against cost ${e(q.cost)}`:`τ* = ${e(q.x)}: marginal value ${e(q.v)} against cost ${e(q.cost)}`)+(int?'':' (corner)')});
+  (s.acq||[]).forEach(q=>{const nm=m.types[q.i].name;if(q.kind==='cap'){if(q.neq>1)o.push({status:'issue',name:'Several information equilibria',text:`${q.neq} splits of ${nm}'s capacity between two signals balance their marginal values; the one shown is reached from the current setting.`});return}
+    const int=q.kind==='share'?q.x>0&&q.x<1:q.x>0&&!q.cap,ok=int?Math.abs(q.gap)<1e-7:q.x===0?q.gap<=1e-9:q.gap>=-1e-9;
+    // the followed equilibrium can end before the value falls to the cost: no equilibrium is found for higher precision
+    const edge=q.kind==='tau'&&!ok&&q.gap>0&&q.curve.some(pt=>pt[0]>q.x&&!isFinite(pt[1]));
+    o.push({status:ok?'pass':edge?'issue':'fail',name:q.kind==='share'?`Chosen share: ${nm}`:`Acquired precision: ${nm}`,text:(q.kind==='share'?`Share of the pair ${(100*q.x).toFixed(1)}%: gain ${e(q.v)} against cost ${e(q.cost)}`:`τ* = ${e(q.x)}: marginal value ${e(q.v)} against cost ${e(q.cost)}`)+(edge?'; the followed equilibrium ends here, no equilibrium is found for higher precision':int?'':' (corner)')});
     if(q.neq>1)o.push({status:'issue',name:'Several information equilibria',text:`${q.neq} values of ${q.kind==='share'?'the share':'τ'} for ${nm} balance value and cost; the one shown is reached from the current setting.`})});
+  (s.pools||[]).forEach(p=>{const nm=m.types[p.i].name,act=p.tau.map(v=>v>1e-6*Math.max(1,p.K)),na=act.filter(Boolean).length,mu=na?p.mv.filter((_,k)=>act[k]).reduce((a,v)=>a+v,0)/na:0,tol=1e-6*Math.max(1,Math.abs(mu)),
+      ok=p.mv.every((v,k)=>act[k]?Math.abs(v-mu)<=tol:v<=mu+tol);
+    o.push({status:ok?'pass':'fail',name:`Capacity split: ${nm}`,text:`τ* = (${p.tau.map(e).join(', ')}) using ${p.kind==='ent'?'a variance-ratio capacity of':'a total precision of'} ${e(p.K)}; value per unit of capacity (${p.mv.map(e).join(', ')})${p.tau.length>1?(ok?': equal where used, not higher where unused':': not equal'):''}`})});
   const pv=s.types.every(q=>q.Sig.every((r,i)=>r[i]>-1e-10));o.push({status:pv?'pass':'fail',name:'Posterior variances',text:pv?'None negative, for every type.':'A variance is negative.'});
   if(X.A===1){const f=X.F[0],S=X.S[0],pj=f.map((v,j)=>v?j:-1).filter(j=>j>=0),zj=S.map((v,j)=>v?j:-1).filter(j=>j>=0);
     if(zj.length===1){const z=zj[0],onD=t=>t.sig.every(q=>q.g.filter(v=>v).length===1);
@@ -123,10 +174,15 @@ function blueprint(m,s){const B=[],U=[],f4=x=>x.toFixed(4),N=m.types.map(t=>t.na
     U.push({name:`Σ_${n}`,size:X.n*(X.n+1)/2,role:'derived',block:'bayes'+i,meaning:`Posterior covariance of ${n}`,values:q.Sig.flatMap((r,a)=>r.slice(a))},{name:`K_${n}`,size:X.n*X.n,role:'derived',block:'bayes'+i,meaning:`Posterior-mean map of ${n} (K·H)`,values:q.KH.flat()})});
   b('clear','5','market clearing','Share-weighted demand equals noisy supply, shock by shock.',[...N.flatMap(n=>[`B_${n}`,`λ_${n}`]),'S'],['R'],`Largest residual ${e(s.res)}.`,{tex:'\\sum_k\\lambda_kB_k(C)=S'});
   b('sys','6','system R(C) = 0',`${X.A*X.n} unknowns, ${X.A*X.n} equations.`,['R'],['Fsys'],'Dimensions match.');
-  if(s.acq&&s.acq.length)b('acq','6','information choice',`Outer step: ${s.acq.map(q=>q.kind==='share'?`the share of ${N[q.i]} (against ${N[q.u]})`:`the precision of a signal of ${N[q.i]}`).join(', ')} chosen where the value of information equals its cost; the trading equilibrium is solved inside.`,['Fsys'],s.acq.map(q=>q.kind==='share'?`λ*_${N[q.i]}`:`τ*_${N[q.i]}`),`Value minus cost at the solution: ${s.acq.map(q=>e(q.gap)).join(', ')}.`,{tex:'\\text{CE}=\\tfrac1{2\\gamma}\\ln\\frac{\\det\\mathrm{Var}(v-P)}{\\det\\mathrm{Var}(v\\mid I)},\\quad \\Delta\\text{CE}=c'});
+  {const it=(s.acq||[]).filter(q=>q.kind!=='cap'),pl=(s.pools||[]).filter(p=>p.js.length>1);
+   if(it.length||pl.length){const what=[...it.map(q=>q.kind==='share'?`the share of ${N[q.i]} (against ${N[q.u]})`:`the precision of a signal of ${N[q.i]}`),...pl.map(p=>`the split of ${N[p.i]}'s learning capacity across ${p.js.length} signals`)].join(', '),
+      out=[...it.map(q=>q.kind==='share'?`λ*_${N[q.i]}`:`τ*_${N[q.i]}`),...pl.map(p=>`split_${N[p.i]}`)],
+      gap=it.length?`Value minus cost at the solution: ${it.map(q=>e(q.gap)).join(', ')}.`:'',
+      cap=pl.length?`Value per unit of capacity: ${pl.map(p=>`${N[p.i]} (${p.mv.map(e).join(', ')})`).join('; ')}, equal where the capacity is used.`:'';
+     b('acq','6','information choice',`Outer step: ${what}, chosen where the value of information equals its cost (for a capacity: where the value per unit of capacity is equal across the signals used); the trading equilibrium is solved inside.`,['Fsys'],out,(gap+' '+cap).trim(),{tex:'\\text{CE}=\\tfrac1{2\\gamma}\\ln\\frac{\\det\\mathrm{Var}(v-P)}{\\det\\mathrm{Var}(v\\mid I)},\\quad \\Delta\\text{CE}=c'})}}
   b('bench','7','no information','All private signals off: prices load on supply only. Start of section 8.',['Fsys'],['C⁰'],s.c0?`C⁰ = ${s.c0.map(r=>'('+r.map(v=>v.toFixed(3)).join(', ')+')').join('; ')}`:'Solved from the previous solution (warm start).');
   b('solve','8','solve: continuation','Raise all signal precisions from zero in 11 steps, Newton at each.',['C⁰','Fsys'],['C*'],'Follows one branch; others are not searched.',{st:'issue'});
   return {format:'blueprint/1',model:m.name||'REE studio model',testpoint:m.cite||'',sections:[['0','Setup'],['1','Primitives'],['2','Conjecture'],['3','Beliefs'],['4','Choices'],['5','Clearing'],['6','System'],['7','Benchmark'],['8','Solve & results']],versions:[{id:'m',label:'Model',source:'REE studio',blocks:B,unknowns:U}]}}
-return {solve,solveAcq,ceOf,checks,blueprint,priceEq,setup};
+return {solve,solveAcq,ceOf,checks,blueprint,priceEq,setup,capOf};
 })();
 if(typeof module!=='undefined')module.exports=GEN;
