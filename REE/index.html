@@ -107,11 +107,8 @@ header h1{font-size:25px;line-height:1}header p{margin:3px 0 0;color:var(--mute)
 .seg button:focus-visible,.useg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 .hr{display:flex;gap:6px;align-items:center;flex:none}.hr .dtabs{margin-right:10px}
-.fitb{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding-top:10px;min-height:40px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--mute);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.fitb::after{content:"";width:11px;height:11px;border:1.5px solid currentColor;border-radius:1px;box-sizing:border-box;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px currentColor;order:-1;margin-top:-1px}
-.fitb::before{content:"";position:absolute;left:0;top:4px;width:0;height:2px;background:var(--ink);transition:width .16s}.fitb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.fitb[aria-pressed=true]{color:var(--ink);font-weight:700}.fitb[aria-pressed=true]::before{width:16px}
 .dtabs{display:none}
-@media(max-width:560px){#dseg,#fitb{display:none!important}}
+@media(max-width:560px){#dseg{display:none!important}}
 .desk nav{display:none}.desk .dtabs{display:flex}
 .desk .wrap,.desk header .in{max-width:1680px}
 .desk main{display:grid;grid-template-columns:300px minmax(0,1fr) 370px;gap:32px;align-items:start;padding-bottom:30px}
@@ -162,7 +159,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 <body>
 <button id="gate" type="button" aria-label="Open REE in full screen"><b>REE</b><span>Click to use</span></button>
 <header><div class="in"><div><h1>REE</h1><p id="mname"></p></div>
-<div class="hr"><div class="seg dtabs" aria-label="View"><button data-t="build">Model</button><button data-t="blueprint">Blueprint</button></div><button class="fitb" id="fitb" aria-pressed="false" title="Zoom out so the whole diagram fits one screen">Fit</button><button class="fsb" id="fsb" aria-pressed="false" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><div class="seg" id="dseg" aria-label="Input design"><button data-d="board">Board</button><button data-d="story">Story</button></div></div></div></header>
+<div class="hr"><div class="seg dtabs" aria-label="View"><button data-t="build">Model</button><button data-t="blueprint">Blueprint</button></div><button class="fsb" id="fsb" aria-pressed="false" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><div class="seg" id="dseg" aria-label="Input design"><button data-d="board">Board</button><button data-d="story">Story</button></div></div></div><div class="pmx" id="pmx" hidden></div><div class="pmenu" id="pmenu" role="region" aria-label="Paper menu" hidden></div></header>
 <nav role="tablist">
 <button role="tab" data-t="library"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5.5l3.8-1 4 14.5-3.8 1z" transform="scale(.92) translate(0 1)"/></svg>Library</button>
 <button role="tab" data-t="build"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>Build</button>
@@ -176,7 +173,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .bcols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
 @media(min-width:900px){.bcols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 .bd{display:grid;--u:38px;--pu:32px;--lw:38px;column-gap:0;row-gap:0;align-items:center}
-.bdw{overflow-x:auto;scrollbar-width:none}.bdw::-webkit-scrollbar{display:none}.bdw.fit{overflow:hidden}
+.bdw{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.bdw::-webkit-scrollbar{display:none}
 .hbar{display:flex;align-items:center;gap:6px;margin:4px 0 0}.hbar div{flex:1;height:2px;border-radius:1px;background:var(--soft);position:relative}.hbar div i{position:absolute;top:0;bottom:0;border-radius:1px;background:var(--mute)}
 .hbar[hidden]{display:none}
 .cline{justify-self:center;align-self:stretch;width:0;border-left:1.5px solid color-mix(in srgb,var(--c,var(--line)) 42%,var(--bg));pointer-events:none}.cline.p{border-left:1px dashed var(--line)}
@@ -209,7 +206,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .xg>button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .xg>button:disabled{color:color-mix(in srgb,var(--mute) 42%,var(--bg));cursor:default}
 .xg>button:focus-visible{outline:2px solid var(--acc);outline-offset:-5px}
-.xg .mkn{height:13px;min-width:13px;padding:0 2px;font-size:9px}.xv>button{padding:0 4px}.xv svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}
+.xg .mkn{height:13px;min-width:13px;padding:0 2px;font-size:9px}
 .xc>.pkm{padding:0 11px 0 8px}.xc>.pall{padding:0 10px}
 .pkn{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;background:var(--ink);color:var(--bg);font:700 11px/1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
 .xg>button[aria-pressed=true] .pkn{background:var(--bg);color:var(--ink)}
@@ -253,6 +250,21 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .edb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* the model name in the header: its claims, what differs from the loaded model, and the way back */
 #mname{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+header{position:relative}
+.pmx{position:fixed;inset:0;z-index:30}
+.pmenu{position:absolute;z-index:31;left:10px;right:10px;top:100%;margin-top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);box-shadow:0 12px 34px rgb(0 0 0/.2);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+.pms{padding:12px 14px 14px}.pms+.pms{border-top:1px solid var(--line)}
+.pms .edh{margin:0 0 8px}.pms .xb{margin:0}.pms .pkl{margin:0;padding:0;border:0}.pms .pkl li:last-child{margin-bottom:0}
+.pms .xg{flex:1}.pms .xg>button{flex:1 1 0}.pms .edb{margin:0 0 6px;width:100%;justify-content:flex-start}.pms .edl{max-height:none;overflow:visible}
+.pmb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;min-width:0;max-width:100%;min-height:40px;font:italic 15px/1.2 var(--serif);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.pmb .mnn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pmb::after{content:"";flex:none;width:0;height:0;border:4px solid transparent;border-top:6px solid currentColor;border-bottom:0;transition:transform .15s}
+.pmb[aria-expanded=true]::after{transform:rotate(180deg)}
+.pmb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pmc{flex:none;display:inline-flex;align-items:center;gap:5px;font:600 11.5px/1 Inter,system-ui,sans-serif;font-style:normal}
+.pmc i{width:8px;height:8px;background:var(--yl);box-shadow:0 0 0 1px var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:560px){header{padding:8px 16px 0}header .in{align-items:center;padding-bottom:2px}header .in>div:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:14px}header h1{flex:none}header #mname{flex:1;min-width:0;margin:0;flex-wrap:nowrap;gap:0}}
 .mnb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:28px;font:600 11.5px/1 Inter,system-ui,sans-serif;color:var(--ink);white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .mnb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .mns{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-basis:100%}.mnr{margin-left:auto}
@@ -326,9 +338,9 @@ button[aria-pressed=true]>.mkn{background:var(--bg);color:var(--ink)}.xg .mkd[ar
 .insp{border-top:1.5px solid var(--ink);padding:8px 16px 6px;max-height:46vh;overflow:auto;position:relative}
 .insp h3{padding-right:120px}.insp .ex{font:15px/1.4 var(--serif);margin:6px 0 8px;color:var(--ink)}.insp .ex .katex{font-size:1em}.insp .dl{position:absolute;top:7px;right:52px;min-height:32px;padding:3px 10px}
 .insp .x{position:absolute;top:4px;right:10px;width:38px;height:38px;border:0;background:none;font-size:18px;color:var(--mute);cursor:pointer}
-.strip{border-top:1.5px solid var(--ink);padding:5px 16px 6px;font-size:11.5px}
+.strip{border-top:1.5px solid var(--ink);padding:3px 16px 4px;font-size:11.5px}
 .insp:not([hidden])+.strip{border-top:1px solid var(--line)}
-.strip .eqn{font:16px/1.45 var(--serif)}.strip .eqn .katex{font-size:1.02em}
+.strip .eqn{font:13.5px/1.35 var(--serif);display:flex;flex-wrap:wrap;gap:0 18px}.strip .eqn .katex{font-size:1em}.strip .eqn .pe{white-space:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.strip .eqn .pe::-webkit-scrollbar{display:none}.desk .strip .eqn{font-size:15px}
 .strip.bad .eqn{color:var(--fail);font-weight:700}.strip small{color:var(--mute)}.strip small:empty{display:none}
 </style>
 <section class="view" id="v-build">
@@ -750,9 +762,9 @@ let INDEX=JSON.parse($('#idx').textContent),LM={...MODELS};
 const cite=k=>{const p=INDEX.find(e=>e[0]===k);return p?`${p[1]} (${p[2]})`:k};
 function norm(m){const z=new Set(m.assets.flatMap(a=>Object.keys(a.supply||{})));m.shocks.forEach(s=>{if(s.kind!=='D'&&s.kind!=='Z')s.kind=z.has(s.k)?'Z':'D'});m.types.forEach(t=>{t.signals=(t.signals||[]).map(g=>g.on?g:{on:g.shock?{[g.shock]:1}:{...((m.assets.find(a=>a.k===g.asset)||{}).pays||{})},tau:g.tau,...(g.acq?{acq:g.acq}:{}),...(g.pool?{pool:true}:{})})});m.assets.forEach(a=>{a.pays=a.pays||{};a.supply=a.supply||{};for(const k in a.pays)if(m.shocks.find(s=>s.k===k)?.kind==='Z'){a.supply[k]=1;delete a.pays[k]}for(const k in a.supply)if(m.shocks.find(s=>s.k===k)?.kind==='D'){a.pays[k]=1;delete a.supply[k]}});return m}
 function load(k){const m=norm(clone(LM[k]));delete m.claims;delete m.changes;delete m.app;m.name=cite(k);m.key=k;return m}
-let M=load('grossman1980impossibility'),TAB='build',DES='board',SEL=null,SOL=null,FILT='model',view=null,FIT=false,DESK=false,KEY=false,XY=[200,200],UNIT='tau',MK={i:-1,all:false},CLM=null,EDO=false,UNDO=null,ED=null;
-try{const s=JSON.parse(localStorage.getItem('ree-studio-model'));if(s&&s.shocks&&s.assets&&s.types)M=norm(s);const d=localStorage.getItem('ree-studio-design');if(['board','story'].includes(d))DES=d;FIT=localStorage.getItem('ree-studio-fit')==='1';if(localStorage.getItem('ree-studio-unit')==='var')UNIT='var';const c=localStorage.getItem('ree-studio-claims');if(c==='1'||c==='0')CLM=c==='1'}catch(e){}
-const save=()=>{try{localStorage.setItem('ree-studio-model',JSON.stringify(M));localStorage.setItem('ree-studio-design',DES);localStorage.setItem('ree-studio-fit',FIT?'1':'0');localStorage.setItem('ree-studio-unit',UNIT);if(CLM!==null)localStorage.setItem('ree-studio-claims',CLM?'1':'0')}catch(e){}};
+let M=load('grossman1980impossibility'),TAB='build',DES='board',SEL=null,SOL=null,FILT='model',view=null,DESK=false,KEY=false,XY=[200,200],UNIT='tau',MK={i:-1,all:false},CLM=null,EDO=false,UNDO=null,ED=null,MENU=false;
+try{const s=JSON.parse(localStorage.getItem('ree-studio-model'));if(s&&s.shocks&&s.assets&&s.types)M=norm(s);const d=localStorage.getItem('ree-studio-design');if(['board','story'].includes(d))DES=d;if(localStorage.getItem('ree-studio-unit')==='var')UNIT='var';const c=localStorage.getItem('ree-studio-claims');if(c==='1'||c==='0')CLM=c==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem('ree-studio-model',JSON.stringify(M));localStorage.setItem('ree-studio-design',DES);localStorage.setItem('ree-studio-unit',UNIT);if(CLM!==null)localStorage.setItem('ree-studio-claims',CLM?'1':'0')}catch(e){}};
 const f2=x=>(+x).toFixed(2);
 const GK={'θ':'\\theta','ε':'\\varepsilon','δ':'\\delta','μ':'\\mu','σ':'\\sigma','τ':'\\tau','γ':'\\gamma','λ':'\\lambda'};
 function tx(n){n=String(n);if(!/^[A-Za-z0-9θεδμστγλ]+$/.test(n)||[...n].length>3)return '\\text{'+n.replace(/[\\{}$%#&_^~]/g,'')+'}';const ch=[...n],b=GK[ch[0]]||ch[0],r=ch.slice(1).map(c=>GK[c]||c).join('');return r?`${b}_{${/^[0-9]+$/.test(r)?r:'\\mathrm{'+r+'}'}}`:b}
@@ -806,7 +818,7 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
   const CL=rvCols(),N=CL.length,NA=M.assets.length,tot=M.types.reduce((q,x)=>q+x.share,0),AB=abbr(),showP=needP(),NAc=showP?NA:0,hasE=M.types.some(t=>t.signals.length)?1:0;
   const at=(r,c,span)=>`grid-row:${r};grid-column:${c}${span?' / span '+span:''}`,C0=3,CE=C0+N,CP=CE+hasE,CX=CP+NAc,W=N+hasE+NAc,rA=3,rSI=rA+NA,sub=x=>{const c=[...String(x)];return c.length>1&&c.length<=3?esc(c[0])+'<sub>'+esc(c.slice(1).join(''))+'</sub>':esc(x)};
   const I=infoState();let r=rSI+1;const rows=M.types.map(t=>{const o={t,r,sig:t.signals.map((g,j)=>r+1+j)};r+=1+t.signals.length;return o}),last=r,selSig=SEL&&SEL.kind==='signal'?ty(SEL.a)?.signals[SEL.b]:null;
-  let h=topBlock(I)+`<div class="bwrap"><div class="bdw${FIT?' fit':''}" id="bdw"><div class="bd" id="bd" style="grid-template-columns:3px var(--lw) ${N?`repeat(${N},minmax(var(--u),1fr))`:''} ${hasE?'44px':''} ${NAc?`repeat(${NAc},var(--pu))`:''} 36px">`;
+  let h=topBlock(I)+`<div class="bwrap"><div class="bdw" id="bdw"><div class="bd" id="bd" style="grid-template-columns:3px var(--lw) ${N?`repeat(${N},minmax(var(--u),1fr))`:''} ${hasE?'44px':''} ${NAc?`repeat(${NAc},var(--pu))`:''} 36px">`;
   CL.forEach((c,j)=>h+=`<i class="cline${isSel('shock',c.s.k)||(selSig&&c.s.k in selSig.on)?' hl':''}" data-col="${esc(c.s.k)}" style="--c:${RC[c.k]};${at(`2 / ${last}`,C0+j)}"></i>`);
   
   if(hasE&&UNIT==='var')h+=`<i class="cline${selSig&&selSig.tau!==null?' hl':''}" style="--c:${RC.E};${at(`${rSI+1} / ${last}`,CE)}"></i>`;
@@ -832,7 +844,7 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
         :`<button class="cell tc" style="${at(rr,CE)}" data-cell="P|${esc(t.k)}|${j}" aria-label="${esc(t.name)} signal ${j+1}: ${g.tau===null?'exact':'precision '+f2(g.tau)}"><span class="tv${on?' sel':''}${AQ?' acq':''}">${pv(g.tau)}${AQ?'<sup>*</sup>':''}</span></button>`)})});
   h+=`</div></div></div><div class="hbar" id="hbar" hidden><i class="sa" id="sal">‹</i><div><i id="hth"></i></div><i class="sa" id="sar">›</i></div>
   <div class="useg" role="group" aria-label="Show precision or variance"><button data-unit="tau" aria-pressed="${UNIT==='tau'}">precision <i>τ</i></button><button data-unit="var" aria-pressed="${UNIT==='var'}">variance <i>σ</i>²</button></div><details class="key" id="key"${KEY?' open':''}><summary>Key</summary><div class="key2"><span>${rvMark('D',RC.D,12)}<i>D</i> fundamental</span><span>${rvMark('Z',RC.Z,12)}<i>Z</i> noisy supply</span><span>each <i>Y</i> row is one signal: the sum of its marks</span><span>each mark is a pie: the share of that row's variance the variable adds</span><span>solid row: exact signal</span><span>dashed row: seen with error${UNIT==='var'?' '+rvMark('E',RC.E,12)+'<i>ε</i>, whose slice is its share':'; the red number is its precision <i>τ</i>'}</span><span>bar under a shape: its spread; number: its ${UNIT==='tau'?'precision':'variance'}</span><span><em class="kq">orange*</em> solved by the model: information bought at a cost or split from a learning capacity (⇅: investors switch between two types)</span>${showP?`<span><b class="d" style="background:var(--ink)"></b>trades at that price, hollow: sees it only</span>`:''}</div></details>`;
-  const el=$('#design'),sl=$('#bdw')?.scrollLeft||0;el.innerHTML=h;$('#bdw').scrollLeft=sl;$('#bdw').onscroll=fitBoard;$('#key').ontoggle=e=>{KEY=e.target.open;fitBoard()};fitBoard();if(FOCUSK){FOCUSK=false;el.querySelector('.ktrack')?.focus({preventScroll:true})}
+  const el=$('#design'),sl=$('#bdw')?.scrollLeft||0;el.innerHTML=h;$('#bdw').scrollLeft=sl;$('#bdw').onscroll=scrollInd;$('#key').ontoggle=e=>{KEY=e.target.open;fitBoard()};fitBoard();if(FOCUSK){FOCUSK=false;el.querySelector('.ktrack')?.focus({preventScroll:true})}
   if(!el.onpointerdown){let dn=null,ghost=null,tgt=null;
     const valid=(c)=>{if(!c||!dn)return false;const [k,a,b]=c.dataset.cell.split('|'),src=dn.id.split('|');const cc=c.dataset.cell.split('|')[3];if(k!==src[0])return false;if(k==='A')return role(a,b)==='none'&&sh(b)?.kind===sh(src[2])?.kind;if(k==='S')return a===src[1]&&b===src[2]&&!(cc in ty(a).signals[+b].on);return false};
     el.onpointerdown=e=>{const b=e.target.closest('[data-blk]');if(!b)return;dn={id:b.dataset.blk,el:b,x:e.clientX,y:e.clientY,moved:false}};
@@ -905,7 +917,12 @@ function acqCharts(){const el=$('#acqc'),S=SOL&&SOL.ok?SOL:null,P=S&&S.pools||[]
 // ---- results, blueprint, library, strip
 function strip(){const s=SOL,el=$('#strip');el.classList.toggle('bad',!s.ok);
   if(!s.ok){$('#eqn').textContent='No equilibrium';$('#stat').textContent=s.msg;return}
-  $('#eqn').innerHTML=M.assets.map((a,i)=>priceK(a,i)).join('<br>');$('#stat').textContent=''}
+  $('#eqn').innerHTML=M.assets.map((a,i)=>`<span class="pe">${priceK(a,i)}</span>`).join('');$('#stat').textContent='';fitEqn()}
+// price lines: all on one line if that needs no less than 11.5 px, else each line alone, set smaller (down to 10.5 px) before it may scroll
+function fitEqn(){const e=$('#eqn');if(!e||!e.clientWidth)return;e.style.fontSize='';const av=e.clientWidth,F=DESK?15:13.5,ps=[...e.querySelectorAll('.pe')];if(!ps.length)return;
+  const ws=ps.map(p=>p.scrollWidth),sw=ws.reduce((a,b)=>a+b,0),gaps=18*(ps.length-1);let f=1;
+  if(sw+gaps>av+1){const f1=(av-gaps-3)/sw;f=F*f1>=11.5?f1:Math.max(10.5/F,Math.min(1,(av-3)/Math.max(...ws)))}
+  if(f<1)e.style.fontSize=Math.floor(F*f*10)/10+'px'}
 function drawResults(){const s=SOL;$('#chk').innerHTML=GEN.checks(M,s).map(c=>`<li><span class="s ${c.status}">${{pass:'✓',issue:'!',fail:'✗'}[c.status]}</span><div><b>${esc(c.name)}</b><p>${esc(c.text)}</p></div></li>`).join('');
   if(!s.ok){$('#peq').innerHTML=`<p style="margin:0">${esc(s.msg)}</p>`;$('#inf').innerHTML='';return}
   $('#peq').innerHTML=M.assets.map((a,i)=>`<p class="peq">${priceK(a,i,4)}</p>`).join('');
@@ -942,9 +959,13 @@ function explain(){const {kind,a,b}=SEL,tot=M.types.reduce((q,x)=>q+x.share,0);
   if(kind==='pay'){const x=as(a),s=sh(b),r=role(a,b);const pvv=Object.keys(x.pays).filter(sh).reduce((q,k)=>q+x.pays[k]**2/sh(k).tau,0);return r==='pays'?`Asset ${esc(x.name)} pays ${mth(s.name)}: one unit of ${mth(s.name)} adds ${f2(x.pays[b])} to its payoff. The pie shows that ${mth(s.name)} is ${pc1(x.pays[b]**2/s.tau/pvv)} of the payoff's variance.`:r==='supply'?`${mth(s.name)} moves the supply of asset ${esc(x.name)}. Without noisy supply the price would reveal the investors' signals exactly.`:''}
   if(kind==='trade'){const t=ty(a),x=as(b),tr=t.trades.includes(b),se=t.sees.includes(b);return `${esc(t.name)} and asset ${esc(x.name)}: ${tr?'trades it and sees its price (filled diamond)':se?'sees its price and learns from it, but does not trade it (hollow diamond)':'neither trades it nor sees its price (dot)'}.`}
   return ''}
-function fitBoard(){const w=$('#bdw'),b=$('#bd'),bar=$('#hbar');if(!w)return;b.style.zoom=1;b.style.setProperty('--z',1);
-  if(FIT){const bottom=DESK?innerHeight-70:$('.dock').getBoundingClientRect().top,under=Math.max(...['#key','.useg'].map(s=>$(s)?.getBoundingClientRect().bottom||0))-b.getBoundingClientRect().bottom,k=Math.min(1,w.clientWidth/b.scrollWidth,(bottom-w.getBoundingClientRect().top-under-10)/b.offsetHeight);b.style.zoom=Math.max(.3,k);b.style.setProperty('--z',Math.max(.3,k));bar.hidden=true}
-  else{const over=w.scrollWidth>w.clientWidth+1;bar.hidden=!over;$('#sal').classList.toggle('off',!(w.scrollLeft>2));$('#sar').classList.toggle('off',!(w.scrollLeft+w.clientWidth<w.scrollWidth-2));if(over){$('#hth').style.width=100*w.clientWidth/w.scrollWidth+'%';$('#hth').style.left=100*w.scrollLeft/w.scrollWidth+'%'}}}
+function fitBoard(){const w=$('#bdw'),b=$('#bd');if(!w)return;b.style.zoom=1;b.style.setProperty('--z',1);
+  const bottom=DESK?innerHeight-70:$('.dock').getBoundingClientRect().top,under=Math.max(...(DESK?['.useg']:['#key','.useg']).map(q=>$(q)?.getBoundingClientRect().bottom||0))-b.getBoundingClientRect().bottom,
+    k=Math.max(.3,Math.min(1,w.clientWidth/b.scrollWidth,(bottom-w.getBoundingClientRect().top-under-10)/b.offsetHeight));
+  b.style.zoom=k;b.style.setProperty('--z',k);scrollInd()}
+// the scroll marker under the board shows only if the board is still wider than the screen at the smallest zoom
+function scrollInd(){const w=$('#bdw'),bar=$('#hbar');if(!w||!bar)return;const over=w.scrollWidth>w.clientWidth+1;bar.hidden=!over;if(!over)return;
+  $('#sal').classList.toggle('off',!(w.scrollLeft>2));$('#sar').classList.toggle('off',!(w.scrollLeft+w.clientWidth<w.scrollWidth-2));$('#hth').style.width=100*w.clientWidth/w.scrollWidth+'%';$('#hth').style.left=100*w.scrollLeft/w.scrollWidth+'%'}
 function drawDesign(full){paperHead();({board:drawBoard,story:drawStory})[DES]();applyMarks();fitBar(full)}
 // ---- the information switch: the same model with its information endowed, bought, split from a learning capacity, or its share chosen
 const INFO=[['endowed','You set every precision and share'],['bought','Investors buy precision at a cost per unit'],['attention','Investors split a learning capacity across their signals'],['switch','Investors choose whether to be informed, at a cost']],
@@ -973,12 +994,10 @@ const paramRow=I=>{const s=I.sl;if(!s)return '';const p=Math.max(0,Math.min(1,(s
 const paperOf=()=>{const p=M.key&&LM[M.key];return p&&((p.changes&&p.changes.length)||(p.claims&&p.claims.length))?p:null};
 const claimsOpen=()=>CLM===null?DESK&&innerWidth>=1300:CLM;
 // ---- the top bar: view, model changes and the information choice in one row. It never wraps: labels give way to numbers, words to initials.
-const ICO={fit:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15"/><rect x="8.5" y="8.5" width="7" height="7"/></svg>',
-  story:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10.5h11M4 15h16M4 19.5h8"/></svg>',
+const ICO={
   back:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 9.5A7 7 0 1 1 5 13.2M5 4.5v5h5"/></svg>'},
   PHONE=()=>matchMedia('(max-width:560px)').matches;
 function topBar(I){const P=paperOf(),ch=(P&&P.changes)||[],g=[],num=n=>`<i class="pkn">${n}</i>`;
-  if(PHONE())g.push(`<div class="xg xv" style="flex-grow:2" role="group" aria-label="View"><button data-vf aria-pressed="${FIT&&DES==='board'}"${DES==='board'?'':' disabled'} title="Zoom out so the whole board fits one screen" aria-label="Fit the board to one screen">${ICO.fit}</button><button data-vw aria-pressed="${DES==='story'}" title="Story: the model in words" aria-label="Story view">${ICO.story}</button></div>`);
   if(ch.length)g.push(`<div class="xg xc" style="flex-grow:${ch.length+(ch.length>1?1:0)}" role="group" aria-label="Changes this paper makes to the standard model">`+ch.map((c,i)=>`<button class="pkm" data-pm="${i}" aria-pressed="${MK.i===i}" aria-label="Change ${i+1}: ${esc(c.t)}" title="${esc(c.t)}">${num(i+1)}<span class="pkw">${esc(c.t)}</span></button>`).join('')+(ch.length>1?`<button class="pkm pall" data-pall aria-pressed="${MK.all}" aria-label="Mark all changes" title="Mark every change on the board">all</button>`:'')+'</div>');
   if(M.types.length)g.push(`<div class="xg xi" style="flex-grow:4" role="group" aria-label="How investors get their information">`+INFO.map(([k,tip])=>`<button data-info="${k}" aria-pressed="${I.cur===k}"${I.can[k]?'':' disabled'} title="${tip}" aria-label="${k}: ${tip}"><span class="w">${k}</span><span class="n" aria-hidden="true">${k[0]}</span></button>`).join('')+'</div>');
   return g.length?`<div class="xb" id="xb" data-c="1" data-i="0">${g.join('')}</div>`:''}
@@ -993,7 +1012,7 @@ function captionBlock(){const P=paperOf(),ch=(P&&P.changes)||[],one=ch[MK.i];if(
 const edRow=e=>{const v=e.was!==''||e.now!==''?`<span class="edv">${e.was!==''?`<s>${esc(e.was)}</s> → `:''}<b>${esc(e.now)}</b></span>`:'',
   inner=`<span class="edk">${esc(e.who)}</span><span class="edw">${esc(e.what)}</span>${v}`;
   return e.key&&e.key.split('|')[0]!=='info'?`<li><button data-ed="${esc(e.key)}">${inner}</button></li>`:`<li><span class="edr">${inner}</span></li>`};
-function panelsBlock(){const P=paperOf();let h='';
+function panelsBlock(){const P=paperOf();let h='';if(PHONE())return h;
   if(ED&&ED.length&&EDO)h+=`<div class="edp" role="region" aria-label="What differs from the loaded model"><p class="edh">Compared with ${esc(M.name)}</p><ul class="edl">${ED.slice(0,12).map(edRow).join('')}</ul>${ED.length>12?`<p class="pka">and ${ED.length-12} more</p>`:''}<button class="edb" data-prs>${ICO.back}Back to ${esc(M.name)}</button></div>`;
   if(P&&P.claims&&P.claims.length&&claimsOpen())h+=`<div class="pkl"><ul>${P.claims.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${P.app?`<p class="pka"><b>In this app</b>${esc(P.app)}</p>`:''}</div>`;
   return h}
@@ -1040,11 +1059,24 @@ function diffLoaded(){const P=M.key&&LM[M.key];if(!P)return null;
 // the model name in the header, with its claims, an "edited" tag that opens the list of differences, and the way back
 function paperHead(){const el=$('#mname');if(!el)return;ED=diffLoaded();if(ED&&ED.length&&UNDO)UNDO=null;
   const nm=esc(M.name||'Your model'),P=paperOf(),bv=DESK?TAB!=='blueprint':TAB==='build';
+  if(PHONE())return phoneHead(el,nm,P,bv);
+  MENU=false;$('#pmenu').hidden=true;$('#pmx').hidden=true;
   let h=`<span class="mnn">${nm}</span>`;
   if(P&&P.claims&&P.claims.length&&bv)h+=`<button class="mnb mnt" data-pcl aria-expanded="${claimsOpen()}" title="Key claims of this paper">claims</button>`;
   if(ED&&ED.length)h+=`<span class="mns">${bv?`<button class="mnb mnt mne" data-ped aria-expanded="${EDO}" title="What differs from the loaded model">edited ${ED.length}</button>`:'<span></span>'}<button class="mnb mnr" data-prs title="Back to the loaded model: ${nm}">${ICO.back}reset</button></span>`;
   else if(UNDO)h+=`<span class="mns"><span></span><button class="mnb mnr" data-pud title="Undo the reset">${ICO.back}undo reset</button></span>`;
   el.innerHTML=h}
+// phone: the paper's name opens one menu with the view, what you changed against the loaded model, and the key claims
+function phoneHead(el,nm,P,bv){const n=ED&&ED.length||0;if(!bv)MENU=false;
+  el.innerHTML=bv?`<button class="pmb" id="pmb" data-pmenu aria-haspopup="true" aria-expanded="${MENU}" aria-controls="pmenu" title="View, what you changed, key claims"><span class="mnn">${nm}</span>${n?`<span class="pmc" title="Differs from the loaded model"><i></i>${n}<span class="vh"> edits</span></span>`:''}</button>`:`<span class="mnn">${nm}</span>`;
+  const pm=$('#pmenu'),bk=$('#pmx');pm.hidden=bk.hidden=!MENU;pm.innerHTML=MENU?menuHtml(nm,P):''}
+function menuHtml(nm,P){
+  let h=`<div class="pms"><p class="edh">View</p><div class="xb"><div class="xg" role="group" aria-label="View"><button data-d="board" aria-pressed="${DES==='board'}">Board</button><button data-d="story" aria-pressed="${DES==='story'}">Story</button></div></div></div>`;
+  if(ED&&ED.length)h+=`<div class="pms"><p class="edh">Edited ${ED.length} · compared with ${nm}</p><button class="edb" data-prs>${ICO.back}Back to ${nm}</button><ul class="edl">${ED.slice(0,12).map(edRow).join('')}</ul>${ED.length>12?`<p class="pka">and ${ED.length-12} more</p>`:''}</div>`;
+  else if(UNDO)h+=`<div class="pms"><button class="edb" data-pud>${ICO.back}Undo reset</button></div>`;
+  if(P&&P.claims&&P.claims.length)h+=`<div class="pms"><p class="edh">Key claims</p><div class="pkl"><ul>${P.claims.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${P.app?`<p class="pka"><b>In this app</b>${esc(P.app)}</p>`:''}</div></div>`;
+  return h}
+function menuClose(back){if(!MENU)return;MENU=false;paperHead();if(back)$('#pmb')?.focus({preventScroll:true})}
 function resetModel(){const k=M.key;if(!k||!LM[k])return;UNDO=clone(M);M=load(k);SEL=null;EDO=false;update()}
 function undoReset(){if(!UNDO)return;M=UNDO;UNDO=null;SEL=null;update()}
 // the marks: a numbered square on every part of the board that a change touches; the chosen change solid, the others (when all is on) hollow
@@ -1081,10 +1113,10 @@ function render(){
   document.querySelectorAll('nav [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===TAB));
   document.querySelectorAll('.dtabs [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===TAB));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',on(v.id.slice(2))));
-  $('#strip').style.display=on('build')||on('results')?'':'none';$('#dseg').style.display=on('build')?'':'none';$('#fitb').style.display=on('build')&&DES==='board'?'':'none';$('#fitb').setAttribute('aria-pressed',FIT);
+  $('#strip').style.display=on('build')||on('results')?'':'none';$('#dseg').style.display=on('build')?'':'none';
   paperHead();drawInsp();
   if(on('build')){document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===DES));drawDesign(true)}
-  if(on('results'))drawResults();if(on('blueprint'))drawBlueprint();if(on('library'))drawLibrary()}
+  if(on('results'))drawResults();if(on('blueprint'))drawBlueprint();if(on('library'))drawLibrary();fitEqn()}
 function place(){DESK=matchMedia('(min-width:1000px)').matches;KEY=DESK;document.documentElement.classList.toggle('desk',DESK);const dock=$('.dock'),insp=$('#insp');
   if(DESK){$('#v-build').append(dock);document.body.append(insp)}else{dock.prepend(insp);document.body.append(dock)}}
 function update(light){SOL=GEN.solveAcq(M);strip();save();if(light){drawDesign();if(DESK)drawResults()}else render()}
@@ -1096,17 +1128,17 @@ document.addEventListener('input',e=>{const t=e.target;
   update(true);
   if(SEL&&(k==='sk'||k==='sc'||k==='cap')){const h=document.querySelector('#insp .hint.acq');if(h){const T_=ty(SEL.a);h.innerHTML=k==='cap'?`Solved: ${poolTxt(T_)}`:k==='sk'?`Solved: <i>τ</i>* = ${SOL&&SOL.ok?f2(ST(T_,SEL.b)):'–'}`:`Solved share: ${SOL&&SOL.ok?Math.round(100*SH(T_)/M.types.reduce((q,x)=>q+x.share,0))+'%':'–'}`}}});
 document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let t;if(!q('#insp'))XY=[e.clientX,e.clientY];
+  if(q('[data-pmenu]')){MENU=!MENU;paperHead();(MENU?$('#pmenu').querySelector('button'):$('#pmb'))?.focus({preventScroll:true});return}
+  if(q('#pmx')){return menuClose(true)}
   if(t=q('[data-t]')){TAB=t.dataset.t;return render()}
-  if(t=q('[data-d]')){DES=t.dataset.d;save();return render()}
-  if(q('#fitb')||q('[data-vf]')){FIT=!FIT;save();return render()}
-  if(q('[data-vw]')){DES=DES==='story'?'board':'story';save();return render()}
+  if(t=q('[data-d]')){MENU=false;DES=t.dataset.d;save();return render()}
   if(t=q('[data-pm]')){const i=+t.dataset.pm;MK.i=MK.i===i?-1:i;drawDesign();document.querySelector(`[data-pm="${i}"]`)?.focus({preventScroll:true});return}
   if(q('[data-pall]')){MK.all=!MK.all;drawDesign();document.querySelector('[data-pall]')?.focus({preventScroll:true});return}
   if(q('[data-pcl]')){CLM=!claimsOpen();save();drawDesign();document.querySelector('[data-pcl]')?.focus({preventScroll:true});return}
   if(q('[data-ped]')){EDO=!EDO;drawDesign();document.querySelector('[data-ped]')?.focus({preventScroll:true});return}
-  if(q('[data-prs]')){return resetModel()}
-  if(q('[data-pud]')){return undoReset()}
-  if(t=q('[data-ed]')){const [kind,a,b]=t.dataset.ed.split('|');SEL={kind,a,b:b===undefined?undefined:+b};return render()}
+  if(q('[data-prs]')){MENU=false;return resetModel()}
+  if(q('[data-pud]')){MENU=false;return undoReset()}
+  if(t=q('[data-ed]')){MENU=false;const [kind,a,b]=t.dataset.ed.split('|');SEL={kind,a,b:b===undefined?undefined:+b};return render()}
   if(t=q('[data-info]')){if(t.disabled)return;setInfo(t.dataset.info);return update()}
   if(t=q('[data-acqs]')){const T_=ty(SEL.a),g=T_.signals[SEL.b],md=t.dataset.acqs,v=ST(T_,SEL.b),was=!!g.pool;
     if(md==='0'||md==='1'){delete g.pool;if(was&&T_.capKind!=='ent'&&v>0)T_.cap=Math.max(.1,r3(T_.cap-v));if(!T_.signals.some(x=>x.pool)){delete T_.cap;delete T_.capKind}}
@@ -1137,8 +1169,8 @@ $('#lfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)
     if(ps){INDEX=ps.map(p=>Array.isArray(p)?p:[p.bibkey,(p.authors||[]).map(a=>a.split(' ').pop()).slice(0,2).join(' & ')+((p.authors||[]).length>2?' et al.':''),p.year,p.title,p.topics||[]]);ps.forEach(p=>{if(p.model&&p.model.shocks){LM[p.bibkey]=p.model;n++}})}
     else for(const k in j)if(j[k]&&j[k].shocks){LM[k]=j[k];n++;if(!INDEX.some(p=>p[0]===k))INDEX.push([k,j[k].name||k,j[k].year||'',j[k].title||'',[]])}
     drawLibrary();$('#lcount').textContent+=` · file added ${n} model${n===1?'':'s'}`}catch(x){$('#lcount').textContent='That file is not a library or models JSON file.'}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&SEL){SEL=null;render()}});
-matchMedia('(min-width:1000px)').addEventListener('change',()=>{place();render()});matchMedia('(max-width:560px)').addEventListener('change',()=>render());addEventListener('resize',()=>{fitBoard();fitBar(true)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitBar(true));
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(MENU)return menuClose(true);if(SEL){SEL=null;render()}});
+matchMedia('(min-width:1000px)').addEventListener('change',()=>{place();render()});matchMedia('(max-width:560px)').addEventListener('change',()=>render());addEventListener('resize',()=>{fitBoard();fitBar(true);fitEqn()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitBar(true);fitBoard();fitEqn()});
 place();update();
 }
 </script>
