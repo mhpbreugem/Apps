@@ -217,6 +217,35 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .ktrack .th{position:absolute;bottom:9px;width:10px;height:10px;margin-left:-5px;background:var(--ink)}
 .ktrack:focus-visible .th{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .imenu .kv{grid-column:3;justify-self:end;align-self:end;padding:0 0 5px;font:15px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink)}
+.pk{margin:0 0 16px}
+.pkr{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.pkb{display:flex;flex-wrap:wrap;gap:6px;order:3;flex:1 0 100%;margin-top:1px}
+.pkt{font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-right:6px;white-space:nowrap}
+.pkc{all:unset;cursor:pointer;margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:8px 0 8px 10px;font:600 12px/1 Inter,system-ui,sans-serif;color:var(--ink);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pkc::after{content:"";width:0;height:0;border:4px solid transparent;border-left:6px solid currentColor;border-right:0;transition:transform .15s}
+.pkc[aria-expanded=true]::after{transform:rotate(90deg)}
+.pkc:focus-visible,.pkm:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pkm{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px 0 9px;border:1px solid var(--ink);font:600 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pkm.pall{padding:0 13px}
+.pkm[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pkn{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;background:var(--ink);color:var(--bg);font:700 11px/1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
+.pkm[aria-pressed=true] .pkn{background:var(--bg);color:var(--ink)}
+.pkx{display:flex;gap:9px;align-items:flex-start;margin:11px 0 0;font:15px/1.4 var(--serif);color:var(--ink)}.pkx .pkn{margin-top:2px}.pkx b{font-weight:700}.pkz{color:var(--mute)}
+.pkx.hint{font-style:italic;font-size:14px;color:var(--mute)}
+.pkl{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.pkl ul{margin:0;padding:0;list-style:none}
+.pkl li{position:relative;padding-left:14px;margin:0 0 7px;font:14.5px/1.4 var(--serif)}
+.pkl li::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:5px;background:var(--ink)}
+.pka{margin:9px 0 0;font:italic 13.5px/1.4 var(--serif);color:var(--mute)}
+.pka b{font:600 10.5px Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.09em;text-transform:uppercase;margin-right:8px}
+@media(max-width:560px){.pkb{order:0;flex:0 1 auto;flex-wrap:nowrap;margin:0}.pkw{display:none}.pkm{width:38px;padding:0}.pkm.pall{width:auto;padding:0 12px}.pkm .pkn{background:none;color:inherit;width:auto;height:auto;font-size:14px}.pkm[aria-pressed=true] .pkn{background:none;color:var(--bg)}}
+.mkd:not(.lab){position:relative}
+.mkd{outline:2px solid var(--ink);outline-offset:-2px}
+.mkd.mko{outline:1px solid var(--mute);outline-offset:-1px}
+.mkn{position:absolute;top:0;right:0;z-index:6;box-sizing:border-box;min-width:15px;height:15px;padding:0 3px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 10px/1 Inter,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;transform:scale(min(2.4,calc(1/var(--z,1))));transform-origin:100% 0}
+.mkn.o{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.colh .mkn{right:2px}.lab.y .mkn{right:auto;left:0;transform-origin:0 0}.st .mkn{top:-7px;right:-6px}
+button[aria-pressed=true]>.mkn{background:var(--bg);color:var(--ink)}.imw .mkd[aria-pressed=true]{outline-color:var(--bg)}
 
 .sp1{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font:14px var(--serif);margin:3px 0}.sp1 .bar{height:3px;background:var(--line);overflow:hidden}.sp1 .bar i{display:block;height:100%;background:var(--acc)}.sp1 em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .pl .tg{font:600 10px Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-left:9px;white-space:nowrap;vertical-align:1px}.pl .tg::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;box-shadow:inset 0 0 0 1px currentColor}.pl .tg.acq{color:var(--acc)}.pl .tg.acq::before{background:currentColor}
@@ -521,34 +550,75 @@ return {solve,solveAcq,ceOf,checks,blueprint,priceEq,setup,capOf};
 
 const MODELS={
 grossman1980impossibility:{note:'Payoff D + u. Investors who pay the cost c see D exactly; the others see only the price. The share of informed is chosen: investors become informed until the gain equals the cost.',
+ claims:['If information is costly, prices cannot reveal everything: if they did, nobody would pay for it, so a market cannot be informationally efficient.','The informed share adjusts until informed and uninformed investors are equally well off after the cost.','A higher cost lowers the informed share; more supply noise raises it.'],
+ app:'The informed share is solved and checked against its closed form. Change c or the precision of Z to see it move.',
+ changes:[{t:'Noisy supply',x:'Supply Z is random, so the price cannot reveal the payoff exactly. Grossman (1976) had no such noise.',on:['s:Z']},
+  {t:'Costly signal',x:'Seeing D exactly costs c. Informed investors pay it; the others only read the price.',on:['y:I:0']},
+  {t:'Informed share',x:'The share of informed investors is not given: investors become informed until the gain from knowing D equals the cost.',on:['t:I','t:U','i:switch']}],
  shocks:[{k:'th',name:'D',tau:1},{k:'ep',name:'u',tau:1},{k:'Z',name:'Z',tau:5}],assets:[{k:'1',name:'1',pays:{th:1,ep:1},supply:{Z:1}}],
  types:[{k:'I',name:'Informed',share:.3,g:1,acq:{c:.25,vs:'U'},signals:[{shock:'th',tau:null}],sees:['1'],trades:['1']},{k:'U',name:'Uninformed',share:.7,g:1,signals:[],sees:['1'],trades:['1']}]},
 hellwig1980aggregation:{note:'Every investor has a private noisy signal on the payoff; the price aggregates them. Tap bought in the info switch to let investors buy the precision.',
+ claims:['With noisy supply the price only partly aggregates the private signals: it is linear in the true value and the supply shock.','Investors keep using their own signal even though the price carries everyone else’s.','The less noise in supply, the more the price reveals.'],
+ app:'The linear price is solved exactly and shown in Results. Lower the precision of Z and the price reveals less.',
+ changes:[{t:'Noisy supply',x:'Supply Z is random, so the price is a noisy average of the signals, not a perfect read-out as in Grossman (1976).',on:['s:Z']},
+  {t:'Signal and price',x:'Each investor combines her own noisy signal with the price, which carries the information of all the others.',on:['y:A:0','a:1']}],
  shocks:[{k:'D',name:'D',tau:1},{k:'Z',name:'Z',tau:5}],assets:[{k:'1',name:'1',pays:{D:1},supply:{Z:1}}],
  types:[{k:'A',name:'A',share:1,g:1,signals:[{shock:'D',tau:.5}],sees:['1'],trades:['1']}]},
 verrecchia1982information:{note:'Hellwig with precision bought at a cost per unit. Each investor buys until the marginal value of precision, Var(v | I)/2γ, equals the cost, so the less risk-averse buy more.',
+ claims:['An equilibrium exists in which each investor chooses, inside the model, how much costly private information to buy.','Investors learn both from their own research and from the price, which only partly reveals the total information.','How informative the price is depends on the noise level, the cost of information and the spread of risk preferences.'],
+ app:'Each investor buys until the marginal value of precision equals the cost; the solver tests this first-order condition.',
+ changes:[{t:'Bought precision',x:'Each investor chooses how precise a signal to buy, at a cost per unit of precision, instead of receiving a given one.',on:['y:A:0','y:B:0','i:bought']},
+  {t:'Risk attitudes',x:'Investors differ in risk aversion, so they buy different amounts: here the less risk-averse buy more.',on:['t:A','t:B']}],
  shocks:[{k:'D',name:'D',tau:1},{k:'Z',name:'Z',tau:.05}],assets:[{k:'1',name:'1',pays:{D:1},supply:{Z:1}}],
  types:[{k:'A',name:'Bold',share:.5,g:.5,signals:[{shock:'D',tau:1,acq:{k:.1}}],sees:['1'],trades:['1']},{k:'B',name:'Cautious',share:.5,g:1,signals:[{shock:'D',tau:1,acq:{k:.1}}],sees:['1'],trades:['1']}]},
 admati1985noisy:{note:'Two assets with correlated payoffs (common factor f). Investors have a noisy signal on each payoff and learn from both prices. Tap bought to let them buy the precision of each, or attention to split a fixed capacity between the two signals.',
+ claims:['A closed-form noisy equilibrium exists for markets with many risky assets.','Links between assets create effects a single-asset model cannot: a price can fall when its own payoff rises, rise with its own supply, or an asset can behave like a Giffen good.','Uncertainty about other assets’ supplies can stop a price from being fully revealing even when its own supply is fixed.'],
+ app:'Two assets, solved for any parameters. Results show each price as a mix of both payoffs and both supply shocks.',
+ changes:[{t:'Two assets',x:'Two assets whose payoffs share a common factor f, so news about one is news about the other.',on:['a:1','a:2','s:f']},
+  {t:'Supply per asset',x:'Each asset has its own supply noise, Z1 and Z2, so every price blends all payoffs and all supply shocks.',on:['s:Z1','s:Z2']},
+  {t:'Both prices',x:'Investors condition on the whole vector of prices and hold a signal on each asset.',on:['t:A','y:A:0','y:A:1']}],
  shocks:[{k:'f',name:'f',tau:2},{k:'u1',name:'u1',tau:2},{k:'u2',name:'u2',tau:2},{k:'Z1',name:'Z1',tau:5},{k:'Z2',name:'Z2',tau:5}],
  assets:[{k:'1',name:'1',pays:{f:1,u1:1},supply:{Z1:1}},{k:'2',name:'2',pays:{f:1,u2:1},supply:{Z2:1}}],
  types:[{k:'A',name:'A',share:1,g:1,signals:[{asset:'1',tau:.5},{asset:'2',tau:.5}],sees:['1','2'],trades:['1','2']}]},
 ganguli2009complementarities:{note:'Investors have a signal on the payoff and a signal on supply. Known for multiple equilibria; only one branch is followed here.',
+ claims:['With private information about both a stock’s payoff and its supply, investors’ information choices can reinforce each other.','Several equilibria can then coexist, in the stock market and in the market for information.','Such multiplicity hints at excess volatility and crashes.'],
+ app:'Only one equilibrium branch is followed; the multiplicity itself is not shown.',
+ changes:[{t:'Supply signal',x:'Besides a signal on the payoff D, investors can also hold private information about the supply Z.',on:['y:A:1','s:Z']}],
  shocks:[{k:'D',name:'D',tau:1},{k:'Z',name:'Z',tau:2}],assets:[{k:'1',name:'1',pays:{D:1},supply:{Z:1}}],
  types:[{k:'A',name:'A',share:1,g:1,signals:[{shock:'D',tau:.5},{shock:'Z',tau:.5}],sees:['1'],trades:['1']}]},
 vannieuwerburgh2009information:{note:'Stylized. Each type has a small free signal on its home payoff and a learning capacity, bounded by the ratio of generalized variances as in the paper, to split between both payoffs. Learning amplifies the advantage: Home learns only H, Foreign only F. Count the capacity as total precision (type inspector) and each type tilts away from its advantage instead.',
+ claims:['Given the chance to learn the foreigners’ information, home investors decline and study their own assets: an edge over others pays more.','Learning therefore widens a small initial information gap instead of closing it.','It reproduces observed local and industry bias, foreign holdings, portfolio outperformance and asset prices.'],
+ app:'Stylized. With entropy capacity Home learns only H and Foreign only F; counted as total precision, each tilts away from its advantage.',
+ changes:[{t:'Home advantage',x:'Each type starts with a small free signal on its home payoff: a small, given information advantage.',on:['y:A:0','y:B:0']},
+  {t:'Chosen learning',x:'Before trading, each type splits a learning capacity K across the two payoffs instead of receiving signals.',on:['y:A:1','y:A:2','y:B:1','y:B:2','i:attention']},
+  {t:'Entropy capacity',x:'Capacity is counted as the ratio of prior to posterior generalized variance (entropy), not as total precision.',on:['t:A','t:B']}],
  shocks:[{k:'h',name:'DH',tau:1},{k:'f',name:'DF',tau:1},{k:'ZH',name:'ZH',tau:5},{k:'ZF',name:'ZF',tau:5}],
  assets:[{k:'H',name:'H',pays:{h:1},supply:{ZH:1}},{k:'F',name:'F',pays:{f:1},supply:{ZF:1}}],
  types:[{k:'A',name:'Home',share:.5,g:1,cap:4,capKind:'ent',signals:[{shock:'h',tau:.1},{shock:'h',tau:1,pool:true},{shock:'f',tau:1,pool:true}],sees:['H','F'],trades:['H','F']},
         {k:'B',name:'Foreign',share:.5,g:1,cap:4,capKind:'ent',signals:[{shock:'f',tau:.1},{shock:'h',tau:1,pool:true},{shock:'f',tau:1,pool:true}],sees:['H','F'],trades:['H','F']}]},
 kacperczyk2016rational:{note:'Stylized, not the paper’s exact model. One fund splits a total-precision capacity between a signal on the aggregate shock M and two stock-specific signals. Lower the precision of M, as in a recession, and it shifts capacity to the aggregate signal.',
+ claims:['Skilled fund managers split limited attention between aggregate and stock-specific shocks, and the business cycle shifts the split.','In recessions they attend to aggregate shocks; in expansions, to stock-specific ones.','Hence market-timing skill is higher in recessions and stock-picking skill in expansions.'],
+ app:'Stylized: one fund and no business-cycle states. Lower the precision of M to mimic a recession and capacity moves to the aggregate signal.',
+ changes:[{t:'Market + stock',x:'Payoffs have an aggregate shock M and stock-specific shocks z, so information can be about either.',on:['s:m','s:z1','s:z2']},
+  {t:'Capacity K',x:'The fund has a limited learning capacity K, split across its signals: their total precision cannot exceed K.',on:['y:F:0','y:F:1','y:F:2','i:attention']},
+  {t:'Index asset',x:'Asset C pays only the aggregate shock, like a market index; stocks 1 and 2 pay M plus their own shock.',on:['a:C']}],
  shocks:[{k:'m',name:'M',tau:1},{k:'z1',name:'z1',tau:1},{k:'z2',name:'z2',tau:1},{k:'Z1',name:'Z1',tau:5},{k:'Z2',name:'Z2',tau:5},{k:'ZC',name:'ZC',tau:5}],
  assets:[{k:'1',name:'1',pays:{m:1,z1:1},supply:{Z1:1}},{k:'2',name:'2',pays:{m:1,z2:1},supply:{Z2:1}},{k:'C',name:'C',pays:{m:1},supply:{ZC:1}}],
  types:[{k:'F',name:'Fund',share:1,g:1,cap:2,capKind:'sum',signals:[{shock:'m',tau:1,pool:true},{shock:'z1',tau:1,pool:true},{shock:'z2',tau:1,pool:true}],sees:['1','2','C'],trades:['1','2','C']}]},
 goldstein2015information:{note:'Stylized. Payoff D1 + D2. One group knows D1, the other D2; each learns the rest from the price. Group sizes are chosen at no cost: investors join the group with the higher certainty equivalent until the two are equal.',
+ claims:['Trading hard on one fundamental makes trading on the other less risky, so trading and information acquisition reinforce each other.','This magnifies the effect of exogenous changes in how much information there is.','More diverse information makes prices more informative.'],
+ app:'Stylized. Group sizes are chosen so both groups reach the same certainty equivalent; a more precise prior on D1 means fewer investors learn D1.',
+ changes:[{t:'Two fundamentals',x:'The payoff has two parts, D1 and D2, for example the quality of a technology and the demand for its product.',on:['s:v1','s:v2']},
+  {t:'Different groups',x:'One group of investors learns D1, the other D2; each infers the rest from the price.',on:['y:A:0','y:B:0']},
+  {t:'Group sizes',x:'Investors choose which group to join until the two groups do equally well.',on:['t:A','t:B','i:switch']}],
  shocks:[{k:'v1',name:'D1',tau:1},{k:'v2',name:'D2',tau:1},{k:'Z',name:'Z',tau:5}],assets:[{k:'1',name:'1',pays:{v1:1,v2:1},supply:{Z:1}}],
  types:[{k:'A',name:'Group 1',share:.5,g:1,acq:{c:0,vs:'B'},signals:[{shock:'v1',tau:null}],sees:['1'],trades:['1']},{k:'B',name:'Group 2',share:.5,g:1,signals:[{shock:'v2',tau:null}],sees:['1'],trades:['1']}]},
 cespa2014illiquidity:{note:'Stylized, in the spirit of the paper, not its exact model: two assets with related payoffs; dealers trade one asset, with a noisy signal on it, and learn from the other price.',
+ claims:['Liquidity providers read other assets’ prices to learn about the asset they trade.','Informative prices and liquidity then feed each other, so liquidity spills over from one asset to another.','A small liquidity drop in one asset can snowball into a liquidity crash; the loop also allows multiple equilibria.'],
+ app:'Stylized: one static equilibrium. Liquidity, the feedback loop, multiplicity and crashes are not modelled.',
+ changes:[{t:'Related assets',x:'Payoffs are related: each asset also loads on the other’s fundamental.',on:['a:A','a:B']},
+  {t:'Both prices',x:'Dealers trade one asset but see both prices, so the other market’s price is information about their own.',on:['t:A','t:B']},
+  {t:'Supply per asset',x:'Each asset has its own supply noise, ZA and ZB, which keeps both prices only partly informative.',on:['s:ZA','s:ZB']}],
  shocks:[{k:'a',name:'DA',tau:1},{k:'b',name:'DB',tau:1},{k:'ZA',name:'ZA',tau:5},{k:'ZB',name:'ZB',tau:5}],
  assets:[{k:'A',name:'A',pays:{a:1,b:.5},supply:{ZA:1}},{k:'B',name:'B',pays:{b:1,a:.5},supply:{ZB:1}}],
  types:[{k:'A',name:'Dealers A',share:.5,g:1,signals:[{shock:'a',tau:2}],sees:['A','B'],trades:['A']},{k:'B',name:'Dealers B',share:.5,g:1,signals:[{shock:'b',tau:2}],sees:['A','B'],trades:['B']}]}
@@ -658,10 +728,10 @@ const TC=['light-dark(#26272C,#E4E4E8)','light-dark(#6A6C74,#A6A8B0)','light-dar
 let INDEX=JSON.parse($('#idx').textContent),LM={...MODELS};
 const cite=k=>{const p=INDEX.find(e=>e[0]===k);return p?`${p[1]} (${p[2]})`:k};
 function norm(m){const z=new Set(m.assets.flatMap(a=>Object.keys(a.supply||{})));m.shocks.forEach(s=>{if(s.kind!=='D'&&s.kind!=='Z')s.kind=z.has(s.k)?'Z':'D'});m.types.forEach(t=>{t.signals=(t.signals||[]).map(g=>g.on?g:{on:g.shock?{[g.shock]:1}:{...((m.assets.find(a=>a.k===g.asset)||{}).pays||{})},tau:g.tau,...(g.acq?{acq:g.acq}:{}),...(g.pool?{pool:true}:{})})});m.assets.forEach(a=>{a.pays=a.pays||{};a.supply=a.supply||{};for(const k in a.pays)if(m.shocks.find(s=>s.k===k)?.kind==='Z'){a.supply[k]=1;delete a.pays[k]}for(const k in a.supply)if(m.shocks.find(s=>s.k===k)?.kind==='D'){a.pays[k]=1;delete a.supply[k]}});return m}
-function load(k){const m=norm(clone(LM[k]));m.name=cite(k);m.key=k;return m}
-let M=load('grossman1980impossibility'),TAB='build',DES='board',SEL=null,SOL=null,FILT='model',view=null,FIT=false,DESK=false,KEY=false,XY=[200,200],UNIT='tau';
-try{const s=JSON.parse(localStorage.getItem('ree-studio-model'));if(s&&s.shocks&&s.assets&&s.types)M=norm(s);const d=localStorage.getItem('ree-studio-design');if(['board','story'].includes(d))DES=d;FIT=localStorage.getItem('ree-studio-fit')==='1';if(localStorage.getItem('ree-studio-unit')==='var')UNIT='var'}catch(e){}
-const save=()=>{try{localStorage.setItem('ree-studio-model',JSON.stringify(M));localStorage.setItem('ree-studio-design',DES);localStorage.setItem('ree-studio-fit',FIT?'1':'0');localStorage.setItem('ree-studio-unit',UNIT)}catch(e){}};
+function load(k){const m=norm(clone(LM[k]));delete m.claims;delete m.changes;delete m.app;m.name=cite(k);m.key=k;return m}
+let M=load('grossman1980impossibility'),TAB='build',DES='board',SEL=null,SOL=null,FILT='model',view=null,FIT=false,DESK=false,KEY=false,XY=[200,200],UNIT='tau',MK={i:-1,all:false},CLM=null;
+try{const s=JSON.parse(localStorage.getItem('ree-studio-model'));if(s&&s.shocks&&s.assets&&s.types)M=norm(s);const d=localStorage.getItem('ree-studio-design');if(['board','story'].includes(d))DES=d;FIT=localStorage.getItem('ree-studio-fit')==='1';if(localStorage.getItem('ree-studio-unit')==='var')UNIT='var';const c=localStorage.getItem('ree-studio-claims');if(c==='1'||c==='0')CLM=c==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem('ree-studio-model',JSON.stringify(M));localStorage.setItem('ree-studio-design',DES);localStorage.setItem('ree-studio-fit',FIT?'1':'0');localStorage.setItem('ree-studio-unit',UNIT);if(CLM!==null)localStorage.setItem('ree-studio-claims',CLM?'1':'0')}catch(e){}};
 const f2=x=>(+x).toFixed(2);
 const GK={'θ':'\\theta','ε':'\\varepsilon','δ':'\\delta','μ':'\\mu','σ':'\\sigma','τ':'\\tau','γ':'\\gamma','λ':'\\lambda'};
 function tx(n){n=String(n);if(!/^[A-Za-z0-9θεδμστγλ]+$/.test(n)||[...n].length>3)return '\\text{'+n.replace(/[\\{}$%#&_^~]/g,'')+'}';const ch=[...n],b=GK[ch[0]]||ch[0],r=ch.slice(1).map(c=>GK[c]||c).join('');return r?`${b}_{${/^[0-9]+$/.test(r)?r:'\\mathrm{'+r+'}'}}`:b}
@@ -715,8 +785,8 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
   const CL=rvCols(),N=CL.length,NA=M.assets.length,tot=M.types.reduce((q,x)=>q+x.share,0),AB=abbr(),showP=needP(),NAc=showP?NA:0,hasE=M.types.some(t=>t.signals.length)?1:0;
   const at=(r,c,span)=>`grid-row:${r};grid-column:${c}${span?' / span '+span:''}`,C0=3,CE=C0+N,CP=CE+hasE,CX=CP+NAc,W=N+hasE+NAc,rA=3,rSI=rA+NA,sub=x=>{const c=[...String(x)];return c.length>1&&c.length<=3?esc(c[0])+'<sub>'+esc(c.slice(1).join(''))+'</sub>':esc(x)};
   const I=infoState();let r=rSI+1;const rows=M.types.map(t=>{const o={t,r,sig:t.signals.map((g,j)=>r+1+j)};r+=1+t.signals.length;return o}),last=r,selSig=SEL&&SEL.kind==='signal'?ty(SEL.a)?.signals[SEL.b]:null;
-  let h=(M.types.length?infoBlock(I):'')+`<div class="bwrap"><div class="bdw${FIT?' fit':''}" id="bdw"><div class="bd" id="bd" style="grid-template-columns:3px var(--lw) ${N?`repeat(${N},minmax(var(--u),1fr))`:''} ${hasE?'44px':''} ${NAc?`repeat(${NAc},var(--pu))`:''} 36px">`;
-  CL.forEach((c,j)=>h+=`<i class="cline${isSel('shock',c.s.k)||(selSig&&c.s.k in selSig.on)?' hl':''}" style="--c:${RC[c.k]};${at(`2 / ${last}`,C0+j)}"></i>`);
+  let h=paperBlock()+(M.types.length?infoBlock(I):'')+`<div class="bwrap"><div class="bdw${FIT?' fit':''}" id="bdw"><div class="bd" id="bd" style="grid-template-columns:3px var(--lw) ${N?`repeat(${N},minmax(var(--u),1fr))`:''} ${hasE?'44px':''} ${NAc?`repeat(${NAc},var(--pu))`:''} 36px">`;
+  CL.forEach((c,j)=>h+=`<i class="cline${isSel('shock',c.s.k)||(selSig&&c.s.k in selSig.on)?' hl':''}" data-col="${esc(c.s.k)}" style="--c:${RC[c.k]};${at(`2 / ${last}`,C0+j)}"></i>`);
   
   if(hasE&&UNIT==='var')h+=`<i class="cline${selSig&&selSig.tau!==null?' hl':''}" style="--c:${RC.E};${at(`${rSI+1} / ${last}`,CE)}"></i>`;
   for(let j=0;j<NAc;j++)h+=`<i class="cline p" style="${at(`2 / ${last}`,CP+j)}"></i>`;
@@ -727,7 +797,7 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
   if(showP)h+=M.assets.map((a,j)=>`<button class="colh pr${isSel('price',a.k)?' on':''}" style="${at(1,CP+j)}" data-sel="price|${esc(a.k)}"><b class="shp dia"><span>${esc(a.name)}</span></b></button>`).join('');
   h+=`<button class="plusb" style="${at(1,CX)}" data-addmenu title="Add" aria-label="Add something">+</button>`;
   h+=`<div class="sect" style="${at(2,'1 / -1')}"><span>Assets</span></div>${NA?`<div class="spine" style="background:var(--ink);${at(`${rA} / ${rSI}`,1)}"></div>`:''}`;
-  M.assets.forEach((a,i)=>{const r=rA+i;h+=`<i class="rline${isSel('asset',a.k)||isSel('pay',a.k)?' hl':''}" style="${at(r,C0,N)}"></i><button class="lab${isSel('asset',a.k)?' on':''}" style="${at(r,2)}" data-sel="asset|${esc(a.k)}" title="Asset ${esc(a.name)}"><b class="shp sq"><span>${esc(a.name)}</span></b></button>`+
+  M.assets.forEach((a,i)=>{const r=rA+i;h+=`<i class="rline${isSel('asset',a.k)||isSel('pay',a.k)?' hl':''}" data-row="asset|${esc(a.k)}" style="${at(r,C0,N)}"></i><button class="lab${isSel('asset',a.k)?' on':''}" style="${at(r,2)}" data-sel="asset|${esc(a.k)}" title="Asset ${esc(a.name)}"><b class="shp sq"><span>${esc(a.name)}</span></b></button>`+
     CL.map((c,j)=>{const s=c.s,ro=role(a.k,s.k),w=a.pays[s.k],sel=isSel('pay',a.k,s.k)?'sel':'',d=`data-blk="A|${esc(a.k)}|${esc(s.k)}"`;
       return `<button class="cell" style="${at(r,C0+j)}" data-cell="A|${esc(a.k)}|${esc(s.k)}" aria-label="Asset ${esc(a.name)}, ${esc(s.name)}: ${ro}">${ro==='pays'?rvMark('D',RC.D,20,sel,d,w*w*vr(s.k)/payV(a))+(w!==1?`<small>×${+w.toFixed(1)}</small>`:''):ro==='supply'?rvMark('Z',RC.Z,20,sel,d,vr(s.k)/supV(a)):''}</button>`}).join('')});
   h+=`<div class="sect" style="${at(rSI,'1 / -1')}"><span>Investors and their signals</span></div>${M.types.length?`<div class="spine" style="background:var(--mute);${at(`${rSI+1} / ${last}`,1)}"></div>`:''}`;
@@ -735,7 +805,7 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
     h+=`<button class="lab${isSel('type',t.k)?' on':''}" style="${at(r,2)}" data-sel="type|${esc(t.k)}" title="${esc(t.name)}: ${Math.round(100*SH(t)/tot)}% of investors${LINKED(t)?' (chosen)':''}, risk aversion ${f2(t.g)}"><b class="shp hex" style="--c:${c};width:${hx}px;height:${Math.round(hx*.87)}px;font-size:${hx>27?13:11}px"><span>${esc(AB[t.k]).replace(/^(\D+)(\d+)$/,'$1<sub>$2</sub>')}</span></b>${LINKED(t)?'<i class="acqm" aria-hidden="true">⇅</i>':''}</button><button class="newsig" style="${at(r,C0,N+hasE)}" data-newsig="${esc(t.k)}" title="Add a signal for ${esc(t.name)}"><b>${esc(t.name)}</b>${t.signals.length?'':'<span>no private signal</span>'}<i>+ signal</i></button>`+
     (!showP?'':M.assets.map((a,j)=>{const tr=t.trades.includes(a.k),se=t.sees.includes(a.k);return `<button class="tb" style="${at(r,CP+j)}" data-cell="X|${esc(t.k)}|${esc(a.k)}" aria-label="${esc(t.name)}, asset ${esc(a.name)}: ${tr?'trades':se?'sees price only':'neither'}"><b class="dm ${tr?'t':se?'s':'n'}${isSel('trade',t.k,a.k)?' sel':''}"></b></button>`}).join(''));
     t.signals.forEach((g,j)=>{const rr=sig[j],on=isSel('signal',t.k,j),AQ=!!(g.acq||g.pool);if(AQ)g={...g,tau:ST(t,j)};
-      h+=`<i class="rline sg${g.tau===null?'':' dsh'}${on?' hl':''}" style="${at(rr,C0,N+(UNIT==='var'&&g.tau!==null?1:0))}"></i><button class="lab y${on?' on':''}" style="${at(rr,2)}" data-sel="signal|${esc(t.k)}|${j}" title="Signal ${j+1} of ${esc(t.name)}"><span>${yName(t,j)}</span></button>`+
+      h+=`<i class="rline sg${g.tau===null?'':' dsh'}${on?' hl':''}" data-row="signal|${esc(t.k)}|${j}" style="${at(rr,C0,N+(UNIT==='var'&&g.tau!==null?1:0))}"></i><button class="lab y${on?' on':''}" style="${at(rr,2)}" data-sel="signal|${esc(t.k)}|${j}" title="Signal ${j+1} of ${esc(t.name)}"><span>${yName(t,j)}</span></button>`+
       CL.map((cl,q)=>`<button class="cell" style="${at(rr,C0+q)}" data-cell="S|${esc(t.k)}|${j}|${esc(cl.s.k)}" aria-label="${esc(t.name)} signal ${j+1}, ${esc(cl.s.name)}: ${cl.s.k in g.on?'in':'not in'} the signal">${cl.s.k in g.on?rvMark(cl.k,RC[cl.k],19,on?'sel':'',`data-blk="S|${esc(t.k)}|${j}|${esc(cl.s.k)}"`,g.on[cl.s.k]**2*vr(cl.s.k)/sigV(g)):''}</button>`).join('')+
       (UNIT==='var'?`<button class="cell" style="${at(rr,CE)}" data-cell="E|${esc(t.k)}|${j}" aria-label="${esc(t.name)} signal ${j+1}: ${g.tau===null?'no error':'error with variance '+f2(1/g.tau)}">${g.tau===null?'':rvMark('E',RC.E,20,on?'sel':'','',g.tau>0?(1/g.tau)/sigV(g):1)+`<small${AQ?' class="acq"':''}>${pv(g.tau)}${AQ?'*':''}</small>`}</button>`
         :`<button class="cell tc" style="${at(rr,CE)}" data-cell="P|${esc(t.k)}|${j}" aria-label="${esc(t.name)} signal ${j+1}: ${g.tau===null?'exact':'precision '+f2(g.tau)}"><span class="tv${on?' sel':''}${AQ?' acq':''}">${pv(g.tau)}${AQ?'<sup>*</sup>':''}</span></button>`)})});
@@ -756,7 +826,7 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
     el.onpointerup=end;el.onpointercancel=end}}
 // ---- design: story
 function drawStory(){const chip=(txt,sel,on)=>`<button class="chip${on?' sel':''}" data-sel="${esc(sel)}">${txt}</button>`;
-  let h=(M.types.length?infoBlock(infoState()):'')+`<div class="st"><p>The random variables are ${M.shocks.map(s=>chip(`${mth(s.name)} <span class="hint"><i>τ</i> = ${f2(s.tau)}</span>`,'shock|'+s.k,isSel('shock',s.k))).join(' ')} <button class="chip plus" data-add="D">+ fundamental</button> <button class="chip plus" data-add="Z">+ noisy supply</button></p>`;
+  let h=paperBlock()+(M.types.length?infoBlock(infoState()):'')+`<div class="st"><p>The random variables are ${M.shocks.map(s=>chip(`${mth(s.name)} <span class="hint"><i>τ</i> = ${f2(s.tau)}</span>`,'shock|'+s.k,isSel('shock',s.k))).join(' ')} <button class="chip plus" data-add="D">+ fundamental</button> <button class="chip plus" data-add="Z">+ noisy supply</button></p>`;
   M.assets.forEach(a=>{const p=Object.keys(a.pays).filter(sh),z=Object.keys(a.supply).filter(sh);
     h+=`<p>${chip('Asset '+esc(a.name),'asset|'+a.k,isSel('asset',a.k))} pays ${p.length?p.map(k=>chip((a.pays[k]!==1?a.pays[k]+'·':'')+mth(sh(k).name),'shock|'+k,isSel('shock',k))).join(' + '):'<span class="hint">nothing yet</span>'}. Its supply moves with ${z.length?z.map(k=>chip(mth(sh(k).name),'shock|'+k,isSel('shock',k))).join(' + '):'<span class="hint">nothing yet</span>'}.</p>`});
   M.types.forEach((t,i)=>{const tot=M.types.reduce((q,x)=>q+x.share,0);
@@ -851,10 +921,10 @@ function explain(){const {kind,a,b}=SEL,tot=M.types.reduce((q,x)=>q+x.share,0);
   if(kind==='pay'){const x=as(a),s=sh(b),r=role(a,b);const pvv=Object.keys(x.pays).filter(sh).reduce((q,k)=>q+x.pays[k]**2/sh(k).tau,0);return r==='pays'?`Asset ${esc(x.name)} pays ${mth(s.name)}: one unit of ${mth(s.name)} adds ${f2(x.pays[b])} to its payoff. The pie shows that ${mth(s.name)} is ${pc1(x.pays[b]**2/s.tau/pvv)} of the payoff's variance.`:r==='supply'?`${mth(s.name)} moves the supply of asset ${esc(x.name)}. Without noisy supply the price would reveal the investors' signals exactly.`:''}
   if(kind==='trade'){const t=ty(a),x=as(b),tr=t.trades.includes(b),se=t.sees.includes(b);return `${esc(t.name)} and asset ${esc(x.name)}: ${tr?'trades it and sees its price (filled diamond)':se?'sees its price and learns from it, but does not trade it (hollow diamond)':'neither trades it nor sees its price (dot)'}.`}
   return ''}
-function fitBoard(){const w=$('#bdw'),b=$('#bd'),bar=$('#hbar');if(!w)return;b.style.zoom=1;
-  if(FIT){const bottom=DESK?innerHeight-70:$('.dock').getBoundingClientRect().top,under=Math.max(...['#key','.useg'].map(s=>$(s)?.getBoundingClientRect().bottom||0))-b.getBoundingClientRect().bottom,k=Math.min(1,w.clientWidth/b.scrollWidth,(bottom-w.getBoundingClientRect().top-under-10)/b.offsetHeight);b.style.zoom=Math.max(.3,k);bar.hidden=true}
+function fitBoard(){const w=$('#bdw'),b=$('#bd'),bar=$('#hbar');if(!w)return;b.style.zoom=1;b.style.setProperty('--z',1);
+  if(FIT){const bottom=DESK?innerHeight-70:$('.dock').getBoundingClientRect().top,under=Math.max(...['#key','.useg'].map(s=>$(s)?.getBoundingClientRect().bottom||0))-b.getBoundingClientRect().bottom,k=Math.min(1,w.clientWidth/b.scrollWidth,(bottom-w.getBoundingClientRect().top-under-10)/b.offsetHeight);b.style.zoom=Math.max(.3,k);b.style.setProperty('--z',Math.max(.3,k));bar.hidden=true}
   else{const over=w.scrollWidth>w.clientWidth+1;bar.hidden=!over;$('#sal').classList.toggle('off',!(w.scrollLeft>2));$('#sar').classList.toggle('off',!(w.scrollLeft+w.clientWidth<w.scrollWidth-2));if(over){$('#hth').style.width=100*w.clientWidth/w.scrollWidth+'%';$('#hth').style.left=100*w.scrollLeft/w.scrollWidth+'%'}}}
-function drawDesign(){({board:drawBoard,story:drawStory})[DES]()}
+function drawDesign(){({board:drawBoard,story:drawStory})[DES]();applyMarks()}
 // ---- the information switch: the same model with its information endowed, bought, split from a learning capacity, or its share chosen
 const INFO=[['endowed','You set every precision and share'],['bought','Investors buy precision at a cost per unit'],['attention','Investors split a learning capacity across their signals'],['switch','Investors choose whether to be informed, at a cost']],
   noisyN=t=>t.signals.filter(g=>g.tau!==null).length,
@@ -879,6 +949,30 @@ const fk=v=>{const s=(+v).toFixed(3);return s.endsWith('0')?s.slice(0,-1):s};
 const infoBlock=I=>{const s=I.sl,p=s?Math.max(0,Math.min(1,(s.v-s.lo)/(s.hi-s.lo)))*100:0;
   return `<div class="imenu"><span class="ilab">info</span><div class="imw" role="group" aria-label="How investors get their information">${INFO.map(([k,tip])=>`<button data-info="${k}" aria-pressed="${I.cur===k}"${I.can[k]?'':' disabled'} title="${tip}">${k}</button>`).join('')}</div>`+
     (s?`<span class="klab"><i>${s.sym}</i></span><div class="ktrack" role="slider" tabindex="0" data-ks="${s.k}|${s.lo}|${s.hi}|${s.st}" aria-label="${s.cap}" aria-valuemin="${s.lo}" aria-valuemax="${s.hi}" aria-valuenow="${s.v}"><small>${s.cap}</small><i class="rail"></i><i class="fill" style="width:${p}%"></i><b class="th" style="left:${p}%"></b></div><output class="kv">${fk(s.v)}</output>`:'')+`</div>`};
+// ---- the paper: its key claims and its model changes. Each change is a numbered button; tapping it marks the parts of the board it touches.
+const paperOf=()=>{const p=M.key&&LM[M.key];return p&&((p.changes&&p.changes.length)||(p.claims&&p.claims.length))?p:null};
+const claimsOpen=()=>CLM===null?DESK&&innerWidth>=1300:CLM;
+function paperBlock(){const P=paperOf();if(!P)return '';
+  const ch=P.changes||[],cl=P.claims||[],open=claimsOpen(),one=ch[MK.i],num=n=>`<i class="pkn">${n}</i>`;
+  let h=`<div class="pk"><div class="pkr"><span class="pkt"><span class="pkw">Model </span>${ch.length?'changes':'claims'}</span>`;
+  if(ch.length)h+=`<div class="pkb" role="group" aria-label="Changes this paper makes to the standard model">`+ch.map((c,i)=>`<button class="pkm" data-pm="${i}" aria-pressed="${MK.i===i}" aria-label="Change ${i+1}: ${esc(c.t)}" title="${esc(c.t)}">${num(i+1)}<span class="pkw">${esc(c.t)}</span></button>`).join('')+(ch.length>1?`<button class="pkm pall" data-pall aria-pressed="${MK.all}" aria-label="Mark all changes" title="Mark every change on the board">all</button>`:'')+'</div>';
+  if(cl.length)h+=`<button class="pkc" data-pcl aria-expanded="${open}"><span class="pkw">${cl.length} key </span>claims</button>`;
+  h+='</div>';
+  if(one)h+=`<p class="pkx">${num(MK.i+1)}<span><b>${esc(one.t)}.</b> ${esc(one.x)}</span></p>`;
+  else if(MK.all&&ch.length>1)h+=`<p class="pkx hint"><span>All ${ch.length} changes are marked. Tap a number to read one.</span></p>`;
+  if(open&&cl.length)h+=`<div class="pkl"><ul>${cl.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${P.app?`<p class="pka"><b>In this app</b>${esc(P.app)}</p>`:''}</div>`;
+  return h+'</div>'}
+// the marks: a numbered square on every part of the board that a change touches; the chosen change solid, the others (when all is on) hollow
+function applyMarks(){const P=paperOf(),host=$('#design');if(!P||!P.changes||!host)return;
+  const n=P.changes.length,ids=MK.all?[...Array(n).keys()]:MK.i>=0&&MK.i<n?[MK.i]:[];if(!ids.length)return;
+  const el={},ln={};host.querySelectorAll('[data-sel],[data-info]').forEach(e=>{const k=e.dataset.sel||'info|'+e.dataset.info;if(!(k in el))el[k]=e});
+  host.querySelectorAll('.cline[data-col],.rline[data-row]').forEach(e=>{ln[e.dataset.col?'shock|'+e.dataset.col:e.dataset.row]=e});
+  const hit=new Map(),found={};
+  ids.forEach(i=>(P.changes[i].on||[]).forEach(tok=>{const [k,a,b]=String(tok).split(':'),key={s:'shock|'+a,a:'asset|'+a,t:'type|'+a,y:'signal|'+a+'|'+b,i:'info|'+a}[k],e=key&&el[key];if(!e)return;
+    found[i]=(found[i]||0)+1;if(!hit.has(e))hit.set(e,[]);hit.get(e).push(i+1);if(ln[key])ln[key].classList.add('hl')}));
+  hit.forEach((ns,e)=>{ns=[...new Set(ns)].sort((x,y)=>x-y);const solid=MK.i<0||ns.includes(MK.i+1),b=document.createElement('i');e.classList.add('mkd');if(!solid)e.classList.add('mko');
+    b.className='mkn'+(solid?'':' o');b.textContent=ns.join('·');b.setAttribute('aria-hidden','true');e.append(b)});
+  if(MK.i>=0&&!found[MK.i]){const c=host.querySelector('.pkx span');if(c)c.insertAdjacentHTML('beforeend',' <em class="pkz">Not in your current model.</em>')}}
 // one value of the block: the cost k, the capacity K or the cost c, for every signal, type or pool that has one
 function setG(k,v){if(k==='gk')M.types.forEach(t=>t.signals.forEach(g=>{if(g.acq)g.acq.k=v}));else if(k==='gcap')M.types.forEach(t=>{if(t.signals.some(g=>g.pool))t.cap=v});else if(k==='gsw')M.types.forEach(t=>{if(t.acq)t.acq.c=v});
   update(true);if(SEL)drawInsp()}
@@ -920,6 +1014,9 @@ document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let t
   if(t=q('[data-t]')){TAB=t.dataset.t;return render()}
   if(t=q('[data-d]')){DES=t.dataset.d;save();return render()}
   if(q('#fitb')){FIT=!FIT;save();return render()}
+  if(t=q('[data-pm]')){const i=+t.dataset.pm;MK.i=MK.i===i?-1:i;drawDesign();document.querySelector(`[data-pm="${i}"]`)?.focus({preventScroll:true});return}
+  if(q('[data-pall]')){MK.all=!MK.all;drawDesign();document.querySelector('[data-pall]')?.focus({preventScroll:true});return}
+  if(q('[data-pcl]')){CLM=!claimsOpen();save();drawDesign();document.querySelector('[data-pcl]')?.focus({preventScroll:true});return}
   if(t=q('[data-info]')){if(t.disabled)return;setInfo(t.dataset.info);return update()}
   if(t=q('[data-acqs]')){const T_=ty(SEL.a),g=T_.signals[SEL.b],md=t.dataset.acqs,v=ST(T_,SEL.b),was=!!g.pool;
     if(md==='0'||md==='1'){delete g.pool;if(was&&T_.capKind!=='ent'&&v>0)T_.cap=Math.max(.1,r3(T_.cap-v));if(!T_.signals.some(x=>x.pool)){delete T_.cap;delete T_.capKind}}
@@ -932,7 +1029,7 @@ document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let t
   if(t=q('[data-acqvs]')){const T_=ty(SEL.a);if(T_.acq)T_.acq.vs=t.dataset.acqvs;return update()}
   if(t=q('[data-unit]')){UNIT=t.dataset.unit;save();return render()}
   if(t=q('[data-f]')){FILT=t.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===FILT));return drawLibrary()}
-  if(t=q('[data-load]')){M=load(t.dataset.load);SEL=null;TAB='build';return update()}
+  if(t=q('[data-load]')){M=load(t.dataset.load);SEL=null;MK={i:-1,all:false};TAB='build';return update()}
   if(q('#cm')){try{const m=clone(M);delete m.layout;await navigator.clipboard.writeText(JSON.stringify(m,null,1));$('#cmsg').textContent='Copied.'}catch(x){$('#cmsg').textContent='Copy was blocked here.'}return}
   if((TAB!=='build'&&!DESK)||$('#design').dataset.skip)return;
   if(q('[data-close]')){SEL=null;return render()}

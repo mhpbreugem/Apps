@@ -50,3 +50,22 @@ for(const k of ['grossman1980impossibility','verrecchia1982information']){const 
  const gn=clone(MODELS.ganguli2009complementarities);gn.types[0].signals.forEach(g=>{g.acq={k:.03}});s=G.solveAcq(gn);const ck=s.ok?G.checks(gn,s):[];
  ok('Ganguli and Yang with bought precision: edge of the followed equilibrium is an issue, not a failure',s.ok&&!ck.some(c=>c.status==='fail')&&ck.some(c=>c.status==='issue'&&/ends here/.test(c.text)));
  console.log(bad?'\n'+bad+' capacity test(s) FAILED':'\nall capacity tests passed')}
+// ---- paper notes: key claims and model changes (data checks; the browser tests check what the buttons mark)
+{let bad=0;const ok=(n,c,d)=>{if(!c){bad++;process.exitCode=1;console.log('FAIL '+n+(d?': '+d:''))}};
+ const modes=['endowed','bought','attention','switch'];let nchg=0,ntok=0;
+ console.log('\npaper notes');
+ for(const k in MODELS){const m=MODELS[k],P=m.claims,C=m.changes;
+  ok(k+': claims',Array.isArray(P)&&P.length>=2&&P.length<=4&&P.every(c=>typeof c==='string'&&c.length>30&&c.length<300),P&&P.map(c=>c.length));
+  ok(k+': app line',typeof m.app==='string'&&m.app.length>20&&m.app.length<260);
+  ok(k+': changes',Array.isArray(C)&&C.length>=1&&C.length<=4,C&&C.length);
+  (C||[]).forEach((c,i)=>{nchg++;
+   ok(k+' change '+(i+1)+': label and sentence',typeof c.t==='string'&&c.t.length>=3&&c.t.length<=17&&typeof c.x==='string'&&c.x.length>20&&c.x.length<260,c.t);
+   ok(k+' change '+(i+1)+': has marks',Array.isArray(c.on)&&c.on.length>=1);
+   (c.on||[]).forEach(tok=>{ntok++;const p=tok.split(':');let good=false;
+    if(p[0]==='s')good=p.length===2&&m.shocks.some(x=>x.k===p[1]);
+    else if(p[0]==='a')good=p.length===2&&m.assets.some(x=>x.k===p[1]);
+    else if(p[0]==='t')good=p.length===2&&m.types.some(x=>x.k===p[1]);
+    else if(p[0]==='y'){const t=m.types.find(x=>x.k===p[1]);good=p.length===3&&!!t&&/^\d+$/.test(p[2])&&+p[2]<t.signals.length}
+    else if(p[0]==='i')good=p.length===2&&modes.includes(p[1]);
+    ok(k+' change '+(i+1)+': mark '+tok+' exists in the model',good)})})}
+ console.log(bad?bad+' paper-note check(s) FAILED':'all paper notes ok ('+Object.keys(MODELS).length+' papers, '+nchg+' changes, '+ntok+' marks)')}
