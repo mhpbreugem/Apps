@@ -1,4 +1,12 @@
 const MODELS={
+kyle1985continuous:{note:'One auction of Kyle (1985). An insider knows the payoff D and sends a market order; noise traders sell Z; a competitive, risk-neutral market maker sees only the total order flow and sets the price to the expected payoff given it. The insider takes its price impact into account.',
+ claims:['The insider trades on its information, but only half of it gets into the price: Var(D | P) = Σ₀/2.','Price impact is λ = √Σ₀/(2σᵤ): more noise trading makes the market deeper, and the insider trades more in proportion, so the price is just as informative.','The insider earns its profit from the noise traders; the market maker breaks even.'],
+ app:'Solved and checked against the closed form λ = √(NΣ₀)/((N+1)σᵤ). Raise the number of insiders N to see competition push more information into the price, make the insider risk averse, or add competitive investors.',
+ changes:[{t:'Market orders',x:'Nobody sees the price before trading: the insider and the noise traders send orders, and the price comes from the total order flow.',on:['s:Z','y:I:0']},
+  {t:'Market maker',x:'A competitive, risk-neutral market maker sees the order flow only and sets P = E[D | order flow], so it breaks even on average.',on:['t:M']},
+  {t:'Strategic insider',x:'The insider is one large trader: it knows that its order moves the price by λ per unit and trades less to keep its edge.',on:['t:I']}],
+ shocks:[{k:'th',name:'D',tau:1},{k:'Z',name:'Z',tau:1}],assets:[{k:'1',name:'1',pays:{th:1},supply:{Z:1}}],
+ types:[{k:'I',name:'Insider',share:1,g:0,n:1,signals:[{shock:'th',tau:null}],sees:[],trades:['1']},{k:'M',name:'Market maker',share:0,g:0,mm:true,signals:[],sees:['1'],trades:[]}]},
 grossman1980impossibility:{note:'Payoff D + u. Investors who pay the cost c see D exactly; the others see only the price. The share of informed is chosen: investors become informed until the gain equals the cost.',
  claims:['If information is costly, prices cannot reveal everything: if they did, nobody would pay for it, so a market cannot be informationally efficient.','The informed share adjusts until informed and uninformed investors are equally well off after the cost.','A higher cost lowers the informed share; more supply noise raises it.'],
  app:'The informed share is solved and checked against its closed form. Change c or the precision of Z to see it move.',

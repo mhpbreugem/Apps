@@ -286,6 +286,8 @@ button[aria-pressed=true]>.mkn{background:var(--bg);color:var(--ink)}.xg .mkd[ar
 .pl .tg{font:600 10px Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-left:9px;white-space:nowrap;vertical-align:1px}.pl .tg::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;box-shadow:inset 0 0 0 1px currentColor}.pl .tg.acq{color:var(--acc)}.pl .tg.acq::before{background:currentColor}
 .acqv{margin:4px 0 12px}.acqv svg{width:100%;max-width:380px;height:auto;display:block}.acqv .ax{stroke:var(--mute);stroke-width:1}.acqv .tk{font:10.5px var(--serif);fill:var(--mute)}.acqv .val{fill:none;stroke:var(--ink);stroke-width:1.8}.acqv .cost{stroke:var(--acc);stroke-width:1.6;stroke-dasharray:5 4}.acqv .eq{fill:var(--acc)}.acqh2{font:600 13.5px Inter,sans-serif;margin:0 0 2px}
 .tv{font:15px var(--serif);color:var(--cE);font-variant-numeric:tabular-nums;padding:1px 5px;border-radius:2px}.tv.sel{background:var(--acc2);box-shadow:0 0 0 2px var(--yl)}
+.newsig b,.newsig .kt,.newsig i{flex:none}.newsig span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.newsig .kt{font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:var(--ink);border:1px solid var(--ink);padding:2px 4px}
 .newsig{all:unset;cursor:pointer;align-self:center;font:13px var(--serif);color:var(--mute);padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:var(--u);display:flex;align-items:center;gap:6px}.newsig>*{background:var(--bg);padding:1px 4px}.newsig b{font:600 13px Inter,sans-serif;color:var(--ink)}.newsig i{font:500 11.5px Inter,sans-serif;font-style:normal;border:1px dashed var(--line);border-radius:2px;padding:2px 6px}
 .addg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;margin:8px 0 4px;border-top:1px solid var(--ink)}.addg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 8px 10px 0;font-size:13.5px;font-weight:600;min-height:52px;-webkit-tap-highlight-color:transparent}.addg button:active{background:var(--soft)}.addg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.addg button small{display:block;font:12.5px var(--serif);color:var(--mute);font-weight:400}.addg .mk3,.addg .shp{flex:none}
 .addrv{display:flex;gap:3px;justify-self:center;align-self:center}
@@ -421,10 +423,12 @@ const inv=A=>{const n=A.length,M=A.map((r,i)=>[...r,...Array.from({length:n},(_,
 function setup(m){const n=m.shocks.length,ix={};m.shocks.forEach((s,i)=>ix[s.k]=i);const ax={};m.assets.forEach((a,i)=>ax[a.k]=i);
   const row=o=>{const r=Array(n).fill(0);for(const k in o||{})if(k in ix)r[ix[k]]=+o[k];return r};
   const F=m.assets.map(a=>row(a.pays)),S=m.assets.map(a=>row(a.supply)),V=m.shocks.map(s=>1/s.tau);
-  const tot=m.types.reduce((a,t)=>a+t.share,0);
-  const types=m.types.map(t=>({lam:t.share/tot,g:t.g,sees:(t.sees||[]).filter(k=>k in ax).map(k=>ax[k]),trades:(t.trades||[]).filter(k=>k in ax).map(k=>ax[k]),
+  const tot=m.types.reduce((a,t)=>a+(t.mm?0:t.share),0)||1,mm=m.types.findIndex(t=>t.mm);
+  // with a market maker (Kyle 1985) everybody else sends market orders: nobody sees a price before trading; the market maker sees the order flow
+  const types=m.types.map(t=>({lam:t.mm?0:t.share/tot,g:t.g,mm:!!t.mm,N:t.mm?0:+t.n>=1?Math.round(+t.n):0,
+    sees:mm>=0?(t.mm?m.assets.map((_,a)=>a):[]):(t.sees||[]).filter(k=>k in ax).map(k=>ax[k]),trades:t.mm?[]:(t.trades||[]).filter(k=>k in ax).map(k=>ax[k]),
     sig:(t.signals||[]).map((s,j)=>({g:s.on?row(s.on):s.shock in ix?row({[s.shock]:1}):s.asset in ax?F[ax[s.asset]]:row({}),tau:s.tau,j})).filter(q=>q.g.some(v=>v))}));
-  return {n,A:m.assets.length,F,S,V,types}}
+  return {n,A:m.assets.length,F,S,V,types,mm}}
 function info(C,t,s,X){const {n,V}=X,H=[],R=[];
   if(s>0)t.sig.forEach(q=>{const pv=q.g.reduce((a,v,j)=>a+v*v*V[j],0);if(q.tau===null){H.push(q.g);R.push((1-s)/s*pv)}else if(q.tau>0){H.push(q.g);R.push(1/(q.tau*s))}});
   t.sees.forEach(a=>{H.push(C[a]);R.push(0)});
@@ -445,13 +449,44 @@ function newton(f,x,tol=1e-10,J0=null){let J=J0&&J0.length===x.length?J0:null,it
     if(stale){if(ry&&t===1&&ny<.9*nr){const s=y.map((v,i)=>v-x[i]),ss=dot(s,s),Js=J.map(row=>dot(row,s));if(ss>0)J=J.map((row,k)=>row.map((v,i)=>v+(ry[k]-r[k]-Js[k])*s[i]/ss))}else J=null}
     x=y;r=ry}
   throw new Error('no convergence')}
+
+// ---- Kyle (1985): a competitive, risk-neutral market maker sets each price to the expected payoff given the order flow; everybody else sends
+// market orders. A strategic type is N traders who take their own price impact into account; a competitive type is a continuum without impact.
+// Unknowns: the price impact Λ (A×A) and the aggregate order of each trading type, D_k (A×n, loadings on the shocks).
+const zer=(r,c)=>[...Array(r)].map(()=>Array(c).fill(0));
+function flowOf(X,D){const {A,n,S}=X,O=S.map(r=>r.map(v=>-v));D.forEach(d=>{if(d)for(let a=0;a<A;a++)for(let j=0;j<n;j++)O[a][j]+=d[a][j]});return O}
+function lamOf(X,O){const {F,V}=X,OV=O.map(r=>r.map((v,j)=>v*V[j]));return mul(mul(F,T(OV)),inv(mul(OV,T(O))))}   // Cov(v,ω) Var(ω)⁻¹
+function orderOf(X,Lam,D,k,s){const {n,A,F}=X,t=X.types[k];if(t.mm||!t.trades.length)return zer(A,n);
+  const {KH,Sig}=info(null,{sig:t.sig,sees:[]},s,X),tr=t.trades,O=flowOf(X,D),Oi=t.N?O.map((r,a)=>r.map((v,j)=>v-D[k][a][j]/t.N)):O,
+    R=tr.map(a=>{const LO=Lam[a].reduce((acc,l,b)=>acc.map((v,j)=>v+l*Oi[b][j]),Array(n).fill(0));return F[a].map((v,j)=>v-LO[j])}),   // payoff net of the price others cause
+    mean=mul(R,KH),Vr=mul(mul(R,Sig),T(R)),out=zer(A,n);let b;
+  if(t.N){const g=t.g>0?t.g*t.N/Math.max(t.lam,1e-12):0,M=tr.map((a,i)=>tr.map((c,j)=>Lam[a][c]+Lam[c][a]+g*Vr[i][j]));b=mul(inv(M),mean).map(r=>r.map(v=>v*t.N))}
+  else b=mul(inv(Vr),mean).map(r=>r.map(v=>v*t.lam/t.g));
+  tr.forEach((a,i)=>out[a]=b[i]);return out}
+function solveMM(m,X){const {n,A,F,S,V}=X,K=X.types.length,tk=X.types.map((t,k)=>!t.mm&&t.trades.length?k:-1).filter(k=>k>=0);
+  const un=x=>{const Lam=[...Array(A)].map((_,a)=>x.slice(a*A,a*A+A)),D=Array(K).fill(null);tk.forEach((k,i)=>{const o=A*A+i*A*n;D[k]=[...Array(A)].map((_,a)=>x.slice(o+a*n,o+a*n+n))});return {Lam,D}};
+  const pk=(Lam,D)=>[...Lam.flat(),...tk.flatMap(k=>D[k].flat())];
+  const res=s=>x=>{const {Lam,D}=un(x),L2=lamOf(X,flowOf(X,D)),r=Lam.flatMap((row,a)=>row.map((v,b)=>v-L2[a][b]));tk.forEach(k=>{const d=orderOf(X,Lam,D,k,s);r.push(...D[k].flatMap((row,a)=>row.map((v,j)=>v-d[a][j])))});return r};
+  // start: a one-asset Kyle impact per asset, then the orders that answer it
+  const sd=r=>Math.sqrt(r.reduce((q,v,j)=>q+v*v*V[j],0))||1,L0=F.map((f,a)=>F.map((_,b)=>a===b?sd(f)/(2*sd(S[a])):0));
+  const start=sc=>{const L=L0.map(r=>r.map(v=>v*sc)),D=Array(K).fill(null);tk.forEach(k=>D[k]=zer(A,n));for(let it=0;it<3;it++)tk.forEach(k=>{D[k]=orderOf(X,L,D,k,1)});return pk(L,D)};
+  let r=null,c0=null,steps=0;
+  for(const sc of [1,.5,2,.25,4]){try{r=newton(res(1),start(sc));break}catch(e){r=null}}
+  if(!r){try{let x=start(1);for(let k=2;k<=10;k++){const q=newton(res(k/10),x);x=q.x;steps+=q.its;if(k===2)c0=q.x}r=newton(res(1),x)}catch(e){r=null}}
+  if(!r)return {ok:false,msg:'No linear Kyle equilibrium found: the market maker cannot price the order flow, or a strategic order explodes.',X};
+  const {Lam,D}=un(r.x),O=flowOf(X,D),C=mul(Lam,O),sol=post(C,null,X,steps+r.its,r.res);sol.kyle={Lam,D,O};return sol}
 function problems(m,X){const p=[];if(!m.assets.length)p.push('Add an asset.');if(!m.types.length)p.push('Add an investor type.');
+  const nmm=m.types.filter(t=>t.mm).length;if(nmm>1)p.push('Only one market maker.');
+  if(nmm){X.types.forEach((t,i)=>{if(t.N&&t.sig.some(q=>q.tau!==null))p.push(`Strategic type ${m.types[i].name}: its signals must be exact (τ = ∞) in this version.`);if(!t.mm&&!t.N&&t.trades.length&&!(t.g>0))p.push(`Type ${m.types[i].name} is competitive and needs risk aversion γ > 0.`)});
+    m.assets.forEach((a,i)=>{if(!X.F[i].some(v=>v))p.push(`Asset ${a.name} pays nothing: give it a payoff shock.`);if(!X.S[i].some(v=>v))p.push(`Asset ${a.name} has no noise trading: the market maker would learn everything.`)});return p}
+  if(X.types.some(t=>t.N))p.push('A strategic type needs a market maker: add one, or make the type competitive.');
   m.assets.forEach((a,i)=>{if(!X.F[i].some(v=>v))p.push(`Asset ${a.name} pays nothing: give it a payoff shock.`);if(!X.S[i].some(v=>v))p.push(`Asset ${a.name} has no supply noise: the price would reveal everything.`);if(!X.types.some(t=>t.trades.includes(i)))p.push(`Nobody trades asset ${a.name}.`)});
   X.types.forEach((t,i)=>{if(t.trades.some(a=>!t.sees.includes(a)))p.push(`Type ${m.types[i].name} trades an asset whose price it does not see.`)});return p}
 function post(C,c0,X,steps,res){const {A}=X,ti=X.types.map(t=>info(C,t,1,X)),pub=info(C,{sig:[],sees:[...Array(A).keys()]},1,X),pv=X.types.map(t=>info(C,{sig:t.sig,sees:[]},1,X));
   const learn=q=>X.F.map(f=>{const pv=f.reduce((a,v,j)=>a+v*v*X.V[j],0);return 1-dot(f,q.Sig.map(r=>dot(r,f)))/pv});
   return {ok:true,C,c0,X,steps,res,types:ti,pub,learn:ti.map(learn),learnPriv:pv.map(learn),learnPub:learn(pub)}}
 function solve(m,C0,J0){const X=setup(m),pr=problems(m,X);if(pr.length)return {ok:false,msg:pr[0],X};
+  if(X.mm>=0)return solveMM(m,X);
   const {n,A}=X,un=x=>[...Array(A)].map((_,a)=>x.slice(a*n,a*n+n));
   if(C0&&C0.length===A&&C0[0].length===n){try{const r=newton(x=>resid(un(x),X,1),C0.flat(),1e-10,J0),s=post(un(r.x),null,X,r.its,r.res);s.J=r.J;return s}catch(e){}}
   let x=X.S.map((r,a)=>{const pv=X.F[a].reduce((q,v,j)=>q+v*v*X.V[j],0),ra=X.types.reduce((q,t)=>q+(t.trades.includes(a)?t.lam/t.g:0),0);return r.map(v=>-v*pv/ra)}).flat(),steps=0,res=0,c0;
@@ -490,7 +525,8 @@ function acqItems(m){const it=[],used=new Set();m.types.forEach((t,i)=>{if(t.acq
     if(u>=0&&u!==i&&!used.has(i)&&!used.has(u)){used.add(i);used.add(u);it.push({kind:'share',i,u,cost:Math.max(0,+t.acq.c||0)})}}
   (t.signals||[]).forEach((g,j)=>{if(g.acq&&g.acq.k!=null&&!g.pool&&g.tau!==null)it.push({kind:'tau',i,j,cost:Math.max(0,+g.acq.k||0)})});
   const pl=poolOf(t);if(pl.length>1&&+t.cap>0)for(let a=0;a<pl.length;a++)for(let b=a+1;b<pl.length;b++)it.push({kind:'cap',i,j:pl[a],k:pl[b],cost:0})});return it}
-function solveAcq(m){let items=acqItems(m);const w=JSON.parse(JSON.stringify(m)),X0=setup(w),pools=[];let C=null;
+function solveAcq(m){let items=acqItems(m);
+  if(m.types.some(t=>t.mm)&&(items.length||m.types.some(t=>(t.signals||[]).some(g=>g.pool)))){const X=setup(m);return {ok:false,msg:'Information choice with a market maker is not built yet: set the shares and precisions.',X}}const w=JSON.parse(JSON.stringify(m)),X0=setup(w),pools=[];let C=null;
   // capacity: each type with pooled signals starts with its capacity split in proportion to the given precisions (equally if none are given)
   w.types.forEach((t,i)=>{const pl=poolOf(t).filter(j=>X0.types[i].sig.some(q=>q.j===j));if(!pl.length||!(+t.cap>0))return;
     const kind=t.capKind==='ent'?'ent':'sum',K=kind==='ent'?Math.max(+t.cap,1):+t.cap,cm=capMath(X0,i,pl),ta=pl.map(j=>Math.max(0,+t.signals[j].tau||0)),S=ta.reduce((a,v)=>a+v,0);
@@ -541,7 +577,14 @@ function solveAcq(m){let items=acqItems(m);const w=JSON.parse(JSON.stringify(m))
   s.acq=items.map(q=>({kind:q.kind,i:q.i,u:q.u,j:q.j,k:q.k,K:q.P?q.P.K:undefined,capKind:q.P?q.P.kind:undefined,cost:q.cost,x:q.x,v:q.v,gap:q.gap,neq:q.neq,curve:q.curve,cap:q.kind==='tau'&&q.x>=TMAX}));return s}
 const e=x=>x===0?'0':Math.abs(x)<1e-3?x.toExponential(1):x.toPrecision(4);
 function checks(m,s){if(!s.ok)return [{status:'fail',name:'Equilibrium',text:s.msg}];const o=[],X=s.X;
-  o.push({status:s.res<1e-7?'pass':'fail',name:'Market clearing',text:`Demand minus supply loads on every shock by at most ${e(s.res)}`});
+  if(s.kyle)o.push({status:s.res<1e-7?'pass':'fail',name:'Market maker and orders',text:`Price = E[payoff | order flow] and every order is a best reply, up to ${e(s.res)}`});
+  else o.push({status:s.res<1e-7?'pass':'fail',name:'Market clearing',text:`Demand minus supply loads on every shock by at most ${e(s.res)}`});
+  if(s.kyle&&X.A===1){const f=X.F[0],Sz=X.S[0],cov=f.reduce((a,v,j)=>a+v*Sz[j]*X.V[j],0),tr=X.types.filter(t=>t.trades.length&&!t.mm),ins=tr.filter(t=>t.sig.length);
+    if(!cov&&ins.length===1&&ins[0].N&&!(ins[0].g>0)&&ins[0].sig.length===1&&ins[0].sig[0].tau===null&&ins[0].sig[0].g.every((v,j)=>v===f[j])&&tr.every(t=>t===ins[0]||!t.sig.length)){
+      const N=ins[0].N,S0=f.reduce((a,v,j)=>a+v*v*X.V[j],0),su=Math.sqrt(Sz.reduce((a,v,j)=>a+v*v*X.V[j],0)),want=Math.sqrt(N*S0)/((N+1)*su),got=s.kyle.Lam[0][0];
+      o.push({status:Math.abs(want-got)<1e-7*Math.max(1,want)?'pass':'fail',name:N===1?'Kyle (1985) closed form':`Kyle closed form, ${N} insiders`,text:`Price impact λ = ${got.toFixed(6)} vs √(NΣ₀)/((N+1)σᵤ) = ${want.toFixed(6)}`});
+      const post=S0-f.reduce((a,v,i)=>a+v*s.pub.Sig[i].reduce((b,w,j)=>b+w*f[j],0),0),wantp=S0/(N+1);   // Var(v | P) = Σ₀/(N+1)
+      o.push({status:Math.abs(S0-post-wantp)<1e-7*Math.max(1,S0)?'pass':'fail',name:'Information in the price',text:`Var(v | P) = ${(S0-post).toFixed(6)} vs Σ₀/(N+1) = ${wantp.toFixed(6)}`})}}
   (s.acq||[]).forEach(q=>{const nm=m.types[q.i].name;if(q.kind==='cap'){if(q.neq>1)o.push({status:'issue',name:'Several information equilibria',text:`${q.neq} splits of ${nm}'s capacity between two signals balance their marginal values; the one shown is reached from the current setting.`});return}
     const int=q.kind==='share'?q.x>0&&q.x<1:q.x>0&&!q.cap,ok=int?Math.abs(q.gap)<1e-7:q.x===0?q.gap<=1e-9:q.gap>=-1e-9;
     // the followed equilibrium can end before the value falls to the cost: no equilibrium is found for higher precision
@@ -552,7 +595,7 @@ function checks(m,s){if(!s.ok)return [{status:'fail',name:'Equilibrium',text:s.m
       ok=p.mv.every((v,k)=>act[k]?Math.abs(v-mu)<=tol:v<=mu+tol);
     o.push({status:ok?'pass':'fail',name:`Capacity split: ${nm}`,text:`τ* = (${p.tau.map(e).join(', ')}) using ${p.kind==='ent'?'a variance-ratio capacity of':'a total precision of'} ${e(p.K)}; value per unit of capacity (${p.mv.map(e).join(', ')})${p.tau.length>1?(ok?': equal where used, not higher where unused':': not equal'):''}`})});
   const pv=s.types.every(q=>q.Sig.every((r,i)=>r[i]>-1e-10));o.push({status:pv?'pass':'fail',name:'Posterior variances',text:pv?'None negative, for every type.':'A variance is negative.'});
-  if(X.A===1){const f=X.F[0],S=X.S[0],pj=f.map((v,j)=>v?j:-1).filter(j=>j>=0),zj=S.map((v,j)=>v?j:-1).filter(j=>j>=0);
+  if(X.A===1&&!s.kyle){const f=X.F[0],S=X.S[0],pj=f.map((v,j)=>v?j:-1).filter(j=>j>=0),zj=S.map((v,j)=>v?j:-1).filter(j=>j>=0);
     if(zj.length===1){const z=zj[0],onD=t=>t.sig.every(q=>q.g.filter(v=>v).length===1);
       if(pj.length===1&&X.types.every(t=>onD(t)&&t.sig.every(q=>q.g[pj[0]]===1&&q.tau!==null))){const want=-X.types.reduce((a,t)=>a+t.lam*t.sig.reduce((b,q)=>b+q.tau,0)/t.g,0)/S[z],got=s.C[0][pj[0]]/s.C[0][z];
         o.push({status:Math.abs(want-got)<1e-6*Math.max(1,Math.abs(want))?'pass':'fail',name:'Hellwig (1980) closed form',text:`Price loading ratio payoff/supply = ${got.toFixed(6)} vs −Σ share·τ/γ = ${want.toFixed(6)}`})}
@@ -564,7 +607,7 @@ function checks(m,s){if(!s.ok)return [{status:'fail',name:'Equilibrium',text:s.m
           if(qa&&un.length===1&&inf[0].g===un[0].g&&Math.abs(X.types[qa.i].lam+X.types[qa.u].lam-1)<1e-12){const g=inf[0].g,se=f[ep]*f[ep]*X.V[ep],sth=f[th]*f[th]*X.V[th],sz=S[z]*S[z]*X.V[z],K=se*(Math.exp(2*g*qa.cost)-1);
             const lam=K>=sth?0:Math.min(1,g*se/Math.sqrt(K*sth/(sth-K)/sz)),gotl=X.types[qa.i].lam;
             o.push({status:Math.abs(lam-gotl)<1e-6?'pass':'fail',name:'Grossman–Stiglitz (1980) share of informed',text:`Solved ${gotl.toFixed(6)} vs closed form ${lam.toFixed(6)} from exp(2γc) = Var(v | P)/Var(v | θ)`})}}}}}
-  o.push({status:'issue',name:'Branch',text:'Follows the equilibrium reached by raising information from zero. Other equilibria can exist and are not searched.'});return o}
+  o.push({status:'issue',name:'Branch',text:s.kyle?'Starts from the one-asset Kyle price impact on each asset and solves by Newton. Other equilibria can exist and are not searched.':'Follows the equilibrium reached by raising information from zero. Other equilibria can exist and are not searched.'});return o}
 const priceEq=(m,s,a,d=3)=>s.C[a].map((v,j)=>[v,m.shocks[j].name]).filter(q=>Math.abs(q[0])>5e-7).map(([v,n],i)=>(v<0?(i?' − ':'−'):(i?' + ':''))+Math.abs(v).toFixed(d)+' '+n).join('')||'0';
 function blueprint(m,s){const B=[],U=[],f4=x=>x.toFixed(4),N=m.types.map(t=>t.name),X=s.X;
   const b=(id,section,name,what,i,o,ck,x={})=>B.push({id,section,name,ref:'generated by the REE studio',what,in:i,out:o,check:{status:x.st||'pass',text:ck},tex:x.tex||'',values:x.vals||[],code:''});
@@ -574,9 +617,13 @@ function blueprint(m,s){const B=[],U=[],f4=x=>x.toFixed(4),N=m.types.map(t=>t.na
   m.assets.forEach((a,i)=>U.push({name:`C_${a.name}`,size:X.n,role:'unknown',block:'conj',solved_by:'solve',meaning:`Price loadings of asset ${a.name} on (${m.shocks.map(q=>q.name).join(', ')})`,values:s.C[i]}));
   m.types.forEach((t,i)=>{const n=t.name,q=s.types[i];
     b('bayes'+i,'3',`Bayes update: ${n}`,`Posterior of x for type ${n} given its signals and the prices it sees.`,['x','G','P',...m.assets.map(a=>`C_${a.name}`)],[`Σ_${n}`,`K_${n}`],'Posterior variances not negative.',{tex:'K=VH\'(HVH\'+R)^{-1},\\quad\\Sigma=V-KHV',vals:m.assets.map((a,j)=>[`learns about payoff ${a.name}`,(100*s.learn[i][j]).toFixed(1)+'%'])});
-    b('cara'+i,'4',`CARA demand: ${n}`,`θ = Var(v | I)⁻¹ (E[v | I] − P) / γ over the assets ${n} trades.`,[`Σ_${n}`,`K_${n}`,'F','P',`γ_${n}`],[`B_${n}`],'Mean–variance demand.',{tex:'\\theta=\\tfrac1\\gamma\\,\\mathrm{Var}(v\\mid I)^{-1}(E[v\\mid I]-P)'});
+    if(s.kyle){const T_=X.types[i];if(T_.mm)b('cara'+i,'4',`Market maker: ${n}`,'Competitive and risk neutral: sets each price to the expected payoff given the order flow ω, P = E[v | ω] = Λω.',['F','V','ω'],['Λ'],'Breaks even on average.',{tex:'P=E[v\\mid\\omega]=\\Lambda\\omega'});
+      else if(T_.N)b('cara'+i,'4',`Strategic market order: ${n}`,`${T_.N} trader${T_.N>1?'s':''}, each sends x = (Λ + Λ' + γ̃ Var)⁻¹ E[v − Λω₋ᵢ | s]: the order takes its own price impact Λ into account.`,[`Σ_${n}`,`K_${n}`,'F','Λ',`γ_${n}`],[`D_${n}`],'Best reply to Λ and to the other orders.',{tex:"x=(\\Lambda+\\Lambda'+\\tilde\\gamma\\,\\mathrm{Var})^{-1}E[v-\\Lambda\\omega_{-i}\\mid s]"});
+      else b('cara'+i,'4',`Competitive market order: ${n}`,`A continuum: θ = Var(v − P | s)⁻¹ E[v − P | s] / γ, no price impact.`,[`Σ_${n}`,`K_${n}`,'F','P',`γ_${n}`],[`D_${n}`],'Mean–variance demand without seeing the price.',{tex:'\\theta=\\tfrac1\\gamma\\,\\mathrm{Var}(v-P\\mid s)^{-1}E[v-P\\mid s]'})}
+    else b('cara'+i,'4',`CARA demand: ${n}`,`θ = Var(v | I)⁻¹ (E[v | I] − P) / γ over the assets ${n} trades.`,[`Σ_${n}`,`K_${n}`,'F','P',`γ_${n}`],[`B_${n}`],'Mean–variance demand.',{tex:'\\theta=\\tfrac1\\gamma\\,\\mathrm{Var}(v\\mid I)^{-1}(E[v\\mid I]-P)'});
     U.push({name:`Σ_${n}`,size:X.n*(X.n+1)/2,role:'derived',block:'bayes'+i,meaning:`Posterior covariance of ${n}`,values:q.Sig.flatMap((r,a)=>r.slice(a))},{name:`K_${n}`,size:X.n*X.n,role:'derived',block:'bayes'+i,meaning:`Posterior-mean map of ${n} (K·H)`,values:q.KH.flat()})});
-  b('clear','5','market clearing','Share-weighted demand equals noisy supply, shock by shock.',[...N.flatMap(n=>[`B_${n}`,`λ_${n}`]),'S'],['R'],`Largest residual ${e(s.res)}.`,{tex:'\\sum_k\\lambda_kB_k(C)=S'});
+  if(s.kyle)b('clear','5','order flow and pricing',`Order flow ω = Σ orders − noise supply; the market maker's Λ solves Λ = Cov(v, ω) Var(ω)⁻¹, and P = Λω. Price impact ${s.X.A===1?'λ = '+s.kyle.Lam[0][0].toFixed(4):'Λ = ('+s.kyle.Lam.map(r=>r.map(v=>v.toFixed(3)).join(' ')).join('; ')+')'}.`,['D','S','F','V'],['Λ','ω'],`Largest residual ${e(s.res)}.`,{tex:'\\Lambda=\\mathrm{Cov}(v,\\omega)\\mathrm{Var}(\\omega)^{-1}'});
+  else b('clear','5','market clearing','Share-weighted demand equals noisy supply, shock by shock.',[...N.flatMap(n=>[`B_${n}`,`λ_${n}`]),'S'],['R'],`Largest residual ${e(s.res)}.`,{tex:'\\sum_k\\lambda_kB_k(C)=S'});
   b('sys','6','system R(C) = 0',`${X.A*X.n} unknowns, ${X.A*X.n} equations.`,['R'],['Fsys'],'Dimensions match.');
   {const it=(s.acq||[]).filter(q=>q.kind!=='cap'),pl=(s.pools||[]).filter(p=>p.js.length>1);
    if(it.length||pl.length){const what=[...it.map(q=>q.kind==='share'?`the share of ${N[q.i]} (against ${N[q.u]})`:`the precision of a signal of ${N[q.i]}`),...pl.map(p=>`the split of ${N[p.i]}'s learning capacity across ${p.js.length} signals`)].join(', '),
@@ -584,13 +631,23 @@ function blueprint(m,s){const B=[],U=[],f4=x=>x.toFixed(4),N=m.types.map(t=>t.na
       gap=it.length?`Value minus cost at the solution: ${it.map(q=>e(q.gap)).join(', ')}.`:'',
       cap=pl.length?`Value per unit of capacity: ${pl.map(p=>`${N[p.i]} (${p.mv.map(e).join(', ')})`).join('; ')}, equal where the capacity is used.`:'';
      b('acq','6','information choice',`Outer step: ${what}, chosen where the value of information equals its cost (for a capacity: where the value per unit of capacity is equal across the signals used); the trading equilibrium is solved inside.`,['Fsys'],out,(gap+' '+cap).trim(),{tex:'\\text{CE}=\\tfrac1{2\\gamma}\\ln\\frac{\\det\\mathrm{Var}(v-P)}{\\det\\mathrm{Var}(v\\mid I)},\\quad \\Delta\\text{CE}=c'})}}
-  b('bench','7','no information','All private signals off: prices load on supply only. Start of section 8.',['Fsys'],['C⁰'],s.c0?`C⁰ = ${s.c0.map(r=>'('+r.map(v=>v.toFixed(3)).join(', ')+')').join('; ')}`:'Solved from the previous solution (warm start).');
-  b('solve','8','solve: continuation','Raise all signal precisions from zero in 11 steps, Newton at each.',['C⁰','Fsys'],['C*'],'Follows one branch; others are not searched.',{st:'issue'});
+  if(s.kyle){b('bench','7','start','Each asset starts with the one-asset Kyle impact √Var(payoff) / (2 √Var(noise)) and the orders that answer it.',['Fsys'],['Λ⁰'],'A guess, not a solved benchmark.');
+    b('solve','8','solve: Newton','Newton on (Λ, orders) from the start; if it fails, other scalings of the start, then a continuation in the signal precision.',['Λ⁰','Fsys'],['Λ*','C*'],'Follows one branch; others are not searched.',{st:'issue'})}
+  else{b('bench','7','no information','All private signals off: prices load on supply only. Start of section 8.',['Fsys'],['C⁰'],s.c0?`C⁰ = ${s.c0.map(r=>'('+r.map(v=>v.toFixed(3)).join(', ')+')').join('; ')}`:'Solved from the previous solution (warm start).');
+  b('solve','8','solve: continuation','Raise all signal precisions from zero in 11 steps, Newton at each.',['C⁰','Fsys'],['C*'],'Follows one branch; others are not searched.',{st:'issue'})}
   return {format:'blueprint/1',model:m.name||'REE studio model',testpoint:m.cite||'',sections:[['0','Setup'],['1','Primitives'],['2','Conjecture'],['3','Beliefs'],['4','Choices'],['5','Clearing'],['6','System'],['7','Benchmark'],['8','Solve & results']],versions:[{id:'m',label:'Model',source:'REE studio',blocks:B,unknowns:U}]}}
-return {solve,solveAcq,ceOf,checks,blueprint,priceEq,setup,capOf};
+return {solve,solveAcq,ceOf,checks,blueprint,priceEq,setup,capOf,orderOf,lamOf,flowOf};
 })();
 
 const MODELS={
+kyle1985continuous:{note:'One auction of Kyle (1985). An insider knows the payoff D and sends a market order; noise traders sell Z; a competitive, risk-neutral market maker sees only the total order flow and sets the price to the expected payoff given it. The insider takes its price impact into account.',
+ claims:['The insider trades on its information, but only half of it gets into the price: Var(D | P) = Σ₀/2.','Price impact is λ = √Σ₀/(2σᵤ): more noise trading makes the market deeper, and the insider trades more in proportion, so the price is just as informative.','The insider earns its profit from the noise traders; the market maker breaks even.'],
+ app:'Solved and checked against the closed form λ = √(NΣ₀)/((N+1)σᵤ). Raise the number of insiders N to see competition push more information into the price, make the insider risk averse, or add competitive investors.',
+ changes:[{t:'Market orders',x:'Nobody sees the price before trading: the insider and the noise traders send orders, and the price comes from the total order flow.',on:['s:Z','y:I:0']},
+  {t:'Market maker',x:'A competitive, risk-neutral market maker sees the order flow only and sets P = E[D | order flow], so it breaks even on average.',on:['t:M']},
+  {t:'Strategic insider',x:'The insider is one large trader: it knows that its order moves the price by λ per unit and trades less to keep its edge.',on:['t:I']}],
+ shocks:[{k:'th',name:'D',tau:1},{k:'Z',name:'Z',tau:1}],assets:[{k:'1',name:'1',pays:{th:1},supply:{Z:1}}],
+ types:[{k:'I',name:'Insider',share:1,g:0,n:1,signals:[{shock:'th',tau:null}],sees:[],trades:['1']},{k:'M',name:'Market maker',share:0,g:0,mm:true,signals:[],sees:['1'],trades:[]}]},
 grossman1980impossibility:{note:'Payoff D + u. Investors who pay the cost c see D exactly; the others see only the price. The share of informed is chosen: investors become informed until the gain equals the cost.',
  claims:['If information is costly, prices cannot reveal everything: if they did, nobody would pay for it, so a market cannot be informationally efficient.','The informed share adjusts until informed and uninformed investors are equally well off after the cost.','A higher cost lowers the informed share; more supply noise raises it.'],
  app:'The informed share is solved and checked against its closed form. Change c or the precision of Z to see it move.',
@@ -798,10 +855,12 @@ const sigTxt=s=>s.tau===null?'exactly':'τ '+f2(s.tau);
 const ST=(t,j)=>{const g=t.signals[j];if(!g||!(g.acq||g.pool)||!SOL||!SOL.ok||!SOL.model)return g?g.tau:null;const u=SOL.model.types.find(x=>x.k===t.k);return u&&u.signals[j]?u.signals[j].tau:g.tau},SH=t=>{if(!SOL||!SOL.ok||!SOL.model)return t.share;const u=SOL.model.types.find(x=>x.k===t.k);return u?u.share:t.share},LINKED=t=>!!(t.acq&&M.types.some(x=>x.k===t.acq.vs&&x!==t))||M.types.some(x=>x!==t&&x.acq&&x.acq.vs===t.k);
 const isSel=(kind,a,b)=>SEL&&SEL.kind===kind&&SEL.a===a&&(b===undefined||SEL.b===b);
 // ---- model edits
+const mmType=()=>({k:uid('t'),name:'Market maker',share:0,g:0,mm:true,signals:[],sees:M.assets.map(a=>a.k),trades:[]});
 function add(kind){
   if((kind==='D'||kind==='Z')&&M.shocks.length<10){const k=uid('s');let n=1;while(M.shocks.some(s=>s.name===kind+n))n++;M.shocks.push({k,name:kind+n,tau:kind==='Z'?5:1,kind});SEL={kind:'shock',a:k}}
   if(kind==='asset'&&M.assets.length<3){const k=uid('a'),n=String(M.assets.length+1),d=uid('s');M.shocks.push({k:d,name:'D'+n,tau:1,kind:'D'});const z=uid('s');M.shocks.push({k:z,name:'Z'+n,tau:5,kind:'Z'});
     M.assets.push({k,name:n,pays:{[d]:1},supply:{[z]:1}});M.types.forEach(t=>{t.sees.push(k);t.trades.push(k)});SEL={kind:'asset',a:k}}
+  if(kind==='mm'&&M.types.length<6&&!M.types.some(t=>t.mm)){const o=mmType();M.types.push(o);SEL={kind:'type',a:o.k}}
   if(kind==='type'&&M.types.length<6){const k=uid('t');M.types.push({k,name:'ABCDEF'[M.types.length]||'T',share:.5,g:1,signals:[],sees:M.assets.map(a=>a.k),trades:M.assets.map(a=>a.k)});SEL={kind:'type',a:k}}}
 function del(){const {kind,a,b}=SEL;
   if(kind==='shock'){M.shocks=M.shocks.filter(s=>s.k!==a);M.assets.forEach(x=>{delete x.pays[a];delete x.supply[a]});M.types.forEach(t=>t.signals.forEach(g=>delete g.on[a]))}
@@ -848,8 +907,8 @@ function drawBoard(){const mxv=Math.max(...M.shocks.map(s=>1/s.tau),1e-9),spread
     CL.map((c,j)=>{const s=c.s,ro=role(a.k,s.k),w=a.pays[s.k],sel=isSel('pay',a.k,s.k)?'sel':'',d=`data-blk="A|${esc(a.k)}|${esc(s.k)}"`;
       return `<button class="cell" style="${at(r,C0+j)}" data-cell="A|${esc(a.k)}|${esc(s.k)}" aria-label="Asset ${esc(a.name)}, ${esc(s.name)}: ${ro}">${ro==='pays'?rvMark('D',RC.D,20,sel,d,w*w*vr(s.k)/payV(a))+(w!==1?`<small>×${+w.toFixed(1)}</small>`:''):ro==='supply'?rvMark('Z',RC.Z,20,sel,d,vr(s.k)/supV(a)):''}</button>`}).join('')});
   h+=`<div class="sect" style="${at(rSI,'1 / -1')}"><span>Investors and their signals</span></div>${M.types.length?`<div class="spine" style="background:var(--mute);${at(`${rSI+1} / ${last}`,1)}"></div>`:''}`;
-  rows.forEach(({t,r,sig},i)=>{const c=TC[i%NT],hx=Math.round(20+12*Math.sqrt(SH(t)/tot));
-    h+=`<button class="lab${isSel('type',t.k)?' on':''}" style="${at(r,2)}" data-sel="type|${esc(t.k)}" title="${esc(t.name)}: ${Math.round(100*SH(t)/tot)}% of investors${LINKED(t)?' (chosen)':''}, risk aversion ${f2(t.g)}"><b class="shp hex" style="--c:${c};width:${hx}px;height:${Math.round(hx*.87)}px;font-size:${hx>27?13:11}px"><span>${esc(AB[t.k]).replace(/^(\D+)(\d+)$/,'$1<sub>$2</sub>')}</span></b>${LINKED(t)?'<i class="acqm" aria-hidden="true">⇅</i>':''}</button><button class="newsig" style="${at(r,C0,N+hasE)}" data-newsig="${esc(t.k)}" title="Add a signal for ${esc(t.name)}"><b>${esc(t.name)}</b>${t.signals.length?'':'<span>no private signal</span>'}<i>+ signal</i></button>`+
+  rows.forEach(({t,r,sig},i)=>{const c=TC[i%NT],hx=t.mm?27:Math.round(20+12*Math.sqrt(SH(t)/tot));
+    h+=`<button class="lab${isSel('type',t.k)?' on':''}" style="${at(r,2)}" data-sel="type|${esc(t.k)}" title="${esc(t.name)}: ${t.mm?'market maker':Math.round(100*SH(t)/tot)+'% of investors'+(LINKED(t)?' (chosen)':'')+(+t.n>=1?', strategic':'')+', risk aversion '+f2(t.g)}"><b class="shp hex" style="--c:${c};width:${hx}px;height:${Math.round(hx*.87)}px;font-size:${hx>27?13:11}px"><span>${t.mm?'MM':esc(AB[t.k]).replace(/^(\D+)(\d+)$/,'$1<sub>$2</sub>')}</span></b>${LINKED(t)?'<i class="acqm" aria-hidden="true">⇅</i>':''}</button><button class="newsig" style="${at(r,C0,N+hasE)}" ${t.mm?`data-sel="type|${esc(t.k)}" title="${esc(t.name)}: prices the order flow"><b>${esc(t.name)}</b><span>prices the order flow</span>`:`data-newsig="${esc(t.k)}" title="Add a signal for ${esc(t.name)}"><b>${esc(t.name)}</b>${+t.n>=1?`<em class="kt">strategic${+t.n>1?' ×'+t.n:''}</em>`:''}${t.signals.length?'':'<span>no private signal</span>'}<i>+ signal</i>`}</button>`+
     (!showP?'':M.assets.map((a,j)=>{const tr=t.trades.includes(a.k),se=t.sees.includes(a.k);return `<button class="tb" style="${at(r,CP+j)}" data-cell="X|${esc(t.k)}|${esc(a.k)}" aria-label="${esc(t.name)}, asset ${esc(a.name)}: ${tr?'trades':se?'sees price only':'neither'}"><b class="dm ${tr?'t':se?'s':'n'}${isSel('trade',t.k,a.k)?' sel':''}"></b></button>`}).join(''));
     t.signals.forEach((g,j)=>{const rr=sig[j],on=isSel('signal',t.k,j),AQ=!!(g.acq||g.pool);if(AQ)g={...g,tau:ST(t,j)};
       h+=`<i class="rline sg${g.tau===null?'':' dsh'}${on?' hl':''}" data-row="signal|${esc(t.k)}|${j}" style="${at(rr,C0,N+(UNIT==='var'&&g.tau!==null?1:0))}"></i><button class="lab y${on?' on':''}" style="${at(rr,2)}" data-sel="signal|${esc(t.k)}|${j}" title="Signal ${j+1} of ${esc(t.name)}"><span>${yName(t,j)}</span></button>`+
@@ -877,6 +936,8 @@ function drawStory(){const chip=(txt,sel,on)=>`<button class="chip${on?' sel':''
   M.assets.forEach(a=>{const p=Object.keys(a.pays).filter(sh),z=Object.keys(a.supply).filter(sh);
     h+=`<p>${chip('Asset '+esc(a.name),'asset|'+a.k,isSel('asset',a.k))} pays ${p.length?p.map(k=>chip((a.pays[k]!==1?a.pays[k]+'·':'')+mth(sh(k).name),'shock|'+k,isSel('shock',k))).join(' + '):'<span class="hint">nothing yet</span>'}. Its supply moves with ${z.length?z.map(k=>chip(mth(sh(k).name),'shock|'+k,isSel('shock',k))).join(' + '):'<span class="hint">nothing yet</span>'}.</p>`});
   M.types.forEach((t,i)=>{const tot=M.types.reduce((q,x)=>q+x.share,0);
+    if(t.mm){h+=`<p><i class="dotc" style="background:${TC[i%NT]}"></i> ${chip(esc(t.name),'type|'+t.k,isSel('type',t.k))} sees only the total order flow and sets each price to the expected payoff given it${SOL.ok&&SOL.kyle&&M.assets.length===1?`: price impact <i>λ</i> = ${chip(f2(SOL.kyle.Lam[0][0]),'type|'+t.k)}`:''}.</p>`;return}
+    if(+t.n>=1){h+=`<p><i class="dotc" style="background:${TC[i%NT]}"></i> ${chip(esc(t.name),'type|'+t.k,isSel('type',t.k))} ${+t.n>1?`are ${chip(t.n,'type|'+t.k)} strategic traders`:`is ${chip('one strategic trader','type|'+t.k)}`}${t.g>0?` with risk aversion ${chip(f2(t.g),'type|'+t.k)}`:', risk neutral'}, ${t.signals.length?(+t.n>1?'see ':'sees ')+t.signals.map((s,j)=>chip(`${esc(sigName(s))} <span class="hint">${sigTxt(s)}</span>`,`signal|${t.k}|${j}`,isSel('signal',t.k,j))).join(' and '):(+t.n>1?'have':'has')+' no private signal'} and ${+t.n>1?'send':'sends'} a market order on ${t.trades.filter(as).map(k=>'asset '+esc(as(k).name)).join(' and ')||'nothing'}, knowing it moves the price.</p>`;return}
     h+=`<p><i class="dotc" style="background:${TC[i%NT]}"></i> ${chip(esc(t.name),'type|'+t.k,isSel('type',t.k))}, ${chip(Math.round(100*SH(t)/tot)+'%'+(LINKED(t)?'*':''),'type|'+t.k)} of investors with risk aversion ${chip(f2(t.g),'type|'+t.k)}, ${t.signals.length?'see '+t.signals.map((s,j)=>chip(`${esc(sigName(s))} <span class="hint">${sigTxt((s.acq||s.pool)?{...s,tau:ST(t,j)}:s)}${s.pool?'* attention':s.acq?'* bought':''}</span>`,`signal|${t.k}|${j}`,isSel('signal',t.k,j))).join(' and '):'have no private signal'} and the price of ${t.sees.filter(as).map(k=>esc(as(k).name)).join(', ')||'no asset'}. They trade ${t.trades.filter(as).map(k=>'asset '+esc(as(k).name)).join(' and ')||'nothing'}.</p>`});
   h+=`<p><button class="chip plus" data-add="asset">+ asset</button> <button class="chip plus" data-add="type">+ investor type</button></p></div>`;const el=$('#design');el.innerHTML=h;if(FOCUSK){FOCUSK=false;el.querySelector('.ktrack')?.focus({preventScroll:true})}}
 // ---- inspector
@@ -890,10 +951,14 @@ function drawInsp(){const el=$('#insp');el.hidden=!SEL||TAB==='blueprint'||(!DES
   const {kind,a,b}=SEL;let h='';
   if(kind==='shock'){const s=sh(a);if(!s)return SEL=null,drawInsp();h=`<h3>${s.kind==='Z'?'Noisy supply':'Fundamental'} ${mth(s.name)}</h3><div class="rw"><span>Name</span><input type="text" data-name="shock" value="${esc(s.name)}" maxlength="8" style="max-width:9em"></div>${uslider('tau',s.tau,.1,20)}`}
   if(kind==='asset'){const x=as(a);if(!x)return SEL=null,drawInsp();h=`<h3>Asset ${esc(x.name)}</h3><div class="rw"><span>Name</span><input type="text" data-name="asset" value="${esc(x.name)}" maxlength="6" style="max-width:7em"></div>`+M.shocks.map(s=>{const r=role(a,s.k);const kr=kindRole(s.k);return `<div class="rw"><span>${mth(s.name)}</span><button class="btn2" data-role="${esc(s.k)}|${r==='none'?kr:'none'}" aria-pressed="${r!=='none'}">${kr==='pays'?'pays it':'supply moves with it'}</button></div>${r==='pays'?slider('w|'+s.k,'loading',x.pays[s.k],.1,2,.1):''}`}).join('')}
-  if(kind==='type'){const t=ty(a);if(!t)return SEL=null,drawInsp();const i=M.types.indexOf(t);h=`<h3><i class="dotc" style="background:${TC[i%NT]}"></i>Investor type</h3><div class="rw"><span>Name</span><input type="text" data-name="type" value="${esc(t.name)}" maxlength="14" style="max-width:11em"></div>${LINKED(t)?'':slider('share','Share',t.share,.05,1,.05)}${slider('g','Risk av. <i>γ</i>',t.g,.2,5,.1)}<div class="rw"><span>Share</span><button class="btn2" data-acqt="0" aria-pressed="${!t.acq}">set</button><button class="btn2" data-acqt="1" aria-pressed="${!!t.acq}">chosen at a cost</button></div>`+(t.acq?`<div class="rw"><span>Switch with</span>${M.types.filter(x=>x!==t).map(x=>`<button class="btn2" data-acqvs="${esc(x.k)}" aria-pressed="${t.acq.vs===x.k}">${esc(x.name)}</button>`).join('')||'<span class="hint">add another type</span>'}</div>${slider('sc','Cost <i>c</i> of its information',t.acq.c,0,.5,.005)}<p class="hint acq">Solved share: ${SOL&&SOL.ok&&LINKED(t)?Math.round(100*SH(t)/M.types.reduce((q,x)=>q+x.share,0))+'%':'–'}</p>`:'')+(t.signals.some(g=>g.pool)?capUI(t):'')+
+  if(kind==='type'){const t=ty(a);if(!t)return SEL=null,drawInsp();const i=M.types.indexOf(t),md=t.mm?'mm':+t.n>=1?'strat':'comp',
+    mrow=`<div class="rw"><span>Trades as</span>${[['comp','competitive'],['strat','strategic'],['mm','market maker']].map(([k,l])=>`<button class="btn2" data-mode="${k}" aria-pressed="${md===k}">${l}</button>`).join('')}</div>`,
+    nm=`<div class="rw"><span>Name</span><input type="text" data-name="type" value="${esc(t.name)}" maxlength="14" style="max-width:11em"></div>`;
+    if(t.mm){h=`<h3><i class="dotc" style="background:${TC[i%NT]}"></i>Market maker</h3>${nm}${mrow}`}else{
+    h=`<h3><i class="dotc" style="background:${TC[i%NT]}"></i>Investor type</h3>${nm}${mrow}${md==='strat'?`<label class="sl"><span>Traders <i>N</i></span><input type="range" data-k="n" min="1" max="10" step="1" value="${t.n}"><output>${t.n}</output></label>`:''}${LINKED(t)?'':slider('share','Share',t.share,.05,1,.05)}${slider('g','Risk av. <i>γ</i>',t.g,md==='strat'?0:.2,5,.1)}<div class="rw"><span>Share</span><button class="btn2" data-acqt="0" aria-pressed="${!t.acq}">set</button><button class="btn2" data-acqt="1" aria-pressed="${!!t.acq}">chosen at a cost</button></div>`+(t.acq?`<div class="rw"><span>Switch with</span>${M.types.filter(x=>x!==t).map(x=>`<button class="btn2" data-acqvs="${esc(x.k)}" aria-pressed="${t.acq.vs===x.k}">${esc(x.name)}</button>`).join('')||'<span class="hint">add another type</span>'}</div>${slider('sc','Cost <i>c</i> of its information',t.acq.c,0,.5,.005)}<p class="hint acq">Solved share: ${SOL&&SOL.ok&&LINKED(t)?Math.round(100*SH(t)/M.types.reduce((q,x)=>q+x.share,0))+'%':'–'}</p>`:'')+(t.signals.some(g=>g.pool)?capUI(t):'')+
     M.assets.map(x=>`<div class="rw"><span>Asset ${esc(x.name)}</span><button class="btn2" data-see="${esc(x.k)}" aria-pressed="${t.sees.includes(x.k)}">sees price</button><button class="btn2" data-trd="${esc(t.k)}|${esc(x.k)}" aria-pressed="${t.trades.includes(x.k)}">trades</button></div>`).join('')+
-    `<div class="rw"><button class="chip plus" data-newsig="${esc(t.k)}">+ signal</button></div>`}
-  if(kind==='add'){h=`<h3>Add</h3><div class="addg"><button data-add="D">${rvMark('D',RC.D,20)}<span>Fundamental<small>something assets pay</small></span></button><button data-add="Z">${rvMark('Z',RC.Z,20)}<span>Noisy supply<small>hides information in the price</small></span></button>${M.types.map(t=>`<button data-newsig="${esc(t.k)}"><b class="m" style="color:var(--cE);font-size:20px;width:20px;text-align:center">Y</b><span>Signal for ${esc(t.name)}<small>with its own precision <i>τ</i></small></span></button>`).join('')}<button data-add="asset"><b class="shp sq" style="width:20px;height:20px"></b><span>Asset<small>with its own <i>D</i> and <i>Z</i></small></span></button><button data-add="type"><b class="shp hex" style="--c:var(--ink);width:22px;height:19px"></b><span>Investor type<small>a group of investors</small></span></button></div>`}
+    `<div class="rw"><button class="chip plus" data-newsig="${esc(t.k)}">+ signal</button></div>`}}
+  if(kind==='add'){h=`<h3>Add</h3><div class="addg"><button data-add="D">${rvMark('D',RC.D,20)}<span>Fundamental<small>something assets pay</small></span></button><button data-add="Z">${rvMark('Z',RC.Z,20)}<span>Noisy supply<small>hides information in the price</small></span></button>${M.types.map(t=>`<button data-newsig="${esc(t.k)}"><b class="m" style="color:var(--cE);font-size:20px;width:20px;text-align:center">Y</b><span>Signal for ${esc(t.name)}<small>with its own precision <i>τ</i></small></span></button>`).join('')}<button data-add="asset"><b class="shp sq" style="width:20px;height:20px"></b><span>Asset<small>with its own <i>D</i> and <i>Z</i></small></span></button><button data-add="type"><b class="shp hex" style="--c:var(--ink);width:22px;height:19px"></b><span>Investor type<small>a group of investors</small></span></button>${M.types.some(t=>t.mm)?'':`<button data-add="mm"><b class="shp hex" style="--c:var(--mute);width:22px;height:19px"></b><span>Market maker<small>prices the order flow (Kyle)</small></span></button>`}</div>`}
   if(kind==='err'){h=`<h3>Idiosyncratic error <span class="m">ε</span></h3>`}
   if(kind==='prec'){h=`<h3>Precision <span class="m">τ</span> of a signal</h3>`}
   if(kind==='price'){const x=as(a);if(!x)return SEL=null,drawInsp();h=`<h3>Price of asset ${esc(x.name)}</h3>`}
@@ -965,6 +1030,10 @@ function explain(){const {kind,a,b}=SEL,tot=M.types.reduce((q,x)=>q+x.share,0);
     return `${mth(s.name)} is a fundamental (blue circle): something assets pay. `+(pay.length?`It is part of the payoff of ${list(pay)}. `:'It is not linked yet: tap its crossing with an asset. ')+pv+(see.length?`${list(see)} ${see.length>1?'have':'has'} a private signal on it.`:'Nobody has a private signal on it.')}
   if(kind==='asset'||kind==='price'){const x=as(a),i=M.assets.indexOf(x),p=Object.keys(x.pays).filter(sh).map(k=>(x.pays[k]!==1?x.pays[k]+'·':'')+mth(sh(k).name)),z=Object.keys(x.supply).filter(sh).map(k=>mth(sh(k).name));
     return `Asset ${esc(x.name)} pays ${p.join(' + ')||'nothing yet'}. Its supply moves with ${z.join(' + ')||'nothing yet'}. `+(SOL.ok?`Its price is what the solver finds:<br>${priceK(x,i)}.${kind==='price'?' The diamonds in this column show who trades at this price and who only sees it.':''}`:'')}
+  if(kind==='type'&&ty(a).mm){const t=ty(a),L=SOL.ok&&SOL.kyle?SOL.kyle.Lam:null;
+    return `${esc(t.name)} is a competitive, risk-neutral market maker (Kyle 1985). It never sees a payoff, only the total order flow, and sets each price to the expected payoff given that flow, so it breaks even on average. `+(L?(M.assets.length===1?`Price impact <i>λ</i> = ${f2(L[0][0])}: one unit of order flow moves the price by that much.`:`Price impact <i>Λ</i>: ${M.assets.map((x,j)=>`asset ${esc(x.name)} (${L[j].map(f2).join(', ')})`).join('; ')}.`):'')}
+  if(kind==='type'&&+ty(a).n>=1){const t=ty(a),N=+t.n;
+    return `${esc(t.name)}: ${N===1?'one strategic trader':N+' strategic traders'} (Kyle 1985)${t.g>0?`, risk aversion <i>γ</i> = ${f2(t.g)} spread over the type's share`:', risk neutral'}. Each sends a market order and takes into account that the order moves the price, so it trades less than a competitive investor would and keeps part of its edge. Its signals must be exact.`+(SOL.ok?' '+M.assets.map((x,j)=>`The price reveals ${pc1(SOL.learnPub[j])} of payoff ${esc(x.name)}.`).join(' '):'')}
   if(kind==='type'){const t=ty(a),i=M.types.indexOf(t),sg=t.signals.map((g,j)=>`<br>${yName(t,j)} = ${sigOn(g).map(k=>mth(sh(k).name)).join(' + ')||'…'}${g.tau===null?' (exact)':` + <i>ε</i>, precision ${f2(g.tau)}`}`),tr=t.trades.filter(as).map(k=>esc(as(k).name));
     return `${esc(t.name)}: ${pc1(SH(t)/tot)} of investors, risk aversion <i>γ</i> = ${f2(t.g)}. `+(sg.length?`${sg.length} private signal${sg.length>1?'s':''}:${sg.join('')}<br>`:'No private signal. ')+`Trades ${tr.length?'asset '+list(tr):'nothing'}. `+(SOL.ok?M.assets.map((x,j)=>`Learns ${pc1(SOL.learn[i][j])} of payoff ${esc(x.name)}: ${pc1(SOL.learnPriv[i][j])} privately, ${pc1(Math.max(0,SOL.learn[i][j]-SOL.learnPriv[i][j]))} from prices.`).join(' '):'')}
   if(kind==='signal'){const t=ty(a),g0=t.signals[b],g=g0.acq?{...g0,tau:ST(t,b)}:g0,ks=sigOn(g),one=ks.length===1?sh(ks[0]):null;
@@ -1061,6 +1130,7 @@ function diffLoaded(){const P=M.key&&LM[M.key];if(!P)return null;
     if(a.name!==b.name)put('type|'+a.k,a.name,'renamed to','',b.name);
     if(!a.acq&&!b.acq&&!eq(a.share,b.share))put('type|'+a.k,b.name,'share',f2(a.share),f2(b.share));
     if(!eq(a.g,b.g))put('type|'+a.k,b.name,'risk aversion',f2(a.g),f2(b.g));
+    {const md=x=>x.mm?'market maker':+x.n>=1?'strategic, N = '+x.n:'competitive';if(md(a)!==md(b))put('type|'+a.k,b.name,'trades as',md(a),md(b))}
     A.assets.forEach(x=>{const y=byK(B.assets,x.k);if(!y)return;const ra=a.trades.includes(x.k),rb=b.trades.includes(x.k),sa=a.sees.includes(x.k),sb=b.sees.includes(x.k);
       if(ra!==rb)put('type|'+a.k,b.name,'trades asset '+y.name,ra?'yes':'no',rb?'yes':'no');else if(sa!==sb)put('type|'+a.k,b.name,'sees the price of asset '+y.name,sa?'yes':'no',sb?'yes':'no')});
     for(let j=0;j<Math.max(a.signals.length,b.signals.length);j++){const ga=a.signals[j],gb=b.signals[j],yn='Y'+(j+1);
@@ -1139,7 +1209,7 @@ function update(light){SOL=GEN.solveAcq(M);strip();save();if(light){drawDesign()
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='q')return drawLibrary();
   if(t.dataset.name){const o={shock:sh,asset:as,type:ty}[t.dataset.name](SEL.a);o.name=t.value||'?';return update(true)}
-  const k=t.dataset.k;if(!k)return;const v=+t.value;t.nextElementSibling.textContent=f2(v);
+  const k=t.dataset.k;if(!k)return;const v=+t.value;t.nextElementSibling.textContent=k==='n'?String(v):f2(v);if(k==='n')ty(SEL.a).n=Math.round(v);
   if(k==='vtau')sh(SEL.a).tau=1/Math.max(v,.01);else if(k==='vstau')ty(SEL.a).signals[SEL.b].tau=1/Math.max(v,.01);else if(k==='tau')sh(SEL.a).tau=v;else if(k==='share'||k==='g')ty(SEL.a)[k]=v;else if(k==='stau')ty(SEL.a).signals[SEL.b].tau=v;else if(k.startsWith('w|'))as(SEL.a).pays[k.slice(2)]=v;else if(k==='sk')ty(SEL.a).signals[SEL.b].acq.k=v;else if(k==='sc')ty(SEL.a).acq.c=v;else if(k==='cap')ty(SEL.a).cap=v;
   update(true);
   if(SEL&&(k==='sk'||k==='sc'||k==='cap')){const h=document.querySelector('#insp .hint.acq');if(h){const T_=ty(SEL.a);h.innerHTML=k==='cap'?`Solved: ${poolTxt(T_)}`:k==='sk'?`Solved: <i>τ</i>* = ${SOL&&SOL.ok?f2(ST(T_,SEL.b)):'–'}`:`Solved share: ${SOL&&SOL.ok?Math.round(100*SH(T_)/M.types.reduce((q,x)=>q+x.share,0))+'%':'–'}`}}});
@@ -1162,6 +1232,11 @@ document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let t
     else if(md==='2'&&!was){if(g.tau===null)g.tau=1;delete g.acq;g.pool=true;if(T_.capKind==='ent'&&T_.cap>0){}else{T_.capKind='sum';T_.cap=Math.max(.1,r3((T_.cap||0)+g.tau))}}
     return update()}
   if(t=q('[data-capk]')){const T_=ty(SEL.a),kd=t.dataset.capk;if(kd!==(T_.capKind||'sum')){const K=SOL&&SOL.ok?GEN.capOf(SOL.model,M.types.indexOf(T_),kd):0;T_.capKind=kd;if(K>0)T_.cap=Math.max(kd==='ent'?1:.1,+(+K).toFixed(2))}return update()}
+  if(t=q('[data-mode]')){const T_=ty(SEL.a),md=t.dataset.mode;if(!T_)return;delete T_.mm;delete T_.n;
+    if(md==='strat'){T_.n=1;delete T_.acq;T_.signals.forEach(g=>{delete g.acq;delete g.pool});if(!M.types.some(x=>x.mm)&&M.types.length<6)M.types.push(mmType())}
+    if(md==='mm'){M.types.forEach(x=>{if(x!==T_)delete x.mm});T_.mm=true;T_.signals=[];delete T_.acq;T_.share=0;T_.g=0;T_.trades=[];T_.sees=M.assets.map(x=>x.k)}
+    else{if(!(T_.share>0))T_.share=.5;if(!T_.trades.length)T_.trades=M.assets.map(x=>x.k);if(!T_.sees.length)T_.sees=M.assets.map(x=>x.k)}
+    if(md==='comp'&&!(T_.g>0))T_.g=1;return update()}
   if(t=q('[data-acqt]')){const T_=ty(SEL.a);if(t.dataset.acqt==='1'){const o=M.types.find(x=>x!==T_);T_.acq={c:T_.acq?T_.acq.c:.05,vs:o?o.k:null}}else if(T_.acq){const u=M.types.find(x=>x.k===T_.acq.vs);const s1=SH(T_),s2=u?SH(u):0;delete T_.acq;T_.share=+(+s1).toFixed(3)||.05;if(u)u.share=+(+s2).toFixed(3)||.05}return update()}
   if(t=q('[data-acqvs]')){const T_=ty(SEL.a);if(T_.acq)T_.acq.vs=t.dataset.acqvs;return update()}
   if(t=q('[data-unit]')){UNIT=t.dataset.unit;save();return render()}

@@ -69,3 +69,32 @@ for(const k of ['grossman1980impossibility','verrecchia1982information']){const 
     else if(p[0]==='i')good=p.length===2&&modes.includes(p[1]);
     ok(k+' change '+(i+1)+': mark '+tok+' exists in the model',good)})})}
  console.log(bad?bad+' paper-note check(s) FAILED':'all paper notes ok ('+Object.keys(MODELS).length+' papers, '+nchg+' changes, '+ntok+' marks)')}
+
+// ---- Kyle (1985): market maker and strategic traders, against closed forms and an independent solution
+{let bad=0;const ok=(n,c,d)=>{console.log((c?'PASS ':'FAIL ')+n+(d?': '+d:''));if(!c){bad++;process.exitCode=1}};console.log('\nKyle tests');
+ const ky=(N,g,S0,su2)=>({shocks:[{k:'th',name:'D',tau:1/S0},{k:'Z',name:'Z',tau:1/su2}],assets:[{k:'1',name:'1',pays:{th:1},supply:{Z:1}}],
+  types:[{k:'I',name:'Insider',share:1,g,n:N,signals:[{shock:'th',tau:null}],trades:['1']},{k:'M',name:'MM',share:0,g:0,mm:true,signals:[],trades:[]}]});
+ for(const [N,S0,su2] of [[1,1,1],[1,4,9],[2,1,1],[3,2,.5],[10,1,4]]){const s=G.solve(ky(N,0,S0,su2)),lam=Math.sqrt(N*S0)/((N+1)*Math.sqrt(su2)),beta=Math.sqrt(su2/(N*S0));
+  ok(`N=${N} Σ₀=${S0} σᵤ²=${su2}: λ and β`,s.ok&&Math.abs(s.kyle.Lam[0][0]-lam)<1e-9&&Math.abs(s.kyle.D[0][0][0]/N-beta)<1e-8,s.ok&&s.kyle.Lam[0][0].toFixed(9)+' '+lam.toFixed(9));
+  ok('  every check passes',G.checks(ky(N,0,S0,su2),s).every(c=>c.status!=='fail'))}
+ // risk-averse insider: solve the two equations by bisection on β, independently of the app's solver
+ {const S0=4,su2=9,g=2,f=b=>{const l=b*S0/(b*b*S0+su2);return 1/(2*l+g*l*l*su2)-b};let lo=1e-6,hi=50;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}
+  const b=(lo+hi)/2,l=b*S0/(b*b*S0+su2),s=G.solve(ky(1,g,S0,su2));ok('risk-averse insider (γ = 2) matches bisection',s.ok&&Math.abs(s.C[0][0]-l*b)<1e-8&&Math.abs(s.C[0][1]+l)<1e-8,s.ok&&s.C[0][0].toFixed(9)+' vs '+(l*b).toFixed(9))}
+ // two independent assets with one insider: each price is the one-asset Kyle price
+ {const m={shocks:[{k:'a',name:'D1',tau:1},{k:'b',name:'D2',tau:.25},{k:'z',name:'Z1',tau:1},{k:'w',name:'Z2',tau:1/4}],assets:[{k:'1',name:'1',pays:{a:1},supply:{z:1}},{k:'2',name:'2',pays:{b:1},supply:{w:1}}],
+  types:[{k:'I',name:'I',share:1,g:0,n:1,signals:[{shock:'a',tau:null},{shock:'b',tau:null}],trades:['1','2']},{k:'M',name:'MM',share:0,g:0,mm:true,signals:[],trades:[]}]},s=G.solve(m);
+  ok('two independent assets: each the one-asset Kyle price',s.ok&&Math.abs(s.C[0][0]-.5)<1e-9&&Math.abs(s.C[0][2]+.5)<1e-9&&Math.abs(s.C[1][1]-.5)<1e-9&&Math.abs(s.C[1][3]+.5)<1e-9,s.ok&&G.priceEq(m,s,0,6)+' | '+G.priceEq(m,s,1,6))}
+ // insider and competitive investors: market maker breaks even and every order is a best reply (re-derived here from the solved Λ and orders)
+ {const m={shocks:[{k:'th',name:'D',tau:1},{k:'Z',name:'Z',tau:1}],assets:[{k:'1',name:'1',pays:{th:1},supply:{Z:1}}],
+  types:[{k:'I',name:'Insider',share:1,g:0,n:2,signals:[{shock:'th',tau:null}],trades:['1']},{k:'C',name:'Comp',share:1,g:1,signals:[{shock:'th',tau:2}],trades:['1']},{k:'M',name:'MM',share:0,g:0,mm:true,signals:[],trades:[]}]},s=G.solve(m);
+  if(s.ok){const X=s.X,{Lam,D}=s.kyle,L2=G.lamOf(X,G.flowOf(X,D)),d0=G.orderOf(X,Lam,D,0,1),d1=G.orderOf(X,Lam,D,1,1),err=Math.max(Math.abs(L2[0][0]-Lam[0][0]),...d0[0].map((v,j)=>Math.abs(v-D[0][0][j])),...d1[0].map((v,j)=>Math.abs(v-D[1][0][j])));
+   const O=G.flowOf(X,D),cov=O[0].reduce((a,v,j)=>a+v*(X.F[0][j]-s.C[0][j])*X.V[j],0);
+   ok('insiders plus competitive investors: fixed point holds',err<1e-9,err.toExponential(2));ok('  market maker breaks even: Cov(v − P, ω) = 0',Math.abs(cov)<1e-9,cov.toExponential(2))}else ok('mixed model solves',false,s.msg)}
+ // more insiders put more information into the price; competitive investors add some too
+ {const pubv=m=>{const s=G.solve(m);return s.ok?s.learnPub[0]:NaN},a=[1,2,4,8].map(N=>pubv(ky(N,0,1,1)));ok('price informativeness N/(N+1) rises with N',a.every((v,k)=>Math.abs(v-[1,2,4,8][k]/([1,2,4,8][k]+1))<1e-9),a.map(v=>v.toFixed(4)).join(' < '))}
+ // messages
+ {const m=ky(1,0,1,1);m.types.pop();const s=G.solve(m);ok('strategic type without a market maker gives a message',!s.ok&&/market maker/.test(s.msg),s.msg)}
+ {const m=ky(1,0,1,1);m.types[0].signals[0].tau=2;const s=G.solve(m);ok('noisy signal of a strategic type gives a message',!s.ok&&/exact/.test(s.msg),s.msg)}
+ {const m=ky(1,0,1,1);m.types[0].acq={c:.1,vs:'M'};const s=G.solveAcq(m);ok('information choice with a market maker gives a message',!s.ok&&/not built/.test(s.msg),s.msg)}
+ ok('library model blueprint builds',(()=>{const m=MODELS.kyle1985continuous,s=G.solve(m);const b=G.blueprint(m,s);return b.versions[0].blocks.some(x=>x.id==='clear'&&/order flow/.test(x.name))})());
+ console.log(bad?bad+' Kyle tests failed':'all Kyle tests pass')}

@@ -17,10 +17,12 @@ const inv=A=>{const n=A.length,M=A.map((r,i)=>[...r,...Array.from({length:n},(_,
 function setup(m){const n=m.shocks.length,ix={};m.shocks.forEach((s,i)=>ix[s.k]=i);const ax={};m.assets.forEach((a,i)=>ax[a.k]=i);
   const row=o=>{const r=Array(n).fill(0);for(const k in o||{})if(k in ix)r[ix[k]]=+o[k];return r};
   const F=m.assets.map(a=>row(a.pays)),S=m.assets.map(a=>row(a.supply)),V=m.shocks.map(s=>1/s.tau);
-  const tot=m.types.reduce((a,t)=>a+t.share,0);
-  const types=m.types.map(t=>({lam:t.share/tot,g:t.g,sees:(t.sees||[]).filter(k=>k in ax).map(k=>ax[k]),trades:(t.trades||[]).filter(k=>k in ax).map(k=>ax[k]),
+  const tot=m.types.reduce((a,t)=>a+(t.mm?0:t.share),0)||1,mm=m.types.findIndex(t=>t.mm);
+  // with a market maker (Kyle 1985) everybody else sends market orders: nobody sees a price before trading; the market maker sees the order flow
+  const types=m.types.map(t=>({lam:t.mm?0:t.share/tot,g:t.g,mm:!!t.mm,N:t.mm?0:+t.n>=1?Math.round(+t.n):0,
+    sees:mm>=0?(t.mm?m.assets.map((_,a)=>a):[]):(t.sees||[]).filter(k=>k in ax).map(k=>ax[k]),trades:t.mm?[]:(t.trades||[]).filter(k=>k in ax).map(k=>ax[k]),
     sig:(t.signals||[]).map((s,j)=>({g:s.on?row(s.on):s.shock in ix?row({[s.shock]:1}):s.asset in ax?F[ax[s.asset]]:row({}),tau:s.tau,j})).filter(q=>q.g.some(v=>v))}));
-  return {n,A:m.assets.length,F,S,V,types}}
+  return {n,A:m.assets.length,F,S,V,types,mm}}
 function info(C,t,s,X){const {n,V}=X,H=[],R=[];
   if(s>0)t.sig.forEach(q=>{const pv=q.g.reduce((a,v,j)=>a+v*v*V[j],0);if(q.tau===null){H.push(q.g);R.push((1-s)/s*pv)}else if(q.tau>0){H.push(q.g);R.push(1/(q.tau*s))}});
   t.sees.forEach(a=>{H.push(C[a]);R.push(0)});
@@ -41,13 +43,44 @@ function newton(f,x,tol=1e-10,J0=null){let J=J0&&J0.length===x.length?J0:null,it
     if(stale){if(ry&&t===1&&ny<.9*nr){const s=y.map((v,i)=>v-x[i]),ss=dot(s,s),Js=J.map(row=>dot(row,s));if(ss>0)J=J.map((row,k)=>row.map((v,i)=>v+(ry[k]-r[k]-Js[k])*s[i]/ss))}else J=null}
     x=y;r=ry}
   throw new Error('no convergence')}
+
+// ---- Kyle (1985): a competitive, risk-neutral market maker sets each price to the expected payoff given the order flow; everybody else sends
+// market orders. A strategic type is N traders who take their own price impact into account; a competitive type is a continuum without impact.
+// Unknowns: the price impact Λ (A×A) and the aggregate order of each trading type, D_k (A×n, loadings on the shocks).
+const zer=(r,c)=>[...Array(r)].map(()=>Array(c).fill(0));
+function flowOf(X,D){const {A,n,S}=X,O=S.map(r=>r.map(v=>-v));D.forEach(d=>{if(d)for(let a=0;a<A;a++)for(let j=0;j<n;j++)O[a][j]+=d[a][j]});return O}
+function lamOf(X,O){const {F,V}=X,OV=O.map(r=>r.map((v,j)=>v*V[j]));return mul(mul(F,T(OV)),inv(mul(OV,T(O))))}   // Cov(v,ω) Var(ω)⁻¹
+function orderOf(X,Lam,D,k,s){const {n,A,F}=X,t=X.types[k];if(t.mm||!t.trades.length)return zer(A,n);
+  const {KH,Sig}=info(null,{sig:t.sig,sees:[]},s,X),tr=t.trades,O=flowOf(X,D),Oi=t.N?O.map((r,a)=>r.map((v,j)=>v-D[k][a][j]/t.N)):O,
+    R=tr.map(a=>{const LO=Lam[a].reduce((acc,l,b)=>acc.map((v,j)=>v+l*Oi[b][j]),Array(n).fill(0));return F[a].map((v,j)=>v-LO[j])}),   // payoff net of the price others cause
+    mean=mul(R,KH),Vr=mul(mul(R,Sig),T(R)),out=zer(A,n);let b;
+  if(t.N){const g=t.g>0?t.g*t.N/Math.max(t.lam,1e-12):0,M=tr.map((a,i)=>tr.map((c,j)=>Lam[a][c]+Lam[c][a]+g*Vr[i][j]));b=mul(inv(M),mean).map(r=>r.map(v=>v*t.N))}
+  else b=mul(inv(Vr),mean).map(r=>r.map(v=>v*t.lam/t.g));
+  tr.forEach((a,i)=>out[a]=b[i]);return out}
+function solveMM(m,X){const {n,A,F,S,V}=X,K=X.types.length,tk=X.types.map((t,k)=>!t.mm&&t.trades.length?k:-1).filter(k=>k>=0);
+  const un=x=>{const Lam=[...Array(A)].map((_,a)=>x.slice(a*A,a*A+A)),D=Array(K).fill(null);tk.forEach((k,i)=>{const o=A*A+i*A*n;D[k]=[...Array(A)].map((_,a)=>x.slice(o+a*n,o+a*n+n))});return {Lam,D}};
+  const pk=(Lam,D)=>[...Lam.flat(),...tk.flatMap(k=>D[k].flat())];
+  const res=s=>x=>{const {Lam,D}=un(x),L2=lamOf(X,flowOf(X,D)),r=Lam.flatMap((row,a)=>row.map((v,b)=>v-L2[a][b]));tk.forEach(k=>{const d=orderOf(X,Lam,D,k,s);r.push(...D[k].flatMap((row,a)=>row.map((v,j)=>v-d[a][j])))});return r};
+  // start: a one-asset Kyle impact per asset, then the orders that answer it
+  const sd=r=>Math.sqrt(r.reduce((q,v,j)=>q+v*v*V[j],0))||1,L0=F.map((f,a)=>F.map((_,b)=>a===b?sd(f)/(2*sd(S[a])):0));
+  const start=sc=>{const L=L0.map(r=>r.map(v=>v*sc)),D=Array(K).fill(null);tk.forEach(k=>D[k]=zer(A,n));for(let it=0;it<3;it++)tk.forEach(k=>{D[k]=orderOf(X,L,D,k,1)});return pk(L,D)};
+  let r=null,c0=null,steps=0;
+  for(const sc of [1,.5,2,.25,4]){try{r=newton(res(1),start(sc));break}catch(e){r=null}}
+  if(!r){try{let x=start(1);for(let k=2;k<=10;k++){const q=newton(res(k/10),x);x=q.x;steps+=q.its;if(k===2)c0=q.x}r=newton(res(1),x)}catch(e){r=null}}
+  if(!r)return {ok:false,msg:'No linear Kyle equilibrium found: the market maker cannot price the order flow, or a strategic order explodes.',X};
+  const {Lam,D}=un(r.x),O=flowOf(X,D),C=mul(Lam,O),sol=post(C,null,X,steps+r.its,r.res);sol.kyle={Lam,D,O};return sol}
 function problems(m,X){const p=[];if(!m.assets.length)p.push('Add an asset.');if(!m.types.length)p.push('Add an investor type.');
+  const nmm=m.types.filter(t=>t.mm).length;if(nmm>1)p.push('Only one market maker.');
+  if(nmm){X.types.forEach((t,i)=>{if(t.N&&t.sig.some(q=>q.tau!==null))p.push(`Strategic type ${m.types[i].name}: its signals must be exact (τ = ∞) in this version.`);if(!t.mm&&!t.N&&t.trades.length&&!(t.g>0))p.push(`Type ${m.types[i].name} is competitive and needs risk aversion γ > 0.`)});
+    m.assets.forEach((a,i)=>{if(!X.F[i].some(v=>v))p.push(`Asset ${a.name} pays nothing: give it a payoff shock.`);if(!X.S[i].some(v=>v))p.push(`Asset ${a.name} has no noise trading: the market maker would learn everything.`)});return p}
+  if(X.types.some(t=>t.N))p.push('A strategic type needs a market maker: add one, or make the type competitive.');
   m.assets.forEach((a,i)=>{if(!X.F[i].some(v=>v))p.push(`Asset ${a.name} pays nothing: give it a payoff shock.`);if(!X.S[i].some(v=>v))p.push(`Asset ${a.name} has no supply noise: the price would reveal everything.`);if(!X.types.some(t=>t.trades.includes(i)))p.push(`Nobody trades asset ${a.name}.`)});
   X.types.forEach((t,i)=>{if(t.trades.some(a=>!t.sees.includes(a)))p.push(`Type ${m.types[i].name} trades an asset whose price it does not see.`)});return p}
 function post(C,c0,X,steps,res){const {A}=X,ti=X.types.map(t=>info(C,t,1,X)),pub=info(C,{sig:[],sees:[...Array(A).keys()]},1,X),pv=X.types.map(t=>info(C,{sig:t.sig,sees:[]},1,X));
   const learn=q=>X.F.map(f=>{const pv=f.reduce((a,v,j)=>a+v*v*X.V[j],0);return 1-dot(f,q.Sig.map(r=>dot(r,f)))/pv});
   return {ok:true,C,c0,X,steps,res,types:ti,pub,learn:ti.map(learn),learnPriv:pv.map(learn),learnPub:learn(pub)}}
 function solve(m,C0,J0){const X=setup(m),pr=problems(m,X);if(pr.length)return {ok:false,msg:pr[0],X};
+  if(X.mm>=0)return solveMM(m,X);
   const {n,A}=X,un=x=>[...Array(A)].map((_,a)=>x.slice(a*n,a*n+n));
   if(C0&&C0.length===A&&C0[0].length===n){try{const r=newton(x=>resid(un(x),X,1),C0.flat(),1e-10,J0),s=post(un(r.x),null,X,r.its,r.res);s.J=r.J;return s}catch(e){}}
   let x=X.S.map((r,a)=>{const pv=X.F[a].reduce((q,v,j)=>q+v*v*X.V[j],0),ra=X.types.reduce((q,t)=>q+(t.trades.includes(a)?t.lam/t.g:0),0);return r.map(v=>-v*pv/ra)}).flat(),steps=0,res=0,c0;
@@ -86,7 +119,8 @@ function acqItems(m){const it=[],used=new Set();m.types.forEach((t,i)=>{if(t.acq
     if(u>=0&&u!==i&&!used.has(i)&&!used.has(u)){used.add(i);used.add(u);it.push({kind:'share',i,u,cost:Math.max(0,+t.acq.c||0)})}}
   (t.signals||[]).forEach((g,j)=>{if(g.acq&&g.acq.k!=null&&!g.pool&&g.tau!==null)it.push({kind:'tau',i,j,cost:Math.max(0,+g.acq.k||0)})});
   const pl=poolOf(t);if(pl.length>1&&+t.cap>0)for(let a=0;a<pl.length;a++)for(let b=a+1;b<pl.length;b++)it.push({kind:'cap',i,j:pl[a],k:pl[b],cost:0})});return it}
-function solveAcq(m){let items=acqItems(m);const w=JSON.parse(JSON.stringify(m)),X0=setup(w),pools=[];let C=null;
+function solveAcq(m){let items=acqItems(m);
+  if(m.types.some(t=>t.mm)&&(items.length||m.types.some(t=>(t.signals||[]).some(g=>g.pool)))){const X=setup(m);return {ok:false,msg:'Information choice with a market maker is not built yet: set the shares and precisions.',X}}const w=JSON.parse(JSON.stringify(m)),X0=setup(w),pools=[];let C=null;
   // capacity: each type with pooled signals starts with its capacity split in proportion to the given precisions (equally if none are given)
   w.types.forEach((t,i)=>{const pl=poolOf(t).filter(j=>X0.types[i].sig.some(q=>q.j===j));if(!pl.length||!(+t.cap>0))return;
     const kind=t.capKind==='ent'?'ent':'sum',K=kind==='ent'?Math.max(+t.cap,1):+t.cap,cm=capMath(X0,i,pl),ta=pl.map(j=>Math.max(0,+t.signals[j].tau||0)),S=ta.reduce((a,v)=>a+v,0);
@@ -137,7 +171,14 @@ function solveAcq(m){let items=acqItems(m);const w=JSON.parse(JSON.stringify(m))
   s.acq=items.map(q=>({kind:q.kind,i:q.i,u:q.u,j:q.j,k:q.k,K:q.P?q.P.K:undefined,capKind:q.P?q.P.kind:undefined,cost:q.cost,x:q.x,v:q.v,gap:q.gap,neq:q.neq,curve:q.curve,cap:q.kind==='tau'&&q.x>=TMAX}));return s}
 const e=x=>x===0?'0':Math.abs(x)<1e-3?x.toExponential(1):x.toPrecision(4);
 function checks(m,s){if(!s.ok)return [{status:'fail',name:'Equilibrium',text:s.msg}];const o=[],X=s.X;
-  o.push({status:s.res<1e-7?'pass':'fail',name:'Market clearing',text:`Demand minus supply loads on every shock by at most ${e(s.res)}`});
+  if(s.kyle)o.push({status:s.res<1e-7?'pass':'fail',name:'Market maker and orders',text:`Price = E[payoff | order flow] and every order is a best reply, up to ${e(s.res)}`});
+  else o.push({status:s.res<1e-7?'pass':'fail',name:'Market clearing',text:`Demand minus supply loads on every shock by at most ${e(s.res)}`});
+  if(s.kyle&&X.A===1){const f=X.F[0],Sz=X.S[0],cov=f.reduce((a,v,j)=>a+v*Sz[j]*X.V[j],0),tr=X.types.filter(t=>t.trades.length&&!t.mm),ins=tr.filter(t=>t.sig.length);
+    if(!cov&&ins.length===1&&ins[0].N&&!(ins[0].g>0)&&ins[0].sig.length===1&&ins[0].sig[0].tau===null&&ins[0].sig[0].g.every((v,j)=>v===f[j])&&tr.every(t=>t===ins[0]||!t.sig.length)){
+      const N=ins[0].N,S0=f.reduce((a,v,j)=>a+v*v*X.V[j],0),su=Math.sqrt(Sz.reduce((a,v,j)=>a+v*v*X.V[j],0)),want=Math.sqrt(N*S0)/((N+1)*su),got=s.kyle.Lam[0][0];
+      o.push({status:Math.abs(want-got)<1e-7*Math.max(1,want)?'pass':'fail',name:N===1?'Kyle (1985) closed form':`Kyle closed form, ${N} insiders`,text:`Price impact λ = ${got.toFixed(6)} vs √(NΣ₀)/((N+1)σᵤ) = ${want.toFixed(6)}`});
+      const post=S0-f.reduce((a,v,i)=>a+v*s.pub.Sig[i].reduce((b,w,j)=>b+w*f[j],0),0),wantp=S0/(N+1);   // Var(v | P) = Σ₀/(N+1)
+      o.push({status:Math.abs(S0-post-wantp)<1e-7*Math.max(1,S0)?'pass':'fail',name:'Information in the price',text:`Var(v | P) = ${(S0-post).toFixed(6)} vs Σ₀/(N+1) = ${wantp.toFixed(6)}`})}}
   (s.acq||[]).forEach(q=>{const nm=m.types[q.i].name;if(q.kind==='cap'){if(q.neq>1)o.push({status:'issue',name:'Several information equilibria',text:`${q.neq} splits of ${nm}'s capacity between two signals balance their marginal values; the one shown is reached from the current setting.`});return}
     const int=q.kind==='share'?q.x>0&&q.x<1:q.x>0&&!q.cap,ok=int?Math.abs(q.gap)<1e-7:q.x===0?q.gap<=1e-9:q.gap>=-1e-9;
     // the followed equilibrium can end before the value falls to the cost: no equilibrium is found for higher precision
@@ -148,7 +189,7 @@ function checks(m,s){if(!s.ok)return [{status:'fail',name:'Equilibrium',text:s.m
       ok=p.mv.every((v,k)=>act[k]?Math.abs(v-mu)<=tol:v<=mu+tol);
     o.push({status:ok?'pass':'fail',name:`Capacity split: ${nm}`,text:`τ* = (${p.tau.map(e).join(', ')}) using ${p.kind==='ent'?'a variance-ratio capacity of':'a total precision of'} ${e(p.K)}; value per unit of capacity (${p.mv.map(e).join(', ')})${p.tau.length>1?(ok?': equal where used, not higher where unused':': not equal'):''}`})});
   const pv=s.types.every(q=>q.Sig.every((r,i)=>r[i]>-1e-10));o.push({status:pv?'pass':'fail',name:'Posterior variances',text:pv?'None negative, for every type.':'A variance is negative.'});
-  if(X.A===1){const f=X.F[0],S=X.S[0],pj=f.map((v,j)=>v?j:-1).filter(j=>j>=0),zj=S.map((v,j)=>v?j:-1).filter(j=>j>=0);
+  if(X.A===1&&!s.kyle){const f=X.F[0],S=X.S[0],pj=f.map((v,j)=>v?j:-1).filter(j=>j>=0),zj=S.map((v,j)=>v?j:-1).filter(j=>j>=0);
     if(zj.length===1){const z=zj[0],onD=t=>t.sig.every(q=>q.g.filter(v=>v).length===1);
       if(pj.length===1&&X.types.every(t=>onD(t)&&t.sig.every(q=>q.g[pj[0]]===1&&q.tau!==null))){const want=-X.types.reduce((a,t)=>a+t.lam*t.sig.reduce((b,q)=>b+q.tau,0)/t.g,0)/S[z],got=s.C[0][pj[0]]/s.C[0][z];
         o.push({status:Math.abs(want-got)<1e-6*Math.max(1,Math.abs(want))?'pass':'fail',name:'Hellwig (1980) closed form',text:`Price loading ratio payoff/supply = ${got.toFixed(6)} vs −Σ share·τ/γ = ${want.toFixed(6)}`})}
@@ -160,7 +201,7 @@ function checks(m,s){if(!s.ok)return [{status:'fail',name:'Equilibrium',text:s.m
           if(qa&&un.length===1&&inf[0].g===un[0].g&&Math.abs(X.types[qa.i].lam+X.types[qa.u].lam-1)<1e-12){const g=inf[0].g,se=f[ep]*f[ep]*X.V[ep],sth=f[th]*f[th]*X.V[th],sz=S[z]*S[z]*X.V[z],K=se*(Math.exp(2*g*qa.cost)-1);
             const lam=K>=sth?0:Math.min(1,g*se/Math.sqrt(K*sth/(sth-K)/sz)),gotl=X.types[qa.i].lam;
             o.push({status:Math.abs(lam-gotl)<1e-6?'pass':'fail',name:'Grossman–Stiglitz (1980) share of informed',text:`Solved ${gotl.toFixed(6)} vs closed form ${lam.toFixed(6)} from exp(2γc) = Var(v | P)/Var(v | θ)`})}}}}}
-  o.push({status:'issue',name:'Branch',text:'Follows the equilibrium reached by raising information from zero. Other equilibria can exist and are not searched.'});return o}
+  o.push({status:'issue',name:'Branch',text:s.kyle?'Starts from the one-asset Kyle price impact on each asset and solves by Newton. Other equilibria can exist and are not searched.':'Follows the equilibrium reached by raising information from zero. Other equilibria can exist and are not searched.'});return o}
 const priceEq=(m,s,a,d=3)=>s.C[a].map((v,j)=>[v,m.shocks[j].name]).filter(q=>Math.abs(q[0])>5e-7).map(([v,n],i)=>(v<0?(i?' − ':'−'):(i?' + ':''))+Math.abs(v).toFixed(d)+' '+n).join('')||'0';
 function blueprint(m,s){const B=[],U=[],f4=x=>x.toFixed(4),N=m.types.map(t=>t.name),X=s.X;
   const b=(id,section,name,what,i,o,ck,x={})=>B.push({id,section,name,ref:'generated by the REE studio',what,in:i,out:o,check:{status:x.st||'pass',text:ck},tex:x.tex||'',values:x.vals||[],code:''});
@@ -170,9 +211,13 @@ function blueprint(m,s){const B=[],U=[],f4=x=>x.toFixed(4),N=m.types.map(t=>t.na
   m.assets.forEach((a,i)=>U.push({name:`C_${a.name}`,size:X.n,role:'unknown',block:'conj',solved_by:'solve',meaning:`Price loadings of asset ${a.name} on (${m.shocks.map(q=>q.name).join(', ')})`,values:s.C[i]}));
   m.types.forEach((t,i)=>{const n=t.name,q=s.types[i];
     b('bayes'+i,'3',`Bayes update: ${n}`,`Posterior of x for type ${n} given its signals and the prices it sees.`,['x','G','P',...m.assets.map(a=>`C_${a.name}`)],[`Σ_${n}`,`K_${n}`],'Posterior variances not negative.',{tex:'K=VH\'(HVH\'+R)^{-1},\\quad\\Sigma=V-KHV',vals:m.assets.map((a,j)=>[`learns about payoff ${a.name}`,(100*s.learn[i][j]).toFixed(1)+'%'])});
-    b('cara'+i,'4',`CARA demand: ${n}`,`θ = Var(v | I)⁻¹ (E[v | I] − P) / γ over the assets ${n} trades.`,[`Σ_${n}`,`K_${n}`,'F','P',`γ_${n}`],[`B_${n}`],'Mean–variance demand.',{tex:'\\theta=\\tfrac1\\gamma\\,\\mathrm{Var}(v\\mid I)^{-1}(E[v\\mid I]-P)'});
+    if(s.kyle){const T_=X.types[i];if(T_.mm)b('cara'+i,'4',`Market maker: ${n}`,'Competitive and risk neutral: sets each price to the expected payoff given the order flow ω, P = E[v | ω] = Λω.',['F','V','ω'],['Λ'],'Breaks even on average.',{tex:'P=E[v\\mid\\omega]=\\Lambda\\omega'});
+      else if(T_.N)b('cara'+i,'4',`Strategic market order: ${n}`,`${T_.N} trader${T_.N>1?'s':''}, each sends x = (Λ + Λ' + γ̃ Var)⁻¹ E[v − Λω₋ᵢ | s]: the order takes its own price impact Λ into account.`,[`Σ_${n}`,`K_${n}`,'F','Λ',`γ_${n}`],[`D_${n}`],'Best reply to Λ and to the other orders.',{tex:"x=(\\Lambda+\\Lambda'+\\tilde\\gamma\\,\\mathrm{Var})^{-1}E[v-\\Lambda\\omega_{-i}\\mid s]"});
+      else b('cara'+i,'4',`Competitive market order: ${n}`,`A continuum: θ = Var(v − P | s)⁻¹ E[v − P | s] / γ, no price impact.`,[`Σ_${n}`,`K_${n}`,'F','P',`γ_${n}`],[`D_${n}`],'Mean–variance demand without seeing the price.',{tex:'\\theta=\\tfrac1\\gamma\\,\\mathrm{Var}(v-P\\mid s)^{-1}E[v-P\\mid s]'})}
+    else b('cara'+i,'4',`CARA demand: ${n}`,`θ = Var(v | I)⁻¹ (E[v | I] − P) / γ over the assets ${n} trades.`,[`Σ_${n}`,`K_${n}`,'F','P',`γ_${n}`],[`B_${n}`],'Mean–variance demand.',{tex:'\\theta=\\tfrac1\\gamma\\,\\mathrm{Var}(v\\mid I)^{-1}(E[v\\mid I]-P)'});
     U.push({name:`Σ_${n}`,size:X.n*(X.n+1)/2,role:'derived',block:'bayes'+i,meaning:`Posterior covariance of ${n}`,values:q.Sig.flatMap((r,a)=>r.slice(a))},{name:`K_${n}`,size:X.n*X.n,role:'derived',block:'bayes'+i,meaning:`Posterior-mean map of ${n} (K·H)`,values:q.KH.flat()})});
-  b('clear','5','market clearing','Share-weighted demand equals noisy supply, shock by shock.',[...N.flatMap(n=>[`B_${n}`,`λ_${n}`]),'S'],['R'],`Largest residual ${e(s.res)}.`,{tex:'\\sum_k\\lambda_kB_k(C)=S'});
+  if(s.kyle)b('clear','5','order flow and pricing',`Order flow ω = Σ orders − noise supply; the market maker's Λ solves Λ = Cov(v, ω) Var(ω)⁻¹, and P = Λω. Price impact ${s.X.A===1?'λ = '+s.kyle.Lam[0][0].toFixed(4):'Λ = ('+s.kyle.Lam.map(r=>r.map(v=>v.toFixed(3)).join(' ')).join('; ')+')'}.`,['D','S','F','V'],['Λ','ω'],`Largest residual ${e(s.res)}.`,{tex:'\\Lambda=\\mathrm{Cov}(v,\\omega)\\mathrm{Var}(\\omega)^{-1}'});
+  else b('clear','5','market clearing','Share-weighted demand equals noisy supply, shock by shock.',[...N.flatMap(n=>[`B_${n}`,`λ_${n}`]),'S'],['R'],`Largest residual ${e(s.res)}.`,{tex:'\\sum_k\\lambda_kB_k(C)=S'});
   b('sys','6','system R(C) = 0',`${X.A*X.n} unknowns, ${X.A*X.n} equations.`,['R'],['Fsys'],'Dimensions match.');
   {const it=(s.acq||[]).filter(q=>q.kind!=='cap'),pl=(s.pools||[]).filter(p=>p.js.length>1);
    if(it.length||pl.length){const what=[...it.map(q=>q.kind==='share'?`the share of ${N[q.i]} (against ${N[q.u]})`:`the precision of a signal of ${N[q.i]}`),...pl.map(p=>`the split of ${N[p.i]}'s learning capacity across ${p.js.length} signals`)].join(', '),
@@ -180,9 +225,11 @@ function blueprint(m,s){const B=[],U=[],f4=x=>x.toFixed(4),N=m.types.map(t=>t.na
       gap=it.length?`Value minus cost at the solution: ${it.map(q=>e(q.gap)).join(', ')}.`:'',
       cap=pl.length?`Value per unit of capacity: ${pl.map(p=>`${N[p.i]} (${p.mv.map(e).join(', ')})`).join('; ')}, equal where the capacity is used.`:'';
      b('acq','6','information choice',`Outer step: ${what}, chosen where the value of information equals its cost (for a capacity: where the value per unit of capacity is equal across the signals used); the trading equilibrium is solved inside.`,['Fsys'],out,(gap+' '+cap).trim(),{tex:'\\text{CE}=\\tfrac1{2\\gamma}\\ln\\frac{\\det\\mathrm{Var}(v-P)}{\\det\\mathrm{Var}(v\\mid I)},\\quad \\Delta\\text{CE}=c'})}}
-  b('bench','7','no information','All private signals off: prices load on supply only. Start of section 8.',['Fsys'],['C⁰'],s.c0?`C⁰ = ${s.c0.map(r=>'('+r.map(v=>v.toFixed(3)).join(', ')+')').join('; ')}`:'Solved from the previous solution (warm start).');
-  b('solve','8','solve: continuation','Raise all signal precisions from zero in 11 steps, Newton at each.',['C⁰','Fsys'],['C*'],'Follows one branch; others are not searched.',{st:'issue'});
+  if(s.kyle){b('bench','7','start','Each asset starts with the one-asset Kyle impact √Var(payoff) / (2 √Var(noise)) and the orders that answer it.',['Fsys'],['Λ⁰'],'A guess, not a solved benchmark.');
+    b('solve','8','solve: Newton','Newton on (Λ, orders) from the start; if it fails, other scalings of the start, then a continuation in the signal precision.',['Λ⁰','Fsys'],['Λ*','C*'],'Follows one branch; others are not searched.',{st:'issue'})}
+  else{b('bench','7','no information','All private signals off: prices load on supply only. Start of section 8.',['Fsys'],['C⁰'],s.c0?`C⁰ = ${s.c0.map(r=>'('+r.map(v=>v.toFixed(3)).join(', ')+')').join('; ')}`:'Solved from the previous solution (warm start).');
+  b('solve','8','solve: continuation','Raise all signal precisions from zero in 11 steps, Newton at each.',['C⁰','Fsys'],['C*'],'Follows one branch; others are not searched.',{st:'issue'})}
   return {format:'blueprint/1',model:m.name||'REE studio model',testpoint:m.cite||'',sections:[['0','Setup'],['1','Primitives'],['2','Conjecture'],['3','Beliefs'],['4','Choices'],['5','Clearing'],['6','System'],['7','Benchmark'],['8','Solve & results']],versions:[{id:'m',label:'Model',source:'REE studio',blocks:B,unknowns:U}]}}
-return {solve,solveAcq,ceOf,checks,blueprint,priceEq,setup,capOf};
+return {solve,solveAcq,ceOf,checks,blueprint,priceEq,setup,capOf,orderOf,lamOf,flowOf};
 })();
 if(typeof module!=='undefined')module.exports=GEN;
