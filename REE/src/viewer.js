@@ -32,7 +32,7 @@ function mount(root,BP,opt={}){
       return `<button class="sh${i%2?'':' z'}${SHEET==='stage:'+k?' cur':''}" data-stage="${esc(k)}" title="${esc(t)}"><b>${esc(k)}</b><span>${esc(t)}</span><div class="d">${bs.map(b=>`<i class="${esc(b.check?.status||'open')}"></i>`).join('')}</div></button>`}).join('');
     const GN={unknown:'Unknowns',derived:'Derived',param:'Parameters'},R=rows();let prev=null;
     R.forEach(r=>{
-      if(r.role!==prev){prev=r.role;const c=R.filter(x=>x.role===r.role).length;h+=`<button class="gh" data-fold="${r.role}">${FOLD[r.role]?'▸':'▾'} ${GN[r.role]} (${c})</button>`}
+      if(r.role!==prev){prev=r.role;const c=R.filter(x=>x.role===r.role).length;h+=`<button class="gh" data-fold="${r.role}"><i class="chv${FOLD[r.role]?' r':''}"></i>${GN[r.role]} (${c})</button>`}
       if(FOLD[r.role])return;
       const d=blk(r.def),ds=d?sidx(d.section):-1,sol=r.sol&&blk(r.sol),ss=sol?sidx(sol.section):-1,uses={};
       v.blocks.forEach(b=>{if(b.id!==r.def&&(b.in||[]).includes(r.name)){const k=sidx(b.section);(uses[k]=uses[k]||[]).push(b.id)}});
@@ -58,7 +58,12 @@ function mount(root,BP,opt={}){
       ${b.values?.length?`<table>${b.values.map(([a,v])=>`<tr><td>${esc(a)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`:''}
       <div class="ck ${esc(s)}"><b>${ST[s]||esc(s)}.</b> ${esc(b.check?.text)}</div>${b.code?`<pre><code>${esc(b.code)}</code></pre>`:''}`}
     el.innerHTML=h;el.scrollTop=0}
-  const draw=()=>{bar();map();sheet()};
+  // on a narrow screen the sheet is docked above the nav: the map gets room below it and the chosen mark is kept above it
+  const pad=()=>{const el=$('.sheet');root.style.setProperty('--shh',!el.hidden&&getComputedStyle(el).position==='fixed'?el.offsetHeight+'px':'0px')};
+  const keep=()=>{const el=$('.sheet');if(el.hidden||getComputedStyle(el).position!=='fixed')return;const c=$('.cl.hit')||$('.rl.on');if(!c)return;
+    const top=el.getBoundingClientRect().top,r=c.getBoundingClientRect();if(r.bottom>top-6)window.scrollBy(0,r.bottom-top+12)};
+  const draw=()=>{bar();map();sheet();pad();keep()};
+  if(window.ResizeObserver)new ResizeObserver(pad).observe($('.sheet'));
   root.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let t;
     if(t=q('[data-close]')){SHEET=null}
     else if(t=q('[data-v]')){VI=+t.dataset.v;SEL=ROW=SHEET=null}
