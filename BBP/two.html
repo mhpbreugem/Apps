@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDFDFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<title>BBP · two stocks</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FDFDFB,#131416);--ink:light-dark(#17181C,#ECECEF);--mute:light-dark(#5C5D63,#9A9BA0);--line:light-dark(#DDDCD6,#33343A);--soft:light-dark(#F1F0EC,#222327);
+  --blue:light-dark(#1E3A70,#8FAEE6);--grn:light-dark(#1F5C3D,#74C29A);--fail:#D92D20;--yl:#F5C518;--serif:"Computer Modern Serif","Latin Modern Roman","CMU Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding:14px 0 8px}
+header h1{margin:0;font:700 26px/1 var(--serif);letter-spacing:.02em}header p{margin:0;font:italic 14px var(--serif);color:var(--mute)}
+h2{margin:0;font:600 18px/1.2 var(--serif)}
+section{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-bottom:8px}.sh h2{flex:none}.sh small{color:var(--mute);font-size:12.5px}
+.sl{display:grid;grid-template-columns:8.2em 1fr 3.6em;align-items:center;gap:10px;min-height:40px}
+.sl span{font-size:14px}.sl i{font-family:var(--serif)}.sl output{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:1.5px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:1.5px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--ink);margin-top:-6.5px;border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--ink);border:0;border-radius:0}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #CB7239;outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:0 16px}.seg button{all:unset;cursor:pointer;padding:9px 0 7px;font-size:13.5px;color:var(--mute);border-top:2px solid transparent;-webkit-tap-highlight-color:transparent}
+.seg button[aria-pressed=true]{color:var(--ink);font-weight:600;border-top-color:var(--ink)}
+.rw{display:grid;grid-template-columns:8.2em 1fr;align-items:center;gap:10px;min-height:40px}.rw>span{font-size:14px}
+details summary{cursor:pointer;list-style:none;font:600 18px/1.2 var(--serif);display:flex;align-items:center;gap:8px}details summary::-webkit-details-marker{display:none}
+details summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);margin-right:2px}details[open] summary::before{transform:rotate(45deg);margin-top:-4px}
+details[open] summary{margin-bottom:8px}
+.reset{all:unset;cursor:pointer;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:10px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.tile{padding:9px 8px 9px 0;border-bottom:1px solid var(--line)}.tile small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.tile b{display:block;font:600 21px/1.25 var(--serif);font-variant-numeric:tabular-nums}
+.err{color:var(--fail);font-weight:600;margin:6px 0 0}
+.grid2{display:grid;grid-template-columns:1fr;gap:4px 28px}
+figure{margin:0;padding:8px 0 2px}figcaption{font-size:13.5px;margin-bottom:2px}figcaption small{color:var(--mute)}
+svg.ch{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+svg.ch text{font:11px Inter,system-ui,sans-serif;fill:var(--mute);font-variant-numeric:tabular-nums}
+svg.ch .ax{stroke:var(--line);stroke-width:1}svg.ch .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg.ch .lab{fill:var(--ink)}
+.tip{font-size:12.5px;color:var(--mute);min-height:1.5em;font-variant-numeric:tabular-nums}.tip b{color:var(--ink);font-weight:600}
+.lg{display:flex;gap:14px;font-size:12.5px;color:var(--mute)}.lg i{display:inline-block;width:14px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}.lg i.d{border-top-style:dashed}
+.fp h3{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font:600 16px/1.2 var(--serif)}
+.fp h3 b{flex:none;width:20px;height:20px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 11.5px/1 Inter,system-ui,sans-serif}
+.fp p{margin:0 0 6px;color:var(--mute);font-size:13.5px;max-width:62em}.tx{overflow-x:auto;overflow-y:hidden;padding:2px 0}.tx .katex-display{margin:4px 0;text-align:left}.tx .katex-display>.katex{text-align:left}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{font:italic 13px var(--serif);color:var(--mute);text-align:right;padding:2px 9px;white-space:nowrap}thead th{border-bottom:1px solid var(--ink)}
+td{text-align:right;padding:3px 9px;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0}
+td.ok{color:var(--grn);font-weight:600}td.bad{color:var(--fail);font-weight:600}tr.on td{background:var(--soft)}
+p.note{margin:0 0 8px;color:var(--mute);font-size:13px;max-width:62em}.note b{color:var(--ink);font-weight:600}
+.vr{display:grid;grid-template-columns:8.2em 1fr;align-items:start;gap:0 10px;padding:2px 0}.vr>span{font-size:14px;padding-top:9px}
+button.go{all:unset;cursor:pointer;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;background:var(--ink);color:var(--bg)}button.go[disabled]{opacity:.45;cursor:default}
+.stat{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;font-variant-numeric:tabular-nums;margin:4px 0 6px}.stat b{font:600 16px var(--serif)}
+footer{padding:12px 0;color:var(--mute);font-size:12.5px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(6,1fr)}.grid2{grid-template-columns:1fr 1fr}.cols{display:grid;grid-template-columns:340px 1fr;gap:0 36px;align-items:start}.cols>.left{position:sticky;top:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+header a{margin-left:auto;white-space:nowrap;font-size:13px;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
+.lg i.s{width:9px;height:9px;border:0;background:currentColor}
+ol.how{margin:0;padding-left:1.3em;color:var(--mute);font-size:13.5px;max-width:62em}ol.how li{margin:0 0 5px}ol.how b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>BBP</h1><p>two stocks and a bond</p><a href="./">one stock</a></header>
+<div class="cols">
+<div class="left">
+<section aria-label="State of the world">
+  <div class="sh"><h2>State</h2><button class="reset" id="rs">reset</button></div>
+  <div id="state"></div>
+</section>
+<section aria-label="Bond market"><div class="sh"><h2>Bond noise</h2></div>
+  <div class="seg" id="mode"></div>
+  <p class="note" style="margin-top:6px">Without noise in the bond market, bond-market clearing restricts the two cash flows to a curve: the level set of investors' aggregate bond demand. Beliefs are integrals along that curve (contour method). With bond noise 0.1, the economy of the paper, beliefs are sums over a grid of cash flows.</p>
+  <p class="note">Two independent stocks, payoffs 1 + <i>z<sub>k</sub></i> with sd 0.4; signal precision 1; stock noise sd 0.2; risk aversion 4; discount 0.95; wealth 5; unit supplies; no investment. One investor type per pair of signals, 9 × 9.</p></section>
+</div>
+<div class="right">
+<section aria-live="polite"><div class="sh"><h2>Equilibrium</h2><small id="meta">solving…</small></div><div class="tiles" id="tiles"></div><p class="err" id="err" hidden></p>
+  <p class="note" style="margin-top:8px">Informativeness: posterior minus prior precision of a stock's cash flow, given prices. Revealed aggregate: the combination of the two payoffs that prices pin down best (weights of length 1), and its sd given prices. Exact Bayes adds the Jacobian of the map from noise to the three prices to the beliefs, at the solved prices.</p></section>
+<section>
+  <div class="sh"><h2>What prices reveal</h2></div>
+  <div class="grid2"><figure><figcaption>Cash flows consistent with the prices <small id="rvs"></small></figcaption>
+    <div class="lg"><span><i class="s" style="color:var(--blue)"></i>posterior weight</span><span><i class="s" style="color:var(--yl)"></i>true state</span><span><i class="d" style="border-color:var(--mute)"></i>prior, 1 and 2 sd</span></div><div id="chR"></div><div class="tip" id="tR"></div></figure>
+  <figure><figcaption>Posterior of each cash flow <small>density given prices</small></figcaption><div class="lg"><span><i style="border-color:var(--blue)"></i>stock 1</span><span><i style="border-color:var(--grn)"></i>stock 2</span><span><i class="d" style="border-color:var(--mute)"></i>prior</span></div><div id="chM"></div><div class="tip" id="tM"></div></figure></div>
+</section>
+<section>
+  <div class="sh"><h2>Across states</h2><div class="seg" id="xsel" aria-label="Vary"></div></div>
+  <div class="lg"><span><i style="border-color:var(--blue)"></i>stock 1</span><span><i style="border-color:var(--grn)"></i>stock 2</span><small id="cst" style="color:var(--mute)"></small></div>
+  <div class="grid2"><figure><figcaption>Stock prices</figcaption><div id="ch1"></div><div class="tip" id="t1"></div></figure>
+  <figure><figcaption>Interest rate <i>R<sub>f</sub></i> = 1 / bond price</figcaption><div id="ch2"></div><div class="tip" id="t2"></div></figure>
+  <figure><figcaption>Price informativeness <small>log scale</small></figcaption><div id="ch3"></div><div class="tip" id="t3"></div></figure>
+  <figure><figcaption>Posterior correlation of the two cash flows</figcaption><div id="ch4"></div><div class="tip" id="t4"></div></figure></div>
+</section>
+<section aria-live="polite"><div class="sh"><h2>All 81 states</h2><button class="go" id="gr">Run</button></div>
+  <p class="note">Both cash flows and both stock noises at −2, 0 and 2 sd, every state weighted by its prior probability, no bond-demand shock. Two observations per state, one per stock. Elasticity: slope of log informativeness on log <i>R<sub>f</sub></i>. Each run is added to the table, so the two bond-noise settings can be compared.</p>
+  <div id="gst" class="stat"></div>
+  <figure><figcaption>Informativeness against <i>R<sub>f</sub></i> <small>one square per stock and state, area ∝ probability; log scales</small></figcaption><div id="ch8"></div><div class="tip" id="t8"></div></figure>
+  <div class="tw"><table><thead><tr><th>bond noise</th><th>states</th><th>elasticity</th><th>corr of logs</th><th>geo. mean PI</th><th>posterior corr</th><th>R<sub>f</sub> range</th></tr></thead><tbody id="runs"></tbody></table></div>
+  <button class="reset" id="gclr">clear table</button>
+</section>
+<section><details><summary>How it is computed</summary>
+  <ol class="how">
+  <li><b>Unknowns.</b> Stock and bond holdings of the 81 investor types and the three prices: 246 numbers per state.</li>
+  <li><b>Level set.</b> At hypothetical cash flows <i>z</i>, aggregate bond demand is <i>A<sub>B</sub>(z)</i> = Σ Pr(signals | <i>z</i>) × bond holding. The prices are consistent with every <i>z</i> on the curve <i>A<sub>B</sub>(z)</i> = bond supply.</li>
+  <li><b>Contour integral.</b> Beliefs integrate prior × likelihood of the implied stock noise along the curve, divided by |∇<i>A<sub>B</sub></i>| (co-area formula). 101 lines sweep each direction of cash-flow space (±5 sd); every crossing of the curve is found by bisection and Newton steps and weighted by 1/|slope along the line|; a partition of unity blends the two directions.</li>
+  <li><b>Equilibrium.</b> Every type's three Euler equations and three market-clearing conditions, by Newton's method with an exact Jacobian: holdings change the weights on the curve, and bond holdings move the curve itself.</li>
+  <li><b>Path.</b> The central state starts from the paper's economy with bond noise 0.1 and follows the noise to zero. Other states follow from a solved neighbour by a tangent step and Newton correction.</li>
+  <li><b>Checks.</b> <code>node BBP/test2.js</code>: on the signal grid of the October Julia run (15 signals on ±3.5) prices and informativeness agree with it to 10⁻⁸ in all 78 states it solved. This page uses 9 signals on ±4.5, within 0.3% of finer and wider grids in every state; the October grid truncates signals and is up to 30% off in informativeness in the most extreme states.</li>
+  </ol></details></section>
+</div>
+</div>
+<footer>Port of <code>BBP/julia/revision/mizn2.jl</code>; contour integration as in <code>_common/methods/contour.jl</code>. Solved in the browser, in a worker.</footer>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SZ=0.4,SS=0.2,STATE=[['z',0,'Cash flow <i>z</i><sub>1</sub>',0.8,0.05],['z',1,'Cash flow <i>z</i><sub>2</sub>',0.8,0.05],['u',0,'Stock noise <i>u</i><sub>1</sub>',0.4,0.025],['u',1,'Stock noise <i>u</i><sub>2</sub>',0.4,0.025]];
+const XV={z1:['cash flow 1',[['z',0]]],u1:['noise 1',[['u',0]]],zz:['both cash flows',[['z',0],['z',1]]],uu:['both noises',[['u',0],['u',1]]]};
+const D0={z:[0,0],u:[0,0],mode:'none',xv:'z1'};
+let P=JSON.parse(JSON.stringify(D0));try{Object.assign(P,JSON.parse(localStorage.getItem('bbp2')||'{}'))}catch(e){}
+let O=null,req=0,busy=false,pending=null,curve=[],RUNS=[],sweep=null,timer=0;try{RUNS=JSON.parse(localStorage.getItem('bbp2-runs')||'[]')}catch(e){}
+const f=(v,d=3)=>v==null||!isFinite(v)?'—':(v<0?'−':'')+Math.abs(v).toFixed(d),sig=v=>v>=1000?f(v,0):v>=100?f(v,1):v>=10?f(v,2):f(v,3);
+const save=()=>{try{localStorage.setItem('bbp2',JSON.stringify(P))}catch(e){}};
+const W=new Worker('two-worker.js');
+const seg=(k,opts)=>opts.map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(P[k])===String(v)}">${l}</button>`).join('');
+function controls(){$('#state').innerHTML=STATE.map(([k,i,l,mx,st])=>`<label class="sl"><span>${l}</span><input type="range" data-k="${k}" data-i="${i}" min="${-mx}" max="${mx}" step="${st}" value="${P[k][i]}"><output>${f(P[k][i],k==='z'?2:3)}</output></label>`).join('');
+  $('#mode').innerHTML=seg('mode',[['none','none (contour)'],['noise','0.1 (grid)']]);$('#xsel').innerHTML=seg('xv',Object.entries(XV).map(([k,v])=>[k,v[0]]))}
+function ask(){pending={type:'point',mode:P.mode,th:{z:P.z.slice(),u:P.u.slice()}};pump()}
+function pump(){if(busy||!pending)return;busy=true;const q=pending;pending=null;q.req=++req;$('#meta').textContent='solving…';W.postMessage(q)}
+function tiles(){const o=O,a=o.agg.a,ex=o.exact;$('#tiles').innerHTML=[['Stock price 1',f(o.P[0],4)],['Stock price 2',f(o.P[1],4)],['Interest rate R_f',f(o.Rf,4)],['Informativeness 1',sig(o.PI[0])],['Informativeness 2',sig(o.PI[1])],['Posterior correlation',f(o.corr,4)],
+    ['E[F₁ | prices]',f(o.EF[0],3)],['E[F₂ | prices]',f(o.EF[1],3)],['Revealed aggregate: weights on F₁, F₂',`${f(a[0],2)}, ${f(a[1],2)}`],['its sd given prices',f(o.agg.sd,4)],['PI 1, exact Bayes',ex?sig(ex.PI[0]):'—'],['PI 2, exact Bayes',ex?sig(ex.PI[1]):'—']].map(([l,v])=>`<div class="tile"><small>${l}</small><b>${v}</b></div>`).join('');
+  $('#meta').textContent=`${o.unknowns} unknowns · ${o.npts} ${P.mode==='none'?'points on the curve':'grid points'} · ${o.its} Newton steps · ${Math.round(o.ms)} ms`}
+// cash-flow space: the level set (or the grid) with posterior weights
+function reveal(){const o=O,S=300,pad=26,R=3,sx=v=>pad+(v/SZ+R)/(2*R)*(S-2*pad),sy=v=>S-pad-(v/SZ+R)/(2*R)*(S-2*pad),wm=Math.max(...o.pts.w),grid=P.mode!=='none';
+  $('#rvs').textContent=grid?'grid of cash flows, area ∝ posterior weight':'the level set of aggregate bond demand';
+  const dots=o.pts.z1.map((z,i)=>{const w=o.pts.w[i]/wm;if(w<1e-4||Math.abs(z/SZ)>R||Math.abs(o.pts.z2[i]/SZ)>R)return'';const a=grid?1+9*Math.sqrt(w):2.6;return `<rect x="${(sx(z)-a/2).toFixed(1)}" y="${(sy(o.pts.z2[i])-a/2).toFixed(1)}" width="${a.toFixed(1)}" height="${a.toFixed(1)}" fill="var(--blue)" fill-opacity="${grid?.8:(0.12+0.88*w).toFixed(2)}"/>`}).join('');
+  $('#chR').innerHTML=`<svg class="ch" viewBox="0 0 ${S} ${S}" style="max-width:420px" role="img" aria-label="cash flows consistent with prices">
+    ${[-2,0,2].map(v=>`<line class="ax" x1="${sx(v*SZ)}" x2="${sx(v*SZ)}" y1="${pad}" y2="${S-pad}"/><line class="ax" y1="${sy(v*SZ)}" y2="${sy(v*SZ)}" x1="${pad}" x2="${S-pad}"/><text x="${sx(v*SZ)}" y="${S-8}" text-anchor="middle">${f(v*SZ,1)}</text><text x="${pad-5}" y="${sy(v*SZ)+3.5}" text-anchor="end">${f(v*SZ,1)}</text>`).join('')}
+    <text x="${S-pad}" y="${S-8}" text-anchor="end" class="lab">z₁</text><text x="${pad-5}" y="${pad+4}" text-anchor="end" class="lab">z₂</text>
+    ${[1,2].map(k=>`<circle cx="${sx(0)}" cy="${sy(0)}" r="${k/(2*R)*(S-2*pad)}" fill="none" stroke="var(--mute)" stroke-dasharray="3 3"/>`).join('')}${dots}
+    <rect x="${sx(o.th.z[0])-4.5}" y="${sy(o.th.z[1])-4.5}" width="9" height="9" fill="var(--yl)" stroke="var(--ink)"/></svg>`;
+  $('#tR').innerHTML=`true state <b>(${f(o.th.z[0],2)}, ${f(o.th.z[1],2)})</b> · posterior mean <b>(${f(o.EF[0]-1,3)}, ${f(o.EF[1]-1,3)})</b> · sd <b>${f(o.sd[0],3)}</b>, <b>${f(o.sd[1],3)}</b>`;
+  // marginal posteriors: weights binned along each axis
+  const nb=97,lo=-R*SZ,bw=2*R*SZ/(nb-1),kb=grid?0.1:0.06,h=[new Float64Array(nb),new Float64Array(nb)];let ws=0;                // kernel estimate: the points sit on regular lines
+  o.pts.w.forEach((w,i)=>{ws+=w;if(w<1e-9*wm)return;[o.pts.z1[i],o.pts.z2[i]].forEach((z,k)=>{for(let b=0;b<nb;b++){const d=(lo+b*bw-z)/kb;if(d*d<25)h[k][b]+=w*Math.exp(-d*d/2)/(kb*Math.sqrt(2*Math.PI))}})});
+  const xs=[...Array(nb)].map((_,b)=>lo+b*bw),pr=xs.map(z=>Math.exp(-z*z/(2*SZ*SZ))/(SZ*Math.sqrt(2*Math.PI)));
+  lines($('#chM'),$('#tM'),{xs,ys:[Array.from(h[0],v=>v/ws),Array.from(h[1],v=>v/ws),pr],colors:['var(--blue)','var(--grn)','var(--mute)'],dash:[0,0,1],marks:[o.th.z[0],o.th.z[1]],xl:'cash flow z',dp:2,tip:i=>`z <b>${f(xs[i],2)}</b> · stock 1 <b>${f(h[0][i]/ws,2)}</b> · stock 2 <b>${f(h[1][i]/ws,2)}</b> · prior <b>${f(pr[i],2)}</b>`})}
+// line chart: several series over xs; marks = vertical lines; log = log y-axis
+function lines(el,tipEl,{xs,ys,colors,dash=[],marks=[],xl='',log=false,tip,dp=3}){if(!xs.length){el.innerHTML='';return}const Wd=340,H=150,l=44,r=8,t=8,b=24,T=v=>log?Math.log10(v):v,all=ys.flat().filter(v=>v!=null&&isFinite(T(v))).map(T);
+  let y0=Math.min(...all),y1=Math.max(...all);if(!(y1-y0>1e-9)){y0-=.5;y1+=.5}const x0=xs[0],x1=xs[xs.length-1],sx=v=>l+(v-x0)/(x1-x0||1)*(Wd-l-r),sy=v=>t+(y1-T(v))/(y1-y0)*(H-t-b);
+  const lab=v=>log?sig(Math.pow(10,v)):f(v,dp);
+  el.innerHTML=`<svg class="ch" viewBox="0 0 ${Wd} ${H}" role="img">${[y0,(y0+y1)/2,y1].map(v=>`<line class="ax" x1="${l}" x2="${Wd-r}" y1="${t+(y1-v)/(y1-y0)*(H-t-b)}" y2="${t+(y1-v)/(y1-y0)*(H-t-b)}"/><text x="${l-6}" y="${t+(y1-v)/(y1-y0)*(H-t-b)+3.5}" text-anchor="end">${lab(v)}</text>`).join('')}
+    <text x="${l}" y="${H-6}">${f(x0,2)}</text><text x="${(l+Wd-r)/2}" y="${H-6}" text-anchor="middle">${xl}</text><text x="${Wd-r}" y="${H-6}" text-anchor="end">${f(x1,2)}</text>
+    ${marks.map((v,i)=>v>=x0&&v<=x1?`<line x1="${sx(v)}" x2="${sx(v)}" y1="${t}" y2="${H-b}" stroke="${marks.length>1?colors[i]:'var(--yl)'}" stroke-width="${marks.length>1?1:2}" ${marks.length>1?'stroke-dasharray="2 3"':''}/>`:'').join('')}
+    ${ys.map((y,k)=>{let d='',pen=false;y.forEach((v,i)=>{if(v==null||!isFinite(T(v))){pen=false;return}d+=(pen?'L':'M')+sx(xs[i]).toFixed(1)+' '+sy(v).toFixed(1);pen=true});return `<path class="ln" d="${d}" stroke="${colors[k]}" ${dash[k]?'stroke-dasharray="4 4" stroke-width="1.5"':''}/>`+(y.length<30?y.map((v,i)=>v==null||!isFinite(T(v))?'':`<rect x="${sx(xs[i])-2.5}" y="${sy(v)-2.5}" width="5" height="5" fill="${colors[k]}"/>`).join(''):'')}).join('')}</svg>`;
+  if(tip){tipEl.innerHTML=tip(Math.max(0,xs.findIndex(v=>v>=(marks[0]??0)-1e-9)));el.firstChild.onpointermove=el.firstChild.onpointerdown=e=>{const bx=el.firstChild.getBoundingClientRect(),x=x0+((e.clientX-bx.left)/bx.width*Wd-l)/(Wd-l-r)*(x1-x0);let k=0;xs.forEach((v,i)=>{if(Math.abs(v-x)<Math.abs(xs[k]-x))k=i});tipEl.innerHTML=tip(k)}}}
+function curves(){const rows=curve.slice().sort((a,b)=>a.v-b.v),[name,vars]=XV[P.xv],unit=vars[0][0]==='z'?SZ:SS,xs=rows.map(r=>r.v*unit),now=P[vars[0][0]][vars[0][1]],xl=name;
+  const mk=(el,tp,ys,opt)=>lines($(el),$(tp),{xs,ys,colors:['var(--blue)','var(--grn)'],marks:[now],xl,tip:i=>`${xl} <b>${f(xs[i],2)}</b> · `+ys.map((y,k)=>`${ys.length>1?'stock '+(k+1)+' ':''}<b>${opt&&opt.log?sig(y[i]):f(y[i],4)}</b>`).join(' · '),...opt});
+  mk('#ch1','#t1',[rows.map(r=>r.o.P[0]),rows.map(r=>r.o.P[1])]);mk('#ch2','#t2',[rows.map(r=>r.o.Rf)],{colors:['var(--ink)']});
+  mk('#ch3','#t3',[rows.map(r=>r.o.PI[0]),rows.map(r=>r.o.PI[1])],{log:true});mk('#ch4','#t4',[rows.map(r=>r.o.corr)],{colors:['var(--ink)'],dp:P.mode==='none'?4:3})}
+function askCurve(){curve=[];$('#cst').textContent='computing…';W.postMessage({type:'curve',mode:P.mode,req:++req,vars:XV[P.xv][1],grid:[-2,-1.5,-1,-0.5,0,0.5,1,1.5,2]})}
+// ---- all 81 states
+const wstat=(x,y,w)=>{let Wt=0,mx=0,my=0;w.forEach((v,i)=>{Wt+=v;mx+=v*x[i];my+=v*y[i]});mx/=Wt;my/=Wt;let c=0,vx=0,vy=0;w.forEach((v,i)=>{c+=v*(x[i]-mx)*(y[i]-my);vx+=v*(x[i]-mx)**2;vy+=v*(y[i]-my)**2});return {slope:c/vx,corr:c/Math.sqrt(vx*vy),my}};
+function summary(rows){const ok=rows.filter(r=>r.PI[0]>0&&r.PI[1]>0),x=[],y=[],w=[];ok.forEach(r=>{for(const k of [0,1]){x.push(Math.log(r.Rf));y.push(Math.log(r.PI[k]));w.push(r.w)}});const s=wstat(x,y,w);let Wt=0,c=0;ok.forEach(r=>{Wt+=r.w;c+=r.w*r.corr});
+  return {n:ok.length,elasticity:s.slope,corr:s.corr,geo:Math.exp(s.my),pc:c/Wt,minRf:Math.min(...ok.map(r=>r.Rf)),maxRf:Math.max(...ok.map(r=>r.Rf))}}
+function table(){$('#runs').innerHTML=RUNS.map(r=>`<tr><td>${esc(r.label)}</td><td>${r.n}/81</td><td>${f(r.elasticity,2)}</td><td>${f(r.corr,2)}</td><td>${f(r.geo,2)}</td><td>${f(r.pc,3)}</td><td>${f(r.minRf,2)}–${f(r.maxRf,1)}</td></tr>`).join('')||'<tr><td colspan="7" style="color:var(--mute)">No runs yet.</td></tr>'}
+function scatter(rows){const el=$('#ch8'),Wd=680,H=240,l=44,r=10,t=8,b=24,pts=[];rows.forEach(o=>{for(const k of [0,1])if(o.PI[k]>0)pts.push({x:Math.log10(o.Rf),y:Math.log10(o.PI[k]),k,o})});if(!pts.length){el.innerHTML='';return}
+  let x0=Math.min(...pts.map(p=>p.x)),x1=Math.max(...pts.map(p=>p.x)),y0=Math.min(...pts.map(p=>p.y)),y1=Math.max(...pts.map(p=>p.y));if(x1-x0<.1){x0-=.1;x1+=.1}if(y1-y0<.1){y0-=.1;y1+=.1}
+  const sx=v=>l+(v-x0)/(x1-x0)*(Wd-l-r),sy=v=>t+(y1-v)/(y1-y0)*(H-t-b),wm=Math.max(...rows.map(o=>o.w)),tk=[0.25,0.5,1,2,4,8,16,32,64].filter(v=>Math.log10(v)>=x0&&Math.log10(v)<=x1),ty=[1,3,10,30,100,300,1000,3000].filter(v=>Math.log10(v)>=y0&&Math.log10(v)<=y1);
+  el.innerHTML=`<svg class="ch" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="informativeness against the interest rate">${ty.map(v=>`<line class="ax" x1="${l}" x2="${Wd-r}" y1="${sy(Math.log10(v))}" y2="${sy(Math.log10(v))}"/><text x="${l-6}" y="${sy(Math.log10(v))+3.5}" text-anchor="end">${v}</text>`).join('')}
+    ${tk.map(v=>`<text x="${sx(Math.log10(v))}" y="${H-6}" text-anchor="middle">${v}</text>`).join('')}<text x="${Wd-r}" y="${H-6}" text-anchor="end">R_f</text>
+    ${pts.map((p,i)=>{const a=2.5+7*Math.sqrt(p.o.w/wm);return `<rect data-i="${i}" x="${(sx(p.x)-a/2).toFixed(1)}" y="${(sy(p.y)-a/2).toFixed(1)}" width="${a.toFixed(1)}" height="${a.toFixed(1)}" fill="${p.k?'var(--grn)':'var(--blue)'}" fill-opacity=".7"/>`}).join('')}</svg>`;
+  $('#t8').textContent='Tap a square for its state.';el.firstChild.onpointerdown=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null)return;const p=pts[+i],o=p.o;$('#t8').innerHTML=`stock ${p.k+1} · z <b>(${f(o.z[0],1)}, ${f(o.z[1],1)})</b> · u <b>(${f(o.u[0],1)}, ${f(o.u[1],1)})</b> · R<sub>f</sub> <b>${f(o.Rf,3)}</b> · PI <b>${sig(o.PI[p.k])}</b> · posterior corr <b>${f(o.corr,3)}</b>`}}
+W.onmessage=e=>{const d=e.data;
+  if(d.type==='status'){$('#meta').textContent=d.text;return}
+  if(d.type==='error'){busy=false;$('#err').hidden=false;$('#err').textContent='No equilibrium found at this state ('+d.text+').';$('#meta').textContent='';$('#gr').disabled=false;pump();return}
+  if(d.type==='point'){busy=false;if(pending){pump();return}$('#err').hidden=true;O=d.o;tiles();reveal();askCurve();return}
+  if(d.type==='curveRow'&&d.req===req){curve.push({v:d.v,o:d.o});curves();return}
+  if(d.type==='curveDone'&&d.req===req){$('#cst').textContent='';return}
+  if(d.type==='sweepRow'&&sweep&&d.req===sweep.req){if(d.row)sweep.rows.push(d.row);$('#gst').innerHTML=`<span>solving ${d.k} of ${d.n}…</span>`;if(d.k%9===0)scatter(sweep.rows);return}
+  if(d.type==='sweepDone'&&sweep&&d.req===sweep.req){const s=summary(sweep.rows);scatter(sweep.rows);$('#gr').disabled=false;
+    $('#gst').innerHTML=`<span>elasticity <b>${f(s.elasticity,2)}</b></span><span>corr of logs <b>${f(s.corr,2)}</b></span><span>geo. mean PI <b>${f(s.geo,2)}</b></span><span>posterior corr <b>${f(s.pc,3)}</b></span><span>${s.n} of 81 states · ${Math.round(d.ms/1000)} s</span>`;
+    RUNS.push({label:d.mode==='none'?'none (contour)':'0.1 (grid)',...s});try{localStorage.setItem('bbp2-runs',JSON.stringify(RUNS))}catch(e){}table();sweep=null}};
+document.addEventListener('input',e=>{const t=e.target;if(t.type!=='range')return;P[t.dataset.k][+t.dataset.i]=+t.value;t.nextElementSibling.textContent=f(+t.value,t.dataset.k==='z'?2:3);save();clearTimeout(timer);timer=setTimeout(ask,120)});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.id==='gr'){if(sweep)return;sweep={req:++req,rows:[]};t.disabled=true;$('#cst').textContent='';W.postMessage({type:'sweep',mode:P.mode,req:sweep.req});return}
+  if(t.id==='gclr'){RUNS=[];try{localStorage.removeItem('bbp2-runs')}catch(e){}table();return}
+  if(t.id==='rs'){P.z=[0,0];P.u=[0,0];save();controls();ask();return}
+  if(t.dataset.k){P[t.dataset.k]=t.dataset.v;save();controls();if(sweep){sweep=null;$('#gr').disabled=false;$('#gst').textContent=''}if(t.dataset.k==='mode')ask();else if(O)askCurve()}});
+controls();table();ask();
+}
+</script>
+</body>
+</html>
