@@ -53,6 +53,10 @@ svg.ch .lab{fill:var(--ink)}
 th{font:italic 13px var(--serif);color:var(--mute);text-align:right;padding:2px 9px;white-space:nowrap}thead th{border-bottom:1px solid var(--ink)}
 td{text-align:right;padding:3px 9px;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0}
 td.ok{color:var(--grn);font-weight:600}td.bad{color:var(--fail);font-weight:600}tr.on td{background:var(--soft)}
+p.note{margin:0 0 8px;color:var(--mute);font-size:13px;max-width:62em}.note b{color:var(--ink);font-weight:600}
+.vr{display:grid;grid-template-columns:8.2em 1fr;align-items:start;gap:0 10px;padding:2px 0}.vr>span{font-size:14px;padding-top:9px}
+button.go{all:unset;cursor:pointer;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;background:var(--ink);color:var(--bg)}button.go[disabled]{opacity:.45;cursor:default}
+.stat{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;font-variant-numeric:tabular-nums;margin:4px 0 6px}.stat b{font:600 16px var(--serif)}
 footer{padding:12px 0;color:var(--mute);font-size:12.5px}
 @media(min-width:760px){.tiles{grid-template-columns:repeat(6,1fr)}.grid2{grid-template-columns:1fr 1fr}.cols{display:grid;grid-template-columns:340px 1fr;gap:0 36px;align-items:start}.cols>.left{position:sticky;top:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -67,15 +71,19 @@ footer{padding:12px 0;color:var(--mute);font-size:12.5px}
   <div class="sh"><h2>State</h2><button class="reset" id="rs">reset</button></div>
   <div id="state"></div>
 </section>
+<section aria-label="Model variants"><div class="sh"><h2>Variants</h2><small>R̄ = <span id="rbar"></span></small></div><div id="vars"></div>
+  <p class="note">R̄ is the interest rate at the central state of the same economy with face-value noise. Dollar noise is scaled so that it equals face-value noise there; the second investment rule equals the first there.</p></section>
 <section><details id="pd"><summary>Parameters</summary><div id="pars"></div></details></section>
 </div>
 <div class="right">
-<section aria-live="polite"><div class="sh"><h2>Equilibrium</h2><small id="meta"></small></div><div class="tiles" id="tiles"></div><p class="err" id="err" hidden></p></section>
+<section aria-live="polite"><div class="sh"><h2>Equilibrium</h2><small id="meta"></small></div><div class="tiles" id="tiles"></div><p class="err" id="err" hidden></p>
+  <p class="note" style="margin-top:8px">Signal-to-noise of a market: the sd, over the prior of <i>z</i>, of informed investors' aggregate demand at these prices, divided by the sd of the noise demand (both in bonds or shares). Exact Bayes adds the Jacobian of the map from noise to prices to the beliefs, at the solved prices. BPS: the sd of the cash flow predicted by prices, √(σ² − Var[z | prices]), the model's counterpart of b·σ(price) in Bai, Philippon and Savov (2016).</p></section>
 <section>
   <div class="sh"><h2>Across states</h2><div class="seg" id="xsel" aria-label="Vary"></div></div>
   <div class="grid2"><figure><figcaption>Stock price <small id="c1s"></small></figcaption><div id="ch1"></div><div class="tip" id="t1"></div></figure>
   <figure><figcaption>Interest rate <i>R<sub>f</sub></i> = 1 / bond price</figcaption><div id="ch2"></div><div class="tip" id="t2"></div></figure>
-  <figure><figcaption>Price informativeness <small>posterior − prior precision of <i>z</i></small></figcaption><div id="ch3"></div><div class="tip" id="t3"></div></figure></div>
+  <figure><figcaption>Price informativeness <small id="pis">posterior − prior precision of <i>z</i></small></figcaption><div id="ch3"></div><div class="tip" id="t3"></div></figure>
+  <figure><figcaption>Bond-market signal-to-noise <small>informed / noise demand for bonds</small></figcaption><div id="ch7"></div><div class="tip" id="t7"></div></figure></div>
 </section>
 <section>
   <div class="sh"><h2>Inside this state</h2></div>
@@ -83,11 +91,19 @@ footer{padding:12px 0;color:var(--mute);font-size:12.5px}
   <figure><figcaption>Stock holding by signal <small>one investor type per signal</small></figcaption><div id="ch5"></div><div class="tip" id="t5"></div></figure>
   <figure><figcaption>Bond holding by signal</figcaption><div id="ch6"></div><div class="tip" id="t6"></div></figure></div>
 </section>
+<section aria-live="polite"><div class="sh"><h2>All 175 states</h2><button class="go" id="gr">Run</button></div>
+  <p class="note">Cash flow and stock noise at 5 points, bond noise at 7 points, each within ±2 sd; every state weighted by its prior probability. Slope and correlation of informativeness on <i>R<sub>f</sub></i> across states, at the model's beliefs and with exact Bayes. Each run is added to the table, so variants can be compared.</p>
+  <div id="gst" class="stat"></div>
+  <figure><figcaption>Informativeness against <i>R<sub>f</sub></i> <small>one square per state, area ∝ probability; log scale</small></figcaption><div id="ch8"></div><div class="tip" id="t8"></div></figure>
+  <div class="tw"><table><thead><tr><th>variant</th><th>states</th><th>slope</th><th>corr</th><th>exact slope</th><th>exact corr</th><th>mean PI</th><th>R<sub>f</sub> range</th></tr></thead><tbody id="runs"></tbody></table></div>
+  <button class="reset" id="gclr">clear table</button>
+</section>
+<section><details id="md"><summary>Many independent stocks</summary><div id="many"></div></details></section>
 <section class="fp"><details id="fd"><summary>Fixed point: formulas and numbers</summary><div id="fp"></div></details></section>
 <section><details id="vd"><summary>Check against the Julia code</summary><div id="ver"></div></details></section>
 </div>
 </div>
-<footer>Port of <code>BBP/BBP.jl</code> (one stock and a bond). Solved in the browser by damped Newton from the no-information equilibrium.</footer>
+<footer>Port of <code>BBP/BBP.jl</code> (one stock and a bond), with the variants of the revision; <code>node BBP/test.js</code> checks them against the Julia runs. Solved in the browser by damped Newton from the no-information equilibrium.</footer>
 </div>
 <script src="bbp.js"></script>
 <script>
@@ -95,16 +111,23 @@ footer{padding:12px 0;color:var(--mute);font-size:12.5px}
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const STATE=[['z','Cash flow <i>z</i>',-0.8,0.8,0.02,0],['uS','Stock noise <i>u<sub>S</sub></i>',-0.4,0.4,0.01,0],['uB','Bond noise <i>u<sub>B</sub></i>',-0.2,0.2,0.005,0]];
 const PARS=[['te','Signal prec. <i>τ<sub>ε</sub></i>',0.1,3,0.05],['sz','Cash-flow sd <i>σ<sub>z</sub></i>',0.2,0.6,0.02],['gamma','Risk av. <i>γ</i>',1,8,0.25],['beta','Discount <i>β</i>',0.8,1,0.01],['W','Wealth <i>W</i>',1,5,0.1],['sS','Stock noise sd',0.05,0.5,0.01],['sB','Bond noise sd',0.03,0.3,0.01]];
-const D0={z:0,uS:0,uB:0,te:1,sz:0.4,gamma:4,beta:0.95,W:3,sS:0.2,sB:0.1,c1:true,obs:'both',kappa:0,xv:'z'};
+const D0={z:0,uS:0,uB:0,te:1,sz:0.4,gamma:4,beta:0.95,W:3,sS:0.2,sB:0.1,c1:true,obs:'both',kappa:0,eta:0,rho:0,rule:'ez',share:1,xv:'z'};
 let P={...D0};try{Object.assign(P,JSON.parse(localStorage.getItem('bbp')||'{}'))}catch(e){}
-let m=null,X=null,O=null,S=null,CUR=null,timer=0;
+let m=null,X=null,O=null,S=null,CUR=null,EX=null,timer=0,RB={},RUNS=[],busy=false;try{RUNS=JSON.parse(localStorage.getItem('bbp-runs')||'[]')}catch(e){}
+const NUM=['kappa','eta','rho','share'];
 const f=(v,d=3)=>(Math.abs(v)<5e-7?0:v).toFixed(d).replace('-','−');
 const slider=([k,l,lo,hi,st])=>`<label class="sl"><span>${l}</span><input type="range" data-k="${k}" min="${lo}" max="${hi}" step="${st}" value="${P[k]}"><output>${f(P[k],2)}</output></label>`;
 const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(P[k])===String(v)}">${l}</button>`).join('')}</div>`;
 function controls(){$('#state').innerHTML=STATE.map(slider).join('');
   $('#pars').innerHTML=PARS.map(slider).join('')+`<div class="rw"><span>Consume at <i>t</i> = 1</span>${seg('c1',[[true,'yes'],[false,'no']])}</div><div class="rw"><span>Learn from</span>${seg('obs',[['both','both prices'],['stock','stock'],['bond','bond'],['none','no price']])}</div><div class="rw"><span>Investment cost <i>κ</i></span>${seg('kappa',[[0,'no firm'],[10,'10'],[5,'5'],[2,'2']])}</div>`;
+  $('#vars').innerHTML=`<div class="vr"><span>Bond noise in</span>${seg('eta',[[0,'bonds'],[0.5,'half'],[1,'dollars']])}</div><div class="vr"><span>Noise corr. <i>ϱ</i></span>${seg('rho',[[-0.5,'−0.5'],[0,'0'],[0.5,'+0.5']])}</div><div class="vr"><span>Investment</span>${seg('rule',[['ez','E[z]/κ'],['rf','falls with R<sub>f</sub>']])}</div><div class="vr"><span>Stocks<small style="display:block;color:var(--mute);font-size:12px;line-height:1.2">systematic share</small></span>${seg('share',[[1,'one'],[0.75,'many: 75%'],[0.5,'50%'],[0.25,'25%']])}</div>`;
   $('#xsel').innerHTML=[['z','cash flow z'],['uS','stock noise'],['uB','bond noise']].map(([v,l])=>`<button data-k="xv" data-v="${v}" aria-pressed="${P.xv===v}">${l}</button>`).join('')}
-const mk=()=>BBP.model({te:P.te,sz:P.sz,gamma:P.gamma,beta:P.beta,W:P.W,sS:P.sS,sB:P.sB,c1:P.c1===true||P.c1==='true',obs:{both:[0,1],stock:[0],bond:[1],none:[]}[P.obs],kappa:+P.kappa>0?+P.kappa:Infinity});
+const base=()=>({te:P.te,sz:P.sz,gamma:P.gamma,beta:P.beta,W:P.W,sS:P.sS,sB:P.sB,c1:P.c1===true||P.c1==='true',obs:{both:[0,1],stock:[0],bond:[1],none:[]}[P.obs],kappa:+P.kappa>0?+P.kappa:Infinity,share:+P.share});
+// R̄: the interest rate at the central state of the same economy with face-value noise and the paper's investment rule
+function rbar(b){const k=JSON.stringify(b);if(!(k in RB)){try{const mm=BBP.model({...b,eta:0,rho:0,rule:'ez'}),t={z:0,u:[0,0]};RB[k]=BBP.outcomes(mm,t,BBP.solve(mm,t).x).Rf}catch(e){RB[k]=1}}return RB[k]}
+const mk=()=>{const b=base();return BBP.model({...b,eta:+P.eta,rho:+P.rho,rule:P.rule,Rbar:rbar(b)})};
+const label=()=>{const o=[];if(P.obs!=='both')o.push('learn from '+P.obs);if(!(P.c1===true||P.c1==='true'))o.push('no c₁');o.push(+P.kappa>0?'κ '+P.kappa:'no firm');if(+P.kappa>0&&P.rule==='rf')o.push('I falls with Rf');if(+P.eta)o.push('η '+P.eta);if(+P.rho)o.push('ϱ '+P.rho);if(+P.share<1)o.push('many, '+(100*P.share)+'% syst.');
+  PARS.forEach(([k,l])=>{if(P[k]!==D0[k])o.push(l.replace(/<[^>]+>/g,'').replace(/ .*/,'')+' '+P[k])});return o.join(', ')};
 const th=(o={})=>{const q={...P,...o};return {z:q.z,u:[q.uS,q.uB]}};
 // ---- charts: one series (or a series and a reference), hairline axes, direct end labels, crosshair on hover
 function chart(el,tipEl,{xs,ys,ref,mark,color='var(--ink)',xl,fmt=v=>f(v,3),dots}){const W=340,H=150,l=38,r=10,t=8,b=22;
@@ -125,22 +148,24 @@ function chart(el,tipEl,{xs,ys,ref,mark,color='var(--ink)',xl,fmt=v=>f(v,3),dots
     tipEl.innerHTML=`${esc(xl)} <b>${f(xs[i],2)}</b> · <b>${fmt(ys[i])}</b>${ref?` · prior ${fmt(ref[i])}`:''}`};
   svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>{hv.style.display='none';tipEl.innerHTML=base})}
 // ---- solve the current state (warm from the last solution), then the curve across states
-function point(){m=mk();const e=$('#err');try{const t0=performance.now();S=BBP.solve(m,th(),X);X=S.x;O=BBP.outcomes(m,th(),X);e.hidden=true;
+function point(){m=mk();if($('#md').open)setTimeout(many,0);const e=$('#err');try{const t0=performance.now();S=BBP.solve(m,th(),X);X=S.x;O=BBP.outcomes(m,th(),X);e.hidden=true;
     $('#meta').textContent=`${2*m.S.length+2} unknowns · residual ${S.res.toExponential(1)} · ${(performance.now()-t0).toFixed(0)} ms`;
-    $('#tiles').innerHTML=[['Stock price',f(O.p[0],4)],['Bond price',f(O.p[1],4)],['Interest rate R_f',f(O.Rf,4)],['Informativeness',f(O.PI,3)],['E[z | prices]',f(O.Ez,3)],[isFinite(m.kappa)?'Investment I':'sd[z | prices]',isFinite(m.kappa)?f(O.I,4):f(O.sdz,3)]].map(([a,b])=>`<div class="tile"><small>${a}</small><b>${b}</b></div>`).join('');
+    EX=m.obs.length===2&&m.share===1?BBP.exact(m,th(),X):null;
+    $('#tiles').innerHTML=[['Stock price',f(O.p[0],4)],['Bond price',f(O.p[1],4)],['Interest rate R_f',f(O.Rf,4)],[m.share<1?'Informativeness, one stock':'Informativeness',f(O.PIk,3)],['E[z | prices]',f(O.Ez,3)],[isFinite(m.kappa)?'Investment I':'sd[z | prices]',isFinite(m.kappa)?f(O.I,4):f(O.sdz,3)],
+      ['Forward price R_f·P',f(O.r,4)],['Bond signal-to-noise',f(O.snrB,3)],['Stock signal-to-noise',f(O.snrS,3)],['PI, exact Bayes',EX?f(EX.PI,3):'—'],['E[z | prices], exact',EX?f(EX.Ez,3):'—'],['BPS: predicted sd of z',f(O.bps,4)]].map(([a,b])=>`<div class="tile"><small>${a}</small><b>${b}</b></div>`).join('');
     inside()}catch(err){X=null;O=null;e.hidden=false;e.textContent='No equilibrium found at these values ('+err.message+'). Move a slider back or reset.';$('#meta').textContent='';$('#tiles').innerHTML=''}
-  $('#c1s').textContent=m.c1?'':'(no consumption at t = 1)';if($('#fd').open)fixed();
+  $('#c1s').textContent=m.c1?'':'(no consumption at t = 1)';$('#rbar').textContent=f(m.Rbar,4);$('#pis').textContent=m.share<1?'one stock: market part from prices, idiosyncratic part from its own price':'posterior − prior precision of z';if($('#fd').open)fixed();
   try{localStorage.setItem('bbp',JSON.stringify(P))}catch(e){}}
 function inside(){const pri=m.Z.map(z=>Math.exp(-z*z/(2*m.sz*m.sz))),sp=pri.reduce((a,b)=>a+b,0),h=m.Z[1]-m.Z[0],keep=m.Z.map((z,i)=>Math.abs(z)<=3*m.sz+1e-9?i:-1).filter(i=>i>=0),pick=a=>keep.map(i=>a[i]);
   chart($('#ch4'),$('#t4'),{xs:pick(m.Z),ys:pick(O.q.map(v=>v/h)),ref:pick(pri.map(v=>v/sp/h)),mark:P.z,color:'var(--blue)',xl:'z',fmt:v=>f(v,2)});
   const ks=m.S.map((s,i)=>Math.abs(s)<=2*m.sz+2/Math.sqrt(m.te)?i:-1).filter(i=>i>=0),ps=a=>ks.map(i=>a[i]);
   chart($('#ch5'),$('#t5'),{xs:ps(m.S),ys:ps(O.H[0]),xl:'signal s',dots:true,color:'var(--blue)'});chart($('#ch6'),$('#t6'),{xs:ps(m.S),ys:ps(O.H[1]),xl:'signal s',dots:true,color:'var(--grn)'})}
-function curves(){if(!O)return['#ch1','#ch2','#ch3'].forEach(s=>$(s).innerHTML='');const k=P.xv,[, ,lo,hi]=STATE.find(q=>q[0]===k),n=24,xs=[...Array(n+1)].map((_,i)=>lo+(hi-lo)*i/n),out=xs.map(()=>null);
+function curves(){if(!O)return['#ch1','#ch2','#ch3','#ch7'].forEach(s=>$(s).innerHTML='');const k=P.xv,[, ,lo,hi]=STATE.find(q=>q[0]===k),n=24,xs=[...Array(n+1)].map((_,i)=>lo+(hi-lo)*i/n),out=xs.map(()=>null);
   let i0=0;xs.forEach((v,i)=>{if(Math.abs(v-P[k])<Math.abs(xs[i0]-P[k]))i0=i});
   const run=(from,to,step)=>{let x=X;for(let i=from;i!==to;i+=step){try{const s=BBP.solve(m,th({[k]:xs[i]}),x);x=s.x;out[i]=BBP.outcomes(m,th({[k]:xs[i]}),x)}catch(e){x=null}}};
   run(i0,n+1,1);run(i0-1,-1,-1);CUR={k,xs,out};
   const xl={z:'cash flow z',uS:'stock noise',uB:'bond noise'}[k],g=fn=>out.map(o=>o?fn(o):NaN);
-  chart($('#ch1'),$('#t1'),{xs,ys:g(o=>o.p[0]),mark:P[k],xl,color:'var(--blue)'});chart($('#ch2'),$('#t2'),{xs,ys:g(o=>o.Rf),mark:P[k],xl,color:'var(--grn)'});chart($('#ch3'),$('#t3'),{xs,ys:g(o=>o.PI),mark:P[k],xl,fmt:v=>f(v,2)})}
+  chart($('#ch1'),$('#t1'),{xs,ys:g(o=>o.p[0]),mark:P[k],xl,color:'var(--blue)'});chart($('#ch2'),$('#t2'),{xs,ys:g(o=>o.Rf),mark:P[k],xl,color:'var(--grn)'});chart($('#ch3'),$('#t3'),{xs,ys:g(o=>o.PIk),mark:P[k],xl,fmt:v=>f(v,2)});chart($('#ch7'),$('#t7'),{xs,ys:g(o=>o.snrB),mark:P[k],xl,color:'var(--grn)'})}
 // ---- the fixed point: unknowns, map, numbers
 function fixed(){const el=$('#fp');if(!O){el.innerHTML='<p>No solution to show.</p>';return}const T=m.S.length,tx=t=>{try{return katex.renderToString(t,{displayMode:true,throwOnError:false})}catch(e){return '<code>'+esc(t)+'</code>'}},
     step=(i,t,tex,p,extra='')=>`<h3><b>${i}</b>${t}</h3><div class="tx">${[].concat(tex).map(tx).join('')}</div><p>${p}</p>${extra}`,r=BBP.G(X,th(),m,m.te),mx=a=>Math.max(...a.map(Math.abs));
@@ -157,15 +182,40 @@ function fixed(){const el=$('#fp');if(!O){el.innerHTML='<p>No solution to show.<
 function verify(){const REF=[[0,0,0,0.5914583428317168,1.100664996602106,4.211235823370353],[0.4,-0.2,0.1,0.4595810116000117,0.9488638443747328,2.751034935957411],[-0.8,0.4,-0.2,0.771834300914597,1.157296433471899,6.549247657964583]],mm=BBP.model({c1:false,W:1.5});
   $('#ver').innerHTML=`<p style="color:var(--mute);font-size:13.5px;margin:0 0 6px">The three runs recorded in <code>BBP/results.jsonl</code> (Julia, no consumption at t = 1, W = 1.5), solved again here.</p><div class="tw"><table><thead><tr><th>z, u_S, u_B</th><th>p here</th><th>p Julia</th><th>R_f here</th><th>R_f Julia</th><th>PI here</th><th>PI Julia</th><th>largest diff</th></tr></thead><tbody>${REF.map(([z,a,b,p,R,I])=>{const t={z,u:[a,b]},o=BBP.outcomes(mm,t,BBP.solve(mm,t).x),d=Math.max(Math.abs(o.p[0]-p),Math.abs(o.Rf-R),Math.abs(o.PI-I));
     return `<tr><td>${z}, ${a}, ${b}</td><td>${f(o.p[0],8)}</td><td>${f(p,8)}</td><td>${f(o.Rf,8)}</td><td>${f(R,8)}</td><td>${f(o.PI,6)}</td><td>${f(I,6)}</td><td class="${d<1e-8?'ok':'bad'}">${d.toExponential(1)}</td></tr>`}).join('')}</tbody></table></div>`}
+// ---- all 175 states, one at a time so the page stays responsive
+const saveRuns=()=>{try{localStorage.setItem('bbp-runs',JSON.stringify(RUNS))}catch(e){}};
+function table(){$('#runs').innerHTML=RUNS.map(r=>`<tr><td style="white-space:normal;min-width:12em">${esc(r.label)}</td><td>${r.n}/${r.of}</td><td>${f(r.slope,2)}</td><td>${f(r.corr,2)}</td><td>${r.slopeE!=null?f(r.slopeE,2):'—'}</td><td>${r.corrE!=null?f(r.corrE,2):'—'}</td><td>${f(r.meanPI,2)}</td><td>${f(r.minRf,2)}–${f(r.maxRf,2)}</td></tr>`).join('')||'<tr><td colspan="8" style="color:var(--mute)">No runs yet.</td></tr>'}
+function runGrid(){if(busy)return;busy=true;const mm=mk(),L=label(),T=BBP.states(mm),rows=[],btn=$('#gr'),ex=mm.obs.length===2&&mm.share===1;btn.disabled=true;let i=0,x=null;
+  const step=()=>{const t0=performance.now();while(i<T.length&&performance.now()-t0<40){const t=T[i++];let s=null;try{s=BBP.solve(mm,t,x)}catch(e){try{s=BBP.solve(mm,t)}catch(e2){}}
+      if(s){x=s.x;const o=BBP.outcomes(mm,t,s.x),r={z:t.z,uS:t.u[0],uB:t.u[1],w:BBP.weight(mm,t),Rf:o.Rf,p:o.p[0],PI:o.PI,PIk:o.PIk,bps:o.bps,snrB:o.snrB,I:o.I};
+        if(ex){const e=BBP.exact(mm,t,s.x);r.PIe=e.PI;r.bias=e.bias;r.minority=e.minority}rows.push(r)}else x=null}
+    $('#gst').innerHTML=`<span>solving ${i} of ${T.length}…</span>`;
+    if(i<T.length)return setTimeout(step,0);
+    const st=BBP.summary(mm,rows);busy=false;btn.disabled=false;
+    $('#gst').innerHTML=`<span>slope <b>${f(st.slope,2)}</b></span><span>corr <b>${f(st.corr,2)}</b></span>${st.slopeE!=null?`<span>exact Bayes: slope <b>${f(st.slopeE,2)}</b> corr <b>${f(st.corrE,2)}</b></span><span>mean |bias| <b>${f(st.meanBias,2)}</b> sd</span>`:''}<span>mean PI <b>${f(st.meanPI,2)}</b></span><span>BPS on R<sub>f</sub>: corr <b>${f(st.bpsCorr,2)}</b></span><span>${rows.length} of ${T.length} states solved</span>`;
+    scatter($('#ch8'),$('#t8'),rows);RUNS.push({label:L,n:rows.length,of:T.length,...st});saveRuns();table()};
+  step()}
+function scatter(el,tipEl,rows){const W=680,H=230,l=40,r=10,t=8,b=24,lx=v=>Math.log10(v),xs=rows.map(o=>lx(o.Rf)),ys=rows.map(o=>o.PIk);let x0=Math.min(...xs),x1=Math.max(...xs),y0=0,y1=Math.max(...ys)*1.05;if(x1-x0<1e-9){x0-=.1;x1+=.1}
+  const sx=v=>l+(v-x0)/(x1-x0)*(W-l-r),sy=v=>t+(y1-v)/(y1-y0)*(H-t-b),wm=Math.max(...rows.map(o=>o.w));
+  const tk=[0.25,0.5,1,2,4,8,16,32,64,128].filter(v=>lx(v)>=x0-1e-9&&lx(v)<=x1+1e-9);
+  el.innerHTML=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="informativeness against the interest rate">${[y1*0.25,y1*0.5,y1*0.75].map(v=>`<line class="ax" x1="${l}" x2="${W-r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${l-6}" y="${sy(v)+3.5}" text-anchor="end">${f(v,1)}</text>`).join('')}
+    ${tk.map(v=>`<text x="${sx(lx(v))}" y="${H-6}" text-anchor="middle">${v}</text>`).join('')}<text x="${W-r}" y="${H-6}" text-anchor="end">R_f</text>
+    ${rows.map((o,i)=>{const a=2+6*Math.sqrt(o.w/wm);return `<rect data-i="${i}" x="${(sx(xs[i])-a/2).toFixed(1)}" y="${(sy(ys[i])-a/2).toFixed(1)}" width="${a.toFixed(1)}" height="${a.toFixed(1)}" fill="var(--blue)" fill-opacity=".75"/>`}).join('')}</svg>`;
+  tipEl.textContent='Tap a square for its state.';el.firstChild.addEventListener('pointerdown',e=>{const k=e.target.dataset&&e.target.dataset.i;if(k==null)return;const o=rows[+k];tipEl.innerHTML=`z <b>${f(o.z,2)}</b> · u<sub>S</sub> <b>${f(o.uS,2)}</b> · u<sub>B</sub> <b>${f(o.uB,3)}</b> · R<sub>f</sub> <b>${f(o.Rf,3)}</b> · PI <b>${f(o.PIk,2)}</b>${o.PIe!=null?` (exact ${f(o.PIe,2)})`:''}`})}
+// ---- many independent stocks: closed form at the current forward price
+function many(){const r=O?O.r:0.65,q={rbar:r,te:P.te,gamma:P.gamma,sz:P.sz,sS:P.sS,sB:P.sB},Ns=[1,2,5,10,50,100,500];
+  $('#many').innerHTML=`<p class="note">Stocks with independent cash flows, signals and noise demands, all at the forward price <i>r</i> = R<sub>f</sub>P = ${f(r,3)} of this state; no consumption at t = 1, beliefs as in the paper (conditionally linear). The bond market reveals one number, the forward value of informed investors' total stock demand plus bond noise, so what it adds to any one stock's informativeness falls like 1/N, or 1/N² if bond noise grows with the number of stocks. With a market-wide component of noise trading, choose “many” under Variants: the market portfolio then behaves like the one-stock economy.</p>
+  <div class="tw"><table><thead><tr><th>stocks N</th><th>PI without the bond</th><th>added by the bond</th><th>added, bond noise ∝ N</th></tr></thead><tbody>${Ns.map(N=>{const a=BBP.manyStocks(N,q),b=BBP.manyStocks(N,{...q,aggregate:true});return `<tr><td>${N}</td><td>${f(a.PI0,3)}</td><td>${f(a.gain,4)}</td><td>${f(b.gain,5)}</td></tr>`}).join('')}</tbody></table></div>`}
 const later=()=>{clearTimeout(timer);timer=setTimeout(curves,140)};
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;P[k]=+t.value;t.nextElementSibling.textContent=f(P[k],2);if(!STATE.some(q=>q[0]===k))X=null;point();later()});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.id==='gr'){runGrid();return}if(t.id==='gclr'){RUNS=[];saveRuns();table();return}
   if(t.id==='rs'){const xv=P.xv;P={...D0,xv};X=null;controls();point();return curves()}
-  const k=t.dataset.k;if(!k)return;let v=t.dataset.v;P[k]=v==='true'?true:v==='false'?false:k==='kappa'?+v:v;
+  const k=t.dataset.k;if(!k)return;let v=t.dataset.v;P[k]=v==='true'?true:v==='false'?false:NUM.includes(k)?+v:v;
   t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));if(k!=='xv'){X=null;point()}curves()});
-$('#fd').addEventListener('toggle',()=>{if($('#fd').open)fixed()});$('#vd').addEventListener('toggle',()=>{if($('#vd').open&&!$('#ver').innerHTML)verify()});
+$('#fd').addEventListener('toggle',()=>{if($('#fd').open)fixed()});$('#md').addEventListener('toggle',()=>{if($('#md').open)many()});$('#vd').addEventListener('toggle',()=>{if($('#vd').open&&!$('#ver').innerHTML)verify()});
 window.__bbp={get P(){return P},get O(){return O},get S(){return S},get CUR(){return CUR}};
-controls();point();curves();
+controls();point();curves();table();
 }
 </script>
 </body>
