@@ -427,3 +427,4 @@ body.kb .chat.call .orb{width:64px;height:64px}
 .bkt.on{background:var(--ink);color:var(--bg)}
 .bkw{flex:1;min-width:0}
 .btn.primary[disabled]{opacity:.35;pointer-events:none}
+.sheet .sheet-tr{font-size:19px;font-style:italic;color:var(--ink);opacity:.75;margin:2px 0 8px}

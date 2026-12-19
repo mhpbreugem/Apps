@@ -580,10 +580,10 @@ function drawGrid(){
   document.getElementById("zr").value=z;document.getElementById("zo").disabled=z===0;document.getElementById("zi").disabled=z===ZOOMS.length-1;
   document.getElementById("pinfo").innerHTML=`<span><span class="sq" style="--c:var(--ok)"></span>${pg[3]}</span><span><span class="sq" style="--c:var(--mid)"></span>${pg[2]}</span><span><span class="sq" style="--c:var(--bad)"></span>${pg[1]+pg[0]}</span>`;}
 function openSheet(c){
-  const p=st(c.id),b=band(c),col=["var(--muted)","var(--bad)","var(--mid)","var(--ok)"][b];
+  const p=st(c.id),b=band(c),col=["var(--muted)","var(--bad)","var(--mid)","var(--ok)"][b],tr=c.tr||(PK.translit?PK.translit(c.fa[0]):"");
   SHEET.innerHTML=`<div class="sheet-in"><div class="sheet-top"><div class="en">${esc(c.en)}</div><button class="x" id="sx" aria-label="Close">${ic("close","s")}</button></div>
     <div class="fa1" data-say="${esc(c.fa[0])}">${esc(c.fa[0])}${PK.speechLang?ic("speaker","s"):""}</div>
-    <div class="meta"><span class="sq" style="--c:${col}"></span>${p?meter(p.l):ic("spark","s")}${c.tr?`<span>${esc(c.tr)}</span>`:""}<span class="badge">${c.deck}</span>${p&&p.n?`<span>${ic("check","s")} ${p.n-p.w}/${p.n}</span>`:""}</div></div>`;
+    ${tr?`<div class="sheet-tr">${esc(tr)}</div>`:""}<div class="meta"><span class="sq" style="--c:${col}"></span>${p?meter(p.l):ic("spark","s")}<span class="badge">${c.deck}</span>${p&&p.n?`<span>${ic("check","s")} ${p.n-p.w}/${p.n}</span>`:""}</div></div>`;
   SHEET.hidden=false;document.getElementById("sx").onclick=closeSheet;}
 function closeSheet(){SHEET.hidden=true;SHEET.innerHTML="";}
 // ---------- words ----------
