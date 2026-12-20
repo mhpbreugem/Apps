@@ -576,7 +576,7 @@ function drawGrid(){
   const z=zoomIdx(),cols=ZOOMS[z],lbl=cols<=6?2:cols<=10?1:0;
   const MC=MCARDS(),a=mapPage*PER,slice=MC.slice(a,a+PER),pg=[0,0,0,0];slice.forEach(c=>pg[band(c)]++);
   g.className="grid lbl"+lbl;g.style.setProperty("--cols",cols);g.style.setProperty("--gap",lbl?"6px":cols>20?"2px":"3px");
-  g.innerHTML=slice.map(c=>{const i=CARDS.indexOf(c);return`<button class="t b${band(c)}${i===mapSel?" sel":""}" data-i="${i}" aria-label="${esc(c.en)}">${lbl?`<span class="te">${esc(enOf(c))}</span><span class="tf">${esc(c.fa[0])}</span>`:""}</button>`;}).join("");
+  g.innerHTML=slice.map(c=>{const i=CARDS.indexOf(c);return`<button class="t b${band(c)}${i===mapSel?" sel":""}" data-i="${i}" aria-label="${esc(c.en)}">${lbl?`<span class="te">${esc(enOf(c))}</span><span class="tf">${esc(c.fa[0])}</span>${lbl===2?`<span class="tt">${esc(c.tr||(PK.translit?PK.translit(c.fa[0]):""))}</span>`:""}`:""}</button>`;}).join("");
   document.getElementById("zr").value=z;document.getElementById("zo").disabled=z===0;document.getElementById("zi").disabled=z===ZOOMS.length-1;
   document.getElementById("pinfo").innerHTML=`<span><span class="sq" style="--c:var(--ok)"></span>${pg[3]}</span><span><span class="sq" style="--c:var(--mid)"></span>${pg[2]}</span><span><span class="sq" style="--c:var(--bad)"></span>${pg[1]+pg[0]}</span>`;}
 function openSheet(c){
