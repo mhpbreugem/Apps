@@ -74,7 +74,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .t{background:var(--un);--fg:var(--ink);padding:0}
 .k1{background:var(--c1)!important;--fg:#1B2E14}.k2{background:var(--c2)!important;--fg:#0E2A14}.k3{background:var(--c3)!important;--fg:#fff}.k4{background:var(--c4)!important;--fg:#fff}
 .k5{background:var(--w1)!important;--fg:#3A1E10}.k6{background:var(--w2)!important;--fg:#fff}
-.grid.quads{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.grid.quads{display:grid;gap:10px;align-content:start}
+.qrow{display:grid;gap:10px;min-height:0}
+.qg .ph{background:none;box-shadow:inset 0 0 0 1px var(--un)}
 .quad{min-height:0;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:14px;background:var(--card)}
 .ql{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted);line-height:1.2}.ql b{font:800 13px var(--fa);color:var(--ink);direction:ltr}
 .qg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--qc),minmax(0,1fr));grid-auto-rows:var(--qh);gap:2px;align-content:start}
@@ -113,14 +115,25 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <script>
 const VOCAB=__VOCAB__;
 const KEY="kashi-lite-v1",SECS=120,ZOOMS=["fit",4,2];
-// GOAL: words on the overview screen, a quarter per level. Raise to 2000 when 1000 is done.
-const GOAL=1000,LV=["A1","A2","B1","B2"];
+const LV=["A1","A2","B1","B2"];
+// Goal plan: stage 1 = 500 A1 + 500 A2 (1000); stage 2 adds 1000 B1 (2000); stage 3 adds 2 x 1000 B2 (4000).
+// A block with fewer words in the app than its size shows the missing ones as empty rings.
+const PLAN=[{lv:"A1",n:500,st:0,from:0},{lv:"A2",n:500,st:0,from:0},{lv:"B1",n:1000,st:1,from:0},{lv:"B2",n:1000,st:2,from:0},{lv:"B2",n:1000,st:2,from:1000}];
+const STAGE_UP=.9;  // share of the current stage's words known (3 right in a row) that opens the next stage
 // ---------- words ----------
 const W=[];{let lv="A1";VOCAB.split("\n").forEach(l=>{if(!l.trim())return;if(l[0]==="#"){lv=l.slice(1).trim();return;}
   const[en,fa,tr]=l.split("|");W.push({id:lv+":"+en,i:W.length,lv,en,fa:fa.split("/"),tr:tr||""});});}
 const faN=x=>String(x).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-const GW=[],NQ=[];  // GW: goal words by level; NQ: order new words are introduced in (goal set first)
-function buildGoal(){GW.length=0;LV.forEach(l=>GW.push(...W.filter(w=>w.lv===l).slice(0,GOAL/4)));const g=new Set(GW);NQ.push(...GW,...W.filter(w=>!g.has(w)));}
+const GW=[],NQ=[];let BLOCKS=[];  // GW: goal words of the current stage; NQ: order new words come in
+const known=w=>(S.s[w.id]||0)>=3;
+function buildGoal(){
+  if(S.stage===undefined)S.stage=0;
+  for(;;){BLOCKS=PLAN.filter(b=>b.st<=S.stage).map(b=>({...b,w:W.filter(w=>w.lv===b.lv).slice(b.from,b.from+b.n)}));
+    GW.length=0;BLOCKS.forEach(b=>GW.push(...b.w));
+    const k=GW.filter(known).length,last=Math.max(...PLAN.map(b=>b.st));
+    if(S.stage<last&&GW.length&&k>=STAGE_UP*GW.length){S.stage++;save();continue;}break;}
+  const g=new Set(GW);NQ.length=0;NQ.push(...GW,...W.filter(w=>!g.has(w)));}
+const goalSize=()=>BLOCKS.reduce((a,b)=>a+b.n,0);
 const enOf=w=>w.en.split(";")[0].replace(/^a /,"").trim();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>s.normalize("NFC").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[أإ]/g,"ا")
@@ -187,7 +200,7 @@ function finish(){clearInterval(run.tm);const r=run;run=null;setTimeout(drawGrid
 let sorted=localStorage.getItem(KEY+"srt")!=="0",page=0,sel=-1,zoom=Math.min(2,+(localStorage.getItem(KEY+"z2")||0)),fit={c:20,h:0};
 function drawPages(){const t=["همه",...LV];document.getElementById("pages").innerHTML=t.map((x,i)=>`<button role="tab" aria-selected="${i===page}" data-p="${i}"${i?' dir="ltr"':""}>${x}</button>`).join("");}
 const listFor=p=>p?W.filter(w=>w.lv===LV[p-1]):GW;
-function goalCount(){let k=0;GW.forEach(w=>{if((S.s[w.id]||0)>=3)k++;});document.getElementById("goal").innerHTML=`بلد <b>${faN(k)}</b> از ${faN(GOAL)}`;}
+function goalCount(){const k=GW.filter(known).length;document.getElementById("goal").innerHTML=`بلد <b>${faN(k)}</b> از ${faN(goalSize())} · مرحلهٔ ${faN(S.stage+1)}`;}
 // "fit": the fewest columns for which one page of squares fits the screen below the map's top, rows stretched to fill it
 function bestCols(n,Wd,H,gap){let c=4;for(;c<80;c++){const r=Math.ceil(n/c);if(r*((Wd-(c-1)*gap)/c)+(r-1)*gap<=H)break;}return c;}
 function measureFit(){const g=document.getElementById("grid"),n=listFor(page).length,gap=3,Wd=g.clientWidth;
@@ -195,10 +208,15 @@ function measureFit(){const g=document.getElementById("grid"),n=listFor(page).le
   for(;c<80;c++){const r=Math.ceil(n/c);if(r*((Wd-(c-1)*gap)/c)+(r-1)*gap<=H)break;}
   const r=Math.ceil(n/c);fit={c,h:Math.max(4,Math.floor((H-(r-1)*gap)/r))};}
 function quads(g,order,dot){g.className="grid quads";g.style.gridAutoRows="";
-  const parts=LV.map(l=>GW.filter(w=>w.lv===l));
-  g.innerHTML=parts.map((p,i)=>{const k=p.filter(w=>(S.s[w.id]||0)>=3).length;return `<section class="quad" aria-label="${LV[i]}"><div class="ql"><b>${LV[i]}</b><span>${faN(k)}/${faN(p.length)}</span></div><div class="qg">${order(p).map(dot).join("")}</div></section>`;}).join("");
-  const q=g.querySelector(".qg"),n=Math.max(...parts.map(p=>p.length)),c=bestCols(n,q.clientWidth,q.clientHeight,2),cell=(q.clientWidth-(c-1)*2)/c;
-  g.querySelectorAll(".qg").forEach(x=>{x.style.setProperty("--qc",c);x.style.setProperty("--qh",cell+"px");});
+  const rows=[];BLOCKS.forEach(b=>{(rows[b.st]=rows[b.st]||[]).push(b);});
+  const GAP=2,RG=10,PAD=16,LAB=20,Wd=g.clientWidth,H=g.clientHeight;
+  // largest dot size s for which every row fits: blocks share a row's width, rows stack
+  const lay=s=>{let tot=0;const out=rows.map(r=>{const bw=(Wd-(r.length-1)*RG)/r.length-PAD,c=Math.max(1,Math.floor((bw+GAP)/(s+GAP))),h=Math.ceil(Math.max(...r.map(b=>b.n))/c)*(s+GAP)-GAP+PAD+LAB;tot+=h;return {c,h};});return {out,tot:tot+(rows.length-1)*RG};};
+  let lo=2,hi=60;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(lay(m).tot<=H)lo=m;else hi=m;}
+  const L=lay(lo);g.style.gridTemplateRows=L.out.map(o=>o.h+"px").join(" ");g.style.gridTemplateColumns="1fr";
+  g.innerHTML=rows.map((r,ri)=>`<div class="qrow" style="grid-template-columns:repeat(${r.length},minmax(0,1fr))">${r.map(b=>{
+    const k=b.w.filter(known).length,miss=b.n-b.w.length,nm=b.lv+(PLAN.filter(x=>x.lv===b.lv).length>1?(b.from?" ۲":" ۱"):"");
+    return `<section class="quad" aria-label="${b.lv}"><div class="ql"><b>${nm}</b><span>${faN(k)}/${faN(b.n)}</span></div><div class="qg" style="--qc:${L.out[ri].c};--qh:${lo}px">${order(b.w).map(dot).join("")}${'<i class="t ph" aria-hidden="true"></i>'.repeat(Math.max(0,miss))}</div></section>`;}).join("")}</div>`).join("");
   const zb=document.getElementById("zi");zb.setAttribute("aria-label","بزرگ‌نمایی");zb.setAttribute("aria-pressed",false);goalCount();}
 function drawGrid(){const g=document.getElementById("grid"),isFit=ZOOMS[zoom]==="fit";if(isFit&&page)measureFit();
   const cols=isFit?fit.c:ZOOMS[zoom],lbl=isFit?0:zoom===2?3:2;
@@ -212,7 +230,7 @@ function drawGrid(){const g=document.getElementById("grid"),isFit=ZOOMS[zoom]===
   goalCount();
   g.innerHTML=list.map(w=>`<button class="t k${band(w)}${w.i===sel?" sel":""}" data-i="${w.i}" aria-label="${esc(enOf(w))} · ${esc(w.fa[0])}">${lbl?`<span class="te">${esc(enOf(w))}</span><span class="tf">${esc(w.fa[0])}</span><span class="tt">${esc(w.tr)}</span>`:""}</button>`).join("");
   const zb=document.getElementById("zi");zb.setAttribute("aria-label",zoom===ZOOMS.length-1?"کوچک‌نمایی":"بزرگ‌نمایی");zb.setAttribute("aria-pressed",zoom>0);}
-function paint(w){const el=document.querySelector(`#grid [data-i="${w.i}"]`);if(el)el.className="t k"+band(w)+(w.i===sel?" sel":"");goalCount();}
+function paint(w){const st=S.stage;buildGoal();if(S.stage!==st){drawGrid();}const el=document.querySelector(`#grid [data-i="${w.i}"]`);if(el)el.className="t k"+band(w)+(w.i===sel?" sel":"");goalCount();}
 function setZoom(z){zoom=Math.min(ZOOMS.length-1,Math.max(0,z));try{localStorage.setItem(KEY+"z2",zoom);}catch(e){}drawGrid();
   const el=document.querySelector(`#grid [data-i="${sel}"]`);if(el)el.scrollIntoView({block:"center"});}
 function openSheet(w){const s=S.s[w.id],b=band(w),c=legOf(b)[2];
