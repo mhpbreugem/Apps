@@ -76,13 +76,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .t{background:var(--un);--fg:var(--ink);padding:0}
 .k1{background:var(--learn)!important;--fg:#10280F}.k3{background:var(--known)!important;--fg:#fff}
 .k5{background:var(--miss)!important;--fg:#fff}
-.grid.quads{display:grid;gap:10px;align-content:start}
-.qrow{display:grid;gap:10px;min-height:0}
-.qg .ph{background:none;box-shadow:inset 0 0 0 1px var(--un)}
-.quad{min-height:0;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:14px;background:var(--card)}
-.ql{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted);line-height:1.2}.ql b{font:800 13px var(--fa);color:var(--ink);direction:ltr}
-.qg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--qc),minmax(0,1fr));grid-auto-rows:var(--qh);gap:2px;align-content:start}
-.qg .t{border-radius:50%;aspect-ratio:1;width:100%}
+.grid.strip{display:flex;gap:26px;overflow-x:auto;overflow-y:hidden;background:var(--card);border-radius:20px;padding:12px;align-items:flex-start;scrollbar-width:none;overscroll-behavior-x:contain}.grid.strip::-webkit-scrollbar{display:none}
+.lvg{flex:none;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),var(--s));grid-auto-columns:var(--s);gap:3px}
+.lvg .t{border-radius:50%;width:100%;height:100%}
+.lvg .ph{background:none;box-shadow:inset 0 0 0 1px var(--un)}
 .grid.lbl2{overflow-y:auto;overscroll-behavior:contain}
 .lbl0 .t{aspect-ratio:1;width:100%;align-self:center;border-radius:50%}
 .t.sel{outline:2px solid var(--ink);outline-offset:2px}
@@ -260,16 +257,11 @@ function measureFit(){const g=document.getElementById("grid"),n=listFor(page).le
   const H=Math.max(120,g.clientHeight);let c=6;
   for(;c<80;c++){const r=Math.ceil(n/c);if(r*((Wd-(c-1)*gap)/c)+(r-1)*gap<=H)break;}
   const r=Math.ceil(n/c);fit={c,h:Math.max(4,Math.floor((H-(r-1)*gap)/r))};}
-function quads(g,order,dot){g.className="grid quads";g.style.gridAutoRows="";
-  const rows=[];BLOCKS.forEach(b=>{(rows[b.st]=rows[b.st]||[]).push(b);});
-  const GAP=2,RG=10,PAD=16,LAB=20,Wd=g.clientWidth,H=g.clientHeight;
-  // largest dot size s for which every row fits: blocks share a row's width, rows stack
-  const lay=s=>{let tot=0;const out=rows.map(r=>{const bw=(Wd-(r.length-1)*RG)/r.length-PAD,c=Math.max(1,Math.floor((bw+GAP)/(s+GAP))),h=Math.ceil(Math.max(...r.map(b=>b.n))/c)*(s+GAP)-GAP+PAD+LAB;tot+=h;return {c,h};});return {out,tot:tot+(rows.length-1)*RG};};
-  let lo=2,hi=60;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(lay(m).tot<=H)lo=m;else hi=m;}
-  const L=lay(lo);g.style.gridTemplateRows=L.out.map(o=>o.h+"px").join(" ");g.style.gridTemplateColumns="1fr";
-  g.innerHTML=rows.map((r,ri)=>`<div class="qrow" style="grid-template-columns:repeat(${r.length},minmax(0,1fr))">${r.map(b=>{
-    const k=b.w.filter(known).length,miss=b.n-b.w.length,nm=b.lv+(PLAN.filter(x=>x.lv===b.lv).length>1?(b.from?" ۲":" ۱"):"");
-    return `<section class="quad" aria-label="${b.lv}"><div class="ql"><b>${nm}</b><span>${faN(k)}/${faN(b.n)}</span></div><div class="qg" style="--qc:${L.out[ri].c};--qh:${lo}px">${order(b.w).map(dot).join("")}${'<i class="t ph" aria-hidden="true"></i>'.repeat(Math.max(0,miss))}</div></section>`;}).join("")}</div>`).join("");
+// overview: one panel, dots in columns flowing right to left, scrolls sideways; levels apart by empty space only
+function quads(g,order,dot){g.className="grid strip";g.style.gridAutoRows="";g.style.gridTemplateRows="";g.style.gridTemplateColumns="";
+  const S_=15,GAP=3,H=g.clientHeight-24,rows=Math.max(4,Math.floor((H+GAP)/(S_+GAP)));
+  const groups=[];BLOCKS.forEach(b=>{const last=groups[groups.length-1];if(last&&last.lv===b.lv){last.w.push(...b.w);last.n+=b.n;}else groups.push({lv:b.lv,w:[...b.w],n:b.n});});
+  g.innerHTML=groups.map(gr=>`<div class="lvg" aria-label="${gr.lv}" style="--r:${rows};--s:${S_}px">${order(gr.w).map(dot).join("")}${'<i class="t ph" aria-hidden="true"></i>'.repeat(Math.max(0,gr.n-gr.w.length))}</div>`).join("");
   goalCount();}
 function drawGrid(){const g=document.getElementById("grid"),isFit=ZOOMS[zoom]==="fit";if(isFit&&page)measureFit();
   const cols=isFit?fit.c:ZOOMS[zoom],lbl=isFit?0:zoom===2?3:2;
