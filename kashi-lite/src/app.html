@@ -112,7 +112,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .set .btn{height:40px;padding:0 16px;border-radius:99px;background:var(--accent);color:var(--bg);font:700 14px var(--fa)}
 .set .btn.alt{background:var(--bg);color:var(--ink)}
 .seg{display:flex;background:var(--bg);border-radius:99px;padding:3px}.seg button{flex:1;height:34px;border-radius:99px;font:600 13px var(--fa);color:var(--muted)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.sw{width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none}.sw::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:right .15s}.sw[aria-checked=true]{background:var(--accent)}.sw[aria-checked=true]::after{right:23px}
+.sw{width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.sw[aria-checked=true]{background:var(--accent)}.sw[aria-checked=true]::after{left:23px}
 .aiw{display:flex;gap:4px}.aiw i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:aiw 1s infinite}.aiw i:nth-child(2){animation-delay:.15s}.aiw i:nth-child(3){animation-delay:.3s}
 @keyframes aiw{50%{opacity:.25}}
 .fb .tip{font-size:12px;color:var(--muted);display:block}
@@ -129,7 +129,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <div class="grid" id="grid"></div>
 </section>
 <div class="sheet" id="sheet" hidden></div>
-<dialog class="set" id="set" aria-label="تنظیمات"></dialog>
+<dialog class="set" id="set" aria-label="Settings" dir="ltr" lang="en"></dialog>
 <script>
 const VOCAB=__VOCAB__;
 const KEY="kashi-lite-v1",SECS=120,ZOOMS=["fit",4,2];
@@ -295,15 +295,15 @@ document.getElementById("grid").onclick=e=>{goFull();const b=e.target.closest(".
   g.addEventListener("touchend",()=>{d0=0;});})();
 function openSet(){const d=document.getElementById("set"),key=aiKey(),fsOk=document.fullscreenEnabled;
   const sw=(id,on,lab)=>`<div class="rw"><span>${lab}</span><button type="button" class="sw" id="${id}" role="switch" aria-checked="${on}" aria-label="${lab}"></button></div>`;
-  d.innerHTML=`<form method="dialog"><h2>تنظیمات<button class="x" value="x" aria-label="بستن">×</button></h2>
-    <div><div class="lab">بررسی پاسخ با Haiku</div>
-    ${key?`<div class="rw"><span>کلید ذخیره شده · مصرف این ماه $${aiSpend().toFixed(3)} از $${AI_CAP}</span><button type="button" class="btn alt" id="kdel">حذف</button></div>`:
-      `<div class="rw"><input type="password" id="kin" placeholder="sk-ant-…" aria-label="کلید Anthropic" autocomplete="off"><button type="button" class="btn" id="ksave">ذخیره</button></div>`}</div>
-    ${key?sw("swai",S.ai!==false,"بررسی پاسخ‌های نادرست با هوش مصنوعی"):""}
-    ${sw("swsort",sorted,"مرتب‌سازی نقشه بر اساس رنگ")}
-    <div><div class="lab">نمای نقشه</div><div class="seg" role="group" aria-label="نمای نقشه">${["نقطه","کارت","بزرگ"].map((t,i)=>`<button type="button" data-z="${i}" aria-pressed="${zoom===i}">${t}</button>`).join("")}</div></div>
-    ${fsOk?`<div class="rw"><span>تمام‌صفحه</span><button type="button" class="btn alt" id="fsb">${document.fullscreenElement?"خروج":"ورود"}</button></div>`:IOS?`<p class="hint">تمام‌صفحه: دکمهٔ اشتراک ← «افزودن به صفحهٔ اصلی»</p>`:""}
-    <p class="hint">واژهٔ انگلیسی را به فارسی بنویس و اینتر بزن. خالی یعنی رد. هر نقطه یک واژه است؛ سه بار پشت سر هم درست یعنی بلدی.</p></form>`;
+  d.innerHTML=`<form method="dialog"><h2>Settings<button class="x" value="x" aria-label="Close">×</button></h2>
+    <div><div class="lab">Answer checking with Claude Haiku</div>
+    ${key?`<div class="rw"><span>Key saved · this month $${aiSpend().toFixed(3)} of $${AI_CAP}</span><button type="button" class="btn alt" id="kdel">Remove</button></div>`:
+      `<div class="rw"><input type="password" id="kin" placeholder="sk-ant-…" aria-label="Anthropic API key" autocomplete="off"><button type="button" class="btn" id="ksave">Save</button></div>`}</div>
+    ${key?sw("swai",S.ai!==false,"Check unlisted answers with AI"):""}
+    ${sw("swsort",sorted,"Sort map by colour")}
+    <div><div class="lab">Map view</div><div class="seg" role="group" aria-label="Map view">${["Dots","Cards","Large"].map((t,i)=>`<button type="button" data-z="${i}" aria-pressed="${zoom===i}">${t}</button>`).join("")}</div></div>
+    ${fsOk?`<div class="rw"><span>Full screen</span><button type="button" class="btn alt" id="fsb">${document.fullscreenElement?"Exit":"Enter"}</button></div>`:IOS?`<p class="hint">Full screen on iPhone: Share → Add to Home Screen.</p>`:""}
+    <p class="hint">Type the Persian for the English word and press Enter; Enter on an empty box passes. Each dot is one word; three right in a row marks it as known.</p></form>`;
   const $=i=>d.querySelector("#"+i);
   if($("ksave"))$("ksave").onclick=()=>{const v=$("kin").value.trim();if(v.length<20){$("kin").focus();return;}try{localStorage.setItem("kashi-ai",v);}catch(e){}openSet();};
   if($("kin"))$("kin").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("ksave").click();}};
