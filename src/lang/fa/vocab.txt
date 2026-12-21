@@ -445,6 +445,60 @@ day before yesterday|پریروز|pariruz
 tonight|امشب|emshab
 this year|امسال|emsāl
 last year|پارسال|pārsāl
+OK; all right|باشه|bāshe
+yeah (informal)|آره|āre
+Mr.; sir|آقا|āghā
+Mrs.; lady|خانم|khānom
+Farvardin (1st Persian month)|فروردین|farvardin
+Ordibehesht (2nd Persian month)|اردیبهشت|ordibehesht
+Khordad (3rd Persian month)|خرداد|khordād
+Tir (4th Persian month)|تیر|tir
+Mordad (5th Persian month)|مرداد|mordād
+Shahrivar (6th Persian month)|شهریور|shahrivar
+Mehr (7th Persian month)|مهر|mehr
+Aban (8th Persian month)|آبان|ābān
+Azar (9th Persian month)|آذر|āzar
+Dey (10th Persian month)|دی|dey
+Bahman (11th Persian month)|بهمن|bahman
+Esfand (12th Persian month)|اسفند|esfand
+fourth|چهارم|chahārom
+fifth|پنجم|panjom
+tenth|دهم|dahom
+billion|میلیارد|milyārd
+three hundred|سیصد|sisad
+five hundred|پانصد|pānsad
+quarter (of an hour)|ربع|rob'
+this week|این هفته|in hafte
+salad|سالاد|sālād
+sandwich|ساندویچ|sāndevich
+chocolate|شکلات|shokolāt
+biscuit|بیسکویت|biskuit
+olive|زیتون|zeytun
+corn|ذرت|zorrat
+peas|نخود فرنگی|nokhod farangi
+chickpea|نخود|nokhod
+lamb (meat)|گوشت گوسفند|gusht-e gusfand
+bedroom|اتاق خواب|otāgh-e khāb
+living room|اتاق نشیمن|otāgh-e neshiman
+balcony|بالکن|bālkon
+garage|پارکینگ خانه|pārking-e khāne
+desk|میز تحریر|miz-e tahrir
+skirt|دامن|dāman
+dress|پیراهن زنانه|pirāhan-e zanāne
+T-shirt|تی‌شرت|tishert
+jeans|شلوار جین|shalvār-e jin
+suit|کت و شلوار|kot o shalvār
+beard|ریش|rish
+moustache|سبیل|sebil
+toe|انگشت پا|angosht-e pā
+tower|برج|borj
+cigarette|سیگار|sigār
+tissue|دستمال کاغذی|dastmāl kāghazi
+internet|اینترنت|internet
+mobile phone|گوشی|gushi
+favourite|مورد علاقه|mowred-e alāghe
+both|هر دو|har do
+some|بعضی|ba'zi
 #A2
 trip; travel|سفر|safar
 ticket|بلیت/بلیط|belit
@@ -1876,6 +1930,217 @@ winner|برنده|barande
 loser|بازنده|bāzande
 wood (forest)|بیشه|bishe
 workshop|کارگاه|kārgāh
+promotion (at work)|ترفیع|tarfi'
+resignation|استعفا|este'fā
+overtime|اضافه‌کاری|ezāfe-kāri
+shift (work)|شیفت|shift
+working hours|ساعت کاری|sā'at-e kāri
+team leader|سرپرست|sarparast
+secretary|منشی|monshi
+accountant|حسابدار|hesābdār
+mechanic|مکانیک|mekānik
+electrician|برقکار|barghkār
+plumber|لوله‌کش|lule-kesh
+carpenter|نجار|najjār
+builder|بنا|bannā
+cleaner|نظافتچی|nezāfatchi
+firefighter|آتش‌نشان|ātash-neshān
+fire station|ایستگاه آتش‌نشانی|istgāh-e ātash-neshāni
+police station|کلانتری|kalāntari
+lawyer's office|دفتر وکالت|daftar-e vekālat
+application form|فرم درخواست|form-e darkhāst
+photocopy|فتوکپی|fotokopi
+stapler|منگنه|mangene
+envelope|پاکت نامه|pākat-e nāme
+glue|چسب|chasb
+ruler (measuring)|خط‌کش|khatt-kesh
+eraser|پاک‌کن|pāk-kon
+calculator|ماشین حساب|māshin hesāb
+printer|چاپگر|chāpgar
+file (computer)|فایل|fāyl
+folder|پوشه|pushe
+to delete|پاک کردن|pāk kardan
+to upload|بارگذاری کردن|bārgozāri kardan
+username|نام کاربری|nām-e kārbari
+account (online)|حساب کاربری|hesāb-e kārbari
+update|به‌روزرسانی|beruz-resāni
+signal (phone)|آنتن|ānten
+wifi|وای‌فای|vāy-fāy
+headphones|هدفون|hedfon
+social media|شبکه‌های اجتماعی|shabake-hā-ye ejtemā'i
+online|آنلاین|ānlāyn
+sore throat|گلودرد|galu-dard
+toothache|دندان‌درد|dandān-dard
+stomachache|دل‌درد|del-dard
+backache|کمردرد|kamar-dard
+allergy|حساسیت|hassāsiyat
+infection|عفونت|ofunat
+blood pressure|فشار خون|feshār-e khun
+diabetes|دیابت|diyābet
+heart attack|حملهٔ قلبی|hamle-ye ghalbi
+operation (surgery)|عمل جراحی|amal-e jarrāhi
+bandage|باند|bānd
+plaster (for a cut)|چسب زخم|chasb-e zakhm
+vitamin|ویتامین|vitāmin
+painkiller|مسکن|mosakken
+antibiotic|آنتی‌بیوتیک|āntibiyotik
+syrup (medicine)|شربت|sharbat
+check-up|معاینه|mo'āyene
+health insurance|بیمهٔ درمانی|bime-ye darmāni
+dizziness|سرگیجه|sargije
+to vomit|استفراغ کردن|estefrāgh kardan
+to sneeze|عطسه کردن|atse kardan
+to bleed|خونریزی کردن|khunrizi kardan
+to faint|غش کردن|ghash kardan
+to recover|خوب شدن|khub shodan
+to examine|معاینه کردن|mo'āyene kardan
+to injure|زخمی کردن|zakhmi kardan
+to sweat|عرق کردن|aragh kardan
+eyebrow|ابرو|abru
+eyelash|مژه|mozhe
+forehead|پیشانی|pishāni
+chin|چانه|chāne
+wrist|مچ دست|moch-e dast
+ankle|مچ پا|moch-e pā
+elbow|آرنج|āranj
+thumb|شست|shast
+heel|پاشنه|pāshne
+hip|باسن|bāsan
+tenant|مستأجر|mosta'jer
+furnished|مبله|moble
+heating|گرمایش|garmāyesh
+air conditioner|کولر|kuler
+washing machine|ماشین لباسشویی|māshin lebās-shuyi
+dishwasher|ماشین ظرفشویی|māshin zarf-shuyi
+vacuum cleaner|جاروبرقی|jāru-barghi
+microwave|مایکروویو|māykroveyv
+socket (electric)|پریز|periz
+plug|دوشاخه|do-shākhe
+bulb|لامپ|lāmp
+doorbell|زنگ در|zang-e dar
+dustbin|سطل زباله|satl-e zobāle
+recycling bin|سطل بازیافت|satl-e bāzyāft
+garden hose|شلنگ|shilang
+fence|حصار|hesār
+gate|دروازه|darvāze
+basement|زیرزمین|zir-zamin
+attic|زیر شیروانی|zir-e shirvāni
+storeroom|انباری|anbāri
+corridor|راهرو|rāhrow
+key ring|جاکلیدی|jā-kelidi
+to move in|نقل مکان کردن|naghl-e makān kardan
+to decorate|تزئین کردن|taz'in kardan
+to unlock|باز کردن قفل|bāz kardan-e ghofl
+to fold|تا کردن|tā kardan
+to set the table|سفره انداختن|sofre andākhtan
+to clear the table|سفره جمع کردن|sofre jam' kardan
+leftovers|غذای باقی‌مانده|ghazā-ye bāghi-mānde
+portion|پرس|pors
+vegetarian|گیاهخوار|giyāh-khār
+snack|میان‌وعده|miyān-va'de
+grill|کباب‌پز|kabāb-paz
+slice|برش|boresh
+bowl|کاسه|kāse
+jam jar|شیشهٔ مربا|shishe-ye morabbā
+jam|مربا|morabbā
+cream|خامه|khāme
+vinegar|سرکه|serke
+pickles|ترشی|torshi
+spice|ادویه|adviye
+sauce|سس|sos
+nut|آجیل|ājil
+sunflower seed|تخمه|tokhme
+Shirazi salad|سالاد شیرازی|sālād-e shirāzi
+lentil rice|عدس‌پلو|adas-polow
+dried fruit|میوهٔ خشک|mive-ye khoshk
+to peel|پوست کندن|pust kandan
+to chop|خرد کردن|khord kardan
+to bake|پختن در فر|pokhtan dar fer
+to stir|هم زدن|ham zadan
+to heat up|گرم کردن|garm kardan
+to freeze|یخ زدن|yakh zadan
+to melt|ذوب شدن|zowb shodan
+departure|حرکت|harekat
+platform|سکو|saku
+timetable|جدول زمانی|jadval-e zamāni
+one-way ticket|بلیط یک‌طرفه|belit-e yek-tarafe
+return ticket|بلیط رفت و برگشت|belit-e raft o bargasht
+window seat|صندلی کنار پنجره|sandali-ye kenār-e panjere
+boarding pass|کارت پرواز|kārt-e parvāz
+check-in|پذیرش|paziresh
+baggage claim|تحویل بار|tahvil-e bār
+hand luggage|بار دستی|bār-e dasti
+currency exchange|صرافی|sarrāfi
+exchange rate|نرخ ارز|nerkh-e arz
+travel agency|آژانس مسافرتی|āzhāns-e mosāferati
+sightseeing|گشت و گذار|gasht o gozār
+souvenir shop|مغازهٔ سوغاتی|maghāze-ye sowghāti
+hostel|مسافرخانه|mosāferkhāne
+campsite|کمپ|kamp
+single room|اتاق یک‌نفره|otāgh-e yek-nafare
+double room|اتاق دونفره|otāgh-e do-nafare
+reception|پذیرش هتل|paziresh-e hotel
+to check in|پذیرش شدن|paziresh shodan
+to check out|تحویل دادن اتاق|tahvil dādan-e otāgh
+to land|فرود آمدن|forud āmadan
+to give directions|آدرس دادن|ādres dādan
+to overtake|سبقت گرفتن|sebghat gereftan
+to brake|ترمز کردن|tormoz kardan
+steering wheel|فرمان|farmān
+traffic light|چراغ راهنمایی|cherāgh-e rāhnamāyi
+pedestrian|عابر پیاده|āber-e piyāde
+pavement|پیاده‌رو|piyāde-row
+roundabout|فلکه|falake
+tunnel|تونل|tunel
+breakdown (car)|خرابی ماشین|kharābi-ye māshin
+mechanic's garage|تعمیرگاه|ta'mirgāh
+coastline|ساحل دریا|sāhel-e daryā
+volcano|آتشفشان|ātashfeshān
+ocean|اقیانوس|oghyānus
+continent|قاره|ghārre
+heatwave|موج گرما|mowj-e garmā
+humid|مرطوب|martub
+sunny|آفتابی|āftābi
+cloudy|ابری|abri
+windy|بادی|bādi
+rainy|بارانی|bārāni
+snowy|برفی|barfi
+foggy|مه‌آلود|meh-ālud
+freezing|یخبندان|yakhbandān
+mild|ملایم|molāyem
+forecast|پیش‌بینی هوا|pish-bini-ye havā
+fresh air|هوای تازه|havā-ye tāze
+air pollution|آلودگی هوا|āludegi-ye havā
+plastic waste|زبالهٔ پلاستیکی|zobāle-ye plāstiki
+to recycle|بازیافت کردن|bāzyāft kardan
+to pollute|آلوده کردن|ālude kardan
+to conserve|حفاظت کردن|hefāzat kardan
+nature reserve|منطقهٔ حفاظت‌شده|mantaghe-ye hefāzat-shode
+insect|حشره|hashare
+worm|کرم|kerm
+whale|نهنگ|nahang
+dolphin|دلفین|dolfin
+shark|کوسه|kuse
+tiger|ببر|babr
+elephant|فیل|fil
+monkey|میمون|meymun
+deer|آهو|āhu
+owl|جغد|joghd
+parrot|طوطی|tuti
+crow|کلاغ|kalāgh
+hen|مرغ خانگی|morgh-e khānegi
+rooster|خروس|khorus
+puppy|توله‌سگ|tule-sag
+kitten|بچه‌گربه|bachche-gorbe
+pet|حیوان خانگی|heyvān-e khānegi
+vet|دامپزشک|dāmpezeshk
+cage|قفس|ghafas
+to bark|پارس کردن|pārs kardan
+to hunt|شکار کردن|shekār kardan
+fisherman|ماهیگیر|māhigir
+hunter|شکارچی|shekārchi
+gardener|باغبان|bāghbān
+harvest|برداشت محصول|bardāsht-e mahsul
 #B2
 consequence|پیامد|payāmad
 phenomenon|پدیده|padide
@@ -2735,6 +3000,1148 @@ vow|نذر/پیمان|nazr
 warfare|جنگ/جنگاوری|jang / jangāvari
 worship|عبادت/پرستش|ebādat
 zeal|شور و شوق|shur-o showq
+shareholder|سهامدار|sahāmdār
+stock exchange|بورس|burs
+dividend|سود سهام|sud-e sahām
+bond (finance)|اوراق قرضه|owrāgh-e gharze
+interest-free loan|وام بدون بهره|vām-e bedun-e bahre
+instalment|قسط|ghest
+savings account|حساب پس‌انداز|hesāb-e pas-andāz
+current account|حساب جاری|hesāb-e jāri
+overdraft|اضافه برداشت|ezāfe bardāsht
+creditworthiness|اعتبار مالی|e'tebār-e māli
+collateral|وثیقه|vasighe
+cheque|چک|chek
+bounced cheque|چک برگشتی|chek-e bargashti
+accounting|حسابداری|hesābdāri
+audit|حسابرسی|hesābresi
+balance sheet|ترازنامه|tarāznāme
+turnover|گردش مالی|gardesh-e māli
+net profit|سود خالص|sud-e khāles
+gross|ناخالص|nākhāles
+break-even|سر به سر|sar be sar
+cash flow|جریان نقدی|jarayān-e naghdi
+asset management|مدیریت دارایی|modiriyat-e dārāyi
+valuation|ارزش‌گذاری|arzesh-gozāri
+acquisition (company)|تملک|tamallok
+takeover|تصاحب|tasāhob
+startup|استارتاپ|estārtāp
+venture capital|سرمایه‌گذاری خطرپذیر|sarmāye-gozāri-ye khatarpazir
+stakeholder|ذی‌نفع|zinaf'
+board of directors|هیئت مدیره|hey'at-e modire
+chief executive|مدیرعامل|modir-āmel
+headquarters|دفتر مرکزی|daftar-e markazi
+subsidiary|شرکت تابعه|sherkat-e tābe'e
+branch office|شعبه|sho'be
+market share|سهم بازار|sahm-e bāzār
+supply chain|زنجیرهٔ تأمین|zanjire-ye ta'min
+supplier|تأمین‌کننده|ta'min-konande
+wholesale|عمده‌فروشی|omde-forushi
+retail|خرده‌فروشی|khorde-forushi
+warehouse|انبار|anbār
+inventory|موجودی انبار|mowjudi-ye anbār
+logistics|لجستیک|lojestik
+shipment|محموله|mahmule
+tariff|تعرفه|ta'rafe
+quota|سهمیه|sahmiye
+embargo|تحریم تجاری|tahrim-e tejāri
+sanctions (economic)|تحریم‌ها|tahrim-hā
+exchange market|بازار ارز|bāzār-e arz
+devaluation|کاهش ارزش پول|kāhesh-e arzesh-e pul
+black market|بازار سیاه|bāzār-e siyāh
+smuggled goods|کالای قاچاق|kālā-ye ghāchāgh
+purchasing power|قدرت خرید|ghodrat-e kharid
+cost price|قیمت تمام‌شده|gheymat-e tamām-shode
+price rise|گرانی|gerāni
+affordable|مقرون به صرفه|maghrun be sarfe
+overpriced|گران‌تر از حد|gerān-tar az hadd
+economic growth|رشد اقتصادی|roshd-e eghtesādi
+gross domestic product|تولید ناخالص داخلی|towlid-e nākhāles-e dākheli
+fiscal policy|سیاست مالی|siyāsat-e māli
+monetary policy|سیاست پولی|siyāsat-e puli
+central bank|بانک مرکزی|bānk-e markazi
+interest (rate) hike|افزایش نرخ بهره|afzāyesh-e nerkh-e bahre
+liquidity|نقدینگی|naghdinegi
+debt crisis|بحران بدهی|bohrān-e bedehi
+austerity|ریاضت اقتصادی|riyāzat-e eghtesādi
+privatisation|خصوصی‌سازی|khososi-sāzi
+nationalisation|ملی‌سازی|melli-sāzi
+public sector|بخش دولتی|bakhsh-e dowlati
+private sector|بخش خصوصی|bakhsh-e khososi
+self-employed|خویش‌فرما|khish-farmā
+freelancer|کار آزاد|kār-e āzād
+job seeker|کارجو|kārju
+vacancy|جای خالی شغلی|jā-ye khāli-ye shoghli
+résumé; CV|رزومه|rezume
+cover letter|نامهٔ همراه|nāme-ye hamrāh
+reference letter|توصیه‌نامه|towsiye-nāme
+probation period|دورهٔ آزمایشی|dowre-ye āzmāyeshi
+minimum wage|حداقل دستمزد|hadd-e aghall-e dastmozd
+pay rise|افزایش حقوق|afzāyesh-e hoghugh
+dismissal|اخراج|ekhrāj
+layoff|تعدیل نیرو|ta'dil-e niru
+trade union|اتحادیهٔ کارگری|ettehādiye-ye kārgari
+workforce|نیروی کار|niru-ye kār
+productivity|بهره‌وری|bahrevari
+workload|حجم کار|hajm-e kār
+deadline extension|تمدید مهلت|tamdid-e mohlat
+teamwork|کار گروهی|kār-e gorouhi
+job satisfaction|رضایت شغلی|rezāyat-e shoghli
+burnout|فرسودگی شغلی|farsudegi-ye shoghli
+work-life balance|تعادل کار و زندگی|ta'ādol-e kār o zendegi
+remote work|دورکاری|dur-kāri
+commute|رفت و آمد روزانه|raft o āmad-e ruzāne
+to delegate|تفویض کردن|tafviz kardan
+to coordinate|هماهنگ کردن|hamāhang kardan
+to outsource|برون‌سپاری کردن|borun-sepāri kardan
+to bankrupt|ورشکست کردن|varshekast kardan
+to go bankrupt|ورشکست شدن|varshekast shodan
+to finance|تأمین مالی کردن|ta'min-e māli kardan
+to export goods|صادر کردن|sāder kardan
+to import goods|وارد کردن|vāred kardan
+to inflate (prices)|تورم ایجاد کردن|tavarrom ijād kardan
+to fluctuate|نوسان داشتن|navasān dāshtan
+fluctuation|نوسان|navasān
+to stagnate|راکد ماندن|rāked māndan
+to boom|رونق گرفتن|rownagh gereftan
+to sign a contract|قرارداد بستن|gharārdād bastan
+clause|بند|band
+terms and conditions|شرایط و ضوابط|sharāyet va zavābet
+breach of contract|نقض قرارداد|naghz-e gharārdād
+penalty clause|وجه التزام|vajh-ol-eltezām
+lease|اجاره‌نامه|ejāre-nāme
+title deed|سند مالکیت|sanad-e mālekiyat
+notary office|دفترخانه|daftarkhāne
+power of attorney|وکالت‌نامه|vekālat-nāme
+plaintiff|شاکی|shāki
+defendant|متهم|mottaham
+prosecutor|دادستان|dādsetān
+attorney|وکیل مدافع|vakil-e modāfe'
+jury|هیئت منصفه|hey'at-e monsefe
+hearing (court)|جلسهٔ دادرسی|jalase-ye dādresi
+trial|محاکمه|mohākeme
+appeal (legal)|درخواست تجدیدنظر|darkhāst-e tajdid-e nazar
+acquittal|تبرئه|tabra'e
+imprisonment|حبس|habs
+bail|وثیقهٔ آزادی|vasighe-ye āzādi
+parole|آزادی مشروط|āzādi-ye mashrut
+alibi|دلیل غیبت|dalil-e gheybat
+fingerprint|اثر انگشت|asar-e angosht
+crime scene|صحنهٔ جرم|sahne-ye jorm
+offence|تخلف|takhalof
+misdemeanour|جنحه|jonhe
+murder|قتل|ghatl
+murderer|قاتل|ghātel
+robbery|سرقت|serghat
+burglary|دزدی از منزل|dozdi az manzel
+fraudster|کلاهبردار|kolāhbardār
+forgery|جعل|ja'l
+blackmail|اخاذی|akhkhāzi
+kidnapping|آدم‌ربایی|ādam-robāyi
+vandalism|تخریب اموال|takhrib-e amvāl
+drug trafficking|قاچاق مواد مخدر|ghāchāgh-e mavādd-e mokhadder
+money laundering|پولشویی|pulshuyi
+bribery|رشوه‌خواری|rashve-khāri
+embezzlement|اختلاس|ekhtelās
+legal aid|معاضدت قضایی|mo'āzedat-e ghazāyi
+civil law|حقوق مدنی|hoghugh-e madani
+criminal law|حقوق جزا|hoghugh-e jazā
+statute|اساسنامه|asāsnāme
+by-law|آیین‌نامه|āyin-nāme
+loophole|خلأ قانونی|khala'-e ghānuni
+to sue|شکایت کردن از|shekāyat kardan az
+to prosecute|تحت پیگرد قرار دادن|taht-e peygard gharār dādan
+to testify|شهادت دادن|shahādat dādan
+to plead guilty|اعتراف به گناه کردن|e'terāf be gonāh kardan
+to acquit|تبرئه کردن|tabra'e kardan
+to imprison|زندانی کردن|zendāni kardan
+to release (prisoner)|آزاد کردن|āzād kardan
+to pardon|عفو کردن|afv kardan
+to legislate|قانون‌گذاری کردن|ghānun-gozāri kardan
+to break the law|قانون‌شکنی کردن|ghānun-shekani kardan
+to smuggle|قاچاق کردن|ghāchāgh kardan
+to forge|جعل کردن|ja'l kardan
+to kidnap|ربودن|robudan
+inspector|بازرس|bāzres
+detective|کارآگاه|kārāgāh
+patrol|گشت|gasht
+handcuffs|دستبند پلیس|dastband-e polis
+cell (prison)|سلول|selul
+prisoner|زندانی|zendāni
+convict (noun)|محکوم|mahkum
+offender|متخلف|motakhallef
+law enforcement|نیروی انتظامی|niru-ye entezāmi
+human trafficking|قاچاق انسان|ghāchāgh-e ensān
+cybercrime|جرایم رایانه‌ای|jarāyem-e rāyāne-i
+identity theft|سرقت هویت|serghat-e hoviyat
+compensation claim|دعوای خسارت|da'vā-ye khesārat
+liable|مسئول قانونی|mas'ul-e ghānuni
+intellectual property|مالکیت فکری|mālekiyat-e fekri
+copyright|حق نشر|hagh-e nashr
+patent|حق اختراع|hagh-e ekhterā'
+trademark|علامت تجاری|alāmat-e tejāri
+licence agreement|قرارداد مجوز|gharārdād-e mojavvez
+regulator|نهاد ناظر|nahād-e nāzer
+compliance|انطباق با مقررات|entebāgh bā moghararāt
+inspection|بازرسی|bāzresi
+quality control|کنترل کیفیت|kontrol-e keyfiyat
+standard (norm)|استاندارد|estāndārd
+certification|گواهی‌دهی|govāhi-dehi
+warranty|ضمانت‌نامه|zemānat-nāme
+consumer rights|حقوق مصرف‌کننده|hoghugh-e masraf-konande
+refund policy|شرایط بازگشت پول|sharāyet-e bāzgasht-e pul
+complaint form|فرم شکایت|form-e shekāyat
+customer satisfaction|رضایت مشتری|rezāyat-e moshtari
+brand|برند|brand
+marketing|بازاریابی|bāzāryābi
+target group|گروه هدف|goruh-e hadaf
+market research|تحقیقات بازار|tahghighāt-e bāzār
+advertising agency|آژانس تبلیغاتی|āzhāns-e tablighāti
+commercial (TV ad)|آگهی تلویزیونی|āgahi-ye televiziyoni
+sponsor|حامی مالی|hāmi-ye māli
+to launch|عرضه کردن|arze kardan
+to advertise|تبلیغ کردن|tabligh kardan
+to market|بازاریابی کردن|bāzāryābi kardan
+e-commerce|تجارت الکترونیک|tejārat-e elektronik
+online shop|فروشگاه اینترنتی|forushgāh-e interneti
+delivery fee|هزینهٔ ارسال|hazine-ye ersāl
+tracking number|کد رهگیری|kod-e rahgiri
+invoice number|شمارهٔ فاکتور|shomāre-ye fāktor
+VAT|مالیات بر ارزش افزوده|māliyāt bar arzesh-e afzude
+tax return|اظهارنامهٔ مالیاتی|ezhār-nāme-ye māliyāti
+tax evasion|فرار مالیاتی|farār-e māliyāti
+tax-free|معاف از مالیات|mo'āf az māliyāt
+exemption|معافیت|mo'āfiyat
+pension scheme|طرح بازنشستگی|tarh-e bāzneshastegi
+social security|تأمین اجتماعی|ta'min-e ejtemā'i
+constituency|حوزهٔ انتخابیه|howze-ye entekhābiye
+ballot box|صندوق رأی|sanduq-e ra'y
+ballot paper|برگهٔ رأی|barge-ye ra'y
+turnout|میزان مشارکت|mizān-e moshārekat
+voter|رأی‌دهنده|ra'y-dahande
+majority vote|اکثریت آرا|aksariyat-e ārā
+landslide victory|پیروزی قاطع|piruzi-ye ghāte'
+opposition|مخالفان|mokhālefān
+ruling party|حزب حاکم|hezb-e hākem
+political party|حزب سیاسی|hezb-e siyāsi
+politician|سیاستمدار|siyāsatmadār
+member of parliament|نمایندهٔ مجلس|namāyande-ye majles
+senate|سنا|senā
+cabinet|کابینه|kābine
+prime minister|نخست‌وزیر|nokhost-vazir
+foreign minister|وزیر امور خارجه|vazir-e omur-e khāreje
+spokesperson|سخنگو|sokhangu
+diplomat|دیپلمات|diplomāt
+head of state|رئیس دولت|ra'is-e dowlat
+governor|استاندار|ostāndār
+local council|شورای شهر|shurā-ye shahr
+civil servant|کارمند دولت|kārmand-e dowlat
+bureaucrat|دیوان‌سالار|divān-sālār
+public opinion|افکار عمومی|afkār-e omumi
+civil society|جامعهٔ مدنی|jāme'e-ye madani
+non-governmental organisation|سازمان مردم‌نهاد|sāzmān-e mardom-nahād
+demonstration (protest)|تظاهرات|tazāhorāt
+demonstrator|تظاهرکننده|tazāhor-konande
+curfew|حکومت نظامی|hokumat-e nezāmi
+state of emergency|وضعیت اضطراری|vaz'iyat-e ezterāri
+martial law|قانون نظامی|ghānun-e nezāmi
+republic|جمهوری|jomhuri
+federation|فدراسیون|federāsiyun
+dictator|دیکتاتور|diktātor
+authoritarian|اقتدارگرا|eghtedār-garā
+totalitarian|تمامیت‌خواه|tamāmiyat-khāh
+left-wing|چپ‌گرا|chap-garā
+right-wing|راست‌گرا|rāst-garā
+reformist|اصلاح‌طلب|eslāh-talab
+nationalism|ملی‌گرایی|melli-garāyi
+socialism|سوسیالیسم|sosiyālism
+communism|کمونیسم|komunism
+feminism|فمینیسم|feminism
+human rights activist|فعال حقوق بشر|fa''āl-e hoghugh-e bashar
+freedom of speech|آزادی بیان|āzādi-ye bayān
+freedom of the press|آزادی مطبوعات|āzādi-ye matbu'āt
+political prisoner|زندانی سیاسی|zendāni-ye siyāsi
+foreign policy|سیاست خارجی|siyāsat-e khāreji
+domestic policy|سیاست داخلی|siyāsat-e dākheli
+summit (meeting)|اجلاس سران|ejlās-e sarān
+negotiator|مذاکره‌کننده|mozākere-konande
+peace talks|مذاکرات صلح|mozākerāt-e solh
+peace agreement|توافق صلح|tavāfogh-e solh
+nuclear deal|توافق هسته‌ای|tavāfogh-e haste'i
+superpower|ابرقدرت|abar-ghodrat
+neighbouring country|کشور همسایه|keshvar-e hamsāye
+border crossing|گذرگاه مرزی|gozargāh-e marzi
+independence day|روز استقلال|ruz-e esteghlāl
+national anthem|سرود ملی|sorud-e melli
+flag-raising|برافراشتن پرچم|barafrāshtan-e parcham
+armed forces|نیروهای مسلح|niru-hā-ye mosallah
+soldier's uniform|لباس نظامی|lebās-e nezāmi
+military service|خدمت سربازی|khedmat-e sarbāzi
+conscription|نظام وظیفه|nezām-e vazife
+veteran|کهنه‌سرباز|kohne-sarbāz
+weapon|سلاح|selāh
+missile|موشک|mushak
+explosion|انفجار|enfejār
+terrorism|تروریسم|terorism
+terrorist|تروریست|terorist
+civilian|غیرنظامی|gheyr-e nezāmi
+refugee camp|اردوگاه پناهندگان|ordugāh-e panāhandegān
+humanitarian aid|کمک بشردوستانه|komak-e bashar-dustāne
+asylum seeker|پناهجو|panāhju
+displaced person|آواره|āvāre
+invasion|حمله|hamle
+occupation force|نیروی اشغالگر|niru-ye eshghālgar
+resistance movement|جنبش مقاومت|jonbesh-e moghāvemat
+martyr|شهید|shahid
+victory parade|رژهٔ پیروزی|rezhe-ye piruzi
+to govern|حکومت کردن|hokumat kardan
+to overthrow|سرنگون کردن|sarnegun kardan
+to rebel|شورش کردن|shuresh kardan
+to boycott|تحریم کردن|tahrim kardan
+to censor|سانسور کردن|sānsur kardan
+to veto|وتو کردن|veto kardan
+to liberate|آزاد کردن سرزمین|āzād kardan-e sarzamin
+to mobilise|بسیج کردن|basij kardan
+to deport|اخراج کردن از کشور|ekhrāj kardan az keshvar
+to emigrate|مهاجرت کردن|mohājerat kardan
+to integrate|ادغام شدن|edghām shodan
+social class|طبقهٔ اجتماعی|tabaghe-ye ejtemā'i
+middle class|طبقهٔ متوسط|tabaghe-ye motavasset
+working class|طبقهٔ کارگر|tabaghe-ye kārgar
+upper class|طبقهٔ مرفه|tabaghe-ye morfah
+homelessness|بی‌خانمانی|bi-khānemāni
+homeless|بی‌خانمان|bi-khānemān
+slum|زاغه|zāghe
+gender equality|برابری جنسیتی|barābari-ye jensiyati
+women's rights|حقوق زنان|hoghugh-e zanān
+child labour|کار کودکان|kār-e kudakān
+domestic violence|خشونت خانگی|khoshunat-e khānegi
+ageing population|سالمندی جمعیت|sālmandi-ye jam'iyat
+birth rate|نرخ زاد و ولد|nerkh-e zād o valad
+life expectancy|امید به زندگی|omid be zendegi
+urbanisation|شهرنشینی|shahr-neshini
+rural exodus|مهاجرت از روستا|mohājerat az rustā
+brain drain|فرار مغزها|farār-e maghz-hā
+standard of living|سطح زندگی|sath-e zendegi
+quality of life|کیفیت زندگی|keyfiyat-e zendegi
+social justice|عدالت اجتماعی|edālat-e ejtemā'i
+social network (people)|شبکهٔ اجتماعی|shabake-ye ejtemā'i
+peer pressure|فشار همسالان|feshār-e hamsālān
+generation gap|شکاف نسلی|shekāf-e nasli
+role model|الگو|olgu
+volunteering|کار داوطلبانه|kār-e dāvtalabāne
+fundraising|جمع‌آوری کمک|jam'-āvari-ye komak
+public health|بهداشت عمومی|behdāsht-e omumi
+public transport system|سامانهٔ حمل و نقل عمومی|sāmāne-ye haml o naghl-e omumi
+housing crisis|بحران مسکن|bohrān-e maskan
+social housing|مسکن اجتماعی|maskan-e ejtemā'i
+curriculum|برنامهٔ درسی|barnāme-ye darsi
+syllabus|سرفصل درس|sarfasl-e dars
+semester|نیمسال|nimsāl
+term (school)|ترم|term
+tuition fee|شهریه|shahriye
+enrolment|ثبت‌نام|sabt-e nām
+entrance exam|کنکور|konkur
+final exam|امتحان پایان ترم|emtehān-e pāyān-e term
+oral exam|امتحان شفاهی|emtehān-e shafāhi
+written exam|امتحان کتبی|emtehān-e katbi
+thesis|پایان‌نامه|pāyān-nāme
+dissertation|رساله|resāle
+supervisor (thesis)|استاد راهنما|ostād-e rāhnamā
+faculty (university)|دانشکده|dāneshkade
+campus|محوطهٔ دانشگاه|mohavvate-ye dāneshgāh
+dormitory|خوابگاه|khābgāh
+lecture hall|سالن سخنرانی|sālon-e sokhanrāni
+seminar|سمینار|seminār
+reading list|فهرست منابع|fehrest-e manābe'
+plagiarism|سرقت ادبی|serghat-e adabi
+academic year|سال تحصیلی|sāl-e tahsili
+graduation|فارغ‌التحصیلی|fāregh-ot-tahsili
+alumni|دانش‌آموختگان|dānesh-āmukhtegān
+diploma|دیپلم|diplom
+illiteracy|بی‌سوادی|bi-savādi
+lifelong learning|یادگیری مادام‌العمر|yādgiri-ye mādām-ol-omr
+vocational training|آموزش فنی و حرفه‌ای|āmuzesh-e fanni va herfe'i
+private tutor|معلم خصوصی|mo'allem-e khososi
+to enrol|ثبت‌نام کردن|sabt-e nām kardan
+to fail an exam|در امتحان رد شدن|dar emtehān rad shodan
+to revise (study)|مرور کردن|morur kardan
+press conference|کنفرانس خبری|konferāns-e khabari
+editor|ویراستار|virāstār
+editor-in-chief|سردبیر|sardabir
+columnist|ستون‌نویس|sotun-nevis
+correspondent|گزارشگر|gozāreshgar
+broadcast|پخش|pakhsh
+live broadcast|پخش زنده|pakhsh-e zende
+breaking news|خبر فوری|khabar-e fowri
+headline news|سرخط خبرها|sar-khatt-e khabar-hā
+press release|بیانیهٔ مطبوعاتی|bayāniye-ye matbu'āti
+documentary|مستند|mostanad
+series (TV)|سریال|seriyāl
+viewer|بیننده|binande
+listener|شنونده|shenavande
+podcast|پادکست|pādkast
+blog|وبلاگ|veblāg
+influencer|اینفلوئنسر|influenser
+follower|دنبال‌کننده|donbāl-konande
+hashtag|هشتگ|hashtag
+fake news|اخبار جعلی|akhbār-e ja'li
+propaganda|تبلیغات سیاسی|tablighāt-e siyāsi
+rumour mill|شایعه‌پراکنی|shāye'e-parākani
+tabloid|روزنامهٔ زرد|ruznāme-ye zard
+circulation (newspaper)|تیراژ|tirāzh
+subscription|اشتراک|eshterāk
+to subscribe|مشترک شدن|moshtarak shodan
+to go viral|فراگیر شدن|farāgir shodan
+to post (online)|پست گذاشتن|post gozāshtan
+to comment|نظر دادن|nazar dādan
+to block (online)|مسدود کردن|masdud kardan
+to hack|هک کردن|hak kardan
+hacker|هکر|haker
+data|داده|dāde
+database|پایگاه داده|pāygāh-e dāde
+algorithm|الگوریتم|algoritm
+software|نرم‌افزار|narm-afzār
+hardware|سخت‌افزار|sakht-afzār
+programmer|برنامه‌نویس|barnāme-nevis
+programming|برنامه‌نویسی|barnāme-nevisi
+artificial intelligence|هوش مصنوعی|hush-e masnu'i
+virtual reality|واقعیت مجازی|vāghe'iyat-e majāzi
+cyberspace|فضای مجازی|fazā-ye majāzi
+encryption|رمزنگاری|ramz-negāri
+cloud storage|فضای ابری|fazā-ye abri
+search engine|موتور جستجو|motor-e jostoju
+browser|مرورگر|morurgar
+operating system|سیستم عامل|sistem-e āmel
+virus (computer)|ویروس رایانه‌ای|virus-e rāyāne'i
+backup|نسخهٔ پشتیبان|noskhe-ye poshtibān
+bandwidth|پهنای باند|pahnā-ye bānd
+digital|دیجیتال|dijitāl
+wireless|بی‌سیم|bi-sim
+user-friendly|کاربرپسند|kārbar-pasand
+to restart|راه‌اندازی مجدد کردن|rāh-andāzi-ye mojadad kardan
+to back up|پشتیبان گرفتن|poshtibān gereftan
+to encrypt|رمزگذاری کردن|ramz-gozāri kardan
+to scroll|اسکرول کردن|eskrol kardan
+to stream|پخش آنلاین کردن|pakhsh-e ānlāyn kardan
+experiment|آزمایش|āzmāyesh
+observation|مشاهده|moshāhede
+measurement|اندازه‌گیری|andāze-giri
+sample|نمونه|nemune
+variable|متغیر|motaghayyer
+formula|فرمول|formul
+equation|معادله|mo'ādele
+calculation|محاسبه|mohāsebe
+statistics|آمار|āmār
+probability|احتمال|ehtemāl
+ratio|نسبت|nesbat
+graph|نمودار|nemudār
+diagram|طرح‌واره|tarh-vāre
+volume (space)|حجم|hajm
+length (measurement)|طول|tul
+width|عرض|arz
+depth|عمق|omgh
+diameter|قطر|ghotr
+angle|زاویه|zāviye
+circle|دایره|dāyere
+triangle|مثلث|mosallas
+rectangle|مستطیل|mostatil
+curve|منحنی|monhani
+straight line|خط راست|khatt-e rāst
+parallel|موازی|movāzi
+vertical|عمودی|amudi
+horizontal|افقی|ofoghi
+atom|اتم|atom
+molecule|مولکول|molekul
+gene|ژن|zhen
+DNA|دی‌ان‌ای|di-en-ey
+evolution|تکامل|takāmol
+organism|موجود زنده|mowjud-e zende
+bacteria|باکتری|bākteri
+microscope|میکروسکوپ|mikroskop
+telescope|تلسکوپ|teleskop
+gravity|گرانش|gerānesh
+force (physics)|نیرو|niru
+radiation|تابش|tābesh
+electricity current|جریان برق|jarayān-e bargh
+voltage|ولتاژ|voltāzh
+magnet|آهنربا|āhanrobā
+metal|فلز|felez
+oxygen|اکسیژن|oksizhen
+carbon|کربن|karbon
+hydrogen|هیدروژن|hidrozhen
+liquid|مایع|māye'
+solid|جامد|jāmed
+steam|بخار|bokhār
+boiling point|نقطهٔ جوش|noghte-ye jush
+freezing point|نقطهٔ انجماد|noghte-ye enjemād
+chemical|شیمیایی|shimiyāyi
+mixture|مخلوط|makhlut
+astronomy|نجوم|nojum
+astronaut|فضانورد|fazānavard
+galaxy|کهکشان|kahkeshān
+solar system|منظومهٔ شمسی|manzume-ye shamsi
+orbit|مدار|madār
+comet|دنباله‌دار|donbāle-dār
+eclipse|گرفتگی|gereftegi
+solar eclipse|خورشیدگرفتگی|khorshid-gereftegi
+lunar eclipse|ماه‌گرفتگی|māh-gereftegi
+spacecraft|فضاپیما|fazā-peymā
+discovery|کشف|kashf
+inventor|مخترع|mokhtare'
+scientific|علمی|elmi
+empirical|تجربی|tajrobi
+theoretical|نظری|nazari
+to conclude|نتیجه گرفتن|natije gereftan
+to test a hypothesis|فرضیه را آزمودن|farziye rā āzmudan
+to dissolve|حل شدن|hall shodan
+to evaporate|تبخیر شدن|tabkhir shodan
+to shrink|کوچک شدن|kuchak shodan
+to rotate|چرخیدن|charkhidan
+surgeon|جراح|jarrāh
+specialist (doctor)|پزشک متخصص|pezeshk-e motakhasses
+general practitioner|پزشک عمومی|pezeshk-e omumi
+psychologist|روانشناس|ravānshenās
+psychiatrist|روانپزشک|ravānpezeshk
+pharmacist|داروساز|dārusāz
+midwife|ماما|māmā
+paramedic|امدادگر|emdādgar
+ward (hospital)|بخش بیمارستان|bakhsh-e bimārestān
+intensive care|مراقبت‌های ویژه|morāghebat-hā-ye vizhe
+waiting room|اتاق انتظار|otāgh-e entezār
+stretcher|برانکارد|brānkārd
+wheelchair|ویلچر|vilcher
+crutches|عصای زیر بغل|asā-ye zir-e baghal
+X-ray|عکس رادیولوژی|aks-e rādiyolozhi
+scan (medical)|اسکن|eskan
+blood test|آزمایش خون|āzmāyesh-e khun
+diagnosis|تشخیص|tashkhis
+prognosis|پیش‌آگهی|pish-āgahi
+side effect|عارضهٔ جانبی|āreze-ye jānebi
+dose|دوز|doz
+vaccine|واکسن|vāksan
+vaccination|واکسیناسیون|vāksināsiyun
+immune system|دستگاه ایمنی|dastgāh-e imeni
+infection rate|نرخ ابتلا|nerkh-e ebtelā
+contagious|مسری|mosri
+pandemic|همه‌گیری جهانی|hamegiri-ye jahāni
+quarantine|قرنطینه|gharantine
+mask (face)|ماسک|māsk
+hygiene|بهداشت فردی|behdāsht-e fardi
+disinfectant|ضدعفونی‌کننده|zedd-e ofuni-konande
+stroke (medical)|سکتهٔ مغزی|sekte-ye maghzi
+asthma|آسم|āsm
+migraine|میگرن|migren
+insomnia|بی‌خوابی|bi-khābi
+obesity|چاقی|chāghi
+malnutrition|سوءتغذیه|su'-e taghziye
+nutrition|تغذیه|taghziye
+calorie|کالری|kālri
+protein|پروتئین|prote'in
+fibre|فیبر|fiber
+carbohydrate|کربوهیدرات|karbohidrāt
+cholesterol|کلسترول|kolesterol
+fracture|شکستگی|shekastegi
+sprain|پیچ‌خوردگی|pich-khordegi
+bruise|کبودی|kabudi
+scar|جای زخم|jā-ye zakhm
+rash|جوش پوستی|jush-e pusti
+itch|خارش|khāresh
+swelling|ورم|varam
+pulse|نبض|nabz
+nerve|عصب|asab
+vein|رگ|rag
+skeleton|اسکلت|eskelet
+skull|جمجمه|jomjome
+rib|دنده|dande
+joint (body)|مفصل|mafsal
+intestine|روده|rude
+bladder|مثانه|masāne
+gland|غده|ghodde
+hormone|هورمون|hormon
+pregnancy test|تست بارداری|test-e bārdāri
+childbirth|زایمان|zāyemān
+caesarean|سزارین|sezāriyan
+infant mortality|مرگ و میر نوزادان|marg o mir-e nowzādān
+disabled person|معلول|ma'lul
+mental health|سلامت روان|salāmat-e ravān
+rehabilitation|توانبخشی|tavān-bakhshi
+first aid|کمک‌های اولیه|komak-hā-ye avvaliye
+to prescribe|تجویز کردن|tajviz kardan
+to vaccinate|واکسن زدن|vāksan zadan
+to operate (surgery)|عمل کردن|amal kardan
+to heal|التیام یافتن|eltiyām yāftan
+to infect|مبتلا کردن|mobtalā kardan
+to catch (a disease)|مبتلا شدن|mobtalā shodan
+to swell|ورم کردن|varam kardan
+to faint away|از حال رفتن|az hāl raftan
+to give birth|زایمان کردن|zāyemān kardan
+global warming|گرمایش جهانی|garmāyesh-e jahāni
+greenhouse effect|اثر گلخانه‌ای|asar-e golkhāne'i
+carbon emissions|انتشار کربن|enteshār-e karbon
+fossil fuel|سوخت فسیلی|sukht-e fosili
+renewable energy|انرژی تجدیدپذیر|enerzhi-ye tajdid-pazir
+solar energy|انرژی خورشیدی|enerzhi-ye khorshidi
+solar panel|صفحهٔ خورشیدی|safhe-ye khorshidi
+wind turbine|توربین بادی|turbin-e bādi
+nuclear power|انرژی هسته‌ای|enerzhi-ye haste'i
+power plant|نیروگاه|nirugāh
+dam|سد|sadd
+reservoir|مخزن آب|makhzan-e āb
+groundwater|آب‌های زیرزمینی|āb-hā-ye zir-zamini
+water shortage|کم‌آبی|kam-ābi
+desertification|بیابان‌زایی|biyābān-zāyi
+deforestation|جنگل‌زدایی|jangal-zodāyi
+erosion|فرسایش|farsāyesh
+wildfire|آتش‌سوزی جنگل|ātash-suzi-ye jangal
+landslide|رانش زمین|rānesh-e zamin
+tsunami|سونامی|sunāmi
+hurricane|طوفان دریایی|tufān-e daryāyi
+hail|تگرگ|tagarg
+dust storm|طوفان گرد و غبار|tufān-e gard o ghobār
+smog|دود و مه|dud o meh
+endangered species|گونهٔ در خطر انقراض|gune-ye dar khatar-e enghrāz
+biodiversity|تنوع زیستی|tanavvo'-e zisti
+wildlife reserve|پناهگاه حیات وحش|panāhgāh-e hayāt-e vahsh
+national park|پارک ملی|pārk-e melli
+conservation|حفاظت از محیط زیست|hefāzat az mohit-e zist
+environmentalist|دوستدار محیط زیست|dustdār-e mohit-e zist
+organic|ارگانیک|orgānik
+pesticide|سم دفع آفات|samm-e daf'-e āfāt
+fertiliser|کود|kud
+irrigation|آبیاری|ābyāri
+agriculture land|زمین کشاورزی|zamin-e keshāvarzi
+livestock|دام|dām
+poultry|ماکیان|mākiyān
+orchard|باغ میوه|bāgh-e mive
+vineyard|تاکستان|tākestān
+greenhouse|گلخانه|golkhāne
+climate refugee|پناهندهٔ اقلیمی|panāhande-ye eghlimi
+carbon footprint|ردپای کربن|radd-e pā-ye karbon
+sustainable development|توسعهٔ پایدار|towse'e-ye pāydār
+waste management|مدیریت پسماند|modiriyat-e pasmānd
+landfill|محل دفن زباله|mahall-e dafn-e zobāle
+sewage|فاضلاب|fāzelāb
+to emit|انتشار دادن|enteshār dādan
+to conserve energy|صرفه‌جویی کردن|sarfe-juyi kardan
+to irrigate|آبیاری کردن|ābyāri kardan
+to cultivate|کشت کردن|kesht kardan
+to graze|چریدن|charidan
+to become extinct|منقرض شدن|monghrez shodan
+extinct|منقرض|monghrez
+latitude|عرض جغرافیایی|arz-e joghrāfiyāyi
+longitude|طول جغرافیایی|tul-e joghrāfiyāyi
+equator|خط استوا|khatt-e ostovā
+hemisphere|نیمکره|nimkare
+pole (geography)|قطب|ghotb
+plateau|فلات|falāt
+peak (mountain)|قله|ghelle
+slope|شیب|shib
+cliff|صخره|sakhre
+gulf|خلیج|khalij
+strait|تنگه|tange
+peninsula|شبه‌جزیره|shebh-e jazire
+delta|دلتا|deltā
+oasis|واحه|vāhe
+salt lake|دریاچهٔ نمک|daryāche-ye namak
+sand dune|تپهٔ شنی|tappe-ye sheni
+marsh|مرداب|mordāb
+glacier|یخچال طبیعی|yakhchāl-e tabi'i
+spring water|آب چشمه|āb-e cheshme
+underground canal (qanat)|قنات|ghanāt
+windcatcher|بادگیر|bādgir
+masterpiece|شاهکار|shāhkār
+gallery|گالری|gāleri
+canvas|بوم نقاشی|bum-e naghghāshi
+brush (painting)|قلم‌مو|ghalam-mu
+sketch|طرح اولیه|tarh-e avvaliye
+landscape painting|نقاشی منظره|naghghāshi-ye manzare
+miniature painting|نگارگری|negārgari
+illumination (manuscript)|تذهیب|tazhib
+inlay work|خاتم‌کاری|khātam-kāri
+mosaic|کاشی‌کاری|kāshi-kāri
+pottery|سفالگری|sofālgari
+potter|سفالگر|sofālgar
+carpet weaving|قالی‌بافی|ghāli-bāfi
+weaver|بافنده|bāfande
+handicraft|صنایع دستی|sanāye'-e dasti
+craftsman|صنعتگر|san'atgar
+engraving|قلمزنی|ghalamzani
+sculptor|مجسمه‌ساز|mojassame-sāz
+photography|عکاسی|akkāsi
+exhibition opening|افتتاحیهٔ نمایشگاه|eftetāhiye-ye namāyeshgāh
+composer|آهنگساز|āhangsāz
+musician|نوازنده|navāzande
+orchestra|ارکستر|orkestr
+conductor (music)|رهبر ارکستر|rahbar-e orkestr
+melody|ملودی|melodi
+rhythm|ریتم|ritm
+lyrics|متن ترانه|matn-e tarāne
+instrument (musical)|ساز|sāz
+tar (lute)|تار|tār
+setar|سه‌تار|se-tār
+santur|سنتور|santur
+drum|طبل|tabl
+tombak (drum)|تنبک|tonbak
+flute (ney)|نی|ney
+violin|ویولن|viyolon
+piano|پیانو|piyāno
+traditional music|موسیقی سنتی|musighi-ye sonnati
+classical music|موسیقی کلاسیک|musighi-ye klāsik
+folk music|موسیقی محلی|musighi-ye mahalli
+choir singer|همسرا|hamsorā
+rehearsal|تمرین|tamrin
+encore|اجرای دوباره|ejrā-ye dobāre
+ticket booth|گیشه|gishe
+premiere|اکران اول|ekrān-e avval
+screening (film)|اکران|ekrān
+director (film)|کارگردان|kārgardān
+producer|تهیه‌کننده|tahiye-konande
+screenplay|فیلمنامه|filmnāme
+script|متن نمایش|matn-e namāyesh
+cast (actors)|بازیگران|bāzigarān
+leading role|نقش اصلی|naghsh-e asli
+supporting role|نقش مکمل|naghsh-e mokammel
+plot|طرح داستان|tarh-e dāstān
+narrator|راوی|rāvi
+genre|ژانر|zhānr
+thriller|فیلم هیجانی|film-e hayajāni
+animation|پویانمایی|puyānamāyi
+special effects|جلوه‌های ویژه|jelve-hā-ye vizhe
+film festival|جشنوارهٔ فیلم|jashnvāre-ye film
+critic|منتقد|montaghed
+award ceremony|مراسم اهدای جوایز|marāsem-e ehdā-ye javāyez
+novelist|رمان‌نویس|rommān-nevis
+playwright|نمایشنامه‌نویس|namāyeshnāme-nevis
+publisher|ناشر|nāsher
+publishing house|انتشارات|enteshārāt
+edition|ویرایش|virāyesh
+translation|ترجمه|tarjome
+translator|مترجم|motarjem
+bestseller|پرفروش|porforush
+short story|داستان کوتاه|dāstān-e kutāh
+fairy tale|قصهٔ پریان|ghesse-ye pariyān
+fable|افسانه|afsāne
+epic|حماسه|hamāse
+the Shahnameh|شاهنامه|shāhnāme
+ghazal|غزل|ghazal
+quatrain (rubai)|رباعی|robā'i
+couplet|بیت|beyt
+rhyme|قافیه|ghāfiye
+metre (poetry)|وزن شعر|vazn-e she'r
+stanza|بند شعر|band-e she'r
+collection of poems (divan)|دیوان|divān
+literary|ادبی|adabi
+mystical poetry|شعر عرفانی|she'r-e erfāni
+to recite|از بر خواندن|az bar khāndan
+to compose (music)|آهنگ ساختن|āhang sākhtan
+to direct (a film)|کارگردانی کردن|kārgardāni kardan
+to act (in a film)|بازی کردن در فیلم|bāzi kardan dar film
+to rehearse|تمرین کردن|tamrin kardan
+to applaud|کف زدن|kaf zadan
+to exhibit|به نمایش گذاشتن|be namāyesh gozāshtan
+to sculpt|مجسمه ساختن|mojassame sākhtan
+to illustrate|تصویرگری کردن|tasvirgari kardan
+to edit (text)|ویرایش کردن|virāyesh kardan
+to narrate|روایت کردن|revāyat kardan
+dynasty founder|بنیان‌گذار سلسله|bonyān-gozār-e selsele
+Achaemenid|هخامنشی|hakhāmaneshi
+Sasanian|ساسانی|sāsāni
+Safavid|صفوی|safavi
+Qajar|قاجار|ghājār
+Persepolis|تخت جمشید|takht-e jamshid
+inscription|کتیبه|katibe
+archaeology|باستان‌شناسی|bāstān-shenāsi
+archaeologist|باستان‌شناس|bāstān-shenās
+excavation|کاوش|kāvesh
+ancient site|محوطهٔ باستانی|mohavvate-ye bāstāni
+caravanserai|کاروانسرا|kārvānsarā
+Silk Road|جادهٔ ابریشم|jādde-ye abrisham
+historian|مورخ|movarrekh
+chronicle|وقایع‌نامه|vaghāye'-nāme
+golden age|عصر طلایی|asr-e talāyi
+Middle Ages|قرون وسطی|ghorun-e vostā
+renaissance|رنسانس|rensāns
+industrial revolution|انقلاب صنعتی|enghelāb-e san'ati
+world war|جنگ جهانی|jang-e jahāni
+colonialism|استعمار|este'mār
+independence movement|جنبش استقلال|jonbesh-e esteghlāl
+constitutional revolution|انقلاب مشروطه|enghelāb-e mashrute
+shah|شاه|shāh
+prince|شاهزاده|shāhzāde
+princess|شاهدخت|shāhdokht
+vizier|وزیر دربار|vazir-e darbār
+throne|تخت پادشاهی|takht-e pādeshāhi
+crown|تاج|tāj
+conqueror|فاتح|fāteh
+nomad|کوچ‌نشین|kuch-neshin
+tribe chief|خان|khān
+ancestry|تبار|tabār
+genealogy|شجره‌نامه|shajare-nāme
+to conquer|فتح کردن|fath kardan
+to colonise|مستعمره کردن|mosta'mare kardan
+to found (a city)|بنا نهادن|banā nahādan
+to commemorate|گرامی داشتن|gerāmi dāshtan
+commemoration|بزرگداشت|bozorgdāsht
+anniversary of death|سالگرد درگذشت|sālgard-e dargozasht
+mourning ceremony|مراسم سوگواری|marāsem-e sugvāri
+condolence|تسلیت|tasliyat
+to offer condolences|تسلیت گفتن|tasliyat goftan
+Yalda night|شب یلدا|shab-e yaldā
+Chaharshanbe Suri|چهارشنبه‌سوری|chahārshanbe-suri
+Sizdah Bedar|سیزده‌بدر|sizdah-be-dar
+haft-sin|هفت‌سین|haft-sin
+new year visits|دید و بازدید|did o bāzdid
+new year money gift|عیدی|eydi
+spring cleaning|خانه‌تکانی|khāne-tekāni
+hospitality custom (taarof)|تعارف|ta'ārof
+superstitious|خرافاتی|khorāfāti
+evil eye|چشم زخم|cheshm-zakhm
+fortune-telling with Hafez|فال حافظ|fāl-e hāfez
+slang|زبان عامیانه|zabān-e āmiyāne
+formal language|زبان رسمی|zabān-e rasmi
+colloquial|محاوره‌ای|mohāvere'i
+mother tongue|زبان مادری|zabān-e mādari
+bilingual|دوزبانه|do-zabāne
+fluent|روان|ravān
+pronunciation|تلفظ|talaffoz
+vocabulary|واژگان|vāzhegān
+synonym|مترادف|motarādef
+opposite word|متضاد|motazād
+spelling|املا|emlā
+punctuation|نقطه‌گذاری|noghte-gozāri
+paragraph|بند متن|band-e matn
+summary|خلاصه|kholāse
+to pronounce|تلفظ کردن|talaffoz kardan
+to spell|هجی کردن|heji kardan
+personality trait|ویژگی شخصیتی|vizhegi-ye shakhsiyati
+ambitious|جاه‌طلب|jāh-talab
+stubborn|لجباز|lajbāz
+sensitive person|زودرنج|zud-ranj
+tactful|باملاحظه|bā molāheze
+outgoing|برون‌گرا|borun-garā
+introverted|درون‌گرا|darun-garā
+reserved|کم‌حرف|kam-harf
+easy-going|راحت‌گیر|rāhat-gir
+moody|دمدمی‌مزاج|damdami-mezāj
+trustworthy|امین|amin
+hypocritical|دورو|do-ru
+greedy|حریص|haris
+stingy|خسیس|khasis
+compassionate|دلسوز|delsuz
+considerate|ملاحظه‌کار|molāheze-kār
+thoughtful|متفکر|motefakker
+witty|بذله‌گو|bazle-gu
+charming|جذاب|jazzāb
+cheeky|پررو|porru
+naughty|شیطون|sheytun
+obedient|مطیع|moti'
+disciplined|منظم|monazzam
+punctual|وقت‌شناس|vaght-shenās
+messy|شلخته|shelakhte
+determined|مصمم|mosammam
+cautious|محتاط|mohtāt
+gullible|ساده‌لوح|sāde-lowh
+immature|ناپخته|nā-pokhte
+self-confident|خودباور|khod-bāvar
+insecure|ناامن|nā-amn
+grumpy|بدخلق|bad-kholgh
+cheerful person|سرزنده|sarzende
+gloomy|افسرده|afsorde
+relationship status|وضعیت تأهل|vaz'iyat-e ta'ahhol
+partner (life)|همسر|hamsar
+ex-husband|همسر سابق|hamsar-e sābegh
+divorce|طلاق|talāgh
+dowry|جهیزیه|jahiziye
+marriage portion (mahr)|مهریه|mahriye
+marriage proposal|خواستگاری|khāstegāri
+suitor|خواستگار|khāstegār
+wedding contract|عقد|aghd
+honeymoon|ماه عسل|māh-e asal
+in-laws|خانوادهٔ همسر|khānevāde-ye hamsar
+step-mother|نامادری|nāmādari
+step-father|ناپدری|nāpedari
+adopted child|فرزندخوانده|farzand-khānde
+childcare|نگهداری کودک|negahdāri-ye kudak
+babysitter|پرستار بچه|parastār-e bachche
+teenager|نوجوان|nowjavān
+nursing home|خانهٔ سالمندان|khāne-ye sālmandān
+will (testament)|وصیت‌نامه|vasiyat-nāme
+to propose (marriage)|خواستگاری کردن|khāstegāri kardan
+to get married officially|عقد کردن|aghd kardan
+to raise a child|بچه بزرگ کردن|bachche bozorg kardan
+to adopt (a child)|به فرزندی پذیرفتن|be farzandi paziroftan
+to spoil (a child)|لوس کردن|lus kardan
+to scold|سرزنش کردن|sarzanesh kardan
+to make up (reconcile)|آشتی کردن|āshti kardan
+to fall out|قهر کردن|ghahr kardan
+to betray|خیانت کردن|khiyānat kardan
+to flatter|چاپلوسی کردن|chāplusi kardan
+to boast|لاف زدن|lāf zadan
+to mourn|سوگواری کردن|sugvāri kardan
+to adore|ستایش کردن|setāyesh kardan
+to amaze|شگفت‌زده کردن|shegeft-zade kardan
+to amuse|سرگرم کردن|sargarm kardan
+to annoy|آزار دادن|āzār dādan
+to assign|واگذار کردن|vāgozār kardan
+to assist|یاری کردن|yāri kardan
+to assure|اطمینان دادن|etminān dādan
+to bargain hard|سخت چانه زدن|sakht chāne zadan
+to beg|التماس کردن|eltemās kardan
+to bet|شرط بستن|shart bastan
+to bless|برکت دادن|barekat dādan
+to boil over|سر رفتن|sar raftan
+to bother|مزاحم شدن|mozāhem shodan
+to bounce|جهیدن|jahidan
+to brag|پز دادن|poz dādan
+to broadcast live|زنده پخش کردن|zende pakhsh kardan
+to cherish|عزیز داشتن|aziz dāshtan
+to chase|تعقیب کردن|ta'ghib kardan
+to classify|طبقه‌بندی کردن|tabaghe-bandi kardan
+to collapse|فرو ریختن|foru rikhtan
+to combine|ترکیب کردن|tarkib kardan
+to commit (a crime)|مرتکب شدن|mortakeb shodan
+to compensate|جبران کردن|jobrān kardan
+to complicate|پیچیده کردن|pichide kardan
+to conclude a deal|معامله را بستن|mo'āmele rā bastan
+to consume|مصرف کردن|masraf kardan
+to contaminate|آلوده ساختن|ālude sākhtan
+to convert|تبدیل کردن|tabdil kardan
+to cooperate|همکاری کردن|hamkāri kardan
+to correspond|مکاتبه کردن|mokātebe kardan
+to cultivate friendship|دوستی پروراندن|dusti parvarāndan
+to dare|جرئت کردن|jor'at kardan
+to dedicate|تقدیم کردن|taghdim kardan
+to define|تعریف کردن مفهوم|ta'rif kardan-e mafhum
+to depart|عزیمت کردن|azimat kardan
+to deprive|محروم کردن|mahrum kardan
+to detect|ردیابی کردن|radyābi kardan
+to determine|تعیین کردن|ta'yin kardan
+to devote|وقف کردن|vaghf kardan
+to differ|فرق داشتن|fargh dāshtan
+to disappoint|ناامید کردن|nā-omid kardan
+to discourage|دلسرد کردن|delsard kardan
+to disturb|مزاحم کسی شدن|mozāhem shodan
+to embrace|در آغوش گرفتن|dar āghush gereftan
+to emerge|پدیدار شدن|padidār shodan
+to engage|درگیر شدن|dargir shodan
+to entertain|پذیرایی کردن|pazirāyi kardan
+to exaggerate a story|پیاز داغ زدن|piyāz-dāgh zadan
+to execute|اعدام کردن|e'dām kardan
+to exhaust|خسته کردن|khaste kardan
+to fade|کمرنگ شدن|kam-rang shodan
+to fasten (seat belt)|بستن کمربند|bastan-e kamarband
+to flee|گریختن|gorikhtan
+to float|شناور بودن|shenāvar budan
+to frighten|ترساندن|tarsāndan
+to glance|نگاه گذرا انداختن|negāh-e gozarā andākhtan
+to grab|چنگ زدن|chang zadan
+to grieve|عزاداری کردن|azādāri kardan
+to grind|آسیاب کردن|āsiyāb kardan
+to handle|از پس کاری برآمدن|az pas-e kāri bar-āmadan
+to heal a wound|التیام دادن|eltiyām dādan
+to host|میزبانی کردن|mizbāni kardan
+to identify|شناسایی کردن|shenāsāyi kardan
+to illuminate|روشن ساختن|rowshan sākhtan
+to imitate|تقلید کردن|taghlid kardan
+to implement|پیاده‌سازی کردن|piyāde-sāzi kardan
+to impress|تحت تأثیر قرار دادن|taht-e ta'sir gharār dādan
+to inspire|الهام بخشیدن|elhām bakhshidan
+to intervene|مداخله کردن|modākhele kardan
+to invent|اختراع کردن|ekhterā' kardan
+to irritate|عصبانی کردن|asabāni kardan
+to isolate|منزوی کردن|monzavi kardan
+to kneel|زانو زدن|zānu zadan
+to leak|نشت کردن|nasht kardan
+to lean|تکیه دادن|tekye dādan
+to linger|معطل کردن|mo'attal kardan
+to mislead|گمراه کردن|gomrāh kardan
+to mock|مسخره کردن|maskhare kardan
+to motivate|انگیزه دادن|angize dādan
+to nominate|نامزد کردن|nāmzad kardan
+to oblige|ملزم کردن|molzam kardan
+to offend|رنجاندن|ranjāndan
+to overwhelm|غرق کردن|ghargh kardan
+to polish|براق کردن|barrāgh kardan
+to possess|دارا بودن|dārā budan
+to precede|مقدم بودن|moghaddam budan
+to qualify|واجد شرایط شدن|vājed-e sharāyet shodan
+to quote|نقل قول کردن|naghl-e ghowl kardan
+to rank|رتبه‌بندی کردن|rotbe-bandi kardan
+to react|واکنش نشان دادن|vākonesh neshān dādan
+to rebuild|بازسازی کردن|bāzsāzi kardan
+to recruit staff|نیرو جذب کردن|niru jazb kardan
+to refer|ارجاع دادن|erjā' dādan
+to refresh|تازه کردن|tāze kardan
+to regain|دوباره به دست آوردن|dobāre be dast āvardan
+to rejoice|شادی کردن|shādi kardan
+to relieve|تسکین دادن|taskin dādan
+to renew|تمدید کردن|tamdid kardan
+to rescue someone|نجات دادن کسی|nejāt dādan-e kasi
+to resemble|شباهت داشتن|shebāhat dāshtan
+to resolve|حل و فصل کردن|hall o fasl kardan
+to restrain|مهار کردن|mahār kardan
+to resume|از سر گرفتن|az sar gereftan
+to reverse|معکوس کردن|ma'kus kardan
+to review|بازبینی کردن|bāzbini kardan
+to roast|برشته کردن|bereshte kardan
+to scatter|پراکنده کردن|parākande kardan
+to scratch|خراشیدن|kharāshidan
+to seal|مهر و موم کردن|mohr o mum kardan
+to settle (dispute)|فیصله دادن|feysale dādan
+to settle down|ساکن شدن|sāken shodan
+to shrug|شانه بالا انداختن|shāne bālā andākhtan
+to sigh|آه کشیدن|āh keshidan
+to soak|خیساندن|khisāndan
+to solve a puzzle|معما حل کردن|mo'ammā hall kardan
+to sponsor a child|سرپرستی کردن|sarparasti kardan
+to squeeze|فشردن|feshordan
+to stare|خیره شدن|khire shodan
+to starve|گرسنگی کشیدن|gorosnegi keshidan
+to steer|هدایت کردن|hedāyat kardan
+to stumble|لغزیدن|laghzidan
+to submit|ارائه دادن|erā'e dādan
+to swear (oath)|سوگند خوردن|sowgand khordan
+to tempt|وسوسه کردن|vasvase kardan
+to trace|ردیابی کردن مسیر|radyābi kardan-e masir
+to transform|دگرگون کردن|degargun kardan
+to tremble|لرزیدن|larzidan
+to undertake|بر عهده گرفتن|bar ohde gereftan
+to unite|متحد کردن|mottahed kardan
+to wander|پرسه زدن|parse zadan
+to weaken|ضعیف کردن|za'if kardan
+to wipe|پاک کردن با دستمال|pāk kardan bā dastmāl
+acceptable|قابل قبول|ghābel-e ghabul
+adjacent|مجاور|mojāver
+affectionate|بامحبت|bā-mohabbat
+alert (adj.)|هوشیار|hushyār
+alternative (adj.)|جایگزین|jāygozin
+amazed|شگفت‌زده|shegeft-zade
+ashamed|شرمنده|sharmande
+astonishing|حیرت‌انگیز|heyrat-angiz
+attractive|گیرا|girā
+awkward|ناجور|nājur
+blunt|رک|rok
+casual|غیررسمی|gheyr-e rasmi
+chaotic|آشفته|āshofte
+clumsy|دست‌وپاچلفتی|dast-o-pā-chalofti
+comparable|قابل مقایسه|ghābel-e moghāyese
+competitive|رقابتی|reghābati
+costly|پرهزینه|por-hazine
+cosy|دنج|denj
+countless|بی‌شمار|bi-shomār
+creative|خلاق|khallāgh
+critical|انتقادی|enteghādi
+crowded place|پرازدحام|por-ezdehām
+decisive|قاطع|ghāte'
+dense|متراکم|motarākem
+dependable|قابل اتکا|ghābel-e ettekā
+dim|کم‌نور|kam-nur
+malicious|بدذات|bad-zāt
+distant|دوردست|dur-dast
+dull|کسل‌کننده|kesel-konande
+durable|بادوام|bā-davām
+dusty|خاکی|khāki
+emotional person|احساساتی|ehsāsāti
+endless|بی‌پایان|bi-pāyān
+enjoyable|لذت‌بخش|lezzat-bakhsh
+envious|حسرت‌به‌دل|hasrat be del
+exhausted|از پا افتاده|az pā oftāde
+expressive|گویا|guyā
+faithful|باوفا|bā-vafā
+fearless|بی‌باک|bi-bāk
+fertile|حاصلخیز|hāselkhiz
+fond (of)|علاقه‌مند|alāghe-mand
+fortunate|خوشبخت|khoshbakht
+frightened|وحشت‌زده|vahshat-zade
+frustrated|سرخورده|sar-khorde
+furious|خشمگین|khashmgin
+gentle|ملایم و مهربان|molāyem o mehrabān
+gifted|بااستعداد|bā-este'dād
+gorgeous|محشر|mahshar
+graceful|باوقار|bā-vaghār
+handy|دم دستی|dam-e dasti
+harsh|خشن|khashen
+hasty|عجول|ajul
+hopeful|امیدوار|omidvār
+hospitable|مهمان‌نواز|mehmān-navāz
+humid weather|شرجی|sharji
+impatient|بی‌صبر|bi-sabr
+inconvenient|نامناسب|nā-monāseb
+indifferent|بی‌تفاوت|bi-tafāvot
+inexpensive|ارزان‌قیمت|arzān-gheymat
+informal|خودمانی|khodemāni
+intelligent|هوشمند|hushmand
+invisible|نامرئی|nāmar'i
+irritated|کلافه|kalāfe
+lively|پرجنب‌وجوش|por-jonb-o-jush
+magnificent|باشکوه|bā-shokuh
+mild weather|معتدل|mo'tadel
+miserable|بدبخت|badbakht
+mysterious|اسرارآمیز|asrār-āmiz
+noble|نجیب|najib
+noisy|پرسروصدا|por-sar-o-sedā
+nostalgic|دلتنگ گذشته|deltang-e gozashte
+odd|عجیب و غریب|ajib o gharib
+overcrowded|بیش از حد شلوغ|bish az hadd sholugh
+painful|دردناک|dardnāk
+peculiar|غیرعادی|gheyr-e ādi
+pleasant weather|هوای خوش|havā-ye khosh
+polluted|آلوده|ālude
+precious|گرانبها|gerānbahā
+reasonable price|قیمت منصفانه|gheymat-e monsefāne
+relieved|خیال‌راحت|khiyāl-rāhat
+respectful|محترمانه|mohtaramāne
+restless|بی‌قرار|bi-gharār
+ridiculous|مسخره|maskhare
+risky|پرمخاطره|por-mokhātere
+sacred|مقدس|moghaddas
+scary|ترسناک|tarsnāk
+selfless|ازخودگذشته|az-khod-gozashte
+shallow|کم‌عمق|kam-omgh
+sharp|تیز|tiz
+shocking|تکان‌دهنده|tekān-dahande
+skilful|ماهر|māher
+sleepy|خواب‌آلود|khāb-ālud
+slippery|لیز|liz
+smart (clothes)|خوش‌پوش|khosh-push
+spacious|جادار|jādār
+spicy food|غذای تند|ghazā-ye tond
+splendid|محتشم|mohtasham
+sticky|چسبناک|chasbnāk
+stressful|پراسترس|por-esteres
+sunburnt|آفتاب‌سوخته|āftāb-sukhte
+supportive|حمایتگر|hemāyatgar
+suspicious|مشکوک|mashkuk
+tasteless|بی‌مزه|bi-maze
+tender|لطیف|latif
+thankful|شاکر|shāker
+tiny|ریز|riz
+tough|سرسخت|sar-sakht
+unbearable|غیرقابل تحمل|gheyr-e ghābel-e tahammol
+unexpected|غیرمنتظره|gheyr-e montazere
+unforgettable|فراموش‌نشدنی|farāmush-nashodani
+unique|بی‌همتا|bi-hamtā
+unpleasant|ناخوشایند|nā-khoshāyand
+upright|راستگو|rāstgu
+vain|خودپسند|khod-pasand
+vast|پهناور|pahnāvar
+weird|غریب|gharib
+well-known|سرشناس|sarshenās
+worthless|بی‌ارزش|bi-arzesh
+accidentally|تصادفاً|tasādofan
+altogether|روی هم رفته|ru-ye ham rafte
+annually|سالانه|sālāne
+apart from|جدا از|jodā az
+by chance|اتفاقی|ettefāghi
+by heart|از حفظ|az hefz
+constantly|مدام|modām
+daily (adv.)|روزانه|ruzāne
+deeply|عمیقاً|amighan
+entirely|تماماً|tamāman
+equally|به یک اندازه|be yek andāze
+frankly|رک و راست|rok o rāst
+gently|به آرامی|be ārāmi
 #Phrases
 how are you?|حالت چطوره/حالتون چطوره/حال شما چطور است/حالت چطور است|hālet chetore
 I'm fine|خوبم/من خوبم|khubam
