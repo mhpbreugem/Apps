@@ -100,6 +100,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .sheet .t2{font-size:18px;font-style:italic;color:var(--muted);direction:ltr;text-align:right}
 .sheet .st{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:8px}
 .sheet .st i{width:12px;height:12px;border-radius:50%;display:inline-block}
+/* tap-to-start layer: the tap is the gesture that lets the page go full screen */
+.gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--bg);color:var(--ink);font:inherit;overflow:hidden}
+.gate[hidden]{display:none}
+.gate::before{content:"";position:absolute;width:150vw;height:150vw;border-radius:50%;background:var(--card);top:-70vw;left:-25vw}
+.gate::after{content:"";position:absolute;width:44vw;height:60vw;border-radius:22vw 22vw 0 0;background:var(--learn);opacity:.35;bottom:0;right:12vw}
+.gate>*{position:relative}.gate b{font:400 64px/1.2 var(--title)}.gate span{font:600 18px var(--fa);color:var(--muted)}.gate small{max-width:80vw;text-align:center;font-size:13px;color:var(--muted);line-height:1.7}
 /* settings pop-up */
 .set{border:0;border-radius:22px;padding:0;width:min(92vw,420px);max-height:86dvh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .set::backdrop{background:rgba(20,28,20,.35)}
@@ -129,6 +135,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <div class="grid" id="grid"></div>
 </section>
 <div class="sheet" id="sheet" hidden></div>
+<button class="gate" id="gate" hidden><b>کاشی</b><span>برای شروع ضربه بزن</span><small id="gtip"></small></button>
 <dialog class="set" id="set" aria-label="Settings" dir="ltr" lang="en"></dialog>
 <script>
 const VOCAB=__VOCAB__;
@@ -314,6 +321,13 @@ function openSet(){const d=document.getElementById("set"),key=aiKey(),fsOk=docum
   if($("fsb"))$("fsb").onclick=()=>{document.fullscreenElement?document.exitFullscreen():goFull();d.close();};
   if(!d.open)d.showModal();}
 document.getElementById("gear").onclick=openSet;
+// full screen on open: show the tap layer until the page is full screen; show it again if full screen is left
+(()=>{const g=document.getElementById("gate"),stand=matchMedia("(display-mode: fullscreen),(display-mode: standalone)").matches||navigator.standalone;
+  if(stand)return;
+  if(!document.fullscreenEnabled){if(IOS){document.getElementById("gtip").textContent="برای تمام‌صفحه در آیفون: دکمهٔ اشتراک ← «افزودن به صفحهٔ اصلی»";g.hidden=false;g.onclick=()=>{g.hidden=true;};}return;}
+  const show=()=>{g.hidden=!!document.fullscreenElement;};
+  g.onclick=()=>{document.documentElement.requestFullscreen({navigationUI:"hide"}).then(()=>{g.hidden=true;setTimeout(drawGrid,200);}).catch(()=>{g.hidden=true;});};
+  document.addEventListener("fullscreenchange",()=>{show();if(!run)setTimeout(drawGrid,200);});show();})();
 buildGoal();idle();legend();drawGrid();
 let rz;addEventListener("resize",()=>{if(run&&page)return;clearTimeout(rz);rz=setTimeout(drawGrid,150);});
 if(document.fonts)document.fonts.ready.then(()=>{if(!run&&ZOOMS[zoom]==="fit")drawGrid();});
