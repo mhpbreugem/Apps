@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
 <meta name="theme-color" content="#EEF1EA">
 <title>کاشی</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -57,6 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .miss div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .miss .en{font-family:var(--en);direction:ltr}.miss .fa{font-weight:700}
 /* legend chips */
+.prog{flex:0 1 40dvh;min-height:0;margin-top:auto;display:flex;flex-direction:column}
 .legend{flex:none;display:flex;gap:4px;margin:0 0 10px}
 .legend span{flex:1;text-align:center;border-radius:99px;padding:4px 0;font:700 12px var(--fa)}
 /* page tabs + zoom */
@@ -108,9 +109,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <header class="top"><h1>کاشی</h1><div class="hr"><small id="goal"></small><button class="fs" id="fs" hidden aria-label="تمام‌صفحه"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 7V2h5M11 2h5v5M16 11v5h-5M7 16H2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
 <div class="band"><svg aria-hidden="true"><defs><pattern id="cl" width="20" height="30" patternUnits="userSpaceOnUse"><path d="M6 30V9M14 30V9M3 9H17M3 6H17" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 0L13 4H7Z" fill="currentColor"/></pattern></defs><rect width="100%" height="30" fill="url(#cl)"/></svg></div>
 <section class="sp"><div id="sp"></div></section>
+<section class="prog" aria-label="پیشرفت">
 <div class="legend" id="legend"></div>
 <div class="bar2"><div class="pages" id="pages" role="tablist"></div><button class="srt" id="srt" aria-pressed="true" aria-label="مرتب بر اساس رنگ">⇅</button><button class="srt" id="zi" aria-label="بزرگ‌نمایی"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="vertical-align:middle"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5M6 8.5h5M8.5 6v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <div class="grid" id="grid"></div>
+</section>
 <div class="sheet" id="sheet" hidden></div>
 <script>
 const VOCAB=__VOCAB__;
