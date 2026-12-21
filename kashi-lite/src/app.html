@@ -76,10 +76,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .t{background:var(--un);--fg:var(--ink);padding:0}
 .k1{background:var(--learn)!important;--fg:#10280F}.k3{background:var(--known)!important;--fg:#fff}
 .k5{background:var(--miss)!important;--fg:#fff}
-.grid.strip{display:flex;gap:26px;overflow-x:auto;overflow-y:hidden;background:var(--card);border-radius:20px;padding:12px;align-items:flex-start;scrollbar-width:none;overscroll-behavior-x:contain}.grid.strip::-webkit-scrollbar{display:none}
-.lvg{flex:none;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),var(--s));grid-auto-columns:var(--s);gap:3px}
-.lvg .t{border-radius:50%;width:100%;height:100%}
-.lvg .ph{background:none;box-shadow:inset 0 0 0 1px var(--un)}
+.grid.strip{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:20px;background:var(--card)}.grid.strip::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;box-sizing:border-box;padding:12px;scroll-snap-align:start;display:flex;flex-direction:column}
+.pg.lv-A2,.pg.lv-B2{background:color-mix(in srgb,var(--bg) 45%,var(--card))}
+.pgt{height:18px;display:flex;justify-content:space-between;align-items:center;font:600 11px var(--fa);color:var(--muted);opacity:.75}
+.pgd{display:grid;grid-template-columns:repeat(var(--c),var(--s));grid-auto-rows:var(--s);gap:3px;justify-content:center;align-content:start}
+.pgd .t{border-radius:50%;width:100%;height:100%}
+.pgd .ph{background:none;box-shadow:inset 0 0 0 1px var(--un)}
 .grid.lbl2{overflow-y:auto;overscroll-behavior:contain}
 .lbl0 .t{aspect-ratio:1;width:100%;align-self:center;border-radius:50%}
 .t.sel{outline:2px solid var(--ink);outline-offset:2px}
@@ -264,11 +267,16 @@ function measureFit(){const g=document.getElementById("grid"),n=listFor(page).le
   const H=Math.max(120,g.clientHeight);let c=6;
   for(;c<80;c++){const r=Math.ceil(n/c);if(r*((Wd-(c-1)*gap)/c)+(r-1)*gap<=H)break;}
   const r=Math.ceil(n/c);fit={c,h:Math.max(4,Math.floor((H-(r-1)*gap)/r))};}
-// overview: one panel, dots in columns flowing right to left, scrolls sideways; levels apart by empty space only
+// overview: one panel that scrolls sideways one block of 500 words at a time (A1, A2, B1 ۱, B1 ۲, …);
+// the dot size is the largest for which 500 dots fit the panel; each block is marked by a faint tint and a small level tag
+const PAGE=500;
 function quads(g,order,dot){g.className="grid strip";g.style.gridAutoRows="";g.style.gridTemplateRows="";g.style.gridTemplateColumns="";
-  const S_=15,GAP=3,H=g.clientHeight-24,rows=Math.max(4,Math.floor((H+GAP)/(S_+GAP)));
-  const groups=[];BLOCKS.forEach(b=>{const last=groups[groups.length-1];if(last&&last.lv===b.lv){last.w.push(...b.w);last.n+=b.n;}else groups.push({lv:b.lv,w:[...b.w],n:b.n});});
-  g.innerHTML=groups.map(gr=>`<div class="lvg" aria-label="${gr.lv}" style="--r:${rows};--s:${S_}px">${order(gr.w).map(dot).join("")}${'<i class="t ph" aria-hidden="true"></i>'.repeat(Math.max(0,gr.n-gr.w.length))}</div>`).join("");
+  const GAP=3,PAD=12,TAG=18,Wd=g.clientWidth-2*PAD,H=g.clientHeight-2*PAD-TAG;
+  let sz=4;for(let t=40;t>=4;t-=.25){const c=Math.floor((Wd+GAP)/(t+GAP)),r=Math.floor((H+GAP)/(t+GAP));if(c*r>=PAGE){sz=t;break;}}
+  const cols=Math.floor((Wd+GAP)/(sz+GAP));
+  const pages=[];LV.forEach(l=>{const bl=BLOCKS.filter(b=>b.lv===l);if(!bl.length)return;const w=[].concat(...bl.map(b=>b.w)),n=bl.reduce((a,b)=>a+b.n,0);
+    const k=Math.ceil(n/PAGE);for(let p=0;p<k;p++){const part=w.slice(p*PAGE,(p+1)*PAGE);pages.push({lv:l,tag:l+(k>1?" "+faN(p+1):""),w:part,miss:Math.max(0,Math.min(PAGE,n-p*PAGE)-part.length),known:part.filter(known).length});}});
+  g.innerHTML=pages.map((pg,i)=>`<section class="pg lv-${pg.lv}" aria-label="${pg.tag}"><div class="pgt"><span dir="ltr">${pg.tag}</span><span>${faN(pg.known)}/${faN(pg.w.length+pg.miss)}</span></div><div class="pgd" style="--c:${cols};--s:${sz}px">${order(pg.w).map(dot).join("")}${'<i class="t ph" aria-hidden="true"></i>'.repeat(pg.miss)}</div></section>`).join("");
   goalCount();}
 function drawGrid(){const g=document.getElementById("grid"),isFit=ZOOMS[zoom]==="fit";if(isFit&&page)measureFit();
   const cols=isFit?fit.c:ZOOMS[zoom],lbl=isFit?0:zoom===2?3:2;
