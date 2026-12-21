@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EEF1EA;--card:#fff;--ink:#22301F;--muted:#55634F;--line:#DDE5D8;--un:#D9E1D3;--wood:#7A5A3A;--accent:#22301F;
- --c1:#B8CA3D;--c2:#4AA568;--c3:#1D6A44;--c4:#2E5CC6;--w1:#E58A2E;--w2:#C53C35;--shadow:0 18px 34px -24px rgba(34,48,31,.55);
+ --c1:#BFD6A8;--c2:#82B67F;--c3:#3F8A55;--c4:#1B5536;--w1:#E2AE88;--w2:#A3452C;--shadow:0 18px 34px -24px rgba(34,48,31,.55);
  --fa:Vazirmatn,Tahoma,sans-serif;--title:Lalezar,Vazirmatn,sans-serif;--en:Georgia,"Times New Roman",serif}
 @media(prefers-color-scheme:dark){:root{--bg:#111712;--card:#1A231B;--ink:#E6EDE2;--muted:#A3B09C;--line:#2C382C;--un:#2A352A;--wood:#C49A6C;--accent:#C9DDBF;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -62,8 +62,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 /* map */
 .grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap,3px);touch-action:pan-x pan-y}
 .t{background:var(--un);--fg:var(--ink);padding:0}
-.k1{background:var(--c1)!important;--fg:#1B2206}.k2{background:var(--c2)!important;--fg:#05200F}.k3{background:var(--c3)!important;--fg:#fff}.k4{background:var(--c4)!important;--fg:#fff}
-.k5{background:var(--w1)!important;--fg:#2B1500}.k6{background:var(--w2)!important;--fg:#fff}
+.k1{background:var(--c1)!important;--fg:#1B2E14}.k2{background:var(--c2)!important;--fg:#0E2A14}.k3{background:var(--c3)!important;--fg:#fff}.k4{background:var(--c4)!important;--fg:#fff}
+.k5{background:var(--w1)!important;--fg:#3A1E10}.k6{background:var(--w2)!important;--fg:#fff}
 .lbl0 .t{aspect-ratio:1;width:100%;align-self:center;border-radius:50%}
 .t.sel{outline:2px solid var(--ink);outline-offset:2px}
 .lbl2 .t{min-height:92px;border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:2px;color:var(--fg);overflow:hidden}
@@ -114,7 +114,9 @@ let S={s:{},best:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 // colour class: 0 new, 1 yellow-green, 2 green, 3 dark green, 4 blue, 5 orange, 6 red
 function band(w){const s=S.s[w.id];if(s===undefined)return 0;if(s>=4)return 4;if(s>0)return s;return s===-1?5:6;}
-const LEG=[[0,"تازه","var(--un)","var(--muted)"],[1,"۱ درست","var(--c1)","#1B2206"],[2,"۲ درست","var(--c2)","#05200F"],[3,"۳ درست","var(--c3)","#fff"],[4,"۴+ درست","var(--c4)","#fff"],[5,"یک خطا","var(--w1)","#2B1500"],[6,"۲+ خطا","var(--w2)","#fff"]];
+// legend order: most missed → new → best known
+const LEG=[[6,"۲+ خطا","var(--w2)","#fff"],[5,"یک خطا","var(--w1)","#3A1E10"],[0,"تازه","var(--un)","var(--muted)"],[1,"۱ درست","var(--c1)","#1B2E14"],[2,"۲ درست","var(--c2)","#0E2A14"],[3,"۳ درست","var(--c3)","#fff"],[4,"۴+ درست","var(--c4)","#fff"]];
+const legOf=b=>LEG.find(x=>x[0]===b);
 function legend(){const n=Array(7).fill(0);W.forEach(w=>n[band(w)]++);
   document.getElementById("legend").innerHTML=LEG.map(([k,t,c,f])=>`<span title="${t}" style="background:${c};color:${f}">${faN(n[k])}</span>`).join("");}
 // ---------- sprint ----------
@@ -175,7 +177,7 @@ function drawGrid(){const g=document.getElementById("grid"),isFit=ZOOMS[zoom]===
 function paint(w){const el=document.querySelector(`#grid [data-i="${w.i}"]`);if(el)el.className="t k"+band(w)+(w.i===sel?" sel":"");}
 function setZoom(z){zoom=Math.min(ZOOMS.length-1,Math.max(0,z));try{localStorage.setItem(KEY+"z2",zoom);}catch(e){}drawGrid();
   const el=document.querySelector(`#grid [data-i="${sel}"]`);if(el)el.scrollIntoView({block:"center"});}
-function openSheet(w){const s=S.s[w.id],b=band(w),c=LEG[b][2];
+function openSheet(w){const s=S.s[w.id],b=band(w),c=legOf(b)[2];
   const st=s===undefined?"هنوز دیده نشده":s>0?`${faN(s)} بار پشت سر هم درست`:`${faN(-s)} بار پشت سر هم غلط`;
   const sh=document.getElementById("sheet");
   sh.innerHTML=`<div class="sheet-in"><div class="sheet-top"><div class="en">${esc(w.en)}</div><button class="x" id="sx" aria-label="بستن">×</button></div>
