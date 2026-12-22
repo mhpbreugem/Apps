@@ -312,7 +312,11 @@ __MORE__
     kb=f;root.style.setProperty("--kb",f);try{localStorage.setItem(KEY+"kb",f);}catch(e){}drawAll();});})();
 seedMain();buildGoal();applyLang();idle();drawAll();syncNow();
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawAll,120);});
-if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+// a new version loads by itself: checked when the app comes back to the front, applied when no test is running
+if("serviceWorker"in navigator&&location.protocol==="https:"){const sw=navigator.serviceWorker;let had=!!sw.controller,fresh=false;
+  const swap=()=>{if(fresh&&!run&&!$("set").open)location.reload();};
+  sw.addEventListener("controllerchange",()=>{if(had){fresh=true;swap();}had=true;});
+  sw.register("sw.js").then(r=>document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){r.update().catch(()=>{});swap();}})).catch(()=>{});}
 </script>
 </body>
 </html>
