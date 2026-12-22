@@ -16,6 +16,7 @@
  --learn:#2BA6A4;--learn2:#55BFB8;--known:#1B4A96;--known2:#2A62B8;--miss:#B9502F;--miss2:#CC6A42;--lock:#CDB381;
  --fa:Vazirmatn,Tahoma,sans-serif;--title:Lalezar,Vazirmatn,sans-serif;--en:Georgia,"Times New Roman",serif}
 @media(prefers-color-scheme:dark){:root{--bg:#081428;--card:#10213D;--ink:#F3EAD3;--muted:#A9B4C8;--line:#24395C;--un:#1B2F52;--un2:#233A63;--cut:#122342;--accent:#F0CB74;--plate:#050D1C;--plate2:#2C466F;--on:#FBF5E6;--bloom:#0B1830;--known:#2F72D0;--known2:#4C8CE4;--learn:#2BA6A4;--learn2:#55BFB8;--lock:#2F4670}}
+:root{--ak:calc(clamp(196px,26dvh,232px) + env(safe-area-inset-bottom))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--fa)}
 body{height:100dvh;max-width:620px;margin:0 auto;position:relative;-webkit-user-select:none;user-select:none}
@@ -33,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .ov{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;color:var(--on)}
 #gear{left:8px;top:10px;width:40px;height:40px}#cnt{right:8px;top:10px;width:112px;height:40px;font:600 13px var(--fa);direction:ltr}#cnt b{color:var(--gold2);font-weight:800}
 #vgo{left:50%;bottom:11px;margin-left:-31px;width:62px;height:62px;gap:3px}#vgo i{width:4px;border-radius:2px;background:var(--gold2);height:11px}#vgo i:nth-child(2){height:22px}#vgo i:nth-child(3){height:16px}#vgo i:nth-child(4){height:8px}
-.dn{position:absolute;left:0;right:0;bottom:0;height:calc(var(--kb,43)*1dvh);z-index:4;padding:0 6px env(safe-area-inset-bottom);background:var(--bg);display:flex;flex-direction:column}
+.dn{--key:#FBF5E6;--keyt:#122E5E;position:absolute;left:0;right:0;bottom:0;height:var(--ak);z-index:4;padding:0 6px env(safe-area-inset-bottom);background:var(--plate);display:flex;flex-direction:column}
 .disc{position:absolute;z-index:3;left:50%;top:var(--cy,30%);width:var(--hole);height:var(--hole);transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .disc.go{color:var(--on)}.disc.go>*{position:relative}.go b{font:800 calc(var(--hole)*.17)/1.25 var(--fa)}.go small{font-size:calc(var(--hole)*.085);opacity:.85}.go em{font:600 calc(var(--hole)*.075)/1.5 var(--fa);opacity:.9;margin-bottom:4px}
 .disc.run{background:var(--card);padding:0 calc(var(--hole)*.09)}
@@ -54,14 +55,20 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .disc.hear{background:var(--learn)}.disc.hear{animation:pl 1.2s ease-in-out infinite}@keyframes pl{50%{box-shadow:0 0 0 5px var(--learn2)}}.disc.yes{background:color-mix(in srgb,var(--known) 28%,var(--card))}.disc.no{background:color-mix(in srgb,var(--miss) 26%,var(--card))}.disc.pause{opacity:.6}
 #vs{min-height:22px;margin-top:4%;font-size:14px;color:var(--muted)}.disc.hear #vs,.disc.hear .hd,.disc.hear .pass{color:#132B4F}.disc.hear .q{color:#132B4F}
 /* counts on the keyboard line */
-.legend{position:absolute;left:0;right:0;bottom:calc(var(--kb,43)*1dvh);z-index:4;display:none;justify-content:space-between;padding:5px 18px;background:var(--bg);font:600 12px/1.6 var(--fa);color:var(--muted)}body.typing .legend{display:flex}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:50%}.legend b{color:var(--ink)}
+.legend{position:absolute;left:0;right:0;bottom:calc(var(--kb,43)*1dvh);z-index:4;display:none;justify-content:space-between;padding:5px 18px;background:var(--bg);font:600 12px/1.6 var(--fa);color:var(--muted)}body.typing .legend{display:flex}body.akb .legend{bottom:var(--ak)}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:50%}.legend b{color:var(--ink)}
 /* missed words after a test, count card */
 .miss{display:flex;flex-wrap:wrap;gap:8px;max-height:34dvh;overflow:auto;margin-top:8px}.miss button{background:var(--bg);border-radius:12px;padding:4px 12px;font:700 16px/1.4 var(--fa)}.miss small{display:block;font:400 12px/1.3 var(--en);color:var(--muted);direction:ltr}
 .hd2{font:800 20px/40px var(--fa)}.lvr{display:flex;align-items:center;gap:10px;font-size:13px;margin:6px 0;direction:ltr}.bar{flex:1;height:10px;background:var(--un2)}.bar i{display:block;height:100%;background:var(--known)}.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:12px 0;color:var(--muted)}.key span{display:flex;align-items:center;gap:5px}.key i{width:11px;height:11px;transform:rotate(45deg)}.key b{color:var(--ink)}
 .wk{display:flex;gap:8px}.wk i{width:24px;height:24px;border-radius:50%;background:var(--un);font:700 12px/24px var(--fa);text-align:center;color:#fff}.wk i.on{background:var(--known)}.wk i.now{outline:2px solid var(--ink);outline-offset:2px}
 /* built-in Persian keyboard */
-.kbd{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:4px 0 8px;touch-action:manipulation}.kr{flex:1;min-height:0;display:flex;gap:4px}
-.k{flex:1;min-width:0;border-radius:10px;background:var(--card);font:600 clamp(17px,5.6vw,23px) var(--fa);display:flex;align-items:center;justify-content:center}.k.on{background:var(--learn)}.k.w{flex:1.6;font-size:14px}.k.sp{flex:4;font-size:13px;color:var(--muted)}.k.gok{flex:2;background:var(--accent);color:var(--bg);font-size:16px}.k svg{width:24px;height:24px}
+/* a short tiled panel: turquoise rope on top, cartouche keys with a gold rim on navy; --ak is its height, --cr the cut corner */
+.kbd{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:13px 0 7px;touch-action:manipulation;position:relative}
+.kbd::before{content:"";position:absolute;left:-6px;right:-6px;top:0;height:7px;border-block:1px solid var(--gold);background:repeating-linear-gradient(118deg,var(--turq3) 0 4px,var(--plate) 4px 5.6px)}
+.kr{flex:1;min-height:0;display:flex;gap:3px}
+.k{--f:var(--key);--cr:7px;flex:1;min-width:0;position:relative;z-index:0;background:var(--gold);color:var(--keyt);font:700 clamp(17px,5.4vw,22px)/1 var(--fa);display:flex;align-items:center;justify-content:center;padding-bottom:2px}
+.k,.k::before{clip-path:polygon(var(--cr) 0,calc(100% - var(--cr)) 0,100% var(--cr),100% calc(100% - var(--cr)),calc(100% - var(--cr)) 100%,var(--cr) 100%,0 calc(100% - var(--cr)),0 var(--cr))}
+.k::before{content:"";position:absolute;inset:1.2px;z-index:-1;background:var(--f)}
+.k.w{flex:1.6;font-size:13px;--f:var(--known);color:#FBF5E6}.k.sp{flex:4;--f:var(--turq);color:#FBF5E6}.k.gok{flex:2;--f:var(--gold);color:#122E5E;font-size:16px}.k.gok{background:#FBF5E6}.k.on{--f:var(--turq2);color:#122E5E}.k svg{width:23px;height:23px}.k.sp svg{width:96px;height:22px}
 /* word and grammar card, settings */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 10px calc(10px + env(safe-area-inset-bottom))}.sheet-in{max-width:600px;margin:0 auto;background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 -8px 40px rgba(0,0,0,.18)}
 .sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sheet .en{font:400 22px/1.2 var(--en);direction:ltr}.x{width:40px;height:40px;border-radius:50%;background:var(--bg);font-size:20px;flex:none}
@@ -153,8 +160,9 @@ const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
 const KROWS=[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"],["ش","س","ی","ب","ل","ا","ت","ن","م","ک","گ"],["ظ","ط","ز","ر","ذ","د","پ","و","ژ","BK"],["آ","ئ","ZW","SP","GO"]];
 const appKbd=()=>S.kbd==="app";
 function buildKbd(){const k=document.getElementById("kbd");if(k.firstChild)return;
+  const sp=`<svg viewBox="0 0 96 22" aria-hidden="true"><path d="${bloom(48,11,9)}" fill="currentColor"/><path d="M36 11H22q-7 0-7-5t5-4q3 1 1 4M60 11h14q7 0 7 5t-5 4q-3-1-1-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
   const bk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z M12.5 9.5l5 5M17.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-  k.innerHTML=KROWS.map(r=>`<div class="kr">${r.map(c=>c==="BK"?`<button class="k w" data-k="BK" aria-label="پاک کردن">${bk}</button>`:c==="ZW"?`<button class="k w" data-k="ZW" aria-label="نیم‌فاصله">نیم‌فاصله</button>`:c==="SP"?`<button class="k sp" data-k="SP" aria-label="فاصله">فاصله</button>`:c==="GO"?`<button class="k gok" data-k="GO">بررسی</button>`:`<button class="k" data-k="${c}">${c}</button>`).join("")}</div>`).join("");
+  k.innerHTML=KROWS.map(r=>`<div class="kr">${r.map(c=>c==="BK"?`<button class="k w" data-k="BK" aria-label="پاک کردن">${bk}</button>`:c==="ZW"?`<button class="k w" data-k="ZW" aria-label="نیم‌فاصله">نیم‌فاصله</button>`:c==="SP"?`<button class="k sp" data-k="SP" aria-label="فاصله">${sp}</button>`:c==="GO"?`<button class="k gok" data-k="GO">بررسی</button>`:`<button class="k" data-k="${c}">${c}</button>`).join("")}</div>`).join("");
   let rep=null;const stop=()=>{clearTimeout(rep);clearInterval(rep);rep=null;k.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));};
   const press=c=>{const a=document.getElementById("a");if(!a||!run)return;
     if(c==="GO"){document.getElementById("af").requestSubmit?document.getElementById("af").requestSubmit():submit(a.value);return;}
@@ -164,7 +172,7 @@ function buildKbd(){const k=document.getElementById("kbd");if(k.firstChild)retur
   k.addEventListener("pointerdown",e=>{const b=e.target.closest(".k");if(!b)return;e.preventDefault();stop();b.classList.add("on");const c=b.dataset.k;press(c);
     if(c==="BK")rep=setTimeout(()=>{rep=setInterval(()=>press("BK"),70);},420);});
   ["pointerup","pointercancel","pointerleave"].forEach(t=>k.addEventListener(t,stop));}
-function kbdMode(on){const a=document.getElementById("a");if(on)buildKbd();document.getElementById("dn").hidden=!on;
+function kbdMode(on){const a=document.getElementById("a");if(on)buildKbd();document.getElementById("dn").hidden=!on;document.body.classList.toggle("akb",on);
   if(a){a.readOnly=on;a.setAttribute("inputmode",on?"none":"text");}}
 // a hardware keyboard still types when the built-in one is on
 document.addEventListener("keydown",e=>{if(!run||!appKbd()||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.getElementById("a");if(!a||e.target!==a&&e.target!==document.body)return;
