@@ -62,11 +62,11 @@ async function drive(){
   document.getElementById("orb").onclick=vPause;document.getElementById("vend").onclick=()=>finish();
   const my=run,alive=()=>V.on&&run===my;
   // lesson: grammar and five new words take turns
-  syncP();const lv=gLevel(),nNew=NQ.filter(w=>S.s[w.id]===undefined).slice(0,5),weak=Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv).sort((a,b)=>skRank(a)-skRank(b)||gs(a).n-gs(b).n)[0];
+  syncP();const lv=gLevel(),nNew=NQ.filter(w=>S.s[w.id]===undefined).slice(0,5),weak=Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv&&(!TPL[k]||tplSentence(k))).sort((a,b)=>skRank(a)-skRank(b)||gs(a).n-gs(b).n)[0];
   const words=nNew.length&&(Object.keys(S.s).length<15||!S.lastL||S.lastL==="g");S.lastL=words?"w":"g";save();
   vState("talk",words?L("پنج واژهٔ تازه","Five new words"):skName(weak));
   if(words){for(const w of nNew){if(!alive())return;await gate_();vShow(qOf(w));await sayEn(qOf(w));if(!alive())return;vShow(w.fa[0],1);await sayFa(w.fa[0]);await wait(350);}}
-  else await playParts(CFG.les[weak]||"");
+  else await playParts(lesson(weak));
   if(!alive())return;
   // test
   run.t0=performance.now();run.timed=1;run.tm=setInterval(tick,250);

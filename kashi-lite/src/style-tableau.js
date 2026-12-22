@@ -24,10 +24,11 @@ const capsule=(x,y,l,r,a)=>{const c=Math.cos(a),s=Math.sin(a),px=-s*r,py=c*r,A=[
 const petalP=(x,y,a,r0,r1,w)=>{const P=(r,b)=>NS(x+r*Math.cos(b))+" "+NS(y+r*Math.sin(b));return`M${P(r0,a)}Q${P((r0+r1)*.55,a-w)} ${P(r1,a)}Q${P((r0+r1)*.55,a+w)} ${P(r0,a)}Z`;};
 const ST={metric:(x,y)=>y+1000,ring:1,gap:-4,bloom:(x,y,r)=>[0,1,2,3,4,5].map(i=>petalP(x,y,i*Math.PI/3,r*.15,r,.5)).join(""),flowers:()=>[],
  bounds:o=>[o.h*.468-o.cy+1000,o.h*.632-o.cy+1000,1e9],
- // lilies float in four rows, larger towards the viewer; the bottom row leaves room for the voice button
- place(o,n){const k=Math.min(o.w/390,o.h/844);o.rg=24*k;const rows=[[.683,7,.78],[.757,6,.88],[.835,7,.95],[.932,6,.92]],p=[];let left=n;
-  rows.forEach(([fy,m,s],j)=>{m=j===3?left:m;left-=m;for(let i=0;i<m;i++){let x;if(j===3){const h=m/2,side=i<h?-1:1,q=i<h?i:i-h,free=o.w/2-o.voice[2]-10*k-6;x=o.cx+side*(o.voice[2]+10*k+free*(q+.5)/h);}else x=o.w*(i+.5)/m;
-    p.push([x+(rnd2(i,j)-.5)*(j===3?1:7)*k,o.h*fy+(rnd2(j,i+9)-.5)*13*k,s]);}});o.gp=p;},
+ // lilies float in rows on the river, larger towards the viewer, around the voice button
+ place(o,n){const y0=o.h*.655,y1=o.h-8,H=y1-y0;let best=null;for(let r=13.6*Math.sqrt(o.w*o.h/329160);r>7&&!best;r-=.5){const dy=r*1.86,m=Math.floor(H/dy);for(let c=Math.floor(o.w/(2.12*r));c>2&&!best;c--){if(o.w/c>r*3.1)break;const p=[];
+    for(let j=0;j<m;j++){const s=.84+.16*j/Math.max(1,m-1),q=j%2?c-1:c;for(let i=0;i<q;i++){const x=o.w*(i+(j%2?1:.5))/c+(rnd2(i,j)-.5)*r*.14,y=y0+H*(j+.5)/m+(rnd2(j,i+9)-.5)*r*.22;if(Math.hypot(x-o.cx,y-o.voice[1])>o.voice[2]+r*s+4)p.push([x,y,s]);}}
+    if(p.length>=n){while(p.length>n)p.splice(Math.floor(rnd2(p.length,3)*p.length),1);best={p,r};}}}
+  o.rg=best.r;o.gp=best.p;},
  rank:(e,a,o)=>Math.round(Math.hypot(e.c[0]-o.cx,e.c[1]-o.cy)/(a*1.1)),
  cells(s,M,cx,cy,o,lo,hi,put){const a=1.0746,b=.9306;for(let j=-Math.ceil(cy/(b*s))-2;j*b*s+cy<o.h+2*s;j++)for(let i=-M;i<=M;i++){const u=(i+(j&1)/2)*a*s+(rnd2(i,j)-.5)*.34*s,v=j*b*s+(rnd2(j,i)-.5)*.3*s;if(Math.abs(u)>o.w/2+2*s)continue;const d=v+1000;if(d<lo||d>hi)continue;
    const x=cx+u,y=cy+v,h=rnd2(i*3+1,j*5+2),A=v+1000>o.b[1]?(h-.5)*.35:v+1000>o.b[0]?Math.PI/2+(h-.5)*.9:Math.atan2(v,u)+Math.PI/2+(h-.5)*.7,L=v+1000>o.b[1]?.5:v+1000>o.b[0]?.2:.47,W=v+1000>o.b[1]?.35:v+1000>o.b[0]?.46:.37;

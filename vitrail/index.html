@@ -30,7 +30,7 @@ body.gate #mos{opacity:.5}body.gate .disc.go{background:var(--plate);animation:g
 .t0_0{fill:var(--un)}.t0_1{fill:var(--un2)}.t1_0{fill:var(--learn)}.t1_1{fill:var(--learn2)}.t3_0{fill:var(--known)}.t3_1{fill:var(--known2)}.t5_0{fill:var(--miss)}.t5_1{fill:var(--miss2)}
 .cut{fill:var(--cut);stroke:var(--bg);stroke-width:.9}.gt{fill:var(--bg)}.sw1{fill:none;stroke:var(--bg);stroke-width:10}.sw2{fill:none;stroke:var(--plate);stroke-width:6.6}.sw3{fill:none;stroke:var(--turq3);stroke-width:2.7;stroke-linecap:round}.bl{fill:var(--bloom);opacity:.72;pointer-events:none}.lt{fill:none;stroke:var(--turq);stroke-width:1.1}
 .hl{fill:var(--bg)}.pl{fill:var(--plate)}.ln{fill:none;stroke:var(--gold);stroke-width:.8}.po{fill:var(--plate2)}.ev{fill:none;stroke:var(--turq2);stroke-width:1;stroke-linecap:round;opacity:.85}.el{fill:var(--turq)}.ef{fill:var(--gold2)}.pg,#clk path{fill:var(--gold)}.ps{fill:var(--gold2)}.tp{fill:var(--turq2)}#clk path{transition:fill .3s}#clk path.off{fill:var(--plate2)}
-.md{cursor:pointer;outline:none}.md:focus-visible .pl{stroke:var(--gold);stroke-width:3}.md.lock .pl{fill:var(--lock)}.md.lock .ln,.md.lock .lt{stroke:var(--bg)}.md.lock .po{fill:var(--bg);opacity:.6}.md.lock .tp{fill:var(--bg);opacity:.6}.md.full .pl{fill:#0F7C80}
+.md{cursor:pointer;outline:none}.md:focus-visible .pl{stroke:var(--gold);stroke-width:3}.md.lock .pl{fill:var(--un)}.md.lock .ln,.md.lock .lt{stroke:var(--bg)}.md.lock .po{fill:var(--un2);stroke:var(--bg);stroke-width:.5}.md.lock .tp{fill:none}.md.full .pl{fill:#0F7C80}
 .sel{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;pointer-events:none}
 .ov{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;color:var(--on)}
 #gear{left:8px;top:10px;width:40px;height:40px}#cnt{right:8px;top:10px;width:112px;height:40px;font:600 13px var(--fa);direction:ltr}#cnt b{color:var(--gold2);font-weight:800}
@@ -91,11 +91,11 @@ summary{cursor:pointer;padding:4px 0}.dk{display:flex;flex-direction:column;gap:
 .pen{fill:none;stroke:#3A3F66;stroke-width:.9;stroke-linejoin:round;stroke-linecap:round;opacity:.62;pointer-events:none}
 .cut{stroke:none}.gt{fill:none}.ln{stroke:none}
 .pad{fill:#4C8A57;stroke:#2F6344;stroke-width:.8}.vein{fill:none;stroke:#7DB07A;stroke-width:.8}.md .po{fill:#FFF8EA;stroke:#A98C9A;stroke-width:.6}.md .pg{fill:#E47F9E;stroke:#B24E72;stroke-width:.6}.pg2{fill:#F4B3C2;stroke:#B24E72;stroke-width:.6}.ey{fill:#F2BE2E}.ey0{fill:#E9DDB8}
-.md.lock .pad{fill:#A9C4A6;stroke:#8BAA8B}.md.lock .vein{stroke:#C3D6BD}.md.lock .po{fill:#E9EBDB;stroke:#B9C4AE}.md.full .pad{fill:#2F7A4C;stroke:#F0A530;stroke-width:2}.md:focus-visible .pad{stroke:#27315C;stroke-width:2.5}
+.md.lock .pad{fill:#CBD3B8;stroke:none}.md.lock .vein{stroke:none}.md.lock .po{fill:#E6E3CD;stroke:none}.md.lock .ey0{fill:#F3EAD6}.md.full .pad{fill:#2F7A4C;stroke:#F0A530;stroke-width:2}.md:focus-visible .pad{stroke:#27315C;stroke-width:2.5}
 .halo{fill:#FBE7B4}.sun{fill:#FBD66E}.s1,.s2,.s3{fill:none;stroke-width:5;stroke-linecap:round}.s1{stroke:#F6BC4B}.s2{stroke:#FDE7A3}.s3{stroke:#F3A93C;opacity:.75}#clk path{fill:#F0A530}#clk path:nth-child(even){fill:#F4BE55}#clk path.off{fill:#E8D9BC}
 .disc.go{color:#27315C}.go small{opacity:1}.go b{font-family:"Playfair Display",Georgia,serif;font-size:calc(var(--hole)*.165)}.wd i{background:#E2A94A}.wd i.on{background:#27315C}
 body.gate .disc.go{background:#FBD66E}
-@media(prefers-color-scheme:dark){.halo{fill:#5A4A2A}#clk path.off{fill:#4A4436}.pen{stroke:#9DAEDB;opacity:.5}.md.lock .pad{fill:#33513F;stroke:#2A4334}.md.lock .vein{stroke:#44664F}.md.lock .po{fill:#4C5F58;stroke:#33453E}}
+@media(prefers-color-scheme:dark){.halo{fill:#5A4A2A}#clk path.off{fill:#4A4436}.pen{stroke:#9DAEDB;opacity:.5}.md.lock .pad{fill:#1E2F35}.md.lock .po{fill:#27383E}.md.lock .ey0{fill:#141A2C}}
 .kbd::before{height:7px;border-block:0;background:linear-gradient(#B98430,#F6D789 45%,#C79240)}
 .k,.k::before{clip-path:none;border-radius:9px}.k{background:none;font-weight:700}.k::before{inset:0}.k.gok{background:none}
 .dn{--key:#FFFBF1;--keyt:#27315C;background:#D8C7A4}.k.w{--f:#3C66AE}.k.sp{--f:#3F7CA8}.k.ps{flex:2;--f:#6D7FB0}.k.gok{--f:#F0A530;color:#27315C}.k.on{--f:#CFE0F4;color:#27315C}.k.alt{--f:#FBD66E}
@@ -178,6 +178,340 @@ cond:"Would: the future stem with the past endings. I would like: |je voudrais| 
 subj:"After want and must comes the subjunctive. I want you to come: |je veux que tu viennes| We must leave: |il faut que nous partions|",
 pqp:"Had done. I had eaten: |j'avais mangé| She had left: |elle était partie| We had seen: |nous avions vu|",
 passive:"To be plus the participle. The door is opened: |la porte est ouverte| The letter was written: |la lettre a été écrite|"};
+
+// More grammar topics, as sentence patterns; the notation is explained in grammar-fa.js.
+CFG.grammar=String.raw`
+@ilya|A1|There is, there are|Il y a|Il y a stays the same for one or many. The negative is il n'y a pas de.
+There is #=Il y a #
+Is there #?=[Est-ce qu'il y a|Y a-t-il|Il y a] #
+Here there is #=Ici, il y a #
+There is no bread=Il n'y a pas de pain
+There is no problem=Il n'y a pas de problème
+#a problem=un problème; a dog=un chien; a café=un café; a garden=un jardin; a station=une gare; a letter=une lettre
+@cest|A1|It is, this is|C'est|c'est + noun with article, or + adjective in the masculine.
+This is #=[C'est|Voici] #
+It isn't #=Ce n'est pas #
+Is it #?=[Est-ce que c'est|C'est|Est-ce] #
+#my brother=mon frère; my house=ma maison; a good idea=une bonne idée; my car=ma voiture; a friend=[un ami|une amie]
+@estce|A1|Est-ce que questions|Est-ce que|Put est-ce que before a normal sentence, or just raise your voice.
+Do you #?=[Est-ce que tu|Tu] #
+Do you (pl.) work?=[Est-ce que vous travaillez|Vous travaillez|Travaillez-vous]
+Does he work?=[Est-ce qu'il travaille|Il travaille|Travaille-t-il]
+#speak French=parles français; work=travailles; have a car=as une voiture; like tea=aimes le thé; live here=[habites|vis] ici; eat meat=manges de la viande
+@heure|A1|Telling the time|L'heure|Il est + number + heures; et demie = half past, et quart = a quarter past.
+It is # o'clock=Il est # heures
+It is half past #=Il est # heures et demie
+It is a quarter past #=Il est # heures et quart
+at # o'clock=à # heures
+It is noon=Il est midi
+#two=deux; three=trois; four=quatre; five=cinq; six=six; seven=sept; eight=huit; nine=neuf; ten=dix
+@jours|A1|Days of the week|Les jours|No word for "on": lundi = on Monday, le lundi = on Mondays. No capital letter.
+Today is #=[Aujourd'hui, c'est|Nous sommes|On est|Aujourd'hui, nous sommes|Aujourd'hui, on est] #
+Tomorrow is #=[Demain, c'est|Demain, nous sommes|Demain, on est] #
+I work on #=Je travaille #
+every #=[tous les #s|chaque #]
+#Monday=lundi; Tuesday=mardi; Wednesday=mercredi; Thursday=jeudi; Friday=vendredi; Saturday=samedi
+@aiminf|A1|To like doing|Aimer + infinitif|The second verb stays in the infinitive, without a preposition.
+I like to #=J'aime #
+He likes to #=Il aime #
+We don't like to #=[Nous n'aimons pas|On n'aime pas] #
+Do you like to #?=[Est-ce que tu aimes|Tu aimes|Aimes-tu] #
+#read=lire; cook=[cuisiner|faire la cuisine]; sleep=dormir; travel=voyager; dance=danser; swim=nager
+@modal|A1|Want, can, must|Vouloir, pouvoir, devoir|je veux, je peux, je dois + infinitive.
+I want to #=Je veux #
+Can you #?=[Peux-tu|Tu peux|Est-ce que tu peux] #
+We can't #=[Nous ne pouvons pas|On ne peut pas] #
+They must #=[Ils|Elles] doivent #
+#leave=partir; eat=manger; sleep=dormir; come=venir; wait=attendre; pay=payer; stay=rester
+@metier|A1|Jobs without "a"|Les métiers|No article before a job after être: je suis médecin.
+I am a #=Je suis #
+He is a #=Il est #
+I am not a #=Je ne suis pas #
+Are you a #?=[Est-ce que tu es|Tu es|Es-tu] #
+#doctor=[médecin|docteur]; teacher=[professeur|professeure|prof]; student=[étudiant|étudiante]; cook=[cuisinier|cuisinière]; nurse=[infirmier|infirmière]
+@pays|A1|In a country or city|En, au, aux, à|en + feminine country, au + masculine, aux + plural, à + city.
+I live #=[J'habite|Je vis] #
+We travel #=[Nous voyageons|On voyage] #
+He works #=Il travaille #
+#in France=en France; in Iran=en Iran; in Canada=au Canada; in the United States=aux États-Unis; in Paris=à Paris; in Italy=en Italie; in Japan=au Japon
+@avoirfaim|A1|Hungry, cold, afraid|Avoir faim, froid, peur|French "has" these feelings: j'ai faim, tu as froid.
+I am #=J'ai #
+He is #=Il a #
+We aren't #=[Nous n'avons pas|On n'a pas] #
+Are you #?=[Est-ce que tu as|Tu as|As-tu] #
+#hungry=faim; thirsty=soif; cold=froid; hot=chaud; sleepy=sommeil; afraid=peur
+@tonic|A2|Me, him, them after a preposition|Moi, lui, eux|After avec, pour, chez… and on its own: moi, toi, lui, elle, nous, vous, eux, elles.
+with #=avec #
+for #=pour #
+without #=sans #
+# too=# aussi
+It is for #=C'est pour #
+#me=moi; you=toi; him=lui; her=elle; us=nous; them=[eux|elles]
+@coi|A2|To him, to them|Lui, leur|The indirect pronoun goes before the verb: je lui parle.
+I speak to #=Je # parle
+He writes to #=Il # écrit
+We answer #=[Nous|On] # [répondons|répond]
+She calls #=Elle # téléphone
+#him=lui; them=leur; you=te; you (pl.)=vous
+@py|A2|There: y|Le pronom y|y replaces a place (à, dans, chez…) and goes before the verb.
+I go there=[J'y vais|Je vais là-bas]
+We go there=[Nous y allons|On y va]
+I don't go there=Je n'y vais pas
+She lives there=Elle y [habite|vit]
+They work there=[Ils|Elles] y travaillent
+You go there=Tu y vas
+I think about it=J'y pense
+I went there=J'y suis [allé|allée]
+He goes there #=Il y va #
+#today=aujourd'hui; tomorrow=demain; often=souvent; on Monday=lundi
+@pen|A2|Some of it: en|Le pronom en|en replaces de + noun, and the noun after a number.
+I want some of it=J'en veux
+I don't have any=Je n'en ai pas
+He takes some of it=Il en prend
+I have # of them=J'en ai #
+He buys # of them=Il en achète #
+We eat # of them=[Nous en mangeons|On en mange] #
+#two=deux; three=trois; four=quatre; ten=dix; many=beaucoup; six=six
+@adv|A2|Slowly, quickly|Les adverbes en -ment|Feminine adjective + -ment: lente → lentement. Irregular: bien, mal, vite.
+He speaks #=Il parle #
+She works #=Elle travaille #
+I read #=Je lis #
+#slowly=lentement; quickly=[rapidement|vite]; calmly=calmement; well=bien; badly=mal; seriously=sérieusement
+@quant|A2|A lot of, enough of|Beaucoup de, assez de|After a quantity always de, never des or du.
+a lot of #=beaucoup #
+not enough #=pas assez #
+too much #=trop #
+We have a lot of #=[Nous avons|On a] beaucoup #
+#bread=de pain; water=d'eau; time=de temps; money=d'argent; work=de travail; sugar=de sucre
+@ord|A2|First, second, third|Premier, deuxième|Number + -ième; "first" is premier, première.
+the # day=le # jour
+the # floor=le # étage
+the # street=la # rue
+the first time=la première fois
+the first day=le premier jour
+#second=[deuxième|second|seconde]; third=troisième; fourth=quatrième; fifth=cinquième; sixth=sixième
+@venirde|A2|I have just …|Venir de|venir in the present + de + infinitive.
+I have just #=Je viens #
+He has just #=Il vient #
+We have just #=[Nous venons|On vient] #
+They have just #=[Ils|Elles] viennent #
+#eaten=de manger; arrived=d'arriver; left=de partir; finished=de finir; understood=de comprendre; slept=de dormir
+@entrain|A2|I am busy doing|Être en train de|être en train de + infinitive stresses that it is happening now.
+I am in the middle of #=Je suis en train #
+She is in the middle of #=Elle est en train #
+We are in the middle of #=[Nous sommes|On est] en train #
+#eating=de manger; working=de travailler; cooking=[de cuisiner|de faire la cuisine]; reading=de lire; writing=d'écrire
+@ilyaago|A2|Ago|Il y a + durée|il y a + a length of time = ago; the verb is in the past.
+# ago=il y a #
+I arrived # ago=Je suis [arrivé|arrivée] il y a #
+He left # ago=Il est parti il y a #
+#two days=deux jours; a week=une semaine; three months=trois mois; a year=un an; an hour=une heure
+@depuis|A2|For, since|Depuis|depuis + present for something that still goes on.
+I have lived here for #=[J'habite|Je vis] ici depuis #
+We have been waiting for #=[Nous attendons|On attend] depuis #
+He has been working for #=Il travaille depuis #
+since yesterday=depuis hier
+#two years=deux ans; a week=une semaine; three days=trois jours; an hour=une heure; a long time=longtemps
+@negplus|A2|Nothing, nobody, no longer|Rien, personne, plus|ne … rien, ne … personne, ne … plus, ne … jamais take the place of pas.
+I no longer #=Je ne # plus
+I never #=Je ne # jamais
+I eat nothing=Je ne mange rien
+Nobody comes=Personne ne vient
+He sees nobody=Il ne voit personne
+I only have one book=Je n'ai qu'un livre
+#smoke=fume; work=travaille; sleep=dors; drink=bois; read=lis
+@que|A2|Than, as … as|Plus … que, aussi … que|plus / moins / aussi + adjective + que; "better" is meilleur.
+He is # than me=Il est # que moi
+She is as big as me=Elle est aussi grande que moi
+He is as rich as you=Il est aussi riche que toi
+You are # than him=Tu es # que lui
+#taller=[plus grand|plus grande]; younger=plus jeune; older=[plus âgé|plus vieux|plus âgée|plus vieille]; richer=plus riche; less rich=moins riche; better=[meilleur|meilleure]
+@tout|A2|All, every, whole|Tout, toute, tous, toutes|tout agrees with the noun and stands before the article.
+I know all the #=Je connais #
+Where are all the #?=Où sont #
+every day=[tous les jours|chaque jour]
+the whole day=toute la journée
+the whole city=toute la ville
+Everything is ready=Tout est prêt
+#children=tous les enfants; women=toutes les femmes; men=tous les hommes; books=tous les livres; keys=toutes les clés
+@meteo|A2|The weather|Il fait, il pleut|il fait + adjective; il pleut, il neige.
+The weather is #=Il fait #
+Yesterday the weather was #=Hier, il [faisait|a fait] #
+Tomorrow the weather will be #=Demain, il [fera|va faire] #
+It is raining=Il pleut
+It is snowing=Il neige
+It is windy=[Il y a du vent|Il fait du vent]
+#nice=beau; bad=mauvais; hot=chaud; cold=froid; cool=frais
+@parceque|A2|Because|Parce que|parce que + sentence; before a vowel parce qu'.
+because I am #=parce que je suis #
+because he is #=parce qu'il est #
+because I am hungry=parce que j'ai faim
+because it is raining=parce qu'il pleut
+#tired=[fatigué|fatiguée]; sick=malade; ready=[prêt|prête]; alone=[seul|seule]; late=en retard; sad=triste
+@relou|B1|Where, when in a relative clause|Où relatif|où stands for a place and also for a time: le jour où.
+the city where I #=la ville où je #
+the country where I #=le pays où je #
+the day when he came=le jour où il est venu
+the house where I was born=la maison où je suis [né|née]
+#live=[vis|habite]; work=travaille; sleep=dors; go=vais; eat=mange
+@dont|B1|Of which, whose|Dont|dont replaces de + noun: parler de, avoir besoin de.
+# I need=# dont j'ai besoin
+# he is talking about=# dont il parle
+the dog I am afraid of=le chien dont j'ai peur
+#the book=le livre; the money=l'argent; the letter=la lettre; the house=la maison; the dog=le chien
+@cequi|B1|What (that which)|Ce que, ce qui|ce que + subject, ce qui when it is the subject itself.
+what I #=ce que je #
+I know what I #=Je sais ce que je #
+what interests me=ce qui m'intéresse
+what he says=ce qu'il dit
+#want=veux; see=vois; say=dis; do=fais; read=lis; eat=mange
+@quandfut|B1|When + future|Quand + futur|French uses the future after quand when you mean the future.
+when you # (future)=quand tu #
+When you come, we will eat=Quand tu viendras, [nous mangerons|on mangera]
+when he arrives (future)=quand il arrivera
+#come=viendras; arrive=arriveras; leave=partiras; finish=finiras; sleep=dormiras
+@sipres|B1|If (possible)|Si + présent|si + present, then the future. si + il becomes s'il.
+if you #=si tu #
+if he comes=s'il vient
+If it rains, I will stay=S'il pleut, je resterai
+If you come, I will go=Si tu viens, [j'irai|je partirai]
+#come=viens; want=veux; can=peux; leave=pars; eat=manges; work=travailles
+@gerond|B1|While / by doing|Le gérondif|en + -ant for two actions of the same person.
+while #=en #
+He sings while #=Il chante en #
+I learn by #=J'apprends en #
+#eating=mangeant; working=travaillant; walking=marchant; reading=lisant; listening=écoutant; playing=jouant
+@quandimpf|B1|When I was …|Quand j'étais|Background in the past takes the imperfect.
+when I was #=quand j'étais #
+when he was #=quand il était #
+When I was young, I used to sing=Quand j'étais jeune, je chantais
+#a child=enfant; young=jeune; sick=malade; small=[petit|petite]; a student=[étudiant|étudiante]
+@pourinf|B1|In order to|Pour + infinitif|pour + infinitive gives the purpose.
+in order to #=[pour|afin de] #
+I work in order to #=Je travaille pour #
+He came to #=Il est venu [pour |]#
+#learn=apprendre; eat=manger; live=vivre; travel=voyager; help=aider; understand=comprendre
+@avantde|B1|Before and after doing|Avant de, après avoir|avant de + infinitive; après + avoir or être + participle.
+before #=avant #
+I wash before #=Je me lave avant #
+after eating=après avoir mangé
+after sleeping=après avoir dormi
+after leaving=après être [parti|partie]
+#eating=de manger; leaving=de partir; sleeping=de dormir; working=de travailler; coming=de venir
+@sansinf|B1|Without doing|Sans + infinitif|sans is followed by the infinitive.
+without #=sans #
+He left without #=Il est parti sans #
+#paying=payer; talking=parler; waiting=attendre; eating=manger; understanding=comprendre; laughing=rire
+@faut|B1|One must|Il faut|il faut + infinitive for a general rule.
+It is necessary to #=[Il faut|Il est nécessaire de] #
+You must not #=[Il ne faut pas|Tu ne dois pas|Vous ne devez pas] #
+It will be necessary to #=[Il faudra|Il va falloir] #
+You must not smoke=[Il ne faut pas|Tu ne dois pas|Vous ne devez pas] fumer
+#work=travailler; wait=attendre; pay=payer; leave=partir; sleep=dormir; speak=parler
+@celui|B1|This one, the one who|Celui, celle|celui, celle, ceux, celles + -ci, de or qui.
+the one who #=[celui|celle] qui #
+this one=[celui-ci|celle-ci]
+that one=[celui-là|celle-là]
+my brother's (one)=[celui|celle] de mon frère
+those who sing=[ceux|celles] qui chantent
+#sings=chante; works=travaille; comes=vient; laughs=rit; waits=attend
+@possp|B1|Mine, yours|Le mien, à moi|le mien, la mienne agree with the thing; être à moi also works.
+It is #=C'est #
+This isn't #=Ce n'est pas #
+Is it #?=[Est-ce que c'est|C'est|Est-ce] #
+#mine=[le mien|la mienne|à moi]; yours=[le tien|la tienne|à toi]; his=[le sien|la sienne|à lui]; ours=[le nôtre|la nôtre|à nous]; theirs=[le leur|la leur|à eux|à elles]
+@nini|B1|Neither … nor, either … or|Ni … ni, soit … soit|ni … ni keeps the article of definite nouns.
+neither the tea nor #=ni le thé ni #
+I like neither the tea nor #=Je n'aime ni le thé ni #
+either the tea or #=soit le thé, soit #
+#the coffee=le café; the milk=le lait; the wine=le vin; the bread=le pain; the fish=le poisson
+@dblpron|B2|It to him, it to me|Deux pronoms|me, te, nous, vous come before le, la, les; lui and leur after them.
+I give it to him=Je [le|la] lui donne
+He gives it to me=Il me [le|la] donne
+I give it to you=Je te [le|la] donne
+She shows it to us=Elle nous [le|la] montre
+He gives it to them=Il [le|la] leur donne
+I give them to him=Je les lui donne
+I send it to you=Je te l'envoie
+I say it to him #=Je le lui dis #
+#today=aujourd'hui; often=souvent; now=maintenant; tomorrow=demain
+@siimp|B2|If I had …, I would|Si + imparfait|si + imperfect, then the conditional. Never the conditional after si.
+If I had money, I would #=Si j'avais de l'argent, je #
+If I were rich, I would #=Si j'étais riche, je #
+If you came, I would be happy=Si tu venais, je serais [content|contente|heureux|heureuse]
+#travel=voyagerais; leave=partirais; work less=travaillerais moins; sleep=dormirais
+@sipqp|B2|If I had known|Si + plus-que-parfait|The missed chance: si + pluperfect, then the past conditional.
+If I had known, I would have #=Si j'avais su, #
+If you had come, we would have eaten=Si tu étais [venu|venue], [nous aurions|on aurait] mangé
+#come=je serais [venu|venue]; waited=j'aurais attendu; left=je serais [parti|partie]; eaten=j'aurais mangé; paid=j'aurais payé
+@devpas|B2|Should have, could have|J'aurais dû, j'aurais pu|Past conditional of devoir / pouvoir + infinitive.
+I should have #=J'aurais dû #
+You could have #=[Tu aurais|Vous auriez] pu #
+We should have #=[Nous aurions|On aurait] dû #
+#left=partir; waited=attendre; paid=payer; eaten=manger; come=venir; slept=dormir
+@bienque|B2|Although|Bien que + subjonctif|bien que and quoique take the subjunctive.
+although I am #=[bien que|quoique] je sois #
+although he is #=[bien qu'il|quoiqu'il] soit #
+although you are #=[bien que|quoique] tu sois #
+#tired=[fatigué|fatiguée]; sick=malade; rich=riche; young=jeune; busy=[occupé|occupée]
+@pourque|B2|So that|Pour que + subjonctif|Two different subjects: pour que + subjunctive.
+so that you #=[pour|afin] que tu #
+I speak slowly so that you #=Je parle lentement [pour|afin] que tu #
+so that he understands=[pour|afin] qu'il comprenne
+#understand=comprennes; come=viennes; can sleep=puisses dormir; know=saches; learn=apprennes
+@subjemo|B2|Glad that, afraid that|Émotion + subjonctif|After a feeling + que comes the subjunctive.
+I'm glad that you #=Je suis [content|contente|heureux|heureuse] que tu #
+I'm sad that you #=Je suis triste que tu #
+I'm afraid that he is sick=J'ai peur qu'il [ne |]soit malade
+#are here=sois [là|ici]; are leaving=partes; can come=puisses venir; know=saches; are sick=sois malade
+@doute|B2|I don't think that|Doute + subjonctif|After doubt or a denied opinion: subjunctive.
+I don't think that he is #=Je ne [crois|pense] pas qu'il soit #
+It is possible that he is #=Il est possible qu'il soit #
+I doubt that he is #=Je doute qu'il soit #
+#tired=fatigué; sick=malade; ready=prêt; rich=riche; here=[là|ici]
+@avantque|B2|Before he …, until he …|Avant que, jusqu'à ce que|Both take the subjunctive; ne after avant que is optional.
+before he #=avant qu'il [ne |]#
+until he #=jusqu'à ce qu'il #
+#comes=vienne; leaves=parte; arrives=arrive; eats=mange; finishes=finisse; understands=comprenne
+@discind|B2|He said that …|Le discours indirect|After a past verb: present → imperfect, future → conditional.
+He said that he #=Il a dit qu'il #
+She said that she was sick=Elle a dit qu'elle était malade
+I said that I would come=J'ai dit que je viendrais
+#was tired=était fatigué; would come=viendrait; had eaten=avait mangé; would leave=partirait; was working=travaillait; knew=savait
+@fairecaus|B2|To make someone do|Faire + infinitif|faire + infinitive; the pronoun goes before faire.
+I make him #=Je le fais #
+You make me #=[Tu me fais|Vous me faites] #
+It makes us #=[Ça|Cela] nous fait #
+I had the car repaired=J'ai fait réparer la voiture
+#laugh=rire; wait=attendre; work=travailler; cry=pleurer; think=réfléchir; eat=manger
+@ppavoir|B2|Agreement after que|L'accord du participe|With avoir the participle agrees with an object that stands before it.
+the letter that I wrote=la lettre que j'ai écrite
+the apples that I ate=les pommes que j'ai mangées
+the house that he bought=la maison qu'il a achetée
+the books that I read (past)=les livres que j'ai lus
+the car that we sold=la voiture [que nous avons|qu'on a] vendue
+the girl that I saw=la fille que j'ai vue
+the # that I lost=# que j'ai [perdue|perdu]
+#key=la clé; letter=la lettre; bag=le sac; photo=la photo
+@malgre|B2|In spite of|Malgré|malgré + noun, without de.
+in spite of #=malgré #
+We left in spite of #=[Nous sommes partis|On est partis|Nous sommes parties] malgré #
+in spite of everything=malgré tout
+#the rain=la pluie; the cold=le froid; the noise=le bruit; the price=le prix; the war=la guerre; the snow=la neige
+@plusplus|B2|More and more, the more …|De plus en plus|de plus en plus + adjective; plus …, plus … without article.
+more and more #=de plus en plus #
+less and less #=de moins en moins #
+The more I read, the more I understand=Plus je lis, plus je comprends
+The more I eat, the more I sleep=Plus je mange, plus je dors
+#expensive=[cher|chère]; difficult=difficile; cold=[froid|froide]; tired=[fatigué|fatiguée]; quickly=[vite|rapidement]
+@futant|B2|I will have done|Le futur antérieur|Future of avoir or être + participle.
+I will have #=J'aurai #
+We will have #=[Nous aurons|On aura] #
+when you have # (future)=quand tu auras #
+He will have left=Il sera parti
+#finished=fini; eaten=mangé; slept=dormi; read=lu; understood=compris; paid=payé
+`;
+CFG.spoken=[];
 
 const PACKS={},MAXL=8,LEVELS=["A1","A2","B1","B2","C1"];let P={p:{}},CARDS=[],BYID={},PK=null,SKILLS={};
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
@@ -1023,10 +1357,11 @@ const capsule=(x,y,l,r,a)=>{const c=Math.cos(a),s=Math.sin(a),px=-s*r,py=c*r,A=[
 const petalP=(x,y,a,r0,r1,w)=>{const P=(r,b)=>NS(x+r*Math.cos(b))+" "+NS(y+r*Math.sin(b));return`M${P(r0,a)}Q${P((r0+r1)*.55,a-w)} ${P(r1,a)}Q${P((r0+r1)*.55,a+w)} ${P(r0,a)}Z`;};
 const ST={metric:(x,y)=>y+1000,ring:1,gap:-4,bloom:(x,y,r)=>[0,1,2,3,4,5].map(i=>petalP(x,y,i*Math.PI/3,r*.15,r,.5)).join(""),flowers:()=>[],
  bounds:o=>[o.h*.468-o.cy+1000,o.h*.632-o.cy+1000,1e9],
- // lilies float in four rows, larger towards the viewer; the bottom row leaves room for the voice button
- place(o,n){const k=Math.min(o.w/390,o.h/844);o.rg=24*k;const rows=[[.683,7,.78],[.757,6,.88],[.835,7,.95],[.932,6,.92]],p=[];let left=n;
-  rows.forEach(([fy,m,s],j)=>{m=j===3?left:m;left-=m;for(let i=0;i<m;i++){let x;if(j===3){const h=m/2,side=i<h?-1:1,q=i<h?i:i-h,free=o.w/2-o.voice[2]-10*k-6;x=o.cx+side*(o.voice[2]+10*k+free*(q+.5)/h);}else x=o.w*(i+.5)/m;
-    p.push([x+(rnd2(i,j)-.5)*(j===3?1:7)*k,o.h*fy+(rnd2(j,i+9)-.5)*13*k,s]);}});o.gp=p;},
+ // lilies float in rows on the river, larger towards the viewer, around the voice button
+ place(o,n){const y0=o.h*.655,y1=o.h-8,H=y1-y0;let best=null;for(let r=13.6*Math.sqrt(o.w*o.h/329160);r>7&&!best;r-=.5){const dy=r*1.86,m=Math.floor(H/dy);for(let c=Math.floor(o.w/(2.12*r));c>2&&!best;c--){if(o.w/c>r*3.1)break;const p=[];
+    for(let j=0;j<m;j++){const s=.84+.16*j/Math.max(1,m-1),q=j%2?c-1:c;for(let i=0;i<q;i++){const x=o.w*(i+(j%2?1:.5))/c+(rnd2(i,j)-.5)*r*.14,y=y0+H*(j+.5)/m+(rnd2(j,i+9)-.5)*r*.22;if(Math.hypot(x-o.cx,y-o.voice[1])>o.voice[2]+r*s+4)p.push([x,y,s]);}}
+    if(p.length>=n){while(p.length>n)p.splice(Math.floor(rnd2(p.length,3)*p.length),1);best={p,r};}}}
+  o.rg=best.r;o.gp=best.p;},
  rank:(e,a,o)=>Math.round(Math.hypot(e.c[0]-o.cx,e.c[1]-o.cy)/(a*1.1)),
  cells(s,M,cx,cy,o,lo,hi,put){const a=1.0746,b=.9306;for(let j=-Math.ceil(cy/(b*s))-2;j*b*s+cy<o.h+2*s;j++)for(let i=-M;i<=M;i++){const u=(i+(j&1)/2)*a*s+(rnd2(i,j)-.5)*.34*s,v=j*b*s+(rnd2(j,i)-.5)*.3*s;if(Math.abs(u)>o.w/2+2*s)continue;const d=v+1000;if(d<lo||d>hi)continue;
    const x=cx+u,y=cy+v,h=rnd2(i*3+1,j*5+2),A=v+1000>o.b[1]?(h-.5)*.35:v+1000>o.b[0]?Math.PI/2+(h-.5)*.9:Math.atan2(v,u)+Math.PI/2+(h-.5)*.7,L=v+1000>o.b[1]?.5:v+1000>o.b[0]?.2:.47,W=v+1000>o.b[1]?.35:v+1000>o.b[0]?.46:.37;
@@ -1065,13 +1400,15 @@ function layout(w,h,kb){
   const cx=w/2,up=h*(1-kb/100),room=(up-30-50)/2,ro=Math.min(w*.345,room),ri=ro*.815,cy=50+room,o={w,h,cx,cy,ro,ri};
   o.gear=[28,30,20];o.cnt=[w-120,13,w-8,47];o.voice=[cx,h-42,31];
   // grammar: a symmetric diamond lattice with exactly one place per topic, as wide apart as it fits
-  const n=Object.keys(SKILLS).length,base=Math.min(27,Math.sqrt(w*h)*.0445);let best=null;
+  const n=Object.keys(SKILLS).length,base=Math.min(27,Math.sqrt(w*h)*.0445)*Math.min(1,Math.pow(23/n,.5));let best=null;
   const clear=(x,y,r,g)=>Math.hypot(x-cx,y-cy)>ro+r+g&&Math.hypot(x-o.gear[0],y-o.gear[1])>o.gear[2]+r+g&&Math.hypot(x-cx,y-o.voice[1])>o.voice[2]+r+g&&!(x>o.cnt[0]-r-g&&y<o.cnt[3]+r+g);
-  if(ST.place)ST.place(o,n);else for(let r=base;r>9&&!best;r-=1.5)for(let dx=w*.55;dx>2.1*r;dx-=3)for(let f=.34;f<1.05;f+=.03)for(let ph=0;ph<2;ph++)for(let s=0;s<1;s+=.125){
+  // the search below takes a moment on a phone, so its outcome is kept for this screen size
+  const ck=[w,h,kb,n,BLOCKS.map(b=>b.n),layout.toString().length,ST.cells.toString().length].join();let saved=null;try{const x=JSON.parse(localStorage.getItem(KEY+"lay")||"null");if(x&&x.k===ck)saved=x;}catch(e){}
+  if(saved)best={p:saved.p,r:saved.r,sp:0};else if(ST.place)ST.place(o,n);else for(let r=base;r>9&&!best;r-=1.5)for(let dx=w*.55;dx>2.1*r;dx-=3)for(let f=.34;f<1.05;f+=.03)for(let ph=0;ph<2;ph++)for(let s=0;s<1;s+=.125){
     const dy=dx*f,p=[],sp=Math.min(dx,2*dy,Math.hypot(dx/2,dy));if(sp<2.25*r||(best&&sp<=best.sp))continue;
     for(let j=0,y=r+5+s*dy;y<h-r-5;y+=dy,j++)for(let i=-6;i<=6;i++){const x=cx+(i+((j+ph)%2)/2)*dx;if(x<r+4||x>w-r-4)continue;if(clear(x,y,r,5)&&clear(2*cx-x,y,r,5))p.push([x,y]);}
     if(p.length===n)best={sp,p,r};}
-  if(!ST.place)o.rg=best?best.r:12;if(!ST.place)o.gp=(best?best.p:[]).sort((a,b)=>Math.round(Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy))||a[1]-b[1]||b[0]-a[0]);
+  if(saved){o.rg=saved.r;o.gp=saved.p;}else if(!ST.place)o.rg=best?best.r:12;if(!ST.place&&!saved)o.gp=(best?best.p:[]).sort((a,b)=>Math.round(Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy))||a[1]-b[1]||b[0]-a[0]);
   const rr=o.rg*1.09,free=(x,y)=>x>0&&y>0&&x<w&&y<h&&Math.hypot(x-cx,y-cy)>ro+2&&Math.hypot(x-o.gear[0],y-o.gear[1])>o.gear[2]+2&&Math.hypot(x-cx,y-o.voice[1])>o.voice[2]+2&&!(x>o.cnt[0]-2&&y<o.cnt[3]+2&&y>o.cnt[1]-2&&x<o.cnt[2]+2)&&!o.gp.some(g=>Math.hypot(x-g[0],y-g[1])<rr*(g[2]||1));
   // level borders: shares of the free area follow number x size of the tiles
   const m=[];for(let x=2;x<w;x+=4)for(let y=2;y<h;y+=4)if(free(x,y))m.push(ST.metric(x-cx,y-cy));m.sort((a,b)=>a-b);
@@ -1082,13 +1419,14 @@ function layout(w,h,kb){
     const at=s=>{const full=[],cut=[],M=Math.ceil(far/s/2)+2;
       ST.cells(s,M,cx,cy,o,lo,hi,(p,c,tn,u,v,q,hm)=>{const good=ok(c[0],c[1])&&p.every(z=>ok(c[0]+(z[0]-c[0])*.6,c[1]+(z[1]-c[1])*.6));(good?full:cut).push({p,c,tn,d:hm,a:Math.atan2(u,-v),q});});
       return[full,cut];};
-    let a=3,z=40;for(let i=0;i<13;i++){const s=(a+z)/2;if(at(s)[0].length>=b.n)a=s;else z=s;}
+    let a=saved?saved.s[k]:3,z=40;if(!saved)for(let i=0;i<13;i++){const s=(a+z)/2;if(at(s)[0].length>=b.n)a=s;else z=s;}
     const[f,c]=at(a);f.forEach(e=>{e.rk=ST.rank?ST.rank(e,a,o):Math.round(e.d/(ST.ring*a));e.aa=Math.round(Math.abs(e.a)*50);});f.sort((x,y)=>x.rk-y.rk||x.aa-y.aa||x.a-y.a||x.q-y.q);return{s:a,fl:ST.flowers(f.slice(0,b.n)),full:f.slice(0,b.n),cut:c.concat(f.slice(b.n))};});
+  if(!saved)try{localStorage.setItem(KEY+"lay",JSON.stringify({k:ck,p:o.gp,r:o.rg,s:o.t.map(x=>x.s)}));}catch(e){}
   return o;}
 // share of a topic mastered, 0..1: five ranks, each asking for more sentences, on more days, more often right
 function skShare(k){const r=skRank(k),s=gs(k);if(r>=RANKS.length)return 1;if(!s.n)return 0;const n=RANKS[r],o=r?RANKS[r-1]:[0,0,0,0],p=(v,i)=>Math.max(0,Math.min(1,(v-o[i])/(n[i]-o[i]||1)));
   return(r+.95*Math.min(p(s.n,0),p(s.dc||0,2)))/RANKS.length;}
-function medalG(k,x,y,r){const f=Math.floor(12*skShare(k)+1e-6),lock=SK_LV(k)>gLevel()&&!gs(k).n;
+function medalG(k,x,y,r){const f=Math.floor(12*skShare(k)+1e-6),lock=!gs(k).n; // not practised yet: painted like a new word
   return`<g class="md${lock?" lock":""}${f===12?" full":""}" data-sk="${k}" role="button" tabindex="0" aria-label="${skName(k)}, ${f}/12">${ST.medal(x,y,r,f,!!gs(k).n)}</g>`;}
 const shapeOf=e=>ST.path?ST.path(e):poly(e.p);
 function drawTiles(k){if(ST.tiles){document.getElementById("lv"+k).innerHTML=ST.tiles(MO.lv[k],MO.o);return;}const b=MO.lv[k],c={};b.pos.forEach((e,i)=>{const w=b.w[i],q=w?band(w):0,id=q+"_"+e.tn;(c[id]=c[id]||[]).push(poly(e.p));});
@@ -1123,31 +1461,63 @@ function openCount(){const n={0:0,1:0,3:0,5:0};GW.forEach(w=>n[band(w)]++);const
   sh.hidden=false;document.getElementById("sx").onclick=()=>{sh.hidden=true;};}
 document.getElementById("cnt").onclick=()=>{if(!run)openCount();};
 
+// ---------- extra grammar topics from sentence patterns (grammar-fa.js, grammar-fr.js) ----------
+const TPL={},BASE_SK=new Set();
+// "[a|b (c)] d" -> every sentence it stands for, the preferred one first; long lists are cut
+function forms(s){const i=s.search(/[\[(]/);if(i<0)return[s];const o=s[i],c=o==="["?"]":")";let d=0,j=i;for(;j<s.length;j++){if(s[j]==="["||s[j]==="(")d++;else if(s[j]==="]"||s[j]===")"){d--;if(!d)break;}}
+  const inner=s.slice(i+1,j),alts=[];if(o==="["){let k=0,b="";for(const x of inner){if(x==="["||x==="(")k++;if(x==="]"||x===")")k--;if(x==="|"&&!k){alts.push(b);b="";}else b+=x;}alts.push(b);}else alts.push("",inner);
+  const out=[],rest=forms(s.slice(j+1));for(const a of alts)for(const x of forms(a))for(const y of rest)if(out.length<400)out.push(s.slice(0,i)+x+y);return out;}
+const tidy=s=>s.replace(/\s+/g," ").trim();
+function addGrammar(){Object.keys(SKILLS).forEach(k=>BASE_SK.add(k));let c=null;
+  for(const l of (CFG.grammar||"").split("\n")){if(!l.trim())continue;if(l[0]==="@"){const[k,lv,en,own,note]=l.slice(1).split("|");SKILLS[k]=[lv,en,note];c=TPL[k]={own,p:[],s:[]};continue;}
+    const pair=x=>{const i=x.indexOf("=");return[x.slice(0,i).trim(),x.slice(i+1).trim()];};
+    if(l[0]==="#"&&l[1]!==" "&&!/^#[^=;]*#|^# ?=/.test(l))c.s=l.slice(1).split(";").map(pair);else c.p.push(pair(l));}
+  // words by their written form, to respect "at most one new word in a sentence"
+  for(const w of W)for(const f of w.fa){const n=norm(f);if(n&&!/\s/.test(f.trim())&&!TOK.has(n))TOK.set(n,w.id);}}
+const TOK=new Map();
+function tplPair(k,i,j){const t=TPL[k],[en,fa]=t.p[i];return en.includes("#")||fa.includes("#")?[en.replace(/#/g,t.s[j][0]),fa.replace(/#/g,/[|]/.test(t.s[j][1])?t.s[j][1]:t.s[j][1])]:[en,fa];}
+function tplAll(k){const t=TPL[k],o=[];t.p.forEach((p,i)=>{if((p[0]+p[1]).includes("#"))t.s.forEach((_,j)=>o.push([i,j]));else o.push([i,0]);});return o;}
+function tplMake(k,i,j){const[e0,f]=tplPair(k,i,j),e=e0.replace(/\b([Aa]) (?=[aeio])/g,"$1n "),en=/[?!]$/.test(e)||/^[A-Z]/.test(e)?cap(e):e,all=forms(f).map(tidy).filter(Boolean),acc=new Set();
+  for(const x of all){acc.add(norm(x));let y=x;for(const[a,b]of CFG.spoken||[]){if(a==="است")continue;if(y.includes(a))y=y.split(a).join(b);if(x.includes(a))acc.add(norm(x.split(a).join(b)));}
+    if(y!==x)acc.add(norm(y));if(CFG.code==="fa"&&/ است$/.test(y)){const z=y.replace(/ است$/,"");acc.add(norm(/[هاو]$/.test(z)?z+"ست":z+"ه"));}}
+  const words=[...new Set(all[0].split(/[\s'،,]+/).map(t=>TOK.get(norm(t))).filter(Boolean))];return{en,fa:all[0],acc,words};}
+// a sentence for topic k from words already met (at most one new), or null
+function tplSentence(k){const o=tplAll(k);for(let n=0;n<8;n++){const[i,j]=rnd(o),q=tplMake(k,i,j);if(run&&run.seenS.has(q.en))continue;const nw=q.words.filter(id=>S.s[id]===undefined);if(nw.length>1)continue;return Object.assign(q,{nw:nw[0]||null});}return null;}
+const tplExamples=k=>TPL[k].p.slice(0,3).map((_,i)=>{const q=tplMake(k,i,Math.min(i,Math.max(0,TPL[k].s.length-1)));return[q.en,q.fa];});
+// the 20-second spoken lesson for a topic
+const lesson=k=>CFG.les[k]||(TPL[k]?SKILLS[k][1]+". "+tplExamples(k).map(([e,f])=>e.replace(/[.?!]$/,"")+": |"+f+"|").join(" "):"");
+// pronunciation line of a pattern sentence
+function tplSay(fa){if(!PK.translit)return"";const a=fa.split(" "),b=PK.translit(fa).split(" ");if(a.length===b.length)a.forEach((t,i)=>{const x=(CFG.pron||{})[t];if(x)b[i]=x;});return cap(b.join(" "));}
+
 // ===================== sentences + grammar (generator from ../src/lang/fa/pack.js) =====================
 // The pack reads P.p (words met so far); here it is rebuilt from the one progress record S.s before each question.
 function syncP(){const p={},t=today();for(const id in S.s)if(BYID[id])p[id]={l:Math.max(0,Math.min(MAXL,S.s[id])),due:wDue(id)?t:t+1};P.p=p;}
 // words come back after a gap that grows with the streak (days)
 const GAPS=[0,0,1,3,7,16,35];
 function wDue(id){const s=S.s[id];if(!(s>1))return true;return today()-((S.d||{})[id]||0)>=GAPS[Math.min(s,GAPS.length-1)];}
-// ---------- grammar mastery: 5 dots per skill; thresholds as in the main app ----------
+// ---------- grammar mastery: 5 steps per topic; about 80 topics, so 80 sentences each (the older 23 topics asked 300) ----------
 const SK_LV=k=>SKILLS[k]?LEVELS.indexOf(SKILLS[k][0]):-1;
 const gs=k=>(S.g=S.g||{})[k]||{n:0,r:[],dc:0,ld:0};
 function sAcc(k){const r=gs(k).r;if(!r.length)return null;let n=0,d=0;r.forEach((x,i)=>{const w=Math.pow(.96,r.length-1-i);n+=w*x;d+=w;});return n/d;}
-const RANKS=[[15,.65,2,0],[40,.78,4,5],[80,.86,7,10],[150,.92,12,17],[300,.96,20,26]]; // sentences, recent accuracy, days, perfect answers among the last 40
+const RANKS=[[6,.65,2,0],[15,.78,3,5],[30,.86,5,10],[50,.92,8,20],[80,.96,12,30]]; // sentences, recent accuracy, days, perfect answers among the last 40
 function skRank(k){const s=gs(k),a=sAcc(k);if(a==null)return 0;let r=0;RANKS.forEach(([n,ac,d,ru],i)=>{if(s.n>=n&&a>=ac&&(s.dc||1)>=d&&s.r.filter(x=>x>=1).length>=ru)r=i+1;});
   return Math.max(0,r-Math.floor(Math.max(0,(s.ld?today()-s.ld:0)-7)/7));}
-function gLevel(){if(S.gmax&&S.gmax!=="auto")return Math.max(0,LV.indexOf(S.gmax));let lv=0;
+// the next level opens when nearly all topics of a level stand at 3 steps or more; a level once opened stays open
+function gLevel(){if(S.gmax&&S.gmax!=="auto")return Math.max(0,LV.indexOf(S.gmax));let lv=0;if(run&&run.glv!==undefined)return run.glv;
   for(let l=0;l<LV.length-1;l++){const ks=Object.keys(SKILLS).filter(k=>SK_LV(k)===l),a=ks.map(sAcc);
-    if(ks.every(k=>skRank(k)>=3)&&a.reduce((x,y)=>x+(y||0),0)/ks.length>=.88)lv=l+1;else break;}
-  return lv;}
+    if(ks.filter(k=>skRank(k)>=3).length>=.85*ks.length&&a.filter(x=>x!==null).reduce((x,y)=>x+y,0)/ks.length>=.8)lv=l+1;else break;}
+  lv=Math.max(lv,S.glv||0);S.glv=lv;if(run)run.glv=lv;return lv;}
+// before the extra topics came, a level was opened by the older topics alone: keep what was reached then
+function keepLevel(){if(S.glv!==undefined)return;const R=[80,.86,7,10],a=k=>sAcc(k)||0;let lv=0;for(let l=0;l<LV.length-1;l++){const ks=[...BASE_SK].filter(k=>SK_LV(k)===l);
+    if(ks.length&&ks.every(k=>{const s=gs(k);return s.n>=R[0]&&a(k)>=R[1]&&(s.dc||1)>=R[2];})&&ks.reduce((x,k)=>x+a(k),0)/ks.length>=.88)lv=l+1;else break;}S.glv=lv;}
 function recSkills(ks,score){S.g=S.g||{};ks.forEach(k=>{if(!SKILLS[k])return;const s=S.g[k]||(S.g[k]={n:0,ok:0,r:[],dc:0,ld:0});
   s.n++;s.ok=(s.ok||0)+score;s.r.push(score);if(s.r.length>40)s.r.shift();if(s.ld!==today()){s.dc=(s.dc||0)+1;s.ld=today();}});}
 // ---------- making a sentence: words already met, at most one new one ----------
 function makeSentence(only){syncP();const lv=gLevel(),ks=only?[only]:Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv&&!run.lastK.slice(-2).includes(k));
   const wt=ks.map(k=>{const n=gs(k).n,a=sAcc(k);return(n<8?3:.6+2.5*(1-a))*(SK_LV(k)===lv&&lv?1.5:1);});
-  for(let t=0;t<40;t++){let k=ks[0],x=wt.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<ks.length;i++){x-=wt[i];if(x<=0){k=ks[i];break;}}
+  for(let t=0;t<90;t++){let k=ks[0],x=wt.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<ks.length;i++){x-=wt[i];if(x<=0){k=ks[i];break;}}
     const ctx={nw:null,newRate:.12,lv,has:q=>SK_LV(q)<=lv};let r=null;
-    if(!only&&Math.random()<.4){const ids=Object.keys(P.p);if(ids.length)r=PK.askFor(rnd(ids),lv);if(r)ctx.nw=r.newId||null;}else r=PK.genFor(k,ctx);
+    if(!only&&Math.random()<.3){const ids=Object.keys(P.p);if(ids.length)r=PK.askFor(rnd(ids),lv);if(r)ctx.nw=r.newId||null;}else if(TPL[k]){const q=tplSentence(k);if(!q)continue;run.seenS.add(q.en);run.lastK.push(k);return{s:1,id:"s:"+q.en,en:q.en,fa:[q.fa],tr:tplSay(q.fa),acc:q.acc,skills:[k],words:q.words,newId:q.nw};}else r=PK.genFor(k,ctx);
     if(!r||!r.skills.length||run.seenS.has(r.en))continue;
     if(/^(these|those) /.test(r.en)&&!/(s|people|children|men|women|teeth|feet|mice)$/.test(r.en))continue; // "these tea"
     const canonT=canon(r.seqs);if(!canonT||canonT.split(" ").length>CFG.words)continue;
@@ -1165,9 +1535,9 @@ function missedWords(w,v){const x=fold(norm(v||""));return w.words.filter(id=>id
 // ---------- grammar topics: names and the card behind a medallion ----------
 const SKFA={ezafe:"اضافه",demo:"این / آن",plural:"جمع",poss:"مالکیت",be:"بودن",pres:"حال ساده",neg:"منفی",ra:"را",prep:"حرف اضافه",ques:"پرسش",num:"عدد",to:"به + مکان",past:"گذشته",prog:"حال جاری",fut:"آینده",imp:"امری",comp:"تر / ترین",pastprog:"گذشتهٔ استمراری",perf:"ماضی نقلی",subj:"التزامی",pluperf:"ماضی بعید",pastsubj:"التزامی گذشته",passive:"مجهول"};
 const SKEN={ezafe:"Ezafe",demo:"This / that",plural:"Plural",poss:"My, your…",be:"To be",pres:"Present",neg:"Negation",ra:"Object rā",prep:"Prepositions",ques:"Questions",num:"Numbers",to:"Going to",past:"Past",prog:"-ing now",fut:"Future",imp:"Imperative",comp:"More / most",pastprog:"Was -ing",perf:"Have done",subj:"Want to, must",pluperf:"Had done",pastsubj:"May have",passive:"Passive"};
-const skName=k=>CFG.sk?(EN()?SKILLS[k][1]:CFG.sk[k])||k:L(SKFA[k],SKEN[k])||k;
+const skName=k=>TPL[k]?(EN()?SKILLS[k][1]:TPL[k].own):CFG.sk?(EN()?SKILLS[k][1]:CFG.sk[k])||k:L(SKFA[k],SKEN[k])||k;
 function openSkill(k){const s=gs(k),a=sAcc(k),r=skRank(k),sh=document.getElementById("sheet"),n=RANKS[r];
-  const tp=CFG.ex?{d:CFG.ex[k]||[]}:(PACKS.fa.topics||[]).find(t=>t.t===(PACKS.fa.skillTopic||{})[k]);
+  const tp=TPL[k]?{d:tplExamples(k)}:CFG.ex?{d:CFG.ex[k]||[]}:(PACKS.fa.topics||[]).find(t=>t.t===(PACKS.fa.skillTopic||{})[k]);
   sh.innerHTML=`<div class="sheet-in" dir="ltr"><div class="sheet-top"><div class="en">${esc(SKILLS[k][1])}</div><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div>
     <p class="sn">${esc(SKILLS[k][2])}</p>${tp?tp.d.slice(0,3).map(([e,f])=>`<button class="ex" data-say="${esc(f.split("/")[0])}"><span>${esc(e)}</span><b dir="${CFG.dir}">${esc(f.split("/")[0])}</b></button>`).join(""):""}
     <div class="st">${s.n?`${s.n} sentences · ${Math.round(a*100)}% recent · ${s.dc||0} days`:"Not practised yet"}${n?` · next step: ${n[0]} sentences, ${Math.round(n[1]*100)}%, ${n[2]} days${n[3]?`, ${n[3]} of the last 40 perfect`:""}`:""}</div></div>`;
@@ -1245,11 +1615,11 @@ async function drive(){
   document.getElementById("orb").onclick=vPause;document.getElementById("vend").onclick=()=>finish();
   const my=run,alive=()=>V.on&&run===my;
   // lesson: grammar and five new words take turns
-  syncP();const lv=gLevel(),nNew=NQ.filter(w=>S.s[w.id]===undefined).slice(0,5),weak=Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv).sort((a,b)=>skRank(a)-skRank(b)||gs(a).n-gs(b).n)[0];
+  syncP();const lv=gLevel(),nNew=NQ.filter(w=>S.s[w.id]===undefined).slice(0,5),weak=Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv&&(!TPL[k]||tplSentence(k))).sort((a,b)=>skRank(a)-skRank(b)||gs(a).n-gs(b).n)[0];
   const words=nNew.length&&(Object.keys(S.s).length<15||!S.lastL||S.lastL==="g");S.lastL=words?"w":"g";save();
   vState("talk",words?L("پنج واژهٔ تازه","Five new words"):skName(weak));
   if(words){for(const w of nNew){if(!alive())return;await gate_();vShow(qOf(w));await sayEn(qOf(w));if(!alive())return;vShow(w.fa[0],1);await sayFa(w.fa[0]);await wait(350);}}
-  else await playParts(CFG.les[weak]||"");
+  else await playParts(lesson(weak));
   if(!alive())return;
   // test
   run.t0=performance.now();run.timed=1;run.tm=setInterval(tick,250);
@@ -1299,7 +1669,7 @@ async function syncNow(){if(!GT.tok||gBusy||run)return;gBusy=true;GT.st="…";
   }catch(e){if(e.status===404)gSet(null);GT.st="err";}gBusy=false;}
 let gT=null;const syncSoon=()=>{if(!GT.tok)return;clearTimeout(gT);gT=setTimeout(syncNow,4000);};
 
-PK=PACKS[CFG.code].build();SKILLS=PK.skills;if(CFG.after)CFG.after();
+PK=PACKS[CFG.code].build();SKILLS=PK.skills;if(CFG.after)CFG.after();addGrammar();keepLevel();
 // learn the keyboard height: with the keyboard up, the visual viewport shrinks by exactly its height
 (()=>{const root=document.documentElement;let kb=+(localStorage.getItem(KEY+"kb")||0);if(kb)root.style.setProperty("--kb",kb);const vv=window.visualViewport;if(!vv)return;
   vv.addEventListener("resize",()=>{const cover=innerHeight-vv.height-vv.offsetTop;if(cover<innerHeight*.2||cover>innerHeight*.6)return;const f=Math.round(1000*cover/innerHeight)/10;if(Math.abs(f-kb)<.5)return;

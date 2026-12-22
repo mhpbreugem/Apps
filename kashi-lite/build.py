@@ -16,13 +16,13 @@ APPS={
 def build(code,a):
     vocab=rd(f'../src/lang/{code}/vocab.txt')
     pack=rd(f'../src/lang/{code}/pack.js').replace('__VOCAB__',json.dumps(vocab,ensure_ascii=False)).replace('__TOPICS__','[]').replace('__MORPH__',opt(f'../src/lang/{code}/morph.js'))
-    engine='\n'.join([rd(f'src/lang-{code}.js'),'const PACKS={},MAXL=8,LEVELS=["A1","A2","B1","B2","C1"];let P={p:{}},CARDS=[],BYID={},PK=null,SKILLS={};',
+    engine='\n'.join([rd(f'src/lang-{code}.js'),rd(f'src/grammar-{code}.js'),'const PACKS={},MAXL=8,LEVELS=["A1","A2","B1","B2","C1"];let P={p:{}},CARDS=[],BYID={},PK=null,SKILLS={};',
       grab('const today=','const LDEF'),grab('function accepts(','function gradeSet('),grab('const cap=','// ---------- scheduling'),
       grab('const CORE_N=','document.addEventListener("pointerover"'),pack,
       '''{let lvl="A1";PACKS[CFG.code].raw.trim().split("\\n").forEach(l=>{if(!l.trim())return;if(l[0]==="#"){lvl=l.slice(1).trim();return;}const[en,t,tr]=l.split("|");CARDS.push({id:lvl+":"+en,deck:lvl,en,fa:t.split("/"),tr:tr||""});});}
 BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));'''])
     mos=rd('src/mosaic.js');i=mos.index('function layout(')  # the look comes after the small drawing helpers it uses
-    more='\n'.join([mos[:i],rd(f'src/style-{a["style"]}.js'),mos[i:],rd('src/sent.js'),rd('src/voice.js'),rd('src/sync.js'),'PK=PACKS[CFG.code].build();SKILLS=PK.skills;if(CFG.after)CFG.after();'])
+    more='\n'.join([mos[:i],rd(f'src/style-{a["style"]}.js'),mos[i:],rd('src/grammar.js'),rd('src/sent.js'),rd('src/voice.js'),rd('src/sync.js'),'PK=PACKS[CFG.code].build();SKILLS=PK.skills;if(CFG.after)CFG.after();addGrammar();keepLevel();'])
     h=rd('src/app.html')
     for k,v in dict(TITLE=a['title'],LANG=code,DIR=a['dir'],THEME=a['theme'],FONTS=a['fonts'],CSS=opt(f'src/style-{a["style"]}.css'),ENGINE=engine,MORE=more).items():h=h.replace(f'__{k}__',v)
     out=os.path.join(R,a['out']);os.makedirs(out,exist_ok=True)

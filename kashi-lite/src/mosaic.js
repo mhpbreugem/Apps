@@ -11,13 +11,15 @@ function layout(w,h,kb){
   const cx=w/2,up=h*(1-kb/100),room=(up-30-50)/2,ro=Math.min(w*.345,room),ri=ro*.815,cy=50+room,o={w,h,cx,cy,ro,ri};
   o.gear=[28,30,20];o.cnt=[w-120,13,w-8,47];o.voice=[cx,h-42,31];
   // grammar: a symmetric diamond lattice with exactly one place per topic, as wide apart as it fits
-  const n=Object.keys(SKILLS).length,base=Math.min(27,Math.sqrt(w*h)*.0445);let best=null;
+  const n=Object.keys(SKILLS).length,base=Math.min(27,Math.sqrt(w*h)*.0445)*Math.min(1,Math.pow(23/n,.5));let best=null;
   const clear=(x,y,r,g)=>Math.hypot(x-cx,y-cy)>ro+r+g&&Math.hypot(x-o.gear[0],y-o.gear[1])>o.gear[2]+r+g&&Math.hypot(x-cx,y-o.voice[1])>o.voice[2]+r+g&&!(x>o.cnt[0]-r-g&&y<o.cnt[3]+r+g);
-  if(ST.place)ST.place(o,n);else for(let r=base;r>9&&!best;r-=1.5)for(let dx=w*.55;dx>2.1*r;dx-=3)for(let f=.34;f<1.05;f+=.03)for(let ph=0;ph<2;ph++)for(let s=0;s<1;s+=.125){
+  // the search below takes a moment on a phone, so its outcome is kept for this screen size
+  const ck=[w,h,kb,n,BLOCKS.map(b=>b.n),layout.toString().length,ST.cells.toString().length].join();let saved=null;try{const x=JSON.parse(localStorage.getItem(KEY+"lay")||"null");if(x&&x.k===ck)saved=x;}catch(e){}
+  if(saved)best={p:saved.p,r:saved.r,sp:0};else if(ST.place)ST.place(o,n);else for(let r=base;r>9&&!best;r-=1.5)for(let dx=w*.55;dx>2.1*r;dx-=3)for(let f=.34;f<1.05;f+=.03)for(let ph=0;ph<2;ph++)for(let s=0;s<1;s+=.125){
     const dy=dx*f,p=[],sp=Math.min(dx,2*dy,Math.hypot(dx/2,dy));if(sp<2.25*r||(best&&sp<=best.sp))continue;
     for(let j=0,y=r+5+s*dy;y<h-r-5;y+=dy,j++)for(let i=-6;i<=6;i++){const x=cx+(i+((j+ph)%2)/2)*dx;if(x<r+4||x>w-r-4)continue;if(clear(x,y,r,5)&&clear(2*cx-x,y,r,5))p.push([x,y]);}
     if(p.length===n)best={sp,p,r};}
-  if(!ST.place)o.rg=best?best.r:12;if(!ST.place)o.gp=(best?best.p:[]).sort((a,b)=>Math.round(Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy))||a[1]-b[1]||b[0]-a[0]);
+  if(saved){o.rg=saved.r;o.gp=saved.p;}else if(!ST.place)o.rg=best?best.r:12;if(!ST.place&&!saved)o.gp=(best?best.p:[]).sort((a,b)=>Math.round(Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy))||a[1]-b[1]||b[0]-a[0]);
   const rr=o.rg*1.09,free=(x,y)=>x>0&&y>0&&x<w&&y<h&&Math.hypot(x-cx,y-cy)>ro+2&&Math.hypot(x-o.gear[0],y-o.gear[1])>o.gear[2]+2&&Math.hypot(x-cx,y-o.voice[1])>o.voice[2]+2&&!(x>o.cnt[0]-2&&y<o.cnt[3]+2&&y>o.cnt[1]-2&&x<o.cnt[2]+2)&&!o.gp.some(g=>Math.hypot(x-g[0],y-g[1])<rr*(g[2]||1));
   // level borders: shares of the free area follow number x size of the tiles
   const m=[];for(let x=2;x<w;x+=4)for(let y=2;y<h;y+=4)if(free(x,y))m.push(ST.metric(x-cx,y-cy));m.sort((a,b)=>a-b);
@@ -28,13 +30,14 @@ function layout(w,h,kb){
     const at=s=>{const full=[],cut=[],M=Math.ceil(far/s/2)+2;
       ST.cells(s,M,cx,cy,o,lo,hi,(p,c,tn,u,v,q,hm)=>{const good=ok(c[0],c[1])&&p.every(z=>ok(c[0]+(z[0]-c[0])*.6,c[1]+(z[1]-c[1])*.6));(good?full:cut).push({p,c,tn,d:hm,a:Math.atan2(u,-v),q});});
       return[full,cut];};
-    let a=3,z=40;for(let i=0;i<13;i++){const s=(a+z)/2;if(at(s)[0].length>=b.n)a=s;else z=s;}
+    let a=saved?saved.s[k]:3,z=40;if(!saved)for(let i=0;i<13;i++){const s=(a+z)/2;if(at(s)[0].length>=b.n)a=s;else z=s;}
     const[f,c]=at(a);f.forEach(e=>{e.rk=ST.rank?ST.rank(e,a,o):Math.round(e.d/(ST.ring*a));e.aa=Math.round(Math.abs(e.a)*50);});f.sort((x,y)=>x.rk-y.rk||x.aa-y.aa||x.a-y.a||x.q-y.q);return{s:a,fl:ST.flowers(f.slice(0,b.n)),full:f.slice(0,b.n),cut:c.concat(f.slice(b.n))};});
+  if(!saved)try{localStorage.setItem(KEY+"lay",JSON.stringify({k:ck,p:o.gp,r:o.rg,s:o.t.map(x=>x.s)}));}catch(e){}
   return o;}
 // share of a topic mastered, 0..1: five ranks, each asking for more sentences, on more days, more often right
 function skShare(k){const r=skRank(k),s=gs(k);if(r>=RANKS.length)return 1;if(!s.n)return 0;const n=RANKS[r],o=r?RANKS[r-1]:[0,0,0,0],p=(v,i)=>Math.max(0,Math.min(1,(v-o[i])/(n[i]-o[i]||1)));
   return(r+.95*Math.min(p(s.n,0),p(s.dc||0,2)))/RANKS.length;}
-function medalG(k,x,y,r){const f=Math.floor(12*skShare(k)+1e-6),lock=SK_LV(k)>gLevel()&&!gs(k).n;
+function medalG(k,x,y,r){const f=Math.floor(12*skShare(k)+1e-6),lock=!gs(k).n; // not practised yet: painted like a new word
   return`<g class="md${lock?" lock":""}${f===12?" full":""}" data-sk="${k}" role="button" tabindex="0" aria-label="${skName(k)}, ${f}/12">${ST.medal(x,y,r,f,!!gs(k).n)}</g>`;}
 const shapeOf=e=>ST.path?ST.path(e):poly(e.p);
 function drawTiles(k){if(ST.tiles){document.getElementById("lv"+k).innerHTML=ST.tiles(MO.lv[k],MO.o);return;}const b=MO.lv[k],c={};b.pos.forEach((e,i)=>{const w=b.w[i],q=w?band(w):0,id=q+"_"+e.tn;(c[id]=c[id]||[]).push(poly(e.p));});

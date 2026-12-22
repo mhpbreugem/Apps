@@ -30,7 +30,7 @@ body.gate #mos{opacity:.5}body.gate .disc.go{background:var(--plate);animation:g
 .t0_0{fill:var(--un)}.t0_1{fill:var(--un2)}.t1_0{fill:var(--learn)}.t1_1{fill:var(--learn2)}.t3_0{fill:var(--known)}.t3_1{fill:var(--known2)}.t5_0{fill:var(--miss)}.t5_1{fill:var(--miss2)}
 .cut{fill:var(--cut);stroke:var(--bg);stroke-width:.9}.gt{fill:var(--bg)}.sw1{fill:none;stroke:var(--bg);stroke-width:10}.sw2{fill:none;stroke:var(--plate);stroke-width:6.6}.sw3{fill:none;stroke:var(--turq3);stroke-width:2.7;stroke-linecap:round}.bl{fill:var(--bloom);opacity:.72;pointer-events:none}.lt{fill:none;stroke:var(--turq);stroke-width:1.1}
 .hl{fill:var(--bg)}.pl{fill:var(--plate)}.ln{fill:none;stroke:var(--gold);stroke-width:.8}.po{fill:var(--plate2)}.ev{fill:none;stroke:var(--turq2);stroke-width:1;stroke-linecap:round;opacity:.85}.el{fill:var(--turq)}.ef{fill:var(--gold2)}.pg,#clk path{fill:var(--gold)}.ps{fill:var(--gold2)}.tp{fill:var(--turq2)}#clk path{transition:fill .3s}#clk path.off{fill:var(--plate2)}
-.md{cursor:pointer;outline:none}.md:focus-visible .pl{stroke:var(--gold);stroke-width:3}.md.lock .pl{fill:var(--lock)}.md.lock .ln,.md.lock .lt{stroke:var(--bg)}.md.lock .po{fill:var(--bg);opacity:.6}.md.lock .tp{fill:var(--bg);opacity:.6}.md.full .pl{fill:#0F7C80}
+.md{cursor:pointer;outline:none}.md:focus-visible .pl{stroke:var(--gold);stroke-width:3}.md.lock .pl{fill:var(--un)}.md.lock .ln,.md.lock .lt{stroke:var(--bg)}.md.lock .po{fill:var(--un2);stroke:var(--bg);stroke-width:.5}.md.lock .tp{fill:none}.md.full .pl{fill:#0F7C80}
 .sel{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;pointer-events:none}
 .ov{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;color:var(--on)}
 #gear{left:8px;top:10px;width:40px;height:40px}#cnt{right:8px;top:10px;width:112px;height:40px;font:600 13px var(--fa);direction:ltr}#cnt b{color:var(--gold2);font-weight:800}
@@ -132,6 +132,335 @@ subj:"After want, can and must, the verb starts with be. I want to go: |می‌�
 pluperf:"Had done uses bud. I had gone: |رفته بودم| They had seen: |دیده بودند|",
 pastsubj:"May have done uses bash. He may have gone: |شاید رفته باشد| I may have seen: |شاید دیده باشم|",
 passive:"Was done uses shod. The bread was eaten: |نان خورده شد| The letter was written: |نامه نوشته شد|"};
+
+// More grammar topics, as sentence patterns. A topic starts with  @key|level|English name|Persian name|explanation
+// then patterns  English = Persian,  and one line  #a=…; b=…  whose pairs replace the # in the patterns.
+// (x) may be left out, [a|b] are equally right; the first form is the one shown.
+CFG.grammar=String.raw`
+@have|A1|To have|داشتن|dāshtan has no mi- in the present: dāram, dāri, dārad. The negative is nadāram.
+I have #=(من) # دارم
+She has #=(او) # دارد
+We have #=(ما) # داریم
+I don't have #=(من) # ندارم
+Do you have #?=(آیا) (تو) # داری
+#a book=(یک) کتاب; a car=(یک) ماشین; a brother=(یک) برادر; a sister=(یک) خواهر; a question=(یک) سوال; a ticket=(یک) بلیت
+@there|A1|There is / there isn't|هست / نیست|hast = there is, nist = there isn't. The thing comes first: āb hast.
+There is #=# هست
+There is no #=# نیست
+Is there any #?=(آیا) # هست
+There was no #=# نبود
+#tea=چای; water=آب; bread=نان; milk=شیر; time=وقت; coffee=قهوه
+@too|A1|Too, also|هم|ham follows the word it belongs to: man ham.
+# too=# هم
+for # too=برای # هم
+with # too=با # هم
+#me=من; you=تو; us=ما; them=آنها; my friend=دوستم; my mother=مادرم
+@withp|A1|With, from, for + person|با، از، برای|These words come before the person: bā man, az to, barāye u.
+with #=با #
+from #=از #
+for #=برای #
+without #=بدون #
+#me=من; you=تو; him=او; us=ما; them=آنها; my father=پدرم
+@indef|A1|A / an|یک / ـی|Use yek before the noun, or an unstressed -i after it: yek ketāb or ketābi.
+a #=[یک #|#ی]
+a good #=[یک # خوب|# خوبی|یک # خوبی]
+a big #=[یک # بزرگ|# بزرگی|یک # بزرگی]
+#book=کتاب; city=شهر; girl=دختر; boy=پسر; man=مرد; tree=درخت; car=ماشین
+@time|A1|Telling the time|ساعت چند است|sā'at + number + ast. Half past is o nim, a quarter past is o rob'.
+It is # o'clock=ساعت # است
+at # o'clock=[ساعت #|در ساعت #]
+It is half past #=ساعت # و نیم است
+It is a quarter past #=ساعت # و ربع است
+#two=دو; three=سه; four=چهار; five=پنج; six=شش; seven=هفت; eight=هشت; nine=نه; ten=ده
+@days|A1|Days of the week|روزهای هفته|The week starts on shanbe (Saturday); the next days count up from it: yek-shanbe, do-shanbe…
+Today is #=امروز # است
+Tomorrow is #=فردا # است
+Yesterday was #=دیروز # بود
+#Saturday=شنبه; Sunday=یکشنبه; Monday=دوشنبه; Tuesday=سه‌شنبه; Wednesday=چهارشنبه; Thursday=پنج‌شنبه; Friday=جمعه
+@job|A1|Jobs without "a"|شغل‌ها|No word for "a" with a job: man mo'allem hastam.
+I am a #=(من) [# هستم|#م]
+He is a #=(او) # است
+Are you a #?=(آیا) (تو) [# هستی|#ی]
+I am not a #=(من) # نیستم
+#teacher=معلم; doctor=[دکتر|پزشک]; engineer=مهندس; cook=آشپز; worker=کارگر; nurse=پرستار
+@like|A1|To like|دوست داشتن|dust dāshtan: only dāram changes. The thing liked comes first.
+I like #=(من) #[| را] دوست دارم
+Do you like #?=(آیا) (تو) #[| را] دوست داری
+We don't like #=(ما) #[| را] دوست نداریم
+He likes #=(او) #[| را] دوست دارد
+#tea=چای; coffee=قهوه; music=موسیقی; milk=شیر; rice=برنج; fish=ماهی; snow=برف
+@yesno|A1|Yes/no questions|آیا|Word order stays the same; your voice rises, or you put āyā in front.
+Are you #?=(آیا) (تو) [# هستی|#ی|#ای]
+Is he #?=(آیا) (او) # است
+Are you (pl.) #?=(آیا) (شما) [# هستید|#ید|#اید]
+Are they #?=(آیا) (آنها) [# هستند|#ند|#اند]
+#tired=خسته; sick=مریض; ready=آماده; hungry=گرسنه; alone=تنها; angry=عصبانی
+@whose|A2|Mine, yours: māl-e|مالِ|māl-e + person says who owns it: in māl-e man ast.
+This is #=این مال # است
+This car is #=این ماشین مال # است
+It isn't #=مال # نیست
+#mine=من; yours=تو; his=او; ours=ما; theirs=آنها; my father's=پدرم
+@self|A2|Myself, my own|خودم|khod + possessive ending: khodam, khodat, khodash. After a noun it means "own".
+I came myself=(من) خودم آمدم
+You came yourself=(تو) خودت آمدی
+He came himself=(او) خودش آمد
+We came ourselves=(ما) خودمان آمدیم
+They came themselves=(آنها) خودشان آمدند
+my own #=# خودم
+your own #=# خودت
+our own #=# خودمان
+#room=اتاق; car=ماشین; bed=تخت; city=شهر; work=کار
+@objpr|A2|Me, him, them as object|ضمیر مفعولی|Pronoun + rā before the verb, or a short ending on it: u rā didam = didamash.
+I saw #=(من) # را دیدم
+We saw #=(ما) # را دیدیم
+They don't know #=(آنها) # را نمی‌شناسند
+He saw me=(او) [من را|مرا] دید
+I saw him=[(من) او را دیدم|دیدمش]
+#him=او; you=شما; them=آنها; my brother=برادرم; the teacher=معلم
+@nothing|A2|Nobody, nothing|هیچ|hich needs a negative verb: hichkas nayāmad (literally "nobody didn't come").
+Nobody came=[هیچ‌کس|کسی|هیچکی] نیامد
+Nobody is here=[هیچ‌کس|کسی|هیچکی] اینجا نیست
+I saw nobody=(من) [هیچ‌کس|کسی|هیچکی] را ندیدم
+I ate nothing=(من) [هیچ چیز|هیچی|چیزی] نخوردم
+I said nothing=(من) [هیچ چیز|هیچی|چیزی] نگفتم
+There is nothing here=اینجا [هیچ چیز|هیچی|چیزی] نیست
+I have no #=(من) (هیچ) # ندارم
+#money=پول; time=وقت; bread=نان; work=کار; problem=مشکلی
+@some|A2|Some, a few|چند|chand + singular noun: chand ketāb. Speech adds tā.
+some #=[چند|چند تا] #
+I have some #=(من) [چند|چند تا] # دارم
+some of the #=[بعضی از|چند تا از] #ها
+#books=کتاب; cities=شهر; trees=درخت; flowers=گل; questions=سوال
+@quant|A2|A lot, a little, enough|خیلی، کمی، کافی|kheyli or ziyād, kami or yek kam, kāfi. In daily speech kheyli may stand before the noun.
+a lot of #=[خیلی #|# زیاد|# زیادی|مقدار زیادی #]
+a little #=[کمی|یک کم|مقداری] #
+There is enough #=# کافی هست
+There is a little #=[کمی|یک کم] # هست
+#water=آب; tea=چای; bread=نان; milk=شیر; time=وقت; sugar=شکر
+@ord|A2|First, second, third|اول، دوم، سوم|Number + -om after the noun: ruz-e dovvom. "First" is avval.
+the # day=روز #
+the # lesson=درس #
+the # time=[بار|دفعه] #
+the # week=هفته #
+#first=اول; second=دوم; third=سوم; fourth=چهارم; fifth=پنجم; sixth=ششم
+@freq|A2|Always, usually, never|همیشه، معمولا، هیچ‌وقت|They stand before the verb phrase. "Never" (hichvaght) also needs a negative verb.
+He # works=(او) # کار می‌کند
+I # drink tea=(من) # چای می‌خورم
+We # go home=(ما) # [به خانه|خانه] می‌رویم
+I never drink coffee=(من) [هیچ‌وقت|هرگز] قهوه نمی‌خورم
+He never works=(او) [هیچ‌وقت|هرگز] کار نمی‌کند
+#always=همیشه; usually=معمولا; sometimes=[گاهی|بعضی وقت‌ها|گاهی اوقات]; often=[اغلب|بیشتر وقت‌ها]
+@fromto|A2|From … to|از … تا|az … tā works for place and time: az injā tā khāne, az sobh tā shab.
+from # to school=از # تا مدرسه
+from # to the park=از # تا پارک
+from morning to night=از صبح تا شب
+from Saturday to Friday=از شنبه تا جمعه
+from two to four=از دو تا چهار
+#here=اینجا; home=خانه; the station=ایستگاه; the city=شهر; the hotel=هتل
+@ago|A2|Ago, from now|پیش / دیگر|Time + pish = ago; time + digar = from now.
+# ago=# [پیش|قبل]
+I came # ago=(من) # [پیش|قبل] آمدم
+# from now=# دیگر
+#two days=دو روز; a week=یک هفته; three months=سه ماه; a year=یک سال; an hour=یک ساعت
+@because|A2|Because|چون|chon or barāye inke introduces the reason.
+because I am #=[چون|برای اینکه|زیرا] [# هستم|#م|#ام]
+because he is #=[چون|برای اینکه|زیرا] (او) # است
+because we were #=[چون|برای اینکه|زیرا] (ما) # بودیم
+because I don't have money=[چون|برای اینکه|زیرا] پول ندارم
+#tired=خسته; sick=مریض; hungry=گرسنه; happy=خوشحال; alone=تنها
+@conj|A2|And, but, or|و، ولی، یا|va (often -o in speech), vali or ammā, yā.
+small but #=کوچک [ولی|اما] #
+It is small but #=کوچک است [ولی|اما] #
+tea or coffee=چای یا قهوه
+today or tomorrow=امروز یا فردا
+bread and water=نان و آب
+#beautiful=[زیبا|قشنگ]; good=خوب; clean=تمیز; expensive=گران; old=قدیمی
+@wantn|A2|To want something|خواستن|khāstan: mikhāham, mikhāhi, mikhāhad. Spoken mikhām, mikhāy.
+I want #=(من) # می‌خواهم
+Do you want #?=(آیا) (تو) # می‌خواهی
+We don't want #=(ما) # نمی‌خواهیم
+He wants #=(او) # می‌خواهد
+#tea=چای; water=آب; coffee=قهوه; bread=نان; a ticket=(یک) بلیت; help=کمک
+@lets|A2|Let's|بیا + التزامی|biyā (or biyāyid) + be-form with -im: biyā beravim.
+Let's #=[بیا|بیایید|بیاین|] #
+Let's not go=[بیا|بیایید|بیاین|] نرویم
+#go=برویم; eat=بخوریم; play=بازی کنیم; start=شروع کنیم; sit down=بنشینیم; wait=صبر کنیم; dance=برقصیم
+@please|A2|Polite requests|لطفا|lotfan + imperative with -id (polite) or without (to a friend).
+Please #=لطفا #
+Please don't go=لطفا [نروید|نرو]
+#wait=[صبر کنید|صبر کن]; sit down=[بنشینید|بنشین|بشین]; help=[کمک کنید|کمک کن]; write=[بنویسید|بنویس]; come=[بیایید|بیا]; read=[بخوانید|بخوان]; speak slowly=[آهسته|آرام] [صحبت کنید|صحبت کن|حرف بزنید|حرف بزن]
+@had|A2|I had|داشتم|Past of dāshtan: dāshtam, dāshti, dāsht. No mi-.
+I had #=(من) # داشتم
+He had #=(او) # داشت
+We didn't have #=(ما) # نداشتیم
+They had #=(آنها) # داشتند
+#a car=(یک) ماشین; a dog=(یک) سگ; a garden=(یک) باغ; money=پول; time=وقت; a question=(یک) سوال
+@weather|A2|The weather|هوا|havā … ast; rain and snow "come": bārān miāyad.
+The weather is #=هوا # است
+Yesterday the weather was #=دیروز هوا # بود
+It is raining=باران [می‌آید|می‌بارد]
+It is snowing=برف [می‌آید|می‌بارد]
+It is windy=باد [می‌آید|می‌وزد]
+#good=خوب; bad=بد; cold=سرد; warm=گرم; cloudy=ابری; sunny=آفتابی
+@when|B1|When (in the past)|وقتی که|vaghti (ke) + past tense.
+when I was #=[وقتی|وقتی که] (من) # بودم
+when he was #=[وقتی|وقتی که] (او) # بود
+when I got home=[وقتی|وقتی که] [به خانه|خانه] رسیدم
+when he came=[وقتی|وقتی که] (او) آمد
+#a child=بچه; young=جوان; sick=مریض; alone=تنها; a student=[دانشجو|دانش‌آموز]
+@ifreal|B1|If (possible)|اگر + التزامی|agar + be-form for something that may happen: agar biyāyi.
+if you #=اگر (تو) #
+If you come, I will go=اگر بیایی (من) می‌روم
+if he comes=اگر (او) بیاید
+if you don't come=اگر نیایی
+#come=بیایی; go=بروی; want=بخواهی; can=بتوانی; see=ببینی; work=کار کنی; eat=بخوری
+@relwho|B1|The man who …|مردی که|Noun + -i + ke: mardi ke āmad.
+the man who #=مردی که #
+the woman who #=زنی که #
+the person who #=[کسی|شخصی|فردی] که #
+#came=آمد; went=رفت; works here=اینجا کار می‌کند; sings=[آواز می‌خواند|می‌خواند]; laughed=خندید; called=[زنگ زد|تلفن کرد]
+@relthat|B1|The book that I …|کتابی که|When the noun is the object, rā may follow it: ketābi (rā) ke kharidam.
+the book that I #=کتابی [که|را که] (من) #
+the thing that I #=چیزی [که|را که] (من) #
+#bought=خریدم; saw=دیدم; have=دارم; want=می‌خواهم; lost=گم کردم; found=پیدا کردم
+@thatcl|B1|I think that …|فکر می‌کنم که|ke joins the sentences and may be dropped.
+I think he is #=(من) فکر می‌کنم [که |](او) # است
+I know he is #=(من) می‌دانم [که |](او) # است
+He says he is #=(او) می‌گوید [که |]# است
+#tired=خسته; sick=مریض; busy=[مشغول|گرفتار]; ready=آماده; hungry=گرسنه; happy=خوشحال
+@purpose|B1|In order to|تا / برای اینکه|tā, ke or barāye inke + be-form gives the purpose.
+I came to #=(من) آمدم [تا|که|برای اینکه|] #
+I want to stay to #=می‌خواهم بمانم [تا|که|برای اینکه] #
+#help=کمک کنم; learn=یاد بگیرم; work=کار کنم; eat=[بخورم|غذا بخورم]; rest=استراحت کنم; see you=[تو را ببینم|ببینمت|شما را ببینم]
+@before|B1|Before I …|قبل از اینکه|ghabl az inke is always followed by the be-form, also for the past.
+before I #=[قبل|پیش] از [اینکه|آنکه] #
+before you come=[قبل|پیش] از [اینکه|آنکه] بیایی
+before he goes=[قبل|پیش] از [اینکه|آنکه] برود
+#go=بروم; sleep=بخوابم; come=بیایم; eat=[بخورم|غذا بخورم]; speak=[حرف بزنم|صحبت کنم]
+@mustnot|B1|Must not, need not|نباید / لازم نیست|nabāyad = must not; lāzem nist = need not. Both take the be-form.
+You must not #=(تو) نباید #
+You don't have to #=(تو) [لازم نیست|مجبور نیستی] #
+#go=بروی; come=بیایی; wait=صبر کنی; cry=گریه کنی; work=کار کنی; pay=[پول بدهی|پرداخت کنی]
+@couldp|B1|Could, wanted to (past)|می‌توانستم، می‌خواستم|The first verb goes to the past, the second stays in the be-form.
+I couldn't #=(من) [نمی‌توانستم|نتوانستم] #
+I wanted to #=(من) می‌خواستم #
+I had to #=(من) مجبور [بودم|شدم] #
+#come=بیایم; sleep=بخوابم; go=بروم; speak=[حرف بزنم|صحبت کنم]; stay=بمانم; help=کمک کنم
+@both|B1|Both, neither, either|هم…هم، نه…نه، یا…یا|The word is simply repeated before each item.
+both tea and #=هم چای [و |]هم #
+neither tea nor #=نه چای [و |]نه #
+either tea or #=یا چای یا #
+#coffee=قهوه; water=آب; milk=شیر; bread=نان; fruit=میوه
+@than|B1|Than|از|az + the thing compared, then adjective + -tar: az man bozorgtar.
+He is # than me=(او) [از من # است|# از من است]
+You are # than him=(تو) [از او # هستی|# از او هستی]
+Today is better than yesterday=امروز [بهتر از دیروز است|از دیروز بهتر است]
+#taller=[بلندتر|قدبلندتر]; older=[بزرگتر|مسن‌تر]; younger=[کوچکتر|جوان‌تر]; better=بهتر; stronger=قوی‌تر; richer=[پولدارتر|ثروتمندتر]
+@likeas|B1|Like, as … as|مثل، به اندازهٔ|mesl-e = like; be andāze-ye … = as … as.
+like #=مثل #
+He is like #=(او) مثل # است
+as big as #=به [اندازه|اندازهٔ|اندازه‌ی] # بزرگ
+#me=من; you=تو; my father=پدرم; a child=(یک) بچه; us=ما
+@still|B1|Still, not yet|هنوز|hanuz = still; with a negative verb it means "not yet".
+I am still #=(من) هنوز [# هستم|#م|#ام]
+He is still #=(او) هنوز # است
+He hasn't come yet=(او) هنوز [نیامده است|نیامده|نیامد]
+I haven't eaten yet=(من) هنوز [نخورده‌ام|نخوردم|غذا نخورده‌ام|غذا نخوردم]
+#tired=خسته; sick=مریض; hungry=گرسنه; here=اینجا; young=جوان
+@since|B1|For two years now|دو سال است که|Persian uses the present for something that still goes on: do sāl ast ke injā hastam.
+I have been here for #=# است [که |](من) اینجا هستم
+I have worked here for #=# است [که |](من) اینجا کار می‌کنم
+We have waited for #=# است [که |](ما) [صبر می‌کنیم|منتظریم|منتظر هستیم]
+#two years=دو سال; a week=یک هفته; three days=سه روز; an hour=یک ساعت; five months=پنج ماه
+@infn|B1|The infinitive as a noun|مصدر|The -an form is a noun: khāndan khub ast; ba'd az khordan.
+# is good=# خوب است
+# is difficult=# [سخت|مشکل|دشوار] است
+before #=[قبل|پیش] از #
+after #=[بعد|پس] از #
+#reading=خواندن; writing=نوشتن; learning=یاد گرفتن; sleeping=خوابیدن; swimming=[شنا کردن|شنا]; working=کار کردن
+@ifunreal|B2|If I were …|اگر … بودم|For something unreal both verbs are past, the second with mi-: agar vaght dāshtam, miāmadam.
+if I were #=اگر (من) # بودم
+If I had time, I would come=اگر وقت داشتم [می‌آمدم|میومدم]
+If I had money, I would travel=اگر پول داشتم سفر می‌کردم
+If I were there, I would help=اگر آنجا بودم کمک می‌کردم
+#rich=[پولدار|ثروتمند]; young=جوان; there=آنجا; you=[جای تو|به جای تو|تو]; alone=تنها
+@ifpast|B2|If I had known …|اگر می‌دانستم|The missed chance: mi- + past in both parts.
+If I had known, I would have #=اگر می‌دانستم #
+If you had come, I would have been happy=اگر [آمده بودی|می‌آمدی] خوشحال می‌شدم
+#come=می‌آمدم; said it=[می‌گفتم|آن را می‌گفتم]; waited=صبر می‌کردم; helped=کمک می‌کردم; gone=می‌رفتم
+@wish|B2|I wish|کاش|kāsh + past for what is not so; kāsh + be-form for what may still happen.
+I wish I were #=[کاش|ای کاش|کاشکی] (من) # بودم
+I wish you were here=[کاش|ای کاش|کاشکی] (تو) اینجا بودی
+I wish he would come=[کاش|ای کاش|کاشکی] (او) بیاید
+I wish I had money=[کاش|ای کاش|کاشکی] پول داشتم
+#young=جوان; there=آنجا; a child=بچه; rich=[پولدار|ثروتمند]; taller=[بلندتر|قدبلندتر]
+@although|B2|Although|با اینکه|bā inke, agarche or harchand + a normal sentence.
+although I am #=[با اینکه|با این که|اگرچه|هرچند] (من) [# هستم|#م|#ام]
+although he is #=[با اینکه|با این که|اگرچه|هرچند] (او) # است
+although we were #=[با اینکه|با این که|اگرچه|هرچند] (ما) # بودیم
+#tired=خسته; sick=مریض; young=جوان; busy=[مشغول|گرفتار]; alone=تنها
+@caus|B2|To make someone do|سببی|-āndan makes a causing verb: khandidan → khandāndan, tarsidan → tarsāndan.
+He made us laugh=(او) ما را خنداند
+You scared me=(تو) [مرا|من را] ترساندی
+I put the child to sleep=(من) بچه را خواباندم
+He scared the cat=(او) گربه را ترساند
+They made me laugh=(آنها) [مرا|من را] خنداندند
+I made him laugh=[(من) او را خنداندم|خنداندمش]
+@report|B2|He said that he was|نقل قول|Persian usually keeps the speaker's own tense: goft khaste ast.
+He said he was #=(او) گفت [که |]# [است|بود]
+They said they were #=(آنها) گفتند [که |]# [هستند|بودند]
+I said I was #=(من) گفتم [که |]# [هستم|بودم]
+#tired=خسته; sick=مریض; ready=آماده; busy=[مشغول|گرفتار]; happy=خوشحال
+@prefer|B2|To prefer|ترجیح دادن|tarjih midaham + be-form, or noun + rā.
+I prefer to #=(من) ترجیح می‌دهم [که |]#
+I prefer not to come=(من) ترجیح می‌دهم [که |]نیایم
+He prefers tea=(او) چای را ترجیح می‌دهد
+#go=بروم; stay=بمانم; wait=صبر کنم; read=بخوانم; sleep=بخوابم; work=کار کنم
+@seem|B2|It seems|به نظر رسیدن|be nazar + adjective + miresad / miāyad.
+It seems #=[به نظر # می‌رسد|به نظر # می‌آید|# به نظر می‌رسد|# به نظر می‌آید]
+You seem tired=(تو) [خسته به نظر می‌رسی|خسته به نظر می‌آیی|به نظر خسته می‌رسی|به نظر خسته می‌آیی]
+It seemed #=[به نظر # می‌رسید|به نظر # می‌آمد|# به نظر می‌رسید|# به نظر می‌آمد]
+#difficult=[سخت|مشکل|دشوار]; good=خوب; easy=[آسان|راحت]; expensive=گران; new=[جدید|نو]
+@asposs|B2|As … as possible|هرچه … تر|harche + -tar: harche zudtar = as soon as possible.
+as # as possible=[هرچه|هر چه] #
+The sooner the better=[هرچه|هر چه] زودتر بهتر
+The more the better=[هرچه|هر چه] بیشتر بهتر
+#quickly=[سریع‌تر|تندتر]; early=زودتر; simple=ساده‌تر; slowly=[آهسته‌تر|آرام‌تر]; near=نزدیک‌تر
+@instead|B2|Instead of|به جایِ|be jā-ye + noun or infinitive.
+instead of #=[به جای|بجای] #
+instead of me=[به جای|بجای] من
+I came instead of him=(من) [به جای|بجای] او آمدم
+#tea=چای; coffee=قهوه; sleeping=خوابیدن; working=کار کردن; going=رفتن; meat=گوشت
+@inspite|B2|In spite of|با وجودِ|bā vojud-e + noun.
+in spite of the #=[با وجود|علی‌رغم] #
+We went in spite of the #=(ما) [با وجود|علی‌رغم] # رفتیم
+in spite of this=[با وجود این|با این وجود]
+#rain=باران; snow=برف; cold=سرما; heat=گرما; war=جنگ
+@asif|B2|As if|انگار|engār (ke) + sentence.
+as if he is #=انگار [که |](او) # است
+as if I were #=انگار [که |](من) # بودم
+as if you knew=انگار [که |](تو) می‌دانستی
+#asleep=خواب; sick=مریض; dead=مرده; alone=تنها; a child=بچه
+@passt|B2|Passive in other tenses|مجهول در زمان‌ها|Only shodan changes: sākhte mishavad, sākhte shode ast, sākhte khāhad shod.
+The # is being built=# [دارد |]ساخته می‌شود
+The # has been built=# ساخته شده [است|]
+The # will be built=# ساخته [خواهد شد|می‌شود]
+The # was not built=# ساخته نشد
+#house=خانه; school=مدرسه; bridge=پل; hospital=بیمارستان; road=[جاده|راه]
+@aslong|B2|As long as, until|تا وقتی که|tā vaghti ke = as long as; tā + be-form = until.
+as long as I am #=تا [وقتی که|وقتی|زمانی که] (من) # هستم
+until he comes=تا [وقتی که |اینکه |](او) بیاید
+until you come=تا [وقتی که |اینکه |](تو) بیایی
+#here=اینجا; alive=زنده; young=جوان; alone=تنها; sick=مریض
+@notonly|B2|Not only … but also|نه تنها … بلکه|na tanhā … balke … ham.
+not only tea but also #=نه [تنها|فقط] چای بلکه # [هم|]
+not only today but also tomorrow=نه [تنها|فقط] امروز بلکه فردا [هم|]
+#coffee=قهوه; water=آب; milk=شیر; bread=نان; fruit=میوه
+`;
+// everyday spoken forms that count as right wherever the written form is
+CFG.spoken=[["می‌خواهم","میخوام"],["می‌خواهی","میخوای"],["می‌خواهد","میخواد"],["نمی‌خواهیم","نمیخوایم"],["می‌رویم","میریم"],["می‌روم","میرم"],["می‌آید","میاد"],["می‌آیی","میای"],["می‌آمدم","میومدم"],["می‌گوید","میگه"],["بروم","برم"],["برویم","بریم"],["نرویم","نریم"],["بروی","بری"],["برود","بره"],["بیایم","بیام"],["بیایی","بیای"],["بیاید","بیاد"],["نیایی","نیای"],["نیامد","نیومد"],["آمدم","اومدم"],["آمدی","اومدی"],["آمدند","اومدن"],["آمد","اومد"],["آنها","اونا"],["آنجا","اونجا"],["می‌دانستم","میدونستم"],["می‌دانم","میدونم"],["می‌توانستم","میتونستم"],["نتوانستم","نتونستم"],["بمانم","بمونم"],["بخوانم","بخونم"],["بتوانی","بتونی"],["بخواهی","بخوای"],["بنشینیم","بشینیم"],["می‌کند","میکنه"],["می‌شود","میشه"],["خانه","خونه"],["نان","نون"],["اگر","اگه"],["یک","یه"],["خودمان","خودمون"],["خودشان","خودشون"],["دیگر","دیگه"],["هستند","هستن"],["هستید","هستین"],["بودند","بودن"],["ارزان","ارزون"],["گران","گرون"],["باران","بارون"],["آسان","آسون"],[" را"," رو"],["است","ه"]];
+// pronunciation of words the general rules get wrong
+CFG.pron={"هستید":"hastid","هستند":"hastand","نیامد":"nayāmad","نیامده":"nayāmade","برویم":"beravim","نرویم":"naravim","نروید":"naravid","بنشینید":"beneshinid","بروی":"beravi","بروم":"beravam","برود":"beravad","بیاید":"biyāyad","بیایم":"biyāyam","نیایی":"nayāyi","نیایم":"nayāyam","می‌خواند":"mikhānad","می‌گوید":"miguyad","استراحت":"esterāhat","نباید":"nabāyad","مجبور":"majbur","مثل":"mesl-e","نخورده‌ام":"nakhorde-am","خنداند":"khandānd","خنداندند":"khandāndand","خنداندم":"khandāndam","مرا":"marā","هرچه":"harche","انگار":"engār","بلکه":"balke","خودت":"khodat"};
 
 const PACKS={},MAXL=8,LEVELS=["A1","A2","B1","B2","C1"];let P={p:{}},CARDS=[],BYID={},PK=null,SKILLS={};
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
@@ -976,13 +1305,15 @@ function layout(w,h,kb){
   const cx=w/2,up=h*(1-kb/100),room=(up-30-50)/2,ro=Math.min(w*.345,room),ri=ro*.815,cy=50+room,o={w,h,cx,cy,ro,ri};
   o.gear=[28,30,20];o.cnt=[w-120,13,w-8,47];o.voice=[cx,h-42,31];
   // grammar: a symmetric diamond lattice with exactly one place per topic, as wide apart as it fits
-  const n=Object.keys(SKILLS).length,base=Math.min(27,Math.sqrt(w*h)*.0445);let best=null;
+  const n=Object.keys(SKILLS).length,base=Math.min(27,Math.sqrt(w*h)*.0445)*Math.min(1,Math.pow(23/n,.5));let best=null;
   const clear=(x,y,r,g)=>Math.hypot(x-cx,y-cy)>ro+r+g&&Math.hypot(x-o.gear[0],y-o.gear[1])>o.gear[2]+r+g&&Math.hypot(x-cx,y-o.voice[1])>o.voice[2]+r+g&&!(x>o.cnt[0]-r-g&&y<o.cnt[3]+r+g);
-  if(ST.place)ST.place(o,n);else for(let r=base;r>9&&!best;r-=1.5)for(let dx=w*.55;dx>2.1*r;dx-=3)for(let f=.34;f<1.05;f+=.03)for(let ph=0;ph<2;ph++)for(let s=0;s<1;s+=.125){
+  // the search below takes a moment on a phone, so its outcome is kept for this screen size
+  const ck=[w,h,kb,n,BLOCKS.map(b=>b.n),layout.toString().length,ST.cells.toString().length].join();let saved=null;try{const x=JSON.parse(localStorage.getItem(KEY+"lay")||"null");if(x&&x.k===ck)saved=x;}catch(e){}
+  if(saved)best={p:saved.p,r:saved.r,sp:0};else if(ST.place)ST.place(o,n);else for(let r=base;r>9&&!best;r-=1.5)for(let dx=w*.55;dx>2.1*r;dx-=3)for(let f=.34;f<1.05;f+=.03)for(let ph=0;ph<2;ph++)for(let s=0;s<1;s+=.125){
     const dy=dx*f,p=[],sp=Math.min(dx,2*dy,Math.hypot(dx/2,dy));if(sp<2.25*r||(best&&sp<=best.sp))continue;
     for(let j=0,y=r+5+s*dy;y<h-r-5;y+=dy,j++)for(let i=-6;i<=6;i++){const x=cx+(i+((j+ph)%2)/2)*dx;if(x<r+4||x>w-r-4)continue;if(clear(x,y,r,5)&&clear(2*cx-x,y,r,5))p.push([x,y]);}
     if(p.length===n)best={sp,p,r};}
-  if(!ST.place)o.rg=best?best.r:12;if(!ST.place)o.gp=(best?best.p:[]).sort((a,b)=>Math.round(Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy))||a[1]-b[1]||b[0]-a[0]);
+  if(saved){o.rg=saved.r;o.gp=saved.p;}else if(!ST.place)o.rg=best?best.r:12;if(!ST.place&&!saved)o.gp=(best?best.p:[]).sort((a,b)=>Math.round(Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy))||a[1]-b[1]||b[0]-a[0]);
   const rr=o.rg*1.09,free=(x,y)=>x>0&&y>0&&x<w&&y<h&&Math.hypot(x-cx,y-cy)>ro+2&&Math.hypot(x-o.gear[0],y-o.gear[1])>o.gear[2]+2&&Math.hypot(x-cx,y-o.voice[1])>o.voice[2]+2&&!(x>o.cnt[0]-2&&y<o.cnt[3]+2&&y>o.cnt[1]-2&&x<o.cnt[2]+2)&&!o.gp.some(g=>Math.hypot(x-g[0],y-g[1])<rr*(g[2]||1));
   // level borders: shares of the free area follow number x size of the tiles
   const m=[];for(let x=2;x<w;x+=4)for(let y=2;y<h;y+=4)if(free(x,y))m.push(ST.metric(x-cx,y-cy));m.sort((a,b)=>a-b);
@@ -993,13 +1324,14 @@ function layout(w,h,kb){
     const at=s=>{const full=[],cut=[],M=Math.ceil(far/s/2)+2;
       ST.cells(s,M,cx,cy,o,lo,hi,(p,c,tn,u,v,q,hm)=>{const good=ok(c[0],c[1])&&p.every(z=>ok(c[0]+(z[0]-c[0])*.6,c[1]+(z[1]-c[1])*.6));(good?full:cut).push({p,c,tn,d:hm,a:Math.atan2(u,-v),q});});
       return[full,cut];};
-    let a=3,z=40;for(let i=0;i<13;i++){const s=(a+z)/2;if(at(s)[0].length>=b.n)a=s;else z=s;}
+    let a=saved?saved.s[k]:3,z=40;if(!saved)for(let i=0;i<13;i++){const s=(a+z)/2;if(at(s)[0].length>=b.n)a=s;else z=s;}
     const[f,c]=at(a);f.forEach(e=>{e.rk=ST.rank?ST.rank(e,a,o):Math.round(e.d/(ST.ring*a));e.aa=Math.round(Math.abs(e.a)*50);});f.sort((x,y)=>x.rk-y.rk||x.aa-y.aa||x.a-y.a||x.q-y.q);return{s:a,fl:ST.flowers(f.slice(0,b.n)),full:f.slice(0,b.n),cut:c.concat(f.slice(b.n))};});
+  if(!saved)try{localStorage.setItem(KEY+"lay",JSON.stringify({k:ck,p:o.gp,r:o.rg,s:o.t.map(x=>x.s)}));}catch(e){}
   return o;}
 // share of a topic mastered, 0..1: five ranks, each asking for more sentences, on more days, more often right
 function skShare(k){const r=skRank(k),s=gs(k);if(r>=RANKS.length)return 1;if(!s.n)return 0;const n=RANKS[r],o=r?RANKS[r-1]:[0,0,0,0],p=(v,i)=>Math.max(0,Math.min(1,(v-o[i])/(n[i]-o[i]||1)));
   return(r+.95*Math.min(p(s.n,0),p(s.dc||0,2)))/RANKS.length;}
-function medalG(k,x,y,r){const f=Math.floor(12*skShare(k)+1e-6),lock=SK_LV(k)>gLevel()&&!gs(k).n;
+function medalG(k,x,y,r){const f=Math.floor(12*skShare(k)+1e-6),lock=!gs(k).n; // not practised yet: painted like a new word
   return`<g class="md${lock?" lock":""}${f===12?" full":""}" data-sk="${k}" role="button" tabindex="0" aria-label="${skName(k)}, ${f}/12">${ST.medal(x,y,r,f,!!gs(k).n)}</g>`;}
 const shapeOf=e=>ST.path?ST.path(e):poly(e.p);
 function drawTiles(k){if(ST.tiles){document.getElementById("lv"+k).innerHTML=ST.tiles(MO.lv[k],MO.o);return;}const b=MO.lv[k],c={};b.pos.forEach((e,i)=>{const w=b.w[i],q=w?band(w):0,id=q+"_"+e.tn;(c[id]=c[id]||[]).push(poly(e.p));});
@@ -1034,31 +1366,64 @@ function openCount(){const n={0:0,1:0,3:0,5:0};GW.forEach(w=>n[band(w)]++);const
   sh.hidden=false;document.getElementById("sx").onclick=()=>{sh.hidden=true;};}
 document.getElementById("cnt").onclick=()=>{if(!run)openCount();};
 
+// ---------- extra grammar topics from sentence patterns (grammar-fa.js, grammar-fr.js) ----------
+const TPL={},BASE_SK=new Set();
+// "[a|b (c)] d" -> every sentence it stands for, the preferred one first; long lists are cut
+function forms(s){const i=s.search(/[\[(]/);if(i<0)return[s];const o=s[i],c=o==="["?"]":")";let d=0,j=i;for(;j<s.length;j++){if(s[j]==="["||s[j]==="(")d++;else if(s[j]==="]"||s[j]===")"){d--;if(!d)break;}}
+  const inner=s.slice(i+1,j),alts=[];if(o==="["){let k=0,b="";for(const x of inner){if(x==="["||x==="(")k++;if(x==="]"||x===")")k--;if(x==="|"&&!k){alts.push(b);b="";}else b+=x;}alts.push(b);}else alts.push("",inner);
+  const out=[],rest=forms(s.slice(j+1));for(const a of alts)for(const x of forms(a))for(const y of rest)if(out.length<400)out.push(s.slice(0,i)+x+y);return out;}
+const tidy=s=>s.replace(/\s+/g," ").trim();
+function addGrammar(){Object.keys(SKILLS).forEach(k=>BASE_SK.add(k));let c=null;
+  for(const l of (CFG.grammar||"").split("\n")){if(!l.trim())continue;if(l[0]==="@"){const[k,lv,en,own,note]=l.slice(1).split("|");SKILLS[k]=[lv,en,note];c=TPL[k]={own,p:[],s:[]};continue;}
+    const pair=x=>{const i=x.indexOf("=");return[x.slice(0,i).trim(),x.slice(i+1).trim()];};
+    if(l[0]==="#"&&l[1]!==" "&&!/^#[^=;]*#|^# ?=/.test(l))c.s=l.slice(1).split(";").map(pair);else c.p.push(pair(l));}
+  // words by their written form, to respect "at most one new word in a sentence"
+  for(const w of W)for(const f of w.fa){const n=norm(f);if(n&&!/\s/.test(f.trim())&&!TOK.has(n))TOK.set(n,w.id);}}
+const TOK=new Map();
+function tplPair(k,i,j){const t=TPL[k],[en,fa]=t.p[i];return en.includes("#")||fa.includes("#")?[en.replace(/#/g,t.s[j][0]),fa.replace(/#/g,/[|]/.test(t.s[j][1])?t.s[j][1]:t.s[j][1])]:[en,fa];}
+function tplAll(k){const t=TPL[k],o=[];t.p.forEach((p,i)=>{if((p[0]+p[1]).includes("#"))t.s.forEach((_,j)=>o.push([i,j]));else o.push([i,0]);});return o;}
+function tplMake(k,i,j){const[e0,f]=tplPair(k,i,j),e=e0.replace(/\b([Aa]) (?=[aeio])/g,"$1n "),en=/[?!]$/.test(e)||/^[A-Z]/.test(e)?cap(e):e,all=forms(f).map(tidy).filter(Boolean),acc=new Set();
+  for(const x of all){acc.add(norm(x));let y=x;for(const[a,b]of CFG.spoken||[]){if(a==="است")continue;if(y.includes(a))y=y.split(a).join(b);if(x.includes(a))acc.add(norm(x.split(a).join(b)));}
+    if(y!==x)acc.add(norm(y));if(CFG.code==="fa"&&/ است$/.test(y)){const z=y.replace(/ است$/,"");acc.add(norm(/[هاو]$/.test(z)?z+"ست":z+"ه"));}}
+  const words=[...new Set(all[0].split(/[\s'،,]+/).map(t=>TOK.get(norm(t))).filter(Boolean))];return{en,fa:all[0],acc,words};}
+// a sentence for topic k from words already met (at most one new), or null
+function tplSentence(k){const o=tplAll(k);for(let n=0;n<8;n++){const[i,j]=rnd(o),q=tplMake(k,i,j);if(run&&run.seenS.has(q.en))continue;const nw=q.words.filter(id=>S.s[id]===undefined);if(nw.length>1)continue;return Object.assign(q,{nw:nw[0]||null});}return null;}
+const tplExamples=k=>TPL[k].p.slice(0,3).map((_,i)=>{const q=tplMake(k,i,Math.min(i,Math.max(0,TPL[k].s.length-1)));return[q.en,q.fa];});
+// the 20-second spoken lesson for a topic
+const lesson=k=>CFG.les[k]||(TPL[k]?SKILLS[k][1]+". "+tplExamples(k).map(([e,f])=>e.replace(/[.?!]$/,"")+": |"+f+"|").join(" "):"");
+// pronunciation line of a pattern sentence
+function tplSay(fa){if(!PK.translit)return"";const out=[];let b=[];const put=()=>{if(b.length)out.push(PK.translit(b.join(" ")).replace(/^./,c=>c.toLowerCase()));b=[];};
+  for(const t of fa.split(" ")){const x=(CFG.pron||{})[t];if(x){put();out.push(x);}else b.push(t);}put();return cap(out.join(" "));}
+
 // ===================== sentences + grammar (generator from ../src/lang/fa/pack.js) =====================
 // The pack reads P.p (words met so far); here it is rebuilt from the one progress record S.s before each question.
 function syncP(){const p={},t=today();for(const id in S.s)if(BYID[id])p[id]={l:Math.max(0,Math.min(MAXL,S.s[id])),due:wDue(id)?t:t+1};P.p=p;}
 // words come back after a gap that grows with the streak (days)
 const GAPS=[0,0,1,3,7,16,35];
 function wDue(id){const s=S.s[id];if(!(s>1))return true;return today()-((S.d||{})[id]||0)>=GAPS[Math.min(s,GAPS.length-1)];}
-// ---------- grammar mastery: 5 dots per skill; thresholds as in the main app ----------
+// ---------- grammar mastery: 5 steps per topic; about 80 topics, so 80 sentences each (the older 23 topics asked 300) ----------
 const SK_LV=k=>SKILLS[k]?LEVELS.indexOf(SKILLS[k][0]):-1;
 const gs=k=>(S.g=S.g||{})[k]||{n:0,r:[],dc:0,ld:0};
 function sAcc(k){const r=gs(k).r;if(!r.length)return null;let n=0,d=0;r.forEach((x,i)=>{const w=Math.pow(.96,r.length-1-i);n+=w*x;d+=w;});return n/d;}
-const RANKS=[[15,.65,2,0],[40,.78,4,5],[80,.86,7,10],[150,.92,12,17],[300,.96,20,26]]; // sentences, recent accuracy, days, perfect answers among the last 40
+const RANKS=[[6,.65,2,0],[15,.78,3,5],[30,.86,5,10],[50,.92,8,20],[80,.96,12,30]]; // sentences, recent accuracy, days, perfect answers among the last 40
 function skRank(k){const s=gs(k),a=sAcc(k);if(a==null)return 0;let r=0;RANKS.forEach(([n,ac,d,ru],i)=>{if(s.n>=n&&a>=ac&&(s.dc||1)>=d&&s.r.filter(x=>x>=1).length>=ru)r=i+1;});
   return Math.max(0,r-Math.floor(Math.max(0,(s.ld?today()-s.ld:0)-7)/7));}
-function gLevel(){if(S.gmax&&S.gmax!=="auto")return Math.max(0,LV.indexOf(S.gmax));let lv=0;
+// the next level opens when nearly all topics of a level stand at 3 steps or more; a level once opened stays open
+function gLevel(){if(S.gmax&&S.gmax!=="auto")return Math.max(0,LV.indexOf(S.gmax));let lv=0;if(run&&run.glv!==undefined)return run.glv;
   for(let l=0;l<LV.length-1;l++){const ks=Object.keys(SKILLS).filter(k=>SK_LV(k)===l),a=ks.map(sAcc);
-    if(ks.every(k=>skRank(k)>=3)&&a.reduce((x,y)=>x+(y||0),0)/ks.length>=.88)lv=l+1;else break;}
-  return lv;}
+    if(ks.filter(k=>skRank(k)>=3).length>=.85*ks.length&&a.filter(x=>x!==null).reduce((x,y)=>x+y,0)/ks.length>=.8)lv=l+1;else break;}
+  lv=Math.max(lv,S.glv||0);S.glv=lv;if(run)run.glv=lv;return lv;}
+// before the extra topics came, a level was opened by the older topics alone: keep what was reached then
+function keepLevel(){if(S.glv!==undefined)return;const R=[80,.86,7,10],a=k=>sAcc(k)||0;let lv=0;for(let l=0;l<LV.length-1;l++){const ks=[...BASE_SK].filter(k=>SK_LV(k)===l);
+    if(ks.length&&ks.every(k=>{const s=gs(k);return s.n>=R[0]&&a(k)>=R[1]&&(s.dc||1)>=R[2];})&&ks.reduce((x,k)=>x+a(k),0)/ks.length>=.88)lv=l+1;else break;}S.glv=lv;}
 function recSkills(ks,score){S.g=S.g||{};ks.forEach(k=>{if(!SKILLS[k])return;const s=S.g[k]||(S.g[k]={n:0,ok:0,r:[],dc:0,ld:0});
   s.n++;s.ok=(s.ok||0)+score;s.r.push(score);if(s.r.length>40)s.r.shift();if(s.ld!==today()){s.dc=(s.dc||0)+1;s.ld=today();}});}
 // ---------- making a sentence: words already met, at most one new one ----------
 function makeSentence(only){syncP();const lv=gLevel(),ks=only?[only]:Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv&&!run.lastK.slice(-2).includes(k));
   const wt=ks.map(k=>{const n=gs(k).n,a=sAcc(k);return(n<8?3:.6+2.5*(1-a))*(SK_LV(k)===lv&&lv?1.5:1);});
-  for(let t=0;t<40;t++){let k=ks[0],x=wt.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<ks.length;i++){x-=wt[i];if(x<=0){k=ks[i];break;}}
+  for(let t=0;t<90;t++){let k=ks[0],x=wt.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<ks.length;i++){x-=wt[i];if(x<=0){k=ks[i];break;}}
     const ctx={nw:null,newRate:.12,lv,has:q=>SK_LV(q)<=lv};let r=null;
-    if(!only&&Math.random()<.4){const ids=Object.keys(P.p);if(ids.length)r=PK.askFor(rnd(ids),lv);if(r)ctx.nw=r.newId||null;}else r=PK.genFor(k,ctx);
+    if(!only&&Math.random()<.3){const ids=Object.keys(P.p);if(ids.length)r=PK.askFor(rnd(ids),lv);if(r)ctx.nw=r.newId||null;}else if(TPL[k]){const q=tplSentence(k);if(!q)continue;run.seenS.add(q.en);run.lastK.push(k);return{s:1,id:"s:"+q.en,en:q.en,fa:[q.fa],tr:tplSay(q.fa),acc:q.acc,skills:[k],words:q.words,newId:q.nw};}else r=PK.genFor(k,ctx);
     if(!r||!r.skills.length||run.seenS.has(r.en))continue;
     if(/^(these|those) /.test(r.en)&&!/(s|people|children|men|women|teeth|feet|mice)$/.test(r.en))continue; // "these tea"
     const canonT=canon(r.seqs);if(!canonT||canonT.split(" ").length>CFG.words)continue;
@@ -1076,9 +1441,9 @@ function missedWords(w,v){const x=fold(norm(v||""));return w.words.filter(id=>id
 // ---------- grammar topics: names and the card behind a medallion ----------
 const SKFA={ezafe:"اضافه",demo:"این / آن",plural:"جمع",poss:"مالکیت",be:"بودن",pres:"حال ساده",neg:"منفی",ra:"را",prep:"حرف اضافه",ques:"پرسش",num:"عدد",to:"به + مکان",past:"گذشته",prog:"حال جاری",fut:"آینده",imp:"امری",comp:"تر / ترین",pastprog:"گذشتهٔ استمراری",perf:"ماضی نقلی",subj:"التزامی",pluperf:"ماضی بعید",pastsubj:"التزامی گذشته",passive:"مجهول"};
 const SKEN={ezafe:"Ezafe",demo:"This / that",plural:"Plural",poss:"My, your…",be:"To be",pres:"Present",neg:"Negation",ra:"Object rā",prep:"Prepositions",ques:"Questions",num:"Numbers",to:"Going to",past:"Past",prog:"-ing now",fut:"Future",imp:"Imperative",comp:"More / most",pastprog:"Was -ing",perf:"Have done",subj:"Want to, must",pluperf:"Had done",pastsubj:"May have",passive:"Passive"};
-const skName=k=>CFG.sk?(EN()?SKILLS[k][1]:CFG.sk[k])||k:L(SKFA[k],SKEN[k])||k;
+const skName=k=>TPL[k]?(EN()?SKILLS[k][1]:TPL[k].own):CFG.sk?(EN()?SKILLS[k][1]:CFG.sk[k])||k:L(SKFA[k],SKEN[k])||k;
 function openSkill(k){const s=gs(k),a=sAcc(k),r=skRank(k),sh=document.getElementById("sheet"),n=RANKS[r];
-  const tp=CFG.ex?{d:CFG.ex[k]||[]}:(PACKS.fa.topics||[]).find(t=>t.t===(PACKS.fa.skillTopic||{})[k]);
+  const tp=TPL[k]?{d:tplExamples(k)}:CFG.ex?{d:CFG.ex[k]||[]}:(PACKS.fa.topics||[]).find(t=>t.t===(PACKS.fa.skillTopic||{})[k]);
   sh.innerHTML=`<div class="sheet-in" dir="ltr"><div class="sheet-top"><div class="en">${esc(SKILLS[k][1])}</div><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div>
     <p class="sn">${esc(SKILLS[k][2])}</p>${tp?tp.d.slice(0,3).map(([e,f])=>`<button class="ex" data-say="${esc(f.split("/")[0])}"><span>${esc(e)}</span><b dir="${CFG.dir}">${esc(f.split("/")[0])}</b></button>`).join(""):""}
     <div class="st">${s.n?`${s.n} sentences · ${Math.round(a*100)}% recent · ${s.dc||0} days`:"Not practised yet"}${n?` · next step: ${n[0]} sentences, ${Math.round(n[1]*100)}%, ${n[2]} days${n[3]?`, ${n[3]} of the last 40 perfect`:""}`:""}</div></div>`;
@@ -1156,11 +1521,11 @@ async function drive(){
   document.getElementById("orb").onclick=vPause;document.getElementById("vend").onclick=()=>finish();
   const my=run,alive=()=>V.on&&run===my;
   // lesson: grammar and five new words take turns
-  syncP();const lv=gLevel(),nNew=NQ.filter(w=>S.s[w.id]===undefined).slice(0,5),weak=Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv).sort((a,b)=>skRank(a)-skRank(b)||gs(a).n-gs(b).n)[0];
+  syncP();const lv=gLevel(),nNew=NQ.filter(w=>S.s[w.id]===undefined).slice(0,5),weak=Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv&&(!TPL[k]||tplSentence(k))).sort((a,b)=>skRank(a)-skRank(b)||gs(a).n-gs(b).n)[0];
   const words=nNew.length&&(Object.keys(S.s).length<15||!S.lastL||S.lastL==="g");S.lastL=words?"w":"g";save();
   vState("talk",words?L("پنج واژهٔ تازه","Five new words"):skName(weak));
   if(words){for(const w of nNew){if(!alive())return;await gate_();vShow(qOf(w));await sayEn(qOf(w));if(!alive())return;vShow(w.fa[0],1);await sayFa(w.fa[0]);await wait(350);}}
-  else await playParts(CFG.les[weak]||"");
+  else await playParts(lesson(weak));
   if(!alive())return;
   // test
   run.t0=performance.now();run.timed=1;run.tm=setInterval(tick,250);
@@ -1210,7 +1575,7 @@ async function syncNow(){if(!GT.tok||gBusy||run)return;gBusy=true;GT.st="…";
   }catch(e){if(e.status===404)gSet(null);GT.st="err";}gBusy=false;}
 let gT=null;const syncSoon=()=>{if(!GT.tok)return;clearTimeout(gT);gT=setTimeout(syncNow,4000);};
 
-PK=PACKS[CFG.code].build();SKILLS=PK.skills;if(CFG.after)CFG.after();
+PK=PACKS[CFG.code].build();SKILLS=PK.skills;if(CFG.after)CFG.after();addGrammar();keepLevel();
 // learn the keyboard height: with the keyboard up, the visual viewport shrinks by exactly its height
 (()=>{const root=document.documentElement;let kb=+(localStorage.getItem(KEY+"kb")||0);if(kb)root.style.setProperty("--kb",kb);const vv=window.visualViewport;if(!vv)return;
   vv.addEventListener("resize",()=>{const cover=innerHeight-vv.height-vv.offsetTop;if(cover<innerHeight*.2||cover>innerHeight*.6)return;const f=Math.round(1000*cover/innerHeight)/10;if(Math.abs(f-kb)<.5)return;
