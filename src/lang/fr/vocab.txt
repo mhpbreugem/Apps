@@ -1,0 +1,2003 @@
+#A1
+hello|bonjour/salut|x
+goodbye|au revoir/salut|x
+thank you|merci|x
+please|s'il vous plaît/s'il te plaît|x
+yes|oui|x
+no|non|x
+excuse me; sorry|excusez-moi/pardon/désolé|x
+good|bon|a
+bad|mauvais|a
+name|nom|m
+I|je|x
+you (singular)|tu|x
+he; she|il/elle|x
+we|nous|x
+you (plural, polite)|vous|x
+they|ils/elles|x
+this|ce/cette|x
+that|ce/cette|x
+here|ici|x
+there|là/là-bas|x
+what|quoi/que|x
+who|qui|x
+where|où|x
+why|pourquoi|x
+how|comment|x
+how many|combien|x
+how much|combien|x
+which|quel/quelle|x
+one|un/une|x
+two|deux|x
+three|trois|x
+four|quatre|x
+five|cinq|x
+six|six|x
+seven|sept|x
+eight|huit|x
+nine|neuf|x
+ten|dix|x
+eleven|onze|x
+twelve|douze|x
+twenty|vingt|x
+thirty|trente|x
+forty|quarante|x
+fifty|cinquante|x
+hundred|cent|x
+thousand|mille|x
+mother|mère/maman|f
+father|père/papa|m
+brother|frère|m
+sister|sœur|f
+son; boy|fils/garçon|m
+daughter; girl|fille|f
+child|enfant|mf
+husband|mari|m
+wife; woman|femme|f
+family|famille|f
+grandmother|grand-mère|f
+grandfather|grand-père|m
+friend|ami/amie|m
+man|homme|m
+person|personne|f
+people|gens|mpl
+baby|bébé|m
+head|tête|f
+eye|œil|m
+ear|oreille|f
+nose|nez|m
+mouth|bouche|f
+tooth|dent|f
+hand|main|f
+foot; leg|pied/jambe|m
+face|visage|m
+hair|cheveux|mpl
+heart|cœur|m
+body|corps|m
+water|eau|f
+bread|pain|m
+rice|riz|m
+meat|viande|f
+chicken|poulet|m
+fish|poisson|m
+egg|œuf|m
+cheese|fromage|m
+milk|lait|m
+tea|thé|m
+coffee|café|m
+sugar|sucre|m
+salt|sel|m
+fruit|fruit|m
+apple|pomme|f
+orange|orange|f
+grape|raisin|m
+watermelon|pastèque|f
+tomato|tomate|f
+potato|pomme de terre|f
+onion|oignon|m
+food|nourriture|f
+breakfast|petit-déjeuner|m
+lunch|déjeuner|m
+dinner|dîner|m
+yogurt|yaourt|m
+house; home|maison|f
+room|chambre/pièce|f
+door|porte|f
+window|fenêtre|f
+table|table|f
+chair|chaise|f
+bed|lit|m
+kitchen|cuisine|f
+bathroom|salle de bain|f
+toilet|toilettes|fpl
+book|livre|m
+pen|stylo|m
+paper|papier|m
+phone|téléphone|m
+car|voiture|f
+key|clé/clef|f
+bag|sac|m
+clothes|vêtements|mpl
+shoe|chaussure|f
+city|ville|f
+country|pays|m
+street|rue|f
+school|école|f
+university|université|f
+shop|magasin/boutique|m
+bazaar; market|marché|m
+hospital|hôpital|m
+restaurant|restaurant|m
+hotel|hôtel|m
+bank|banque|f
+park|parc|m
+airport|aéroport|m
+station|gare|f
+work; job|travail|m
+office|bureau|m
+day|jour|m
+night|nuit|f
+morning|matin|m
+afternoon|après-midi|m
+today|aujourd'hui|x
+tomorrow|demain|x
+yesterday|hier|x
+week|semaine|f
+month|mois|m
+year|an/année|m
+hour; clock|heure|f
+minute|minute|f
+now|maintenant|x
+time|temps|m
+Saturday|samedi|x
+Sunday|dimanche|x
+Monday|lundi|x
+Tuesday|mardi|x
+Wednesday|mercredi|x
+Thursday|jeudi|x
+Friday|vendredi|x
+big|grand|a
+small|petit|a
+new|nouveau|a
+old (thing)|vieux/ancien|a
+old (person)|vieux/âgé|a
+young|jeune|a
+warm|chaud|a
+cold|froid|a
+beautiful|beau/joli|a
+long; tall|grand/long|a
+short|court/petit|a
+happy|heureux/content|a
+sad|triste|a
+tired|fatigué|a
+hungry|affamé|a
+thirsty|assoiffé|a
+easy|facile|a
+difficult|difficile|a
+cheap|bon marché|x
+expensive|cher|a
+very|très|x
+a lot; much|beaucoup|x
+little; few|peu|x
+far|loin|x
+near|près|x
+fast|rapide/vite|a
+slow|lent|a
+clean|propre|a
+dirty|sale|a
+sick|malade|a
+ready|prêt|a
+white|blanc|a
+black|noir|a
+red|rouge|a
+blue|bleu|a
+green|vert|a
+yellow|jaune|a
+to go|aller|v
+to come|venir|v
+to eat|manger|v
+to drink|boire|v
+to see|voir|v
+to do; to make|faire|v
+to say|dire|v
+to want|vouloir|v
+to be able|pouvoir|v
+to know (a fact)|savoir|v
+to know (a person)|connaître|v
+to have|avoir|v
+to be|être|v
+to become|devenir|v
+to give|donner|v
+to take; to get|prendre|v
+to buy|acheter|v
+to sell|vendre|v
+to read|lire|v
+to write|écrire|v
+to speak|parler|v
+to listen|écouter|v
+to hear|entendre|v
+to sleep|dormir|v
+to sit|s'asseoir|v
+to stand|être debout/se lever|v
+to work|travailler|v
+to live|vivre/habiter|v
+to learn|apprendre|v
+to understand|comprendre|v
+to open|ouvrir|v
+to close|fermer|v
+to put|mettre|v
+to bring|apporter|v
+to find|trouver|v
+to like; to love|aimer|v
+to wait|attendre|v
+to walk|marcher|v
+to run|courir|v
+to cook|cuisiner|v
+to wash|laver|v
+to play|jouer|v
+to ask|demander|v
+to help|aider|v
+to pay|payer|v
+to call (phone)|appeler|v
+to arrive|arriver|v
+to begin|commencer|v
+to finish|finir/terminer|v
+to think|penser|v
+to laugh|rire|v
+to cry|pleurer|v
+to show|montrer|v
+to send|envoyer|v
+money|argent|m
+question|question|f
+answer|réponse|f
+word|mot|m
+language; tongue|langue|f
+English (language)|anglais|m
+weather; air|temps/air|m
+sun|soleil|m
+moon|lune|f
+rain|pluie|f
+snow|neige|f
+sea|mer|f
+mountain|montagne|f
+tree|arbre|m
+flower|fleur|f
+dog|chien|m
+cat|chat|m
+bird|oiseau|m
+horse|cheval|m
+with|avec|x
+without|sans|x
+and|et|x
+or|ou|x
+but|mais|x
+in|dans/en|x
+from|de|x
+to (towards)|à/vers|x
+on|sur|x
+under|sous|x
+also; too|aussi|x
+only|seulement|x
+again|encore/de nouveau|x
+always|toujours|x
+never|jamais|x
+sometimes|parfois/quelquefois|x
+all; everyone|tout le monde/tous|x
+thing|chose|f
+something|quelque chose|x
+nothing|rien|x
+thirteen|treize|x
+fourteen|quatorze|x
+fifteen|quinze|x
+sixteen|seize|x
+seventeen|dix-sept|x
+eighteen|dix-huit|x
+nineteen|dix-neuf|x
+sixty|soixante|x
+seventy|soixante-dix|x
+eighty|quatre-vingts|x
+ninety|quatre-vingt-dix|x
+two hundred|deux cents|x
+million|million|x
+zero|zéro|x
+number|nombre/numéro|m
+half|moitié/demi|x
+second (2nd)|deuxième/second|x
+third|troisième|x
+colour|couleur|f
+brown|marron/brun|a:inv
+grey|gris|a:grise
+pink|rose|a
+orange (colour)|orange|a:inv
+purple|violet|a:violette
+arm|bras|m
+finger|doigt|m
+neck|cou|m
+back (body)|dos|m
+stomach; belly|ventre|m
+knee|genou|m
+skin|peau|f
+blood|sang|m
+lip|lèvre|f
+shoulder|épaule|f
+cucumber|concombre|m
+carrot|carotte|f
+lemon|citron|m
+banana|banane|f
+melon|melon|m
+cherry|cerise|f
+peach|pêche|f
+strawberry|fraise|f
+bean|haricot|m
+pepper|poivre|m
+garlic|ail|m
+juice|jus|m
+ice cream|glace|f
+cake|gâteau|m
+wall|mur|m
+floor|sol/plancher|m
+ceiling|plafond|m
+stairs|escalier|m
+roof|toit|m
+lamp; light|lampe|f
+carpet|tapis|m
+sofa|canapé|m
+cupboard|placard/armoire|m
+fridge|frigo/réfrigérateur|m
+television|télévision/télé|f
+mirror|miroir|m
+towel|serviette|f
+soap|savon|m
+apartment|appartement|m
+shirt|chemise|f
+trousers|pantalon|m
+coat; jacket|manteau/veste|m
+hat|chapeau|m
+sock|chaussette|f
+headscarf|foulard|m
+glasses|lunettes|fpl
+wristwatch|montre|f
+ring|bague|f
+animal|animal|m
+cow|vache|f
+sheep|mouton|m
+goat|chèvre|f
+mouse|souris|f
+lion|lion|m
+fly (insect)|mouche|f
+fire|feu|m
+stone|pierre|f
+ice|glace|f
+cloud|nuage|m
+forest|forêt|f
+lake|lac|m
+island|île|f
+light (noun)|lumière|f
+ugly|laid/moche|a
+fat|gros|a
+thin|mince/maigre|a
+wide|large|a
+narrow|étroit|a
+deep|profond|a
+dark|sombre/foncé|a
+bright; switched on|allumé/clair|x
+wet|mouillé|a
+dry|sec|a
+hard (not soft)|dur|a
+soft|doux/mou|a
+round|rond|a
+alive|vivant|a
+dead|mort|a
+married|marié|a
+single (unmarried)|célibataire|a
+healthy|en bonne santé/sain|a:inv
+to go out|sortir|v
+to stay|rester|v
+to shop|faire les courses/faire du shopping|v
+to clean|nettoyer|v
+to watch|regarder|v
+to count|compter|v
+to smile|sourire|v
+to kiss|embrasser|v
+to hold; to keep|tenir/garder|v
+to look|regarder|v
+to look for|chercher|v
+to turn on|allumer|v
+to turn off|éteindre|v
+everything|tout|x
+someone|quelqu'un|x
+nobody|personne|x
+other|autre|a
+more|plus|x
+less|moins|x
+best|meilleur|a
+already; previously|déjà|x
+every|chaque|x
+every day|tous les jours|x
+often|souvent|x
+pharmacy|pharmacie|f
+bakery|boulangerie|f
+supermarket|supermarché|m
+library|bibliothèque|f
+museum|musée|m
+cinema|cinéma|m
+post office|bureau de poste/poste|m
+police|police|f
+square (in a city)|place|f
+bridge|pont|m
+building|bâtiment/immeuble|m
+church|église|f
+weekend|week-end|m
+noon|midi|x
+midnight|minuit|x
+second (time)|seconde|f
+date (calendar)|date|f
+day after tomorrow|après-demain|x
+day before yesterday|avant-hier|x
+tonight|ce soir|x
+this year|cette année|x
+last year|l'année dernière/l'an dernier|x
+trip; travel|voyage|m
+ticket|billet/ticket|m
+train|train|m
+bus|bus/autobus|m
+airplane|avion|m
+taxi|taxi|m
+road; way|route/chemin|f
+map|carte|f
+passport|passeport|m
+suitcase|valise|f
+left|gauche|x
+right (direction)|droite|x
+straight ahead|tout droit|x
+north|nord|m
+south|sud|m
+east|est|m
+west|ouest|m
+village|village|m
+river|rivière/fleuve|f
+desert|désert|m
+garden|jardin|m
+sky|ciel|m
+star|étoile|f
+wind|vent|m
+season|saison|f
+spring|printemps|m
+summer|été|m
+autumn|automne|m
+winter|hiver|m
+doctor|médecin/docteur|m
+teacher|professeur/enseignant|m
+university student|étudiant/étudiante|m
+pupil|élève|mf
+engineer|ingénieur|m
+worker|ouvrier/travailleur|m
+boss; manager|patron/chef|m
+colleague|collègue|mf
+neighbour|voisin/voisine|m
+guest|invité/invitée|m
+party|fête/soirée|f
+wedding|mariage|m
+birthday|anniversaire|m
+gift|cadeau|m
+holidays|vacances|fpl
+film|film|m
+music|musique|f
+song|chanson|f
+game|jeu|m
+sport|sport|m
+football|football/foot|m
+newspaper|journal|m
+letter|lettre|f
+picture; photo|photo/image|f
+computer|ordinateur|m
+price|prix|m
+bottle|bouteille|f
+glass (for drinking)|verre|m
+plate|assiette|f
+spoon|cuillère/cuiller|f
+fork|fourchette|f
+knife|couteau|m
+oil|huile|f
+#A2
+butter|beurre|m
+honey|miel|m
+walnut|noix|f
+pastry; sweets|pâtisserie/gâteaux|f
+sweet|sucré|a
+sour|acide/aigre|a
+salty|salé|a
+bitter|amer|a
+delicious|délicieux|a
+full (after eating)|rassasié|a
+empty|vide|a
+full|plein|a
+heavy|lourd|a
+light (weight)|léger|a
+strong|fort|a
+weak|faible|a
+rich|riche|a
+poor|pauvre|a
+crowded; busy|bondé/animé|a
+quiet|calme/tranquille|a
+angry|en colère/fâché|a:inv
+kind|gentil/aimable|a
+lazy|paresseux|a
+clever|intelligent/malin|a
+funny|drôle/amusant|a
+famous|célèbre/connu|a
+important|important|a
+different|différent|a
+same|même|a
+correct; right|correct/juste|a
+wrong|faux/incorrect|a
+possible|possible|a
+free (of charge)|gratuit|a
+free (unoccupied)|libre|a
+open|ouvert|a
+closed|fermé|a
+first|premier|a
+last|dernier|a
+next|prochain/suivant|a
+before|avant|x
+after|après|x
+early|tôt/de bonne heure|x
+late|tard/en retard|x
+soon|bientôt|x
+still; yet|encore/toujours|x
+maybe|peut-être|x
+together|ensemble|x
+alone|seul|a
+enough|assez|x
+really|vraiment|x
+because|parce que|x
+if|si|x
+so; then|donc/alors|x
+until|jusqu'à|x
+between|entre|x
+next to|à côté de|x
+in front of|devant|x
+behind|derrière|x
+inside|dedans/à l'intérieur|x
+outside|dehors/à l'extérieur|x
+up; above|en haut/au-dessus|x
+down; below|en bas/en dessous|x
+to travel|voyager|v
+to rent|louer|v
+to change|changer|v
+to choose|choisir|v
+to forget|oublier|v
+to remember|se souvenir/se rappeler|v
+to try|essayer|v
+to use|utiliser|v
+to fall|tomber|v
+to throw|jeter/lancer|v
+to pull; to draw|tirer/dessiner|v
+to lose|perdre|v
+to win|gagner|v
+to meet|rencontrer|v
+to marry|épouser/se marier|v
+to dance|danser|v
+to sing|chanter|v
+to swim|nager|v
+to drive|conduire|v
+to fly|voler|v
+to return|revenir/rentrer/retourner|v
+to enter|entrer|v
+to get up|se lever|v
+to wake up|se réveiller|v
+to wear|porter|v
+to rest|se reposer|v
+to hurt; to ache|faire mal|v
+to believe|croire|v
+to explain|expliquer|v
+to repeat|répéter|v
+to teach|enseigner/apprendre|v
+to study|étudier|v
+to cut|couper|v
+to build|construire|v
+to break|casser/briser|v
+to burn|brûler|v
+to hit|frapper|v
+to be afraid|avoir peur|v
+to decide|décider|v
+to spend (time)|passer|v
+to invite|inviter|v
+to thank|remercier|v
+to get tired|se fatiguer|v
+to take a photo|prendre une photo|v
+to be born|naître|v
+driver|chauffeur/conducteur|m
+cook; chef|cuisinier/chef|m
+nurse|infirmier/infirmière|m
+lawyer|avocat/avocate|m
+farmer|agriculteur/fermier|m
+shopkeeper|commerçant|m
+baker|boulanger/boulangère|m
+tailor|tailleur/couturier|m
+soldier|soldat|m
+artist|artiste|mf
+singer|chanteur/chanteuse|m
+actor|acteur/actrice|m
+journalist|journaliste|mf
+employee|employé/employée|m
+pilot|pilote|mf
+dentist|dentiste|mf
+hairdresser|coiffeur/coiffeuse|m
+waiter|serveur/serveuse|m
+merchant|marchand/commerçant|m
+headache|mal de tête|m
+fever|fièvre|f
+a cold (illness)|rhume|m
+cough|toux|f
+pill|comprimé/pilule|m
+injection|piqûre/injection|f
+appointment; turn|rendez-vous/tour|m
+wound|blessure|f
+accident|accident|m
+emergency|urgence|f
+ambulance|ambulance|f
+patient (noun)|patient/patiente|m
+to catch a cold|attraper un rhume|v
+to cough|tousser|v
+shopping|courses/shopping|fpl
+customer|client/cliente|m
+seller|vendeur/vendeuse|m
+discount|réduction/remise|f
+cash|espèces/liquide|fpl
+bank card|carte bancaire|f
+size|taille/pointure|f
+small change (money)|monnaie|f
+coin|pièce|f
+visa|visa|m
+border|frontière|f
+tourist|touriste|mf
+guide|guide|m
+reservation|réservation|f
+arrival|arrivée|f
+flight|vol|m
+metro|métro|m
+bicycle|vélo/bicyclette|m
+motorbike|moto|f
+ship|bateau/navire|m
+boat|bateau/barque|m
+traffic|circulation/trafic|f
+crossroads|carrefour|m
+corner|coin|m
+address|adresse|f
+distance|distance|f
+kilometre|kilomètre|m
+bored|ennuyé|a
+excited|excité/enthousiaste|a
+surprised|surpris|a:surprise
+jealous|jaloux|a
+shy|timide|a
+brave|courageux|a
+friendly; close|amical/proche|a
+rude|impoli/grossier|a
+hardworking|travailleur/travailleuse|a:travailleuse
+talkative|bavard|a
+patient (adjective)|patient|a
+lucky|chanceux|a
+unlucky|malchanceux|a
+dish; container|plat/récipient|m
+to wash the dishes|faire la vaisselle|v
+to iron|repasser|v
+to sweep; to vacuum|balayer/passer l'aspirateur|v
+to tidy up|ranger|v
+rent|loyer|m
+landlord|propriétaire|mf
+electricity|électricité|f
+gas|gaz|m
+heater|radiateur/chauffage|m
+class|classe/cours|f
+lesson|leçon/cours|f
+homework|devoirs|mpl
+notebook|cahier/carnet|m
+pencil|crayon|m
+board (classroom)|tableau|m
+grade; mark|note|f
+dictionary|dictionnaire|m
+sentence|phrase|f
+letter (of alphabet)|lettre|f
+alphabet|alphabet|m
+mathematics|mathématiques/maths|fpl
+geography|géographie|f
+physics|physique|f
+chemistry|chimie|f
+biology|biologie|f
+meeting|réunion|f
+interview|entretien/interview|m
+unemployed|au chômage/chômeur|a:inv
+leave (from work)|congé|m
+email|e-mail/courriel|m
+message|message|m
+hobby|loisir/passe-temps|m
+walk; hike|promenade/randonnée|f
+picnic|pique-nique|m
+camera|appareil photo|m
+painting|peinture/tableau|f
+chess|échecs|mpl
+ball|ballon/balle|m
+team|équipe|f
+match; competition|match/compétition|m
+player|joueur/joueuse|m
+mountaineering|alpinisme|m
+swimming pool|piscine|f
+concert|concert|m
+theatre|théâtre|m
+novel|roman|m
+relative (family)|parent/proche|m
+aunt (father's sister)|tante|f
+aunt (mother's sister)|tante|f
+uncle (father's brother)|oncle|m
+uncle (mother's brother)|oncle|m
+grandchild|petit-enfant/petit-fils/petite-fille|m
+bride|mariée|f
+groom; son-in-law|marié/gendre|m
+twins|jumeaux/jumelles|mpl
+parents|parents|mpl
+interesting|intéressant|a
+boring|ennuyeux|a
+strange|étrange/bizarre|a
+normal; ordinary|normal/ordinaire|a
+comfortable|confortable|a
+terrible|terrible/affreux|a
+excellent|excellent|a
+complete; perfect|complet/parfait|a
+whole|entier|a
+real|vrai/réel|a
+fake|faux|a
+fresh|frais|a
+raw|cru|a
+cooked|cuit|a
+hot (to the touch)|chaud/brûlant|a
+spicy|épicé/piquant|a
+local|local|a
+international|international|a
+special|spécial|a
+similar|semblable/similaire|a
+busy (person)|occupé|a
+recently|récemment|x
+later|plus tard|x
+immediately|immédiatement/tout de suite|x
+definitely|certainement/sûrement|x
+probably|probablement|x
+unfortunately|malheureusement|x
+fortunately|heureusement|x
+once|une fois|x
+twice|deux fois|x
+everywhere|partout|x
+somewhere|quelque part|x
+nowhere|nulle part|x
+anyway|de toute façon/en tout cas|x
+too much|trop|x
+this much; so much|tellement/autant|x
+to repair|réparer|v
+to fill|remplir|v
+to empty|vider|v
+to pass (time)|passer|v
+to pass (an exam)|réussir|v
+to lose (a game)|perdre|v
+to jump|sauter|v
+to climb; go up|monter|v
+to go down|descendre|v
+to turn (direction)|tourner|v
+to park|se garer/garer|v
+to cross (a street)|traverser|v
+to book; to reserve|réserver|v
+to cancel|annuler|v
+to order (food)|commander|v
+to taste|goûter|v
+to boil|bouillir|v
+to fry|frire/faire frire|v
+to mix|mélanger|v
+to pour; to spill|verser/renverser|v
+to share; to divide|partager/diviser|v
+to hug|serrer dans ses bras/embrasser|v
+to celebrate|fêter/célébrer|v
+to congratulate|féliciter|v
+to apologise|s'excuser|v
+to lie (tell lies)|mentir|v
+to promise|promettre|v
+to shout|crier|v
+to knock (on a door)|frapper|v
+to push|pousser|v
+to lift; to pick up|soulever/ramasser|v
+to hang|accrocher/suspendre|v
+to hide|cacher/se cacher|v
+to get lost|se perdre|v
+to be late|être en retard|v
+to hurry|se dépêcher|v
+to get dressed|s'habiller|v
+to take off (clothes)|enlever/retirer|v
+to brush teeth|se brosser les dents|v
+to shave|se raser|v
+to take a shower|prendre une douche/se doucher|v
+to rain|pleuvoir|v
+to snow|neiger|v
+to plant|planter|v
+to pick (fruit)|cueillir|v
+to feed|nourrir|v
+to grow up|grandir|v
+to get old|vieillir|v
+to get divorced|divorcer|v
+to move house|déménager|v
+to drop by; to visit|passer voir/rendre visite|v
+to note down|noter|v
+to print|imprimer|v
+to type|taper|v
+to sign|signer|v
+to check|vérifier|v
+to measure|mesurer|v
+to weigh|peser|v
+noise|bruit|m
+voice; sound|voix/son|f
+smell|odeur|f
+taste; flavour|goût/saveur|m
+shape|forme|f
+weight|poids|m
+height (of a person)|taille|f
+celebration; festival|fête/festival|f
+habit|habitude|f
+plan; programme|plan/programme|m
+fight; quarrel|dispute/bagarre|f
+joke|blague/plaisanterie|f
+secret|secret|m
+invitation|invitation|f
+list|liste|f
+box|boîte/carton|f
+basket|panier|m
+rubbish|déchets/ordures|mpl
+piece|morceau|m
+part; section|partie|f
+side|côté|m
+middle|milieu|m
+end|fin|f
+beginning|début/commencement|m
+pot|casserole/marmite|f
+pan|poêle|f
+kettle|bouilloire|f
+teapot|théière|f
+oven|four|m
+stove|cuisinière|f
+blanket|couverture|f
+pillow|oreiller|m
+sheet (bed)|drap|m
+curtain|rideau|m
+drawer|tiroir|m
+shelf|étagère|f
+tap; faucet|robinet|m
+bathtub|baignoire|f
+toothbrush|brosse à dents|f
+toothpaste|dentifrice|m
+shampoo|shampooing|m
+comb|peigne|m
+scissors|ciseaux|mpl
+needle|aiguille|f
+thread|fil|m
+button|bouton|m
+pocket|poche|f
+belt|ceinture|f
+boots|bottes|fpl
+slippers|chaussons/pantoufles|mpl
+gloves|gants|mpl
+umbrella|parapluie|m
+wallet|portefeuille|m
+jewellery|bijoux|mpl
+gold|or|m
+silver|argent|m
+iron (metal)|fer|m
+wood|bois|m
+glass (material)|verre|m
+plastic|plastique|m
+cotton|coton|m
+wool|laine|f
+leather|cuir|m
+rope|corde|f
+nail (metal)|clou|m
+hammer|marteau|m
+ladder|échelle|f
+bucket|seau|m
+candle|bougie|f
+battery|pile/batterie|f
+charger|chargeur|m
+screen|écran|m
+keyboard|clavier|m
+password|mot de passe|m
+website|site web/site internet|m
+video|vidéo|f
+news programme|journal télévisé/informations|m
+channel|chaîne|f
+radio|radio|f
+advertisement|publicité/annonce|f
+magazine|magazine/revue|m
+page|page|f
+language school|école de langues|f
+teacher (university)|professeur/enseignant|m
+professor|professeur|m
+headmaster|directeur/directrice|m
+classmate|camarade de classe|mf
+break (rest)|pause/récréation|f
+course|cours/stage|m
+kindergarten|école maternelle/crèche|f
+baby bottle|biberon|m
+nappy; diaper|couche|f
+toy|jouet|m
+cradle|berceau|m
+to breastfeed|allaiter|v
+to put to sleep|endormir/coucher|v
+to teethe|faire ses dents|v
+fiancé; fiancée|fiancé/fiancée|m
+engagement|fiançailles|fpl
+couple|couple|m
+widow|veuve|f
+orphan|orphelin/orpheline|m
+guest room|chambre d'amis|f
+courtyard|cour|f
+fountain|fontaine|f
+tile|carreau/tuile|m
+brick|brique|f
+palace|palais|m
+castle|château|m
+ruins|ruines|fpl
+cave|grotte|f
+valley|vallée|f
+hill|colline|f
+field; plain|champ/plaine|m
+waterfall|cascade/chute d'eau|f
+spring (of water)|source|f
+beach|plage|f
+wave|vague|f
+storm|tempête/orage|f
+thunder|tonnerre|m
+lightning|éclair/foudre|m
+fog|brouillard|m
+rainbow|arc-en-ciel|m
+heat|chaleur|f
+cold (noun)|froid|m
+temperature|température|f
+degree|degré|m
+shadow; shade|ombre|f
+dust|poussière|f
+soil|terre/sol|f
+grass|herbe/gazon|f
+leaf|feuille|f
+root|racine|f
+seed|graine|f
+rose|rose|f
+tulip|tulipe|f
+jasmine|jasmin|m
+pine tree|pin|m
+wolf|loup|m
+bear|ours|m
+fox|renard|m
+rabbit|lapin|m
+snake|serpent|m
+frog|grenouille|f
+duck|canard|m
+pigeon|pigeon|m
+eagle|aigle|m
+bee|abeille|f
+ant|fourmi|f
+butterfly|papillon|m
+mosquito|moustique|m
+spider|araignée|f
+tail|queue|f
+wing|aile|f
+feather|plume|f
+egg (bird)|œuf|m
+nest|nid|m
+zoo|zoo|m
+flour|farine|f
+dough|pâte|f
+cinnamon|cannelle|f
+mint|menthe|f
+parsley|persil|m
+eggplant|aubergine|f
+spinach|épinards|mpl
+pumpkin|citrouille/potiron|f
+courgette|courgette|f
+mushroom|champignon|m
+fig|figue|f
+#B1
+apricot|abricot|m
+plum|prune|f
+pear|poire|f
+quince|coing|m
+almond|amande|f
+raisin|raisin sec|m
+thick soup|potage/soupe|m
+omelette|omelette|f
+hot chocolate|chocolat chaud|m
+cup|tasse|f
+tray|plateau|m
+napkin|serviette|f
+waiter's tip|pourboire|m
+menu|carte/menu|f
+dish of the day|plat du jour|m
+takeaway|à emporter|x
+queue; line|file d'attente/queue|f
+lift; elevator|ascenseur|m
+floor (storey)|étage|m
+entrance|entrée|f
+exit|sortie|f
+sign (notice)|panneau/pancarte|m
+ticket office|guichet/billetterie|m
+lost and found|objets trouvés|mpl
+parking|parking|m
+petrol station|station-service|f
+petrol|essence|f
+tyre|pneu|m
+seat belt|ceinture de sécurité|f
+fine (penalty)|amende|f
+speed|vitesse|f
+licence|permis|m
+life|vie|f
+fact|fait|m
+to give back|rendre|v
+general|général|a
+history|histoire|f
+world|monde|m
+so that|pour que|x
+piece of news|nouvelle|f
+case|cas|m
+to stop|arrêter|v
+politics|politique|f
+moment|moment|m
+low|bas|a
+continuation|suite|f
+account|compte|m
+to come to a stop|s'arrêter|v
+moreover|de plus|x
+request|demande|f
+state|état|m
+safe|sûr|a
+society|société|f
+to follow|suivre|v
+point|point|m
+reason|raison|f
+location|lieu|m
+by the way|au fait|x
+law|loi|f
+simple|simple|a
+to find again|retrouver|v
+right|droit|m
+war|guerre|f
+group|groupe|m
+line|ligne|f
+to avoid|éviter|v
+need|besoin|m
+former|ancien|a
+cause|cause|f
+in fact|en fait|x
+meaning|sens|m
+way|façon|f
+to create|créer|v
+effect|effet|m
+idea|idée|f
+numerous|nombreux|a
+site|site|m
+view|vue|f
+to obtain|obtenir|v
+absolutely|tout à fait|x
+help|aide|f
+know-how|savoir-faire|m
+national|national|a
+situation|situation|f
+to continue|continuer|v
+political party|parti|m
+manner|manière|f
+report|rapport|m
+although|bien que|x
+region|région|f
+to keep|garder|v
+government|gouvernement|m
+particular|particulier|a
+business|entreprise|f
+level|niveau|m
+to allow|permettre|v
+fear|peur|f
+past|passé|m
+present|présent|a
+safety|sécurité|f
+even so|tout de même|x
+service|service|m
+to put down|poser|v
+series|série|f
+agreement|accord|m
+era|époque|f
+certain|certain|a
+article|article|m
+to discover|découvrir|v
+sorrow|peine|f
+all the same|quand même|x
+president|président|m
+strength|force|f
+example|exemple|m
+economic|économique|a
+to receive|recevoir|v
+research|recherche|f
+system|système|m
+health|santé|f
+to serve|servir|v
+air|air|m
+after all|après tout|x
+measure|mesure|f
+well-known|connu|a
+matter|affaire|f
+centre|centre|m
+to present|présenter|v
+urge|envie|f
+project|projet|m
+social|social|a
+population|population|f
+advice|conseil|m
+whereas|alors que|x
+to kill|tuer|v
+action|action|f
+point of view|point de vue|m
+culture|culture|f
+audience|public|m
+practical|pratique|a
+to protect|protéger|v
+direction|direction|f
+title|titre|m
+from time to time|de temps en temps|x
+walk|marche|f
+guy|type|m
+to die|mourir|v
+double|double|a
+army|armée|f
+choice|choix|m
+luck|chance|f
+to take part|participer|v
+return|retour|m
+trust|confiance|f
+against|contre|x
+technical|technique|a
+love|amour|m
+fashion|mode|f
+to leave (a place)|quitter|v
+means|moyen|m
+meeting (encounter)|rencontre|f
+order|ordre|m
+impossible|impossible|a
+training|formation|f
+above all|avant tout|x
+to reach|atteindre|v
+goal|but|m
+attention|attention|f
+subject|sujet|m
+origin|origine|f
+necessary|nécessaire|a
+to offer|offrir|v
+justice|justice|f
+minister|ministre|m
+unless|à moins que|x
+offer|offre|f
+doubt|doute|m
+to prevent|empêcher|v
+serious|sérieux|a
+quality|qualité|f
+opinion|avis|m
+scene|scène|f
+development|développement|m
+to advise|conseiller|v
+production|production|f
+at least|au moins|x
+century|siècle|m
+total|total|a
+picture|image|f
+to call back|rappeler|v
+product|produit|m
+countryside|campagne|f
+programme|programme|m
+serious (grave)|grave|a
+cup (trophy)|coupe|f
+to join|rejoindre|v
+thus|ainsi|x
+remark|propos|m
+study|étude|f
+age|âge|m
+value|valeur|f
+to add|ajouter|v
+unique|unique|a
+job|emploi|m
+cheek|joue|f
+in case|au cas où|x
+lack|manque|m
+hall|salle|f
+to defend|défendre|v
+pleasure|plaisir|m
+common|commun|a
+activity|activité|f
+role|rôle|m
+creation|création|f
+to carry out|réaliser|v
+mind|esprit|m
+experience|expérience|f
+for (because)|car|x
+crazy|fou|a
+to prepare|préparer|v
+impression|impression|f
+interest|intérêt|m
+nature|nature|f
+interior|intérieur|m
+following|suivant|a
+to reduce|réduire|v
+announcement|annonce|f
+movement|mouvement|m
+better (adverb)|mieux|x
+economy|économie|f
+author|auteur|m
+to smell|sentir|v
+freedom|liberté|f
+risk|risque|m
+clear|clair|a
+organisation|organisation|f
+frame|cadre|m
+while|pendant que|x
+to act|agir|v
+presence|présence|f
+link|lien|m
+historical|historique|a
+area|zone|f
+object|objet|m
+to accept|accepter|v
+company|compagnie|f
+position (job)|poste|m
+average|moyenne|f
+then|puis|x
+final (adjective)|final|a
+to improve|améliorer|v
+network|réseau|m
+work of art|œuvre|f
+text|texte|m
+reality|réalité|f
+to develop|développer|v
+call|appel|m
+foreign|étranger|a
+load|charge|f
+several|plusieurs|x
+check|contrôle|m
+brand|marque|f
+to handle|gérer|v
+truth|vérité|f
+success|succès|m
+perfect|parfait|a
+victory|victoire|f
+path|chemin|m
+to take advantage|profiter|v
+towards|vers|x
+administration|administration|f
+space|espace|m
+capable|capable|a
+school subject|matière|f
+social network|réseau social|m
+to save|sauver|v
+construction|construction|f
+departure|départ|m
+energy|énergie|f
+equally|également|x
+access|accès|m
+main|principal|a
+to increase|augmenter|v
+information|information|f
+field (area of work)|domaine|m
+mission|mission|f
+to support|soutenir|v
+people (nation)|peuple|m
+classic|classique|a
+error|faute|f
+instead of|au lieu de|x
+code|code|m
+final|finale|f
+to produce|produire|v
+result|résultat|m
+decision|décision|f
+direct|direct|a
+duty|devoir|m
+defence|défense|f
+to take care|s'occuper|v
+edge|bord|m
+according to|selon|x
+majority|majorité|f
+current|courant|m
+varied|divers|a
+peace|paix|f
+to discuss|discuter|v
+style|style|m
+solution|solution|f
+criticism|critique|f
+plot of land|terrain|m
+to maintain|maintenir|v
+all of a sudden|tout à coup|x
+private|privé|a
+education|éducation|f
+model|modèle|m
+proof|preuve|f
+to suggest|proposer|v
+contract|contrat|m
+human|humain|a
+prison|prison|f
+future|avenir|m
+right away|tout de suite|x
+attack|attaque|f
+to replace|remplacer|v
+speech|discours|m
+sale|vente|f
+staff|personnel|m
+magnificent|magnifique|a
+spoken word|parole|f
+to respect|respecter|v
+place (spot)|endroit|m
+elsewhere|ailleurs|x
+analysis|analyse|f
+diet|régime|m
+popular|populaire|a
+to get back|récupérer|v
+career|carrière|f
+trade|commerce|m
+duration|durée|f
+neighbourhood|quartier|m
+to treat|traiter|v
+mistake|erreur|f
+starting from|à partir de|x
+superior|supérieur|a
+territory|territoire|m
+species|espèce|f
+change|changement|m
+to vote|voter|v
+relationship|relation|f
+principle|principe|m
+external|extérieur|a
+difference|différence|f
+besides|d'ailleurs|x
+to express|exprimer|v
+member|membre|m
+opening|ouverture|f
+visit|visite|f
+objective|objectif|m
+current (present-day)|actuel|a
+to prove|prouver|v
+memory|mémoire|f
+respect|respect|m
+in general|en général|x
+protection|protection|f
+person in charge|responsable|m
+to think over|réfléchir|v
+high|élevé|a
+crisis|crise|f
+support|soutien|m
+industry|industrie|f
+competition|concours|m
+to withdraw|retirer|v
+illness|maladie|f
+especially|surtout|x
+judge|juge|m
+glad|content|a
+app|application|f
+committee|comité|m
+to establish|établir|v
+operation|opération|f
+sign|signe|m
+enormous|énorme|a
+investigation|enquête|f
+to train|former|v
+vote|vote|m
+finally|enfin|x
+evolution|évolution|f
+environment|environnement|m
+importance|importance|f
+modern|moderne|a
+to supply|fournir|v
+mayor|maire|m
+struggle|lutte|f
+treatment|traitement|m
+play|pièce de théâtre|f
+only if|seulement si|x
+to imagine|imaginer|v
+port|port|m
+weird|bizarre|a
+pressure|pression|f
+might|puissance|f
+file|dossier|m
+to move forward|avancer|v
+religion|religion|f
+debate|débat|m
+the moment that|dès que|x
+religious|religieux|a
+absence|absence|f
+dream|rêve|m
+to install|installer|v
+knowledge|connaissance|f
+use|usage|m
+incredible|incroyable|a
+broadcast|émission|f
+contact|contact|m
+to convince|convaincre|v
+as much|autant|x
+expression|expression|f
+future tense|futur|m
+revolution|révolution|f
+to impose|imposer|v
+trial|procès|m
+natural|naturel|a
+trend|tendance|f
+stop|arrêt|m
+coast|côte|f
+because of|à cause de|x
+to recognise|reconnaître|v
+happiness|bonheur|m
+dangerous|dangereux|a
+election|élection|f
+budget|budget|m
+victim|victime|f
+to lead|mener|v
+character (temperament)|caractère|m
+consumption|consommation|f
+in particular|notamment|x
+logical|logique|a
+seat|siège|m
+retirement|retraite|f
+to organise|organiser|v
+candidate|candidat|m
+surprise|surprise|f
+merit|mérite|m
+official|officiel|a
+ability|capacité|f
+to destroy|détruire|v
+next (then)|ensuite|x
+birth|naissance|f
+court|tribunal|m
+capital city|capitale|f
+to judge|juger|v
+courage|courage|m
+useful|utile|a
+loss|perte|f
+festival|festival|m
+to pursue|poursuivre|v
+possibility|possibilité|f
+rather|plutôt|x
+course (route)|parcours|m
+available|disponible|a
+identity|identité|f
+scientist|scientifique|m
+to preserve|conserver|v
+responsibility|responsabilité|f
+danger|danger|m
+sum|somme|f
+above|au-dessus de|x
+member of parliament|député|m
+worldwide|mondial|a
+to escape|échapper|v
+violence|violence|f
+character (in a story)|personnage|m
+beauty|beauté|f
+delay|retard|m
+to solve|résoudre|v
+rare|rare|a
+lecture|conférence|f
+exchange|échange|m
+in order to|afin de|x
+faith|foi|f
+daily life|quotidien|m
+to control|contrôler|v
+planet|planète|f
+school (adjective)|scolaire|a
+content|contenu|m
+theory|théorie|f
+to struggle|lutter|v
+damage|dommage|m
+agency|agence|f
+thanks to|grâce à|x
+hope|espoir|m
+professional|professionnel|a
+soul|âme|f
+to notify|prévenir|v
+insurance|assurance|f
+show|spectacle|m
+collection|collection|f
+credit|crédit|m
+of course|bien sûr|x
+effective|efficace|a
+to bear|supporter|v
+conscience|conscience|f
+living room|salon|m
+growth|croissance|f
+silence|silence|m
+to delete|supprimer|v
+essential|essentiel|a
+exhibition|exposition|f
+universe|univers|m
+for a long time|longtemps|x
+face (formal)|figure|f
+hero|héros|m
+to move|bouger|v
+influence|influence|f
+advantage|avantage|m
+peaceful|tranquille|a
+reading|lecture|f
+to consider|considérer|v
+exercise|exercice|m
+thought|pensée|f
+there you go|voilà|x
+feeling|sentiment|m
+discovery|découverte|f
+useless|inutile|a
+to commit|engager|v
+exam|examen|m
+youth|jeunesse|f
+work (book)|ouvrage|m
+machine|machine|f
+to fight|combattre|v
+nuclear|nucléaire|a
+when (formal)|lorsque|x
+memory (of something)|souvenir|m
+method|méthode|f
+purchase|achat|m
+rule|règle|f
+to bring back|ramener|v
+increase|augmentation|f
+brain|cerveau|m
+original|original|a
+barely|à peine|x
+stage|étape|f
+equipment|matériel|m
+to miss|manquer|v
+generation|génération|f
+alcohol|alcool|m
+proud|fier|a
+battle|bataille|f
+to hope|espérer|v
+cost|coût|m
+drop (decrease)|baisse|f
+among|parmi|x
+heritage|patrimoine|m
+participation|participation|f
+precise|précis|a
+to publish|publier|v
+agent|agent|m
+reform|réforme|f
+event|événement|m
+independence|indépendance|f
+to notice|remarquer|v
+profession|métier|m
+complicated|compliqué|a
+almost|presque|x
+reaction|réaction|f
+chance (luck)|hasard|m
+weapon|arme|f
+to complete|terminer|v
+welcome|accueil|m
+intention|intention|f
+pleasant|agréable|a
+crime|crime|m
+in the middle of doing|en train de|x
+phase|phase|f
+to visit|visiter|v
+meal|repas|m
+agriculture|agriculture|f
+silly|bête|a
+figure (number)|chiffre|m
+to abandon|abandonner|v
+hunting|chasse|f
+fault|défaut|m
+joy|joie|f
+nonsense|n'importe quoi|x
+to announce|annoncer|v
+school trip|sortie scolaire|f
+housing|logement|m
+superb|superbe|a
+anger|colère|f
+behaviour|comportement|m
+to attract|attirer|v
+condition|condition|f
+effort|effort|m
+obvious|évident|a
+around|autour de|x
+proposal|proposition|f
+death (of a person)|décès|m
+to specify|préciser|v
+publication|publication|f
+climate|climat|m
+fall|chute|f
+active|actif|a
+conflict|conflit|m
+to represent|représenter|v
+however|cependant|x
+contest|compétition|f
+drawing|dessin|m
+description|description|f
+salary|salaire|m
+immense|immense|a
+to disappear|disparaître|v
+emergency exit|issue de secours|f
+composure|sang-froid|m
+equality|égalité|f
+approximately|environ|x
+to refuse|refuser|v
+comment|commentaire|m
+childhood|enfance|f
+solid|solide|a
+detail|détail|m
+track|piste|f
+to hold back|retenir|v
+element|élément|m
+strategy|stratégie|f
+ideal|idéal|a
+yet|pourtant|x
+aspect|aspect|m
+definition|définition|f
+to invest|investir|v
+enemy|ennemi|m
+democracy|démocratie|f
+pain|douleur|f
+tax|impôt|m
+ridiculous|ridicule|a
+to modify|modifier|v
+hunger|faim|f
+first of all|d'abord|x
+investment|investissement|m
+difficulty|difficulté|f
+profile|profil|m
+to suffer|souffrir|v
+guilty|coupable|a
+shame|honte|f
+chapter|chapitre|m
+threat|menace|f
+in the middle of|au milieu de|x
+failure|échec|m
+to transform|transformer|v
+presentation|présentation|f
+cultural|culturel|a
+attempt|essai|m
+quantity|quantité|f
+to enrol|s'inscrire|v
+funding|financement|m
+factory|usine|f
+rhythm|rythme|m
+positive|positif|a
+in spite of|malgré|x
+atmosphere|ambiance|f
+to seem|paraître|v
+talent|talent|m
+adventure|aventure|f
+document|document|m
+defeat|défaite|f
+frank|franc|a
+to appreciate|apprécier|v
+rules|règlement|m
+writing|écriture|f
+if not|sinon|x
+hole|trou|m
+ordeal|épreuve|f
+to compare|comparer|v
+compulsory|obligatoire|a
+balance|équilibre|m
+literature|littérature|f
+nation|nation|f
+progress|progrès|m
+to accompany|accompagner|v
+here is|voici|x
+translation|traduction|f
+summary|résumé|m
+regional|régional|a
+business competition|concurrence|f
+to attend|assister|v
+circle|cercle|m
+hatred|haine|f
+mixture|mélange|m
+curious|curieux|a
+except|sauf|x
+legend|légende|f
+to lower|baisser|v
+murder|meurtre|m
+reflection|réflexion|f
+online magazine|magazine en ligne|m
+tradition|tradition|f
+to manage|diriger|v
+financial|financier|a
+partner|partenaire|m
+conversation|conversation|f
+during|durant|x
+portrait|portrait|m
+to favour|favoriser|v
+primary school|école primaire|f
+score|score|m
+favourable|favorable|a
+gratitude|reconnaissance|f
+internship|stage|m
+to force|forcer|v
+friendship|amitié|f
+each one|chacun|x
+extract|extrait|m
+consequence|conséquence|f
+faithful|fidèle|a
+bone|os|m
+to consult|consulter|v
+observation|remarque|f
+stay|séjour|m
+surveillance|surveillance|f
+probable|probable|a
+out of|hors de|x
+to define|définir|v
+worry|souci|m
+technology|technologie|f
+poster|affiche|f
+shock|choc|m
+to adapt|s'adapter|v
+excuse|excuse|f
+desire|désir|m
+sensitive|sensible|a
+rise|hausse|f
+across|à travers|x
+microphone|micro|m
+to confess|avouer|v
+town hall|mairie|f
+first name|prénom|m
+honest|honnête|a
+wait|attente|f
+time limit|délai|m
+to confirm|confirmer|v
+debt|dette|f
+individual|individu|m
+simply|simplement|x
+strike|grève|f
+independent|indépendant|a
+angle|angle|m
+to deliver|livrer|v
+current events|actualité|f
+caretaker|gardien|m
+target|cible|f
+to overtake|dépasser|v
+forgiveness|pardon|m
+visible|visible|a
+since (because)|puisque|x
+complaint|plainte|f
+story|récit|m
+attitude|attitude|f
+to decrease|diminuer|v
+sleep|sommeil|m
+crowd|foule|f
+square|carré|a
+workshop|atelier|m
+start of the school year|rentrée|f
+as for|quant à|x
+to pity|plaindre|v
+fire (blaze)|incendie|m
+moral|morale|f
+medical|médical|a
+oil (petroleum)|pétrole|m
+obligation|obligation|f
+to complain|se plaindre|v
+try|tentative|f
+citizen|citoyen|m
+quickly|rapidement|x
+effectiveness|efficacité|f
+rest|repos|m
+ordinary|ordinaire|a
+to react|réagir|v
+intelligence|intelligence|f
+cycle|cycle|m
+beer|bière|f
+tool|outil|m
+to deceive|tromper|v
+astonishing|étonnant|a
+particularly|particulièrement|x
+ceremony|cérémonie|f
+payment|paiement|m
+task|tâche|f
+to be wrong|se tromper|v
+witness|témoin|m
+demonstration|manifestation|f
+disappointed|déçu|a
+laboratory|laboratoire|m
+leak|fuite|f
+to smoke|fumer|v
+on the contrary|au contraire|x
+writer|écrivain|m
+institution|institution|f
+virus|virus|m
+cute|mignon|a
+scholarship|bourse|f
+to exist|exister|v
+housework|ménage|m
+comparison|comparaison|f
+from now on|désormais|x
+refusal|refus|m
+destination|destination|f
+to admit|admettre|v
+precious|précieux|a
+shelter|abri|m
+explanation|explication|f
+adult|adulte|m
+registration|inscription|f
+to eliminate|éliminer|v
+well-behaved|sage|a
+while on the contrary|tandis que|x
+achievement|réussite|f
+diploma|diplôme|m
+to evolve|évoluer|v
+improvement|amélioration|f
+recording|enregistrement|m
+signature|signature|f
+household|foyer|m
+violent|violent|a
+to dream|rêver|v
+tension|tension|f
+sand|sable|m
+exactly|exactement|x
+disappearance|disparition|f
+trade union|syndicat|m
+exact|exact|a
+to conclude|conclure|v
+poetry|poésie|f
+winner|vainqueur|m
+wealth|richesse|f
+calendar|calendrier|m
+completely|complètement|x
+to denounce|dénoncer|v
+madness|folie|f
+exceptional|exceptionnel|a
+expert|expert|m
+copy|copie|f
+film director|réalisateur|m
+to last|durer|v
+mood|humeur|f
+mail|courrier|m
+reasonable|raisonnable|a
+easily|facilement|x
+mastery|maîtrise|f
+to inform|informer|v
+software|logiciel|m
+canvas|toile|f
+stress|stress|m
+avenue|avenue|f
+stupid|stupide|a
+to calm down|se calmer|v
+accent|accent|m
+closing|fermeture|f
+obviously|évidemment|x
+challenge|défi|m
+ban|interdiction|f
+to flee|fuir|v
+urban|urbain|a
+plate (metal)|plaque|f
+mystery|mystère|m
+essay|rédaction|f
+packet|paquet|m
+to forbid|interdire|v
+below|au-dessous de|x
+diversity|diversité|f
+landscape|paysage|m
+marvellous|merveilleux|a
+dimension|dimension|f
+reader|lecteur|m
+to foresee|prévoir|v
+recipe|recette|f
+metal|métal|m
+negative|négatif|a
+weather forecast|météo|f
+more (formal)|davantage|x
+film shoot|tournage|m
+to look after|soigner|v
+poverty|pauvreté|f
+opponent|adversaire|m
+university department|faculté|f
+equal|égal|a
+to describe|décrire|v
+profit|bénéfice|m
+throat|gorge|f
+frankly|franchement|x
+large river|fleuve|m
+appearance|apparence|f
+to demonstrate|démontrer|v
+marketing|marketing|m
+recent|récent|a
+emotion|émotion|f
+steering wheel|volant|m
+delivery|livraison|f
+to separate|séparer|v
+otherwise|autrement|x
+building site|chantier|m
+cell|cellule|f
+sudden|soudain|a
+shop section|rayon|m
+suffering|souffrance|f
+to keep watch over|surveiller|v
+catalogue|catalogue|m
+suburb|banlieue|f
+family (adjective)|familial|a
+skill|compétence|f
+on the other hand|en revanche|x
+opera|opéra|m
+to amuse|amuser|v
+patience|patience|f
+painter|peintre|m
+reward|récompense|f
+to have fun|s'amuser|v
+racism|racisme|m
+legal|légal|a
+opportunity|opportunité|f
+argument (reason)|argument|m
+rarely|rarement|x
+powder|poudre|f
+to block|bloquer|v
+lie|mensonge|m
+anonymous|anonyme|a
+tiredness|fatigue|f
+lorry/camion|camion|m
+extreme poverty|misère|f
+to encourage|encourager|v
+coal|charbon|m
+naturally|naturellement|x
+pollution|pollution|f
+self-reliant|autonome|a
+volunteer|volontaire|m
+disaster|catastrophe|f
+to function|fonctionner|v
+helmet|casque|m
+column|colonne|f
+tobacco|tabac|m
+brilliant|brillant|a
+to interest|intéresser|v
+weakness|faiblesse|f
+too bad|tant pis|x
+bench|banc|m
+pride|fierté|f
+graph|graphique|m
+to guarantee|garantir|v
+prescription|ordonnance|f
+tender|tendre|a
+misfortune|malheur|m
+beard|barbe|f
+in the past|autrefois|x
+to be unaware of|ignorer|v
+curiosity|curiosité|f
+journey|trajet|m
+permanent|permanent|a
+smoke|fumée|f
+suit|costume|m
+to negotiate|négocier|v
+rental|location|f
+tale|conte|m
+gently|doucement|x
+statue|statue|f
+monument|monument|m
+strict|sévère|a
+to please|plaire|v
+imagination|imagination|f
+rate (price)|tarif|m
+leg|jambe|f
+comfort|confort|m
+to raise (bring up)|élever|v
+lively|vif|a
+quotation|citation|f
+slowly|lentement|x
+assistant|assistant|m
+expense|dépense|f
+dam|barrage|m
+to indicate|indiquer|v
+cellar|cave|f
+fragile|fragile|a
+reproach|reproche|m
+reduction (lessening)|diminution|f
+as soon as|aussitôt que|x
+to resist|résister|v
+liver|foie|m
+breakdown|panne|f
+piece of information|renseignement|m
+modest|modeste|a
+washing machine|machine à laver|f
+to keep quiet|se taire|v
+prisoner|prisonnier|m
+preference|préférence|f
+constantly|constamment|x
+parcel|colis|m
+revenge|vengeance|f
+valid|valable|a
+to be worth|valoir|v
+percentage|pourcentage|m
+surgery|chirurgie|f

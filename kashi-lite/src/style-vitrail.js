@@ -12,7 +12,7 @@ function lis(cx,cy,r,a,s){const c=Math.cos(a),n=Math.sin(a),T=(x,y)=>xy(cx+(r-y*
 const ST={metric:(x,y)=>Math.hypot(x,y),ring:1.55,
  bloom:(x,y,r)=>[0,1,2,3].map(i=>dot(x+r*.42*Math.cos(i*Math.PI/2),y+r*.42*Math.sin(i*Math.PI/2),r*.36)).join(""), // quatrefoil
  cells(s,M,cx,cy,o,lo,hi,put){const a=.64,b=.78125;for(let i=-2*M;i<=2*M;i++)for(let j=-2*M;j<=2*M;j++){if((i+j)%2)continue;const u=i*a*s,v=j*b*s;if(Math.abs(u)>o.w/2+2*s||cy+v<-2*s||cy+v>o.h+2*s)continue;const d=Math.hypot(u,v);if(d<lo-2*s||d>hi+2*s)continue;
-   const x=cx+u,y=cy+v,t=(Math.abs(i)*7+(j+400)*5+Math.abs(i*j))%11;put([[x,y-b*s],[x+a*s,y],[x,y+b*s],[x-a*s,y]],[x,y],t<4?1:0,u,v,i%4===0&&j%4===0?1:0,d);}},
+   const x=cx+u,y=cy+v,t=(Math.abs(i)*7+(j+400)*5+Math.abs(i*j))%11;put([[x,y-b*s],[x+a*s,y],[x,y+b*s],[x-a*s,y]],[x,y],t<4?1:0,u,v,(i%6===0&&j%6===0)?1:0,d);}},
  flowers:f=>f.filter(e=>e.q).map(e=>e.c),
  clip:(a,o)=>`<circle cx="${NS(o.cx)}" cy="${NS(o.cy)}" r="${NS(a)}"/>`,
  border(a,o){const c=k=>`<circle class="${k}" cx="${NS(o.cx)}" cy="${NS(o.cy)}" r="${NS(a)}"/>`;return c("sw1")+c("sw2")+c("sw3");},

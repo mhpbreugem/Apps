@@ -1,6 +1,6 @@
 // ===================== this app teaches French; look: stained glass (Vitrail) =====================
-const FRUI={"Close":"Fermer","in French":"en français","Settings":"Réglages","Missed":"À revoir","Checking":"Vérification","right":"justes"," · best yet":" · record","Pass":"Passer","Start":"Commencer","Tap":"Touchez","full screen":"plein écran",
- "Not seen yet":"Pas encore vu","Answer in French":"Réponse en français","Progress":"Progrès","Hands-free, by voice":"Mains libres, à la voix","Known":"Acquis","Learning":"En cours","New":"Nouveaux","Grammar":"Grammaire","This week":"Cette semaine",
+const FRUI={"Close":"Fermer","in French":"en français","Settings":"Réglages","Missed":"Ratés","Checking":"Vérification","right":"sans faute"," · best yet":" · record","Pass":"Passer","Start":"Départ","Tap":"Touchez","full screen":"plein écran",
+ "Not seen yet":"Pas encore vu","Answer in French":"Réponse en français","Progress":"Progrès","Hands-free, by voice":"Mains libres, à la voix","Known":"Acquis","Learning":"En cours","New":"À voir","Grammar":"Grammaire","This week":"Cette semaine",
  "Go on":"On reprend","Say it aloud":"Dites-le tout haut","Say it":"À vous","Paused":"Pause","End":"Fin","Five new words":"Cinq mots nouveaux","Listen":"Écoutez"};
 const CFG={code:"fr",name:"French",full:"French",own:"Français",dir:"ltr",key:"vitrail-v1",gist:"vitrail",say:"Vitrail",speech:"fr-FR",az:"fr-FR-DeniseNeural",seed:false,words:8,
  num:x=>x,
@@ -21,7 +21,7 @@ const CFG={code:"fr",name:"French",full:"French",own:"Français",dir:"ltr",key:"
    const q=qOf(w),s=CFG.same.get(q)||new Set();w.fa.forEach(x=>s.add(x));CFG.same.set(q,s);}},
  // phone AZERTY; the small letter comes by holding the key or with shift
  keys:[["a","z","e","r","t","y","u","i","o","p"],["q","s","d","f","g","h","j","k","l","m"],["SH","w","x","c","v","b","n","'","BK"],["é","è","à","SP","PS","GO"]],
- kl:{BK:"Effacer",SP:"Espace",GO:"OK",PS:"Passer",SH:"Accents"},hold:{a:"â",e:"ê",u:"ù",i:"î",o:"ô",c:"ç",s:"œ",y:"ï","é":"ë","'":"-"},
+ kl:{BK:"Effacer",SP:"Espace",GO:"OK",PS:"Passer",SH:"Accents"},hold:{a:"â",e:"ê",u:"ù",i:"î",o:"ô",c:"ç",s:"œ",y:"û","é":"ï","'":"-"},
  cmd:{again:"répète",stop:"stop",next:"suivant"},digits:["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze"],
  sk:{art:"Articles et genre",adj:"Accord de l'adjectif",plural:"Pluriel",poss:"Possessifs",demo:"Ce, cette, ces",etre:"Être et avoir",pres:"Présent",neg:"Négation",ques:"Questions",prep:"Prépositions",num:"Nombres",pc:"Passé composé",pce:"Passé composé avec être",fproche:"Futur proche",imp:"Impératif",comp:"Comparaison",part:"Partitif",impf:"Imparfait",fut:"Futur simple",refl:"Verbes pronominaux",pron:"Pronoms objets",rel:"Pronoms relatifs",cond:"Conditionnel",subj:"Subjonctif",pqp:"Plus-que-parfait",passive:"Passif"},
  ex:{art:[["the house","la maison"],["a book","un livre"],["the water","l'eau"]],adj:[["a red car","une voiture rouge"],["a small house","une petite maison"],["an old man","un vieil homme"]],plural:[["the books","les livres"],["the horses","les chevaux"],["the cakes","les gâteaux"]],

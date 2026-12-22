@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
+<meta name="theme-color" content="#1D1F42">
+<title>Vitrail</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vitrail">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5E6;--card:#FFFCF3;--ink:#132B4F;--muted:#5D6472;--line:#E6DCC3;--un:#E2CDA3;--un2:#EBDBB8;--cut:#F0E5CB;--accent:#14366B;--plate:#122E5E;--plate2:#3A5C96;--on:#FBF5E6;--gold:#DDA83A;--gold2:#F0CB74;--turq:#1F9FA0;--turq2:#8ED6CF;--turq3:#3DBDB6;--bloom:#FBF5E6;
+ --learn:#2BA6A4;--learn2:#55BFB8;--known:#1B4A96;--known2:#2A62B8;--miss:#B9502F;--miss2:#CC6A42;--lock:#CDB381;
+ --fa:Vazirmatn,Tahoma,sans-serif;--title:Lalezar,Vazirmatn,sans-serif;--en:Georgia,"Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root{--bg:#081428;--card:#10213D;--ink:#F3EAD3;--muted:#A9B4C8;--line:#24395C;--un:#1B2F52;--un2:#233A63;--cut:#122342;--accent:#F0CB74;--plate:#050D1C;--plate2:#2C466F;--on:#FBF5E6;--bloom:#0B1830;--known:#2F72D0;--known2:#4C8CE4;--learn:#2BA6A4;--learn2:#55BFB8;--lock:#2F4670}}
+:root{--ak:calc(clamp(196px,26dvh,232px) + env(safe-area-inset-bottom))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--fa)}
+body{height:100dvh;max-width:620px;margin:0 auto;position:relative;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+[hidden]{display:none!important}
+/* one fixed page: the mosaic fills it; keyboard and colour counts lie over its lower part (--kb: the keyboard's share of the height) */
+#mos{position:absolute;inset:0;width:100%;height:100%;display:block}
+.w{stroke:var(--bg);stroke-width:.9;stroke-linejoin:round}
+.t0_0{fill:var(--un)}.t0_1{fill:var(--un2)}.t1_0{fill:var(--learn)}.t1_1{fill:var(--learn2)}.t3_0{fill:var(--known)}.t3_1{fill:var(--known2)}.t5_0{fill:var(--miss)}.t5_1{fill:var(--miss2)}
+.cut{fill:var(--cut);stroke:var(--bg);stroke-width:.9}.gt{fill:var(--bg)}.sw1{fill:none;stroke:var(--bg);stroke-width:10}.sw2{fill:none;stroke:var(--plate);stroke-width:6.6}.sw3{fill:none;stroke:var(--turq3);stroke-width:2.7;stroke-linecap:round}.bl{fill:var(--bloom);opacity:.72;pointer-events:none}.lt{fill:none;stroke:var(--turq);stroke-width:1.1}
+.hl{fill:var(--bg)}.pl{fill:var(--plate)}.ln{fill:none;stroke:var(--gold);stroke-width:.8}.po{fill:var(--plate2)}.ev{fill:none;stroke:var(--turq2);stroke-width:1;stroke-linecap:round;opacity:.85}.el{fill:var(--turq)}.ef{fill:var(--gold2)}.pg,#clk path{fill:var(--gold)}.ps{fill:var(--gold2)}.tp{fill:var(--turq2)}#clk path{transition:fill .3s}#clk path.off{fill:var(--plate2)}
+.md{cursor:pointer;outline:none}.md:focus-visible .pl{stroke:var(--gold);stroke-width:3}.md.lock .pl{fill:var(--lock)}.md.lock .ln,.md.lock .lt{stroke:var(--bg)}.md.lock .po{fill:var(--bg);opacity:.6}.md.lock .tp{fill:var(--bg);opacity:.6}.md.full .pl{fill:#0F7C80}
+.sel{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;pointer-events:none}
+.ov{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;color:var(--on)}
+#gear{left:8px;top:10px;width:40px;height:40px}#cnt{right:8px;top:10px;width:112px;height:40px;font:600 13px var(--fa);direction:ltr}#cnt b{color:var(--gold2);font-weight:800}
+#vgo{left:50%;bottom:11px;margin-left:-31px;width:62px;height:62px;gap:3px}#vgo i{width:4px;border-radius:2px;background:var(--gold2);height:11px}#vgo i:nth-child(2){height:22px}#vgo i:nth-child(3){height:16px}#vgo i:nth-child(4){height:8px}
+.dn{--key:#FBF5E6;--keyt:#122E5E;position:absolute;left:0;right:0;bottom:0;height:var(--ak);z-index:4;padding:0 6px env(safe-area-inset-bottom);background:var(--plate);display:flex;flex-direction:column}
+.disc{position:absolute;z-index:3;left:50%;top:var(--cy,30%);width:var(--hole);height:var(--hole);transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.disc.go{color:var(--on)}.disc.go>*{position:relative}.go b{font:800 calc(var(--hole)*.17)/1.25 var(--fa)}.go small{font-size:calc(var(--hole)*.085);opacity:.85}.go em{font:600 calc(var(--hole)*.075)/1.5 var(--fa);opacity:.9;margin-bottom:4px}
+.disc.run{background:var(--card);padding:0 calc(var(--hole)*.09)}
+.wd{display:flex;gap:5px;margin-top:6px}.wd i{width:6px;height:6px;border-radius:50%;background:var(--plate2)}.wd i.on{background:var(--gold)}
+.hd{position:absolute;top:8%;left:0;right:0;display:flex;justify-content:center;gap:10px;font:700 14px/1.2 var(--fa);font-variant-numeric:tabular-nums;color:var(--muted)}.hd b{color:var(--known)}
+.q{font:400 calc(var(--hole)*.13)/1.12 var(--en);direction:ltr;max-width:calc(var(--hole)*.7);text-wrap:balance;overflow-wrap:break-word;min-height:2.24em;display:flex;align-items:center}.q.m{font-size:calc(var(--hole)*.105)}.q.l{font-size:calc(var(--hole)*.092)}.q.qf{font-family:var(--fa);font-weight:800;direction:var(--dir)}
+#af{width:100%;margin-top:4%}
+.ans{width:100%;height:calc(var(--hole)*.19);border:0;border-bottom:3px solid var(--ink);background:transparent;color:var(--ink);font:700 calc(var(--hole)*.115) var(--fa);text-align:center;outline:none;border-radius:0;padding:0;direction:var(--dir)}
+.ans.long{font-size:calc(var(--hole)*.08)}.ans.xl{font-size:calc(var(--hole)*.066)}.ans::placeholder{color:var(--muted);opacity:.6;font-weight:500}.ans.ok{border-color:var(--learn)}.ans.no{border-color:var(--miss);color:var(--miss)}
+.fb{height:calc(var(--hole)*.25);width:100%;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1.3;color:var(--muted)}
+.pass{min-width:64px;height:40px;font:700 14px var(--fa);color:var(--muted)}
+.hold{position:relative;display:block;width:100%;padding:2px 4px 6px;touch-action:none;-webkit-touch-callout:none;cursor:pointer}
+.hold .fa{display:block;font:800 calc(var(--hole)*.09)/1.3 var(--fa);color:var(--ink)}.hold.long .fa{font-size:calc(var(--hole)*.07)}.hold .tr{font-style:italic;direction:ltr;unicode-bidi:isolate}.hold .tip{display:block;font-size:11px}
+.hold .cd{position:absolute;left:20%;right:20%;bottom:0;height:3px;border-radius:2px;background:var(--miss);animation:cd var(--ms) linear forwards}.hold.held .cd{animation-play-state:paused;opacity:.4}@keyframes cd{to{transform:scaleX(0)}}
+.aiw{display:flex;gap:4px}.aiw i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:aiw 1s infinite}.aiw i:nth-child(2){animation-delay:.15s}.aiw i:nth-child(3){animation-delay:.3s}@keyframes aiw{50%{opacity:.25}}
+/* hands-free: the same circle listens */
+.disc.v{transition:background .2s}.orb{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}.disc.v>:not(.orb):not(.pass){pointer-events:none}.disc.v .pass{position:absolute;bottom:6%}
+.disc.hear{background:var(--learn)}.disc.hear{animation:pl 1.2s ease-in-out infinite}@keyframes pl{50%{box-shadow:0 0 0 5px var(--learn2)}}.disc.yes{background:color-mix(in srgb,var(--known) 28%,var(--card))}.disc.no{background:color-mix(in srgb,var(--miss) 26%,var(--card))}.disc.pause{opacity:.6}
+#vs{min-height:22px;margin-top:4%;font-size:14px;color:var(--muted)}.disc.hear #vs,.disc.hear .hd,.disc.hear .pass{color:#132B4F}.disc.hear .q{color:#132B4F}
+/* counts on the keyboard line */
+.legend{position:absolute;left:0;right:0;bottom:calc(var(--kb,43)*1dvh);z-index:4;display:none;justify-content:space-between;padding:5px 18px;background:var(--bg);font:600 12px/1.6 var(--fa);color:var(--muted)}body.typing .legend{display:flex}body.akb .legend{bottom:var(--ak)}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:50%}.legend b{color:var(--ink)}
+/* missed words after a test, count card */
+.miss{display:flex;flex-wrap:wrap;gap:8px;max-height:34dvh;overflow:auto;margin-top:8px}.miss button{background:var(--bg);border-radius:12px;padding:4px 12px;font:700 16px/1.4 var(--fa)}.miss small{display:block;font:400 12px/1.3 var(--en);color:var(--muted);direction:ltr}
+.hd2{font:800 20px/40px var(--fa)}.lvr{display:flex;align-items:center;gap:10px;font-size:13px;margin:6px 0;direction:ltr}.bar{flex:1;height:10px;background:var(--un2)}.bar i{display:block;height:100%;background:var(--known)}.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:12px 0;color:var(--muted)}.key span{display:flex;align-items:center;gap:5px}.key i{width:11px;height:11px;transform:rotate(45deg)}.key b{color:var(--ink)}
+.wk{display:flex;gap:8px}.wk i{width:24px;height:24px;border-radius:50%;background:var(--un);font:700 12px/24px var(--fa);text-align:center;color:#fff}.wk i.on{background:var(--known)}.wk i.now{outline:2px solid var(--ink);outline-offset:2px}
+/* built-in Persian keyboard */
+/* a short tiled panel: turquoise rope on top, cartouche keys with a gold rim on navy; --ak is its height, --cr the cut corner */
+.kbd{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:13px 0 7px;touch-action:manipulation;position:relative}
+.kbd::before{content:"";position:absolute;left:-6px;right:-6px;top:0;height:7px;border-block:1px solid var(--gold);background:repeating-linear-gradient(118deg,var(--turq3) 0 4px,var(--plate) 4px 5.6px)}
+.kr{flex:1;min-height:0;display:flex;gap:3px}
+.k{--f:var(--key);--cr:7px;flex:1;min-width:0;position:relative;z-index:0;background:var(--gold);color:var(--keyt);font:700 clamp(17px,5.4vw,22px)/1 var(--fa);display:flex;align-items:center;justify-content:center;padding-bottom:2px}
+.k,.k::before{clip-path:polygon(var(--cr) 0,calc(100% - var(--cr)) 0,100% var(--cr),100% calc(100% - var(--cr)),calc(100% - var(--cr)) 100%,var(--cr) 100%,0 calc(100% - var(--cr)),0 var(--cr))}
+.k::before{content:"";position:absolute;inset:1.2px;z-index:-1;background:var(--f)}
+.k.w{flex:1.5;--f:var(--known);color:#FBF5E6}.k.zw{flex:2;--f:var(--known);color:#FBF5E6;font-size:13px}.k.ps{flex:3.4;--f:var(--plate2);color:#FBF5E6;font-size:15px}.k small{position:absolute;left:5px;top:3px;font:600 11px/1 var(--fa);opacity:.6}.sh .k small{visibility:hidden}.sh .k[data-k="SH"]{--f:var(--turq2);color:#122E5E}.k.alt{--f:var(--gold2)}.k.sp{flex:3.2;--f:var(--turq);color:#FBF5E6}.k.gok{flex:1.4;--f:var(--gold);color:#122E5E;font-size:14px}.k.gok{background:#FBF5E6}.k.on{--f:var(--turq2);color:#122E5E}.k svg{width:23px;height:23px}.k.sp svg{width:96px;height:22px}
+/* word and grammar card, settings */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 10px calc(10px + env(safe-area-inset-bottom))}.sheet-in{max-width:600px;margin:0 auto;background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 -8px 40px rgba(0,0,0,.18)}
+.sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sheet .en{font:400 22px/1.2 var(--en);direction:ltr}.x{width:40px;height:40px;border-radius:50%;background:var(--bg);font-size:20px;flex:none}
+.sheet .f{font:900 38px/1.4 var(--fa)}.sheet .t2{font-size:18px;font-style:italic;color:var(--muted);direction:ltr;text-align:right}.sheet .st{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:8px}.sheet .st i{width:12px;height:12px;border-radius:50%}
+.sn{margin:8px 0;font-size:14px;line-height:1.55}.ex{display:flex;width:100%;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;text-align:left}.ex b{font:700 17px var(--fa)}
+.set{border:0;border-radius:22px;padding:0;width:min(92vw,420px);max-height:86dvh;background:var(--card);color:var(--ink)}.set::backdrop{background:rgba(20,28,20,.35)}
+.set form{padding:18px;display:flex;flex-direction:column;gap:14px}.set h2{margin:0;font:800 18px var(--fa);display:flex;justify-content:space-between;align-items:center}.lab{font-size:13px;color:var(--muted)}.rw{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.set input{min-width:0;flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;direction:ltr;font:14px ui-monospace,monospace}.set #azr{flex:0 0 150px}
+.btn{height:40px;padding:0 16px;border-radius:99px;background:var(--accent);color:var(--bg);font:700 14px var(--fa)}.btn.alt{background:var(--bg);color:var(--ink)}
+.seg{display:flex;background:var(--bg);border-radius:99px;padding:3px}.seg button{flex:1;height:36px;border-radius:99px;font:600 13px var(--fa);color:var(--muted)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sw{width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.sw[aria-checked=true]{background:var(--known)}.sw[aria-checked=true]::after{left:23px}
+summary{cursor:pointer;padding:4px 0}.dk{display:flex;flex-direction:column;gap:14px;padding-top:10px}.rj{font-size:12px;max-height:160px;overflow:auto;gap:8px}.rj code{font-size:10px;color:var(--muted)}.hint{margin:0;font-size:13px;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:60;max-width:88vw;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;opacity:0;pointer-events:none;transition:.2s}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.disc.hear,.aiw i{animation:none!important}}
+/* ---------- stained glass: limestone, lead, Chartres blue, ruby, emerald; gold only for grammar and the clock ---------- */
+:root{--bg:#E9E1D0;--card:#FFFCF4;--ink:#1D1F42;--muted:#5C5B6E;--line:#DDD3BF;--un:#C3D3CB;--un2:#D8DECB;--cut:#D3CFC0;--accent:#1D1F42;--plate:#1D1F42;--plate2:#4A4E8A;--on:#FBF6E9;--gold:#E3AC2F;--gold2:#F3CF73;--turq:#B3202E;--turq2:#C9D6FA;--turq3:#FBF6E9;--bloom:#FBF6E9;--lead:#23243A;
+ --learn:#23905F;--learn2:#46AE7C;--known:#1E48A6;--known2:#3566CC;--miss:#AE1F2D;--miss2:#CB3A41;--lock:#B9B09C;--fa:"Alegreya Sans","Gill Sans",Optima,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0B0B14;--card:#1A1B2E;--ink:#F1EAD8;--muted:#ADABC0;--line:#33344F;--un:#2B3440;--un2:#363F4A;--cut:#171824;--accent:#F3CF73;--plate:#07070F;--plate2:#3B3E70;--on:#FBF6E9;--turq3:#D9CFB5;--bloom:#8FA0C8;--lead:#050509;--known:#2F62D6;--known2:#4C80F0;--learn:#27A06A;--learn2:#4DBC88;--miss:#C42A38;--miss2:#DE4B52;--lock:#34364A}}
+.w,.cut{stroke:var(--lead);stroke-width:.75}
+.sw1{stroke:var(--lead);stroke-width:10}.sw2{stroke:var(--miss);stroke-width:7.6}.sw3{stroke:var(--turq3);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:0 6.4}
+.bl{opacity:.8}.gt{fill:var(--lead)}.ev{stroke:var(--plate2);stroke-width:1.2;opacity:1}.md.full .pl{fill:var(--learn)}.md.full .lt{stroke:var(--on)}
+.kbd::before{background:radial-gradient(circle at 50% 50%,var(--on) 0 1.7px,transparent 2.1px) 0 0/6.6px 100%,var(--miss)}
+.k{--cr:5px;font-weight:700}.k.sp{--f:#B3202E}.k.gok,.k.on{color:#1D1F42}.k.ps{flex:2}.dn{--key:#FBF6E9;--keyt:#1D1F42}.disc.hear #vs,.disc.hear .q,.disc.hear .pass,.disc.hear .hd{color:#10231A}
+.sheet .f{font-size:34px}
+.go b{font-size:calc(var(--hole)*.15)}.go small{margin-top:2px}
+</style>
+</head>
+<body>
+<main>
+<svg id="mos" role="group" aria-label="Vitrail"></svg>
+<button class="ov" id="gear"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button class="ov" id="cnt"><span id="goal"></span></button>
+<div id="ctr"></div>
+<button class="ov" id="vgo"><i></i><i></i><i></i><i></i></button>
+<div class="legend" id="legend"></div>
+</main>
+<section class="dn" id="dn" hidden><div class="kbd" id="kbd" dir="ltr" role="group" aria-label="Keyboard"></div></section>
+<div class="sheet" id="sheet" hidden></div>
+<div id="toast" role="status"></div>
+<dialog class="set" id="set" aria-label="Settings" dir="ltr" lang="en"></dialog>
+<script>
+// ===================== this app teaches French; look: stained glass (Vitrail) =====================
+const FRUI={"Close":"Fermer","in French":"en français","Settings":"Réglages","Missed":"Ratés","Checking":"Vérification","right":"sans faute"," · best yet":" · record","Pass":"Passer","Start":"Départ","Tap":"Touchez","full screen":"plein écran",
+ "Not seen yet":"Pas encore vu","Answer in French":"Réponse en français","Progress":"Progrès","Hands-free, by voice":"Mains libres, à la voix","Known":"Acquis","Learning":"En cours","New":"À voir","Grammar":"Grammaire","This week":"Cette semaine",
+ "Go on":"On reprend","Say it aloud":"Dites-le tout haut","Say it":"À vous","Paused":"Pause","End":"Fin","Five new words":"Cinq mots nouveaux","Listen":"Écoutez"};
+const CFG={code:"fr",name:"French",full:"French",own:"Français",dir:"ltr",key:"vitrail-v1",gist:"vitrail",say:"Vitrail",speech:"fr-FR",az:"fr-FR-DeniseNeural",seed:false,words:8,
+ num:x=>x,
+ ui:en=>FRUI[en]||en.replace(/^(\d+) right in a row$/,"$1 fois juste de suite").replace(/^(\d+) wrong in a row$/,"$1 fois faux de suite"),
+ norm:s=>PACKS.fr.norm(s),fold:x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,""),
+ // 1 right; .5 accents missing, one slip, or the wrong gender on the article (the right form is then shown); 0 wrong
+ correct(w,v){const t=(v||"").trim().toLowerCase().replace(/[’`´]/g,"'"),x=norm(t);if(!x)return 0;const acc=[...(CFG.same.get(qOf(w))||w.fa)],F=CFG.fold;let best=0;
+  const tags=t=>/^f/.test(t)?/^(la|une)$/:/^mf/.test(t)?/^(la|une|le|un)$/:/^m/.test(t)?/^(le|un)$/:null;
+  const m=t.match(/^(?:(le|la|les|un|une|des) |(l'))(.+)$/),forms=[[x,1]];
+  if(m&&/^(m|f)/.test(w.tag||"")){const pl=/pl$/.test(w.tag),okA=m[2]||(pl?/^(les|des)$/.test(m[1]):tags(w.tag).test(m[1]));forms.push([norm(m[3]),okA?1:.5]);}
+  if(/^(m|f)/.test(w.tag||"")&&m&&forms.length>1)forms.shift(); // with an article, the article counts
+  for(const[y,q]of forms)for(const f of acc){const n=norm(f);if(!n)continue;if(n===y)best=Math.max(best,q);else if(F(n)===F(y)||(y.length>=5&&Math.abs(n.length-y.length)<=1&&lev(F(n),F(y))<=1))best=Math.max(best,.5);}
+  return best;},
+ same:new Map(),
+ // after the pack is built: show each noun with its article, each adjective with its feminine
+ after(){const isV=/^[aeiouyàâäéèêëîïôöùûüœæh]/i;for(const w of W){w.tag=PK.tagOf(BYID[w.id])||"";const f=w.fa[0],t=w.tag;
+   w.tr=/^mpl|^fpl/.test(t)?"les "+f+" ("+t[0]+".)":t==="mf"?"un / une "+f:t==="m"?"un "+f:t==="f"?"une "+f:t[0]==="a"&&PK.aF(f,t)!==f?"f. "+PK.aF(f,t):"";
+   const q=qOf(w),s=CFG.same.get(q)||new Set();w.fa.forEach(x=>s.add(x));CFG.same.set(q,s);}},
+ // phone AZERTY; the small letter comes by holding the key or with shift
+ keys:[["a","z","e","r","t","y","u","i","o","p"],["q","s","d","f","g","h","j","k","l","m"],["SH","w","x","c","v","b","n","'","BK"],["é","è","à","SP","PS","GO"]],
+ kl:{BK:"Effacer",SP:"Espace",GO:"OK",PS:"Passer",SH:"Accents"},hold:{a:"â",e:"ê",u:"ù",i:"î",o:"ô",c:"ç",s:"œ",y:"û","é":"ï","'":"-"},
+ cmd:{again:"répète",stop:"stop",next:"suivant"},digits:["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze"],
+ sk:{art:"Articles et genre",adj:"Accord de l'adjectif",plural:"Pluriel",poss:"Possessifs",demo:"Ce, cette, ces",etre:"Être et avoir",pres:"Présent",neg:"Négation",ques:"Questions",prep:"Prépositions",num:"Nombres",pc:"Passé composé",pce:"Passé composé avec être",fproche:"Futur proche",imp:"Impératif",comp:"Comparaison",part:"Partitif",impf:"Imparfait",fut:"Futur simple",refl:"Verbes pronominaux",pron:"Pronoms objets",rel:"Pronoms relatifs",cond:"Conditionnel",subj:"Subjonctif",pqp:"Plus-que-parfait",passive:"Passif"},
+ ex:{art:[["the house","la maison"],["a book","un livre"],["the water","l'eau"]],adj:[["a red car","une voiture rouge"],["a small house","une petite maison"],["an old man","un vieil homme"]],plural:[["the books","les livres"],["the horses","les chevaux"],["the cakes","les gâteaux"]],
+  poss:[["my mother","ma mère"],["my friend (f.)","mon amie"],["their house","leur maison"]],demo:[["this book","ce livre"],["this man","cet homme"],["this city","cette ville"]],etre:[["I am tired","Je suis fatigué"],["We have a dog","Nous avons un chien"],["They are ready","Ils sont prêts"]],
+  pres:[["I speak","Je parle"],["We eat","Nous mangeons"],["They come","Ils viennent"]],neg:[["I don't eat","Je ne mange pas"],["He isn't sad","Il n'est pas triste"]],ques:[["Where is the station?","Où est la gare ?"],["How much is it?","C'est combien ?"]],
+  prep:[["I go to school","Je vais à l'école"],["to the market","au marché"],["under the table","sous la table"]],num:[["two children","deux enfants"],["eighty words","quatre-vingts mots"]],pc:[["I ate","J'ai mangé"],["We saw the film","Nous avons vu le film"]],pce:[["She went","Elle est allée"],["We left","Nous sommes partis"]],
+  fproche:[["I'm going to sleep","Je vais dormir"],["They are going to come","Ils vont venir"]],imp:[["Eat!","Mange !"],["Let's go!","Allons !"],["Don't speak!","Ne parlez pas !"]],comp:[["bigger","plus grand"],["the best film","le meilleur film"]],part:[["some bread","du pain"],["some water","de l'eau"],["I don't drink any milk","Je ne bois pas de lait"]],
+  impf:[["I was eating","Je mangeais"],["We used to live here","Nous vivions ici"]],fut:[["I will come","Je viendrai"],["You will see","Tu verras"]],refl:[["I get up","Je me lève"],["She got up","Elle s'est levée"]],pron:[["I see it","Je le vois"],["I ate it","Je l'ai mangé"]],rel:[["the man who sings","l'homme qui chante"],["the book that I read","le livre que je lis"]],
+  cond:[["I would like","Je voudrais"],["We would go","Nous irions"]],subj:[["I want you to come","Je veux que tu viennes"],["We must leave","Il faut que nous partions"]],pqp:[["I had eaten","J'avais mangé"],["She had left","Elle était partie"]],passive:[["The door is opened","La porte est ouverte"],["The letter was written","La lettre a été écrite"]]}};
+// 20-second lessons: English, with |French| in between
+CFG.les={
+art:"Every French noun is masculine or feminine. The book: |le livre| The house: |la maison| Before a vowel, both become l. The water: |l'eau| A book: |un livre| A house: |une maison|",
+adj:"Adjectives agree with the noun, and most come after it. A green car: |une voiture verte| A green coat: |un manteau vert| Short ones such as petit come first: |une petite maison|",
+plural:"The plural s is silent; the article tells you. The book: |le livre| The books: |les livres| Words in al change. The horse: |le cheval| The horses: |les chevaux|",
+poss:"My follows the noun. My father: |mon père| My mother: |ma mère| My parents: |mes parents| Before a vowel, always mon: |mon amie|",
+demo:"This or that. This book: |ce livre| This city: |cette ville| Before a vowel: |cet homme| These books: |ces livres|",
+etre:"To be and to have. I am tired: |je suis fatigué| You are ready: |tu es prêt| I have a dog: |j'ai un chien| We have a house: |nous avons une maison|",
+pres:"Most verbs end in er. I speak: |je parle| We speak: |nous parlons| You speak: |vous parlez| They speak sounds just like I speak: |ils parlent|",
+neg:"Put ne and pas around the verb. I eat: |je mange| I don't eat: |je ne mange pas| In speech, ne often disappears: |je mange pas|",
+ques:"Question words. Where: |où| Who: |qui| Why: |pourquoi| How: |comment| Where is the station? |Où est la gare ?|",
+prep:"À plus le becomes au. To the market: |au marché| To school: |à l'école| On the table: |sur la table| Under the bed: |sous le lit|",
+num:"After two and up, the noun is plural. Two children: |deux enfants| Eighty is four twenties: |quatre-vingts| Ninety: |quatre-vingt-dix|",
+pc:"The everyday past: have, plus the participle. I ate: |j'ai mangé| You saw: |tu as vu| We finished: |nous avons fini|",
+pce:"Verbs of movement use to be, and the participle agrees. He went: |il est allé| She went: |elle est allée| We left: |nous sommes partis|",
+fproche:"Going to: aller plus the verb. I'm going to eat: |je vais manger| We're going to leave: |nous allons partir|",
+imp:"Commands drop the pronoun. Look: |regarde| Let's go: |allons| Come, polite: |venez| Don't speak: |ne parle pas|",
+comp:"More is plus, less is moins. Bigger: |plus grand| Less expensive: |moins cher| Better: |meilleur| The best: |le meilleur|",
+part:"Some. Some bread: |du pain| Some meat: |de la viande| Some water: |de l'eau| After not, only de. No bread: |pas de pain|",
+impf:"Was doing, or used to do. I was speaking: |je parlais| We were eating: |nous mangions| It was cold: |il faisait froid|",
+fut:"The future adds endings to the whole verb. I will speak: |je parlerai| We will finish: |nous finirons| I will go: |j'irai|",
+refl:"The small pronoun goes before the verb. I get up: |je me lève| You get up: |tu te lèves| She got up: |elle s'est levée|",
+pron:"It and them go before the verb. I see him: |je le vois| I see her: |je la vois| I ate it: |je l'ai mangé|",
+rel:"Qui is the subject, que the object. The man who sings: |l'homme qui chante| The book that I read: |le livre que je lis|",
+cond:"Would: the future stem with the past endings. I would like: |je voudrais| We would go: |nous irions| It would be good: |ce serait bien|",
+subj:"After want and must comes the subjunctive. I want you to come: |je veux que tu viennes| We must leave: |il faut que nous partions|",
+pqp:"Had done. I had eaten: |j'avais mangé| She had left: |elle était partie| We had seen: |nous avions vu|",
+passive:"To be plus the participle. The door is opened: |la porte est ouverte| The letter was written: |la lettre a été écrite|"};
+
+const PACKS={},MAXL=8,LEVELS=["A1","A2","B1","B2","C1"];let P={p:{}},CARDS=[],BYID={},PK=null,SKILLS={};
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+
+function accepts(seqs){const out=new Set();
+  for(const seq of seqs){let acc=[""];for(const slot of seq){const nx=[];for(const a of acc)for(const s of slot)nx.push(a+" "+s);acc=nx.length>6000?nx.slice(0,6000):nx;}
+    acc.forEach(x=>out.add(norm(x)));}
+  return out;}
+function canon(seqs){return seqs[0].map(s=>s[0]).filter(Boolean).join(" ").replace(/\s+/g," ").replace(/' /g,"'").replace(/ ([?!])/g,"$1").trim();}
+
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const EN_SUBJ=()=>["I","you",Math.random()<.5?"he":"she","we","you (pl.)","they"];
+const enOf=c=>c.en.split(";")[0].replace(/^a /,"").trim();
+const enBase=c=>enOf(c).replace(/^to /,"");
+function compEn(E,LA){const IR={far:"farther",little:"less",much:"more",good:"better",bad:"worse"};if(IR[E])return IR[E];
+  const L=(LA||[]).find(a=>a[1]===E);if(L)return L[2];
+  if(/\s/.test(E)||E.length>6||/ed$|ing$|ful$|ous$|ive$|al$|ic$/.test(E))return"more "+E;
+  if(/^(big|hot|thin|fat|wet|sad|red)$/.test(E))return E+E.slice(-1)+"er";if(/y$/.test(E))return E.slice(0,-1)+"ier";if(/e$/.test(E))return E+"r";return E+"er";}
+function enV(v,p,tense,neg){const e=v.en,s3=p===2,be=["am","are","is","are","are","are"][p],was=(p===0||p===2)?"was":"were";
+  switch(tense){
+  case"pres":return neg?(s3?"doesn't ":"don't ")+e[0]:(s3?e[1]:e[0]);
+  case"past":return neg?"didn't "+e[0]:e[2];
+  case"prog":return be+" "+e[4];
+  case"fut":return"will "+e[0];
+  case"pastprog":return v.noProg?"used to "+e[0]:was+" "+e[4];
+  case"perf":return(s3?"has ":"have ")+e[3];
+  case"pluperf":return"had "+e[3];
+  case"pastsubj":return"may have "+e[3];
+  case"cond":return"would "+e[0];
+  case"condperf":return"would have "+e[3];
+  case"want":return(s3?"wants":"want")+" to "+e[0];
+  case"can":return"can "+e[0];
+  case"must":return"must "+e[0];}}
+
+const CORE_N=[["house; home","house","houses","place thing",1,"home"],["book","book","books","text thing",1],["car","car","cars","thing wash",1],["door","door","doors","open thing",0],["window","window","windows","open thing",0],["bread","bread","bread","food",0],["water","water","water","drink",0],["tea","tea","tea","drink",0],["milk","milk","milk","drink",0],["apple","apple","apples","food",0],["rice","rice","rice","food",0],["meat","meat","meat","food",0],["cheese","cheese","cheese","food",0],["fish","fish","fish","food animal",0],["coffee","coffee","coffee","drink",0],["food","food","food","food",1],["pen","pen","pens","thing",1],["bag","bag","bags","thing open",1],["phone","phone","phones","thing",1],["key","key","keys","thing",1],["clothes","clothes","clothes","thing wash",1],["letter","letter","letters","text thing",1],["newspaper","newspaper","newspapers","text thing",0],["city","city","cities","place",1,"to the city"],["school","school","schools","place",1,"to school"],["shop","shop","shops","place",1,"to the shop"],["park","park","parks","place",0,"to the park"],["university","university","universities","place",1,"to university"],["room","room","rooms","place",1,"to the room"],["restaurant","restaurant","restaurants","place",0,"to the restaurant"],["hospital","hospital","hospitals","place",0,"to the hospital"],["garden","garden","gardens","place",1,"to the garden"],["friend","friend","friends","person",1],["teacher","teacher","teachers","person",1],["child","child","children","person",1],["doctor","doctor","doctors","person",1],["mother","mother","mothers","person",1],["father","father","fathers","person",1],["brother","brother","brothers","person",1],["sister","sister","sisters","person",1],["cat","cat","cats","animal",1],["dog","dog","dogs","animal",1],["table","table","tables","thing",1],["chair","chair","chairs","thing",0],["plate","plate","plates","thing wash",0],["glass (for drinking)","glass","glasses","thing wash",0],["shoe","shoe","shoes","thing",1],["fruit","fruit","fruits","food",0],["gift","gift","gifts","thing",1],["song","song","songs","media",0],["film","film","films","media",0],["word","word","words","word",0],["question","question","questions","word",0]];
+const CORE_A=[["big","big","bigger","thing place animal"],["small","small","smaller","thing place animal"],["new","new","newer","thing text place"],["old (thing)","old","older","thing text place"],["beautiful","beautiful","more beautiful","thing place animal text"],["good","good","better","thing text place food drink person animal"],["bad","bad","worse","thing text place food drink"],["clean","clean","cleaner","thing place"],["dirty","dirty","dirtier","thing place"],["cheap","cheap","cheaper","thing food text"],["expensive","expensive","more expensive","thing food place"],["warm","warm","warmer","food drink place"],["cold","cold","colder","food drink place"],["delicious","delicious","more delicious","food drink"],["sweet","sweet","sweeter","food drink"],["tired","tired","more tired","person animal pp"],["happy","happy","happier","person pp"],["kind","kind","kinder","person animal pp"],["young","young","younger","person pp"],["old (person)","old","older","person animal pp"],["long; tall","tall","taller","person pp"],["interesting","interesting","more interesting","text place"],["fresh","fresh","fresher","food drink"],["hungry","hungry","hungrier","pp animal"],["thirsty","thirsty","thirstier","pp"],["sick","sick","sicker","pp animal"],["ready","ready","readier","pp food"],["sad","sad","sadder","pp person"]];
+const CORE_V=[{"k":"to go","en":["go","goes","went","gone","going"],"intr":1,"place":1},{"k":"to come","en":["come","comes","came","come","coming"],"intr":1,"place":1},{"k":"to eat","en":["eat","eats","ate","eaten","eating"],"intr":1,"obj":"food","pass":1},{"k":"to drink","en":["drink","drinks","drank","drunk","drinking"],"intr":1,"obj":"drink","pass":1},{"k":"to see","en":["see","sees","saw","seen","seeing"],"obj":"thing person animal place media","noProg":1,"pass":1},{"k":"to read","en":["read","reads","read","read","reading"],"intr":1,"obj":"text word","pass":1},{"k":"to write","en":["write","writes","wrote","written","writing"],"intr":1,"obj":"text word","pass":1},{"k":"to buy","en":["buy","buys","bought","bought","buying"],"obj":"food drink text thing","pass":1},{"k":"to sleep","en":["sleep","sleeps","slept","slept","sleeping"],"intr":1},{"k":"to sit","en":["sit","sits","sat","sat","sitting"],"intr":1},{"k":"to bring","en":["bring","brings","brought","brought","bringing"],"obj":"food drink text thing","pass":1},{"k":"to wash","en":["wash","washes","washed","washed","washing"],"obj":"wash","pass":1},{"k":"to cook","en":["cook","cooks","cooked","cooked","cooking"],"obj":"food","pass":1},{"k":"to close","en":["close","closes","closed","closed","closing"],"obj":"open","pass":1},{"k":"to understand","en":["understand","understands","understood","understood","understanding"],"intr":1,"noProg":1},{"k":"to know (a fact)","en":["know","knows","knew","known","knowing"],"intr":1,"noProg":1,"noModal":1},{"k":"to work","en":["work","works","worked","worked","working"],"intr":1},{"k":"to speak","en":["speak","speaks","spoke","spoken","speaking"],"intr":1},{"k":"to play","en":["play","plays","played","played","playing"],"intr":1},{"k":"to learn","en":["learn","learns","learned","learned","learning"],"intr":1},{"k":"to open","en":["open","opens","opened","opened","opening"],"obj":"open","pass":1},{"k":"to find","en":["find","finds","found","found","finding"],"obj":"thing text","noProg":1,"pass":1},{"k":"to like; to love","en":["like","likes","liked","liked","liking"],"obj":"food drink text thing person animal place media","noProg":1,"stative":1},{"k":"to help","en":["help","helps","helped","helped","helping"],"intr":1}];
+
+
+// ===================== French pack =====================
+PACKS.fr={code:"fr",flag:"🇫🇷",native:"Français",name:"French",dir:"ltr",font:null,
+levels:["A1","A2","B1","B2","C1"],raw:"#A1\nhello|bonjour/salut|x\ngoodbye|au revoir/salut|x\nthank you|merci|x\nplease|s'il vous plaît/s'il te plaît|x\nyes|oui|x\nno|non|x\nexcuse me; sorry|excusez-moi/pardon/désolé|x\ngood|bon|a\nbad|mauvais|a\nname|nom|m\nI|je|x\nyou (singular)|tu|x\nhe; she|il/elle|x\nwe|nous|x\nyou (plural, polite)|vous|x\nthey|ils/elles|x\nthis|ce/cette|x\nthat|ce/cette|x\nhere|ici|x\nthere|là/là-bas|x\nwhat|quoi/que|x\nwho|qui|x\nwhere|où|x\nwhy|pourquoi|x\nhow|comment|x\nhow many|combien|x\nhow much|combien|x\nwhich|quel/quelle|x\none|un/une|x\ntwo|deux|x\nthree|trois|x\nfour|quatre|x\nfive|cinq|x\nsix|six|x\nseven|sept|x\neight|huit|x\nnine|neuf|x\nten|dix|x\neleven|onze|x\ntwelve|douze|x\ntwenty|vingt|x\nthirty|trente|x\nforty|quarante|x\nfifty|cinquante|x\nhundred|cent|x\nthousand|mille|x\nmother|mère/maman|f\nfather|père/papa|m\nbrother|frère|m\nsister|sœur|f\nson; boy|fils/garçon|m\ndaughter; girl|fille|f\nchild|enfant|mf\nhusband|mari|m\nwife; woman|femme|f\nfamily|famille|f\ngrandmother|grand-mère|f\ngrandfather|grand-père|m\nfriend|ami/amie|m\nman|homme|m\nperson|personne|f\npeople|gens|mpl\nbaby|bébé|m\nhead|tête|f\neye|œil|m\near|oreille|f\nnose|nez|m\nmouth|bouche|f\ntooth|dent|f\nhand|main|f\nfoot; leg|pied/jambe|m\nface|visage|m\nhair|cheveux|mpl\nheart|cœur|m\nbody|corps|m\nwater|eau|f\nbread|pain|m\nrice|riz|m\nmeat|viande|f\nchicken|poulet|m\nfish|poisson|m\negg|œuf|m\ncheese|fromage|m\nmilk|lait|m\ntea|thé|m\ncoffee|café|m\nsugar|sucre|m\nsalt|sel|m\nfruit|fruit|m\napple|pomme|f\norange|orange|f\ngrape|raisin|m\nwatermelon|pastèque|f\ntomato|tomate|f\npotato|pomme de terre|f\nonion|oignon|m\nfood|nourriture|f\nbreakfast|petit-déjeuner|m\nlunch|déjeuner|m\ndinner|dîner|m\nyogurt|yaourt|m\nhouse; home|maison|f\nroom|chambre/pièce|f\ndoor|porte|f\nwindow|fenêtre|f\ntable|table|f\nchair|chaise|f\nbed|lit|m\nkitchen|cuisine|f\nbathroom|salle de bain|f\ntoilet|toilettes|fpl\nbook|livre|m\npen|stylo|m\npaper|papier|m\nphone|téléphone|m\ncar|voiture|f\nkey|clé/clef|f\nbag|sac|m\nclothes|vêtements|mpl\nshoe|chaussure|f\ncity|ville|f\ncountry|pays|m\nstreet|rue|f\nschool|école|f\nuniversity|université|f\nshop|magasin/boutique|m\nbazaar; market|marché|m\nhospital|hôpital|m\nrestaurant|restaurant|m\nhotel|hôtel|m\nbank|banque|f\npark|parc|m\nairport|aéroport|m\nstation|gare|f\nwork; job|travail|m\noffice|bureau|m\nday|jour|m\nnight|nuit|f\nmorning|matin|m\nafternoon|après-midi|m\ntoday|aujourd'hui|x\ntomorrow|demain|x\nyesterday|hier|x\nweek|semaine|f\nmonth|mois|m\nyear|an/année|m\nhour; clock|heure|f\nminute|minute|f\nnow|maintenant|x\ntime|temps|m\nSaturday|samedi|x\nSunday|dimanche|x\nMonday|lundi|x\nTuesday|mardi|x\nWednesday|mercredi|x\nThursday|jeudi|x\nFriday|vendredi|x\nbig|grand|a\nsmall|petit|a\nnew|nouveau|a\nold (thing)|vieux/ancien|a\nold (person)|vieux/âgé|a\nyoung|jeune|a\nwarm|chaud|a\ncold|froid|a\nbeautiful|beau/joli|a\nlong; tall|grand/long|a\nshort|court/petit|a\nhappy|heureux/content|a\nsad|triste|a\ntired|fatigué|a\nhungry|affamé|a\nthirsty|assoiffé|a\neasy|facile|a\ndifficult|difficile|a\ncheap|bon marché|x\nexpensive|cher|a\nvery|très|x\na lot; much|beaucoup|x\nlittle; few|peu|x\nfar|loin|x\nnear|près|x\nfast|rapide/vite|a\nslow|lent|a\nclean|propre|a\ndirty|sale|a\nsick|malade|a\nready|prêt|a\nwhite|blanc|a\nblack|noir|a\nred|rouge|a\nblue|bleu|a\ngreen|vert|a\nyellow|jaune|a\nto go|aller|v\nto come|venir|v\nto eat|manger|v\nto drink|boire|v\nto see|voir|v\nto do; to make|faire|v\nto say|dire|v\nto want|vouloir|v\nto be able|pouvoir|v\nto know (a fact)|savoir|v\nto know (a person)|connaître|v\nto have|avoir|v\nto be|être|v\nto become|devenir|v\nto give|donner|v\nto take; to get|prendre|v\nto buy|acheter|v\nto sell|vendre|v\nto read|lire|v\nto write|écrire|v\nto speak|parler|v\nto listen|écouter|v\nto hear|entendre|v\nto sleep|dormir|v\nto sit|s'asseoir|v\nto stand|être debout/se lever|v\nto work|travailler|v\nto live|vivre/habiter|v\nto learn|apprendre|v\nto understand|comprendre|v\nto open|ouvrir|v\nto close|fermer|v\nto put|mettre|v\nto bring|apporter|v\nto find|trouver|v\nto like; to love|aimer|v\nto wait|attendre|v\nto walk|marcher|v\nto run|courir|v\nto cook|cuisiner|v\nto wash|laver|v\nto play|jouer|v\nto ask|demander|v\nto help|aider|v\nto pay|payer|v\nto call (phone)|appeler|v\nto arrive|arriver|v\nto begin|commencer|v\nto finish|finir/terminer|v\nto think|penser|v\nto laugh|rire|v\nto cry|pleurer|v\nto show|montrer|v\nto send|envoyer|v\nmoney|argent|m\nquestion|question|f\nanswer|réponse|f\nword|mot|m\nlanguage; tongue|langue|f\nEnglish (language)|anglais|m\nweather; air|temps/air|m\nsun|soleil|m\nmoon|lune|f\nrain|pluie|f\nsnow|neige|f\nsea|mer|f\nmountain|montagne|f\ntree|arbre|m\nflower|fleur|f\ndog|chien|m\ncat|chat|m\nbird|oiseau|m\nhorse|cheval|m\nwith|avec|x\nwithout|sans|x\nand|et|x\nor|ou|x\nbut|mais|x\nin|dans/en|x\nfrom|de|x\nto (towards)|à/vers|x\non|sur|x\nunder|sous|x\nalso; too|aussi|x\nonly|seulement|x\nagain|encore/de nouveau|x\nalways|toujours|x\nnever|jamais|x\nsometimes|parfois/quelquefois|x\nall; everyone|tout le monde/tous|x\nthing|chose|f\nsomething|quelque chose|x\nnothing|rien|x\nthirteen|treize|x\nfourteen|quatorze|x\nfifteen|quinze|x\nsixteen|seize|x\nseventeen|dix-sept|x\neighteen|dix-huit|x\nnineteen|dix-neuf|x\nsixty|soixante|x\nseventy|soixante-dix|x\neighty|quatre-vingts|x\nninety|quatre-vingt-dix|x\ntwo hundred|deux cents|x\nmillion|million|x\nzero|zéro|x\nnumber|nombre/numéro|m\nhalf|moitié/demi|x\nsecond (2nd)|deuxième/second|x\nthird|troisième|x\ncolour|couleur|f\nbrown|marron/brun|a:inv\ngrey|gris|a:grise\npink|rose|a\norange (colour)|orange|a:inv\npurple|violet|a:violette\narm|bras|m\nfinger|doigt|m\nneck|cou|m\nback (body)|dos|m\nstomach; belly|ventre|m\nknee|genou|m\nskin|peau|f\nblood|sang|m\nlip|lèvre|f\nshoulder|épaule|f\ncucumber|concombre|m\ncarrot|carotte|f\nlemon|citron|m\nbanana|banane|f\nmelon|melon|m\ncherry|cerise|f\npeach|pêche|f\nstrawberry|fraise|f\nbean|haricot|m\npepper|poivre|m\ngarlic|ail|m\njuice|jus|m\nice cream|glace|f\ncake|gâteau|m\nwall|mur|m\nfloor|sol/plancher|m\nceiling|plafond|m\nstairs|escalier|m\nroof|toit|m\nlamp; light|lampe|f\ncarpet|tapis|m\nsofa|canapé|m\ncupboard|placard/armoire|m\nfridge|frigo/réfrigérateur|m\ntelevision|télévision/télé|f\nmirror|miroir|m\ntowel|serviette|f\nsoap|savon|m\napartment|appartement|m\nshirt|chemise|f\ntrousers|pantalon|m\ncoat; jacket|manteau/veste|m\nhat|chapeau|m\nsock|chaussette|f\nheadscarf|foulard|m\nglasses|lunettes|fpl\nwristwatch|montre|f\nring|bague|f\nanimal|animal|m\ncow|vache|f\nsheep|mouton|m\ngoat|chèvre|f\nmouse|souris|f\nlion|lion|m\nfly (insect)|mouche|f\nfire|feu|m\nstone|pierre|f\nice|glace|f\ncloud|nuage|m\nforest|forêt|f\nlake|lac|m\nisland|île|f\nlight (noun)|lumière|f\nugly|laid/moche|a\nfat|gros|a\nthin|mince/maigre|a\nwide|large|a\nnarrow|étroit|a\ndeep|profond|a\ndark|sombre/foncé|a\nbright; switched on|allumé/clair|x\nwet|mouillé|a\ndry|sec|a\nhard (not soft)|dur|a\nsoft|doux/mou|a\nround|rond|a\nalive|vivant|a\ndead|mort|a\nmarried|marié|a\nsingle (unmarried)|célibataire|a\nhealthy|en bonne santé/sain|a:inv\nto go out|sortir|v\nto stay|rester|v\nto shop|faire les courses/faire du shopping|v\nto clean|nettoyer|v\nto watch|regarder|v\nto count|compter|v\nto smile|sourire|v\nto kiss|embrasser|v\nto hold; to keep|tenir/garder|v\nto look|regarder|v\nto look for|chercher|v\nto turn on|allumer|v\nto turn off|éteindre|v\neverything|tout|x\nsomeone|quelqu'un|x\nnobody|personne|x\nother|autre|a\nmore|plus|x\nless|moins|x\nbest|meilleur|a\nalready; previously|déjà|x\nevery|chaque|x\nevery day|tous les jours|x\noften|souvent|x\npharmacy|pharmacie|f\nbakery|boulangerie|f\nsupermarket|supermarché|m\nlibrary|bibliothèque|f\nmuseum|musée|m\ncinema|cinéma|m\npost office|bureau de poste/poste|m\npolice|police|f\nsquare (in a city)|place|f\nbridge|pont|m\nbuilding|bâtiment/immeuble|m\nchurch|église|f\nweekend|week-end|m\nnoon|midi|x\nmidnight|minuit|x\nsecond (time)|seconde|f\ndate (calendar)|date|f\nday after tomorrow|après-demain|x\nday before yesterday|avant-hier|x\ntonight|ce soir|x\nthis year|cette année|x\nlast year|l'année dernière/l'an dernier|x\ntrip; travel|voyage|m\nticket|billet/ticket|m\ntrain|train|m\nbus|bus/autobus|m\nairplane|avion|m\ntaxi|taxi|m\nroad; way|route/chemin|f\nmap|carte|f\npassport|passeport|m\nsuitcase|valise|f\nleft|gauche|x\nright (direction)|droite|x\nstraight ahead|tout droit|x\nnorth|nord|m\nsouth|sud|m\neast|est|m\nwest|ouest|m\nvillage|village|m\nriver|rivière/fleuve|f\ndesert|désert|m\ngarden|jardin|m\nsky|ciel|m\nstar|étoile|f\nwind|vent|m\nseason|saison|f\nspring|printemps|m\nsummer|été|m\nautumn|automne|m\nwinter|hiver|m\ndoctor|médecin/docteur|m\nteacher|professeur/enseignant|m\nuniversity student|étudiant/étudiante|m\npupil|élève|mf\nengineer|ingénieur|m\nworker|ouvrier/travailleur|m\nboss; manager|patron/chef|m\ncolleague|collègue|mf\nneighbour|voisin/voisine|m\nguest|invité/invitée|m\nparty|fête/soirée|f\nwedding|mariage|m\nbirthday|anniversaire|m\ngift|cadeau|m\nholidays|vacances|fpl\nfilm|film|m\nmusic|musique|f\nsong|chanson|f\ngame|jeu|m\nsport|sport|m\nfootball|football/foot|m\nnewspaper|journal|m\nletter|lettre|f\npicture; photo|photo/image|f\ncomputer|ordinateur|m\nprice|prix|m\nbottle|bouteille|f\nglass (for drinking)|verre|m\nplate|assiette|f\nspoon|cuillère/cuiller|f\nfork|fourchette|f\nknife|couteau|m\noil|huile|f\n#A2\nbutter|beurre|m\nhoney|miel|m\nwalnut|noix|f\npastry; sweets|pâtisserie/gâteaux|f\nsweet|sucré|a\nsour|acide/aigre|a\nsalty|salé|a\nbitter|amer|a\ndelicious|délicieux|a\nfull (after eating)|rassasié|a\nempty|vide|a\nfull|plein|a\nheavy|lourd|a\nlight (weight)|léger|a\nstrong|fort|a\nweak|faible|a\nrich|riche|a\npoor|pauvre|a\ncrowded; busy|bondé/animé|a\nquiet|calme/tranquille|a\nangry|en colère/fâché|a:inv\nkind|gentil/aimable|a\nlazy|paresseux|a\nclever|intelligent/malin|a\nfunny|drôle/amusant|a\nfamous|célèbre/connu|a\nimportant|important|a\ndifferent|différent|a\nsame|même|a\ncorrect; right|correct/juste|a\nwrong|faux/incorrect|a\npossible|possible|a\nfree (of charge)|gratuit|a\nfree (unoccupied)|libre|a\nopen|ouvert|a\nclosed|fermé|a\nfirst|premier|a\nlast|dernier|a\nnext|prochain/suivant|a\nbefore|avant|x\nafter|après|x\nearly|tôt/de bonne heure|x\nlate|tard/en retard|x\nsoon|bientôt|x\nstill; yet|encore/toujours|x\nmaybe|peut-être|x\ntogether|ensemble|x\nalone|seul|a\nenough|assez|x\nreally|vraiment|x\nbecause|parce que|x\nif|si|x\nso; then|donc/alors|x\nuntil|jusqu'à|x\nbetween|entre|x\nnext to|à côté de|x\nin front of|devant|x\nbehind|derrière|x\ninside|dedans/à l'intérieur|x\noutside|dehors/à l'extérieur|x\nup; above|en haut/au-dessus|x\ndown; below|en bas/en dessous|x\nto travel|voyager|v\nto rent|louer|v\nto change|changer|v\nto choose|choisir|v\nto forget|oublier|v\nto remember|se souvenir/se rappeler|v\nto try|essayer|v\nto use|utiliser|v\nto fall|tomber|v\nto throw|jeter/lancer|v\nto pull; to draw|tirer/dessiner|v\nto lose|perdre|v\nto win|gagner|v\nto meet|rencontrer|v\nto marry|épouser/se marier|v\nto dance|danser|v\nto sing|chanter|v\nto swim|nager|v\nto drive|conduire|v\nto fly|voler|v\nto return|revenir/rentrer/retourner|v\nto enter|entrer|v\nto get up|se lever|v\nto wake up|se réveiller|v\nto wear|porter|v\nto rest|se reposer|v\nto hurt; to ache|faire mal|v\nto believe|croire|v\nto explain|expliquer|v\nto repeat|répéter|v\nto teach|enseigner/apprendre|v\nto study|étudier|v\nto cut|couper|v\nto build|construire|v\nto break|casser/briser|v\nto burn|brûler|v\nto hit|frapper|v\nto be afraid|avoir peur|v\nto decide|décider|v\nto spend (time)|passer|v\nto invite|inviter|v\nto thank|remercier|v\nto get tired|se fatiguer|v\nto take a photo|prendre une photo|v\nto be born|naître|v\ndriver|chauffeur/conducteur|m\ncook; chef|cuisinier/chef|m\nnurse|infirmier/infirmière|m\nlawyer|avocat/avocate|m\nfarmer|agriculteur/fermier|m\nshopkeeper|commerçant|m\nbaker|boulanger/boulangère|m\ntailor|tailleur/couturier|m\nsoldier|soldat|m\nartist|artiste|mf\nsinger|chanteur/chanteuse|m\nactor|acteur/actrice|m\njournalist|journaliste|mf\nemployee|employé/employée|m\npilot|pilote|mf\ndentist|dentiste|mf\nhairdresser|coiffeur/coiffeuse|m\nwaiter|serveur/serveuse|m\nmerchant|marchand/commerçant|m\nheadache|mal de tête|m\nfever|fièvre|f\na cold (illness)|rhume|m\ncough|toux|f\npill|comprimé/pilule|m\ninjection|piqûre/injection|f\nappointment; turn|rendez-vous/tour|m\nwound|blessure|f\naccident|accident|m\nemergency|urgence|f\nambulance|ambulance|f\npatient (noun)|patient/patiente|m\nto catch a cold|attraper un rhume|v\nto cough|tousser|v\nshopping|courses/shopping|fpl\ncustomer|client/cliente|m\nseller|vendeur/vendeuse|m\ndiscount|réduction/remise|f\ncash|espèces/liquide|fpl\nbank card|carte bancaire|f\nsize|taille/pointure|f\nsmall change (money)|monnaie|f\ncoin|pièce|f\nvisa|visa|m\nborder|frontière|f\ntourist|touriste|mf\nguide|guide|m\nreservation|réservation|f\narrival|arrivée|f\nflight|vol|m\nmetro|métro|m\nbicycle|vélo/bicyclette|m\nmotorbike|moto|f\nship|bateau/navire|m\nboat|bateau/barque|m\ntraffic|circulation/trafic|f\ncrossroads|carrefour|m\ncorner|coin|m\naddress|adresse|f\ndistance|distance|f\nkilometre|kilomètre|m\nbored|ennuyé|a\nexcited|excité/enthousiaste|a\nsurprised|surpris|a:surprise\njealous|jaloux|a\nshy|timide|a\nbrave|courageux|a\nfriendly; close|amical/proche|a\nrude|impoli/grossier|a\nhardworking|travailleur/travailleuse|a:travailleuse\ntalkative|bavard|a\npatient (adjective)|patient|a\nlucky|chanceux|a\nunlucky|malchanceux|a\ndish; container|plat/récipient|m\nto wash the dishes|faire la vaisselle|v\nto iron|repasser|v\nto sweep; to vacuum|balayer/passer l'aspirateur|v\nto tidy up|ranger|v\nrent|loyer|m\nlandlord|propriétaire|mf\nelectricity|électricité|f\ngas|gaz|m\nheater|radiateur/chauffage|m\nclass|classe/cours|f\nlesson|leçon/cours|f\nhomework|devoirs|mpl\nnotebook|cahier/carnet|m\npencil|crayon|m\nboard (classroom)|tableau|m\ngrade; mark|note|f\ndictionary|dictionnaire|m\nsentence|phrase|f\nletter (of alphabet)|lettre|f\nalphabet|alphabet|m\nmathematics|mathématiques/maths|fpl\ngeography|géographie|f\nphysics|physique|f\nchemistry|chimie|f\nbiology|biologie|f\nmeeting|réunion|f\ninterview|entretien/interview|m\nunemployed|au chômage/chômeur|a:inv\nleave (from work)|congé|m\nemail|e-mail/courriel|m\nmessage|message|m\nhobby|loisir/passe-temps|m\nwalk; hike|promenade/randonnée|f\npicnic|pique-nique|m\ncamera|appareil photo|m\npainting|peinture/tableau|f\nchess|échecs|mpl\nball|ballon/balle|m\nteam|équipe|f\nmatch; competition|match/compétition|m\nplayer|joueur/joueuse|m\nmountaineering|alpinisme|m\nswimming pool|piscine|f\nconcert|concert|m\ntheatre|théâtre|m\nnovel|roman|m\nrelative (family)|parent/proche|m\naunt (father's sister)|tante|f\naunt (mother's sister)|tante|f\nuncle (father's brother)|oncle|m\nuncle (mother's brother)|oncle|m\ngrandchild|petit-enfant/petit-fils/petite-fille|m\nbride|mariée|f\ngroom; son-in-law|marié/gendre|m\ntwins|jumeaux/jumelles|mpl\nparents|parents|mpl\ninteresting|intéressant|a\nboring|ennuyeux|a\nstrange|étrange/bizarre|a\nnormal; ordinary|normal/ordinaire|a\ncomfortable|confortable|a\nterrible|terrible/affreux|a\nexcellent|excellent|a\ncomplete; perfect|complet/parfait|a\nwhole|entier|a\nreal|vrai/réel|a\nfake|faux|a\nfresh|frais|a\nraw|cru|a\ncooked|cuit|a\nhot (to the touch)|chaud/brûlant|a\nspicy|épicé/piquant|a\nlocal|local|a\ninternational|international|a\nspecial|spécial|a\nsimilar|semblable/similaire|a\nbusy (person)|occupé|a\nrecently|récemment|x\nlater|plus tard|x\nimmediately|immédiatement/tout de suite|x\ndefinitely|certainement/sûrement|x\nprobably|probablement|x\nunfortunately|malheureusement|x\nfortunately|heureusement|x\nonce|une fois|x\ntwice|deux fois|x\neverywhere|partout|x\nsomewhere|quelque part|x\nnowhere|nulle part|x\nanyway|de toute façon/en tout cas|x\ntoo much|trop|x\nthis much; so much|tellement/autant|x\nto repair|réparer|v\nto fill|remplir|v\nto empty|vider|v\nto pass (time)|passer|v\nto pass (an exam)|réussir|v\nto lose (a game)|perdre|v\nto jump|sauter|v\nto climb; go up|monter|v\nto go down|descendre|v\nto turn (direction)|tourner|v\nto park|se garer/garer|v\nto cross (a street)|traverser|v\nto book; to reserve|réserver|v\nto cancel|annuler|v\nto order (food)|commander|v\nto taste|goûter|v\nto boil|bouillir|v\nto fry|frire/faire frire|v\nto mix|mélanger|v\nto pour; to spill|verser/renverser|v\nto share; to divide|partager/diviser|v\nto hug|serrer dans ses bras/embrasser|v\nto celebrate|fêter/célébrer|v\nto congratulate|féliciter|v\nto apologise|s'excuser|v\nto lie (tell lies)|mentir|v\nto promise|promettre|v\nto shout|crier|v\nto knock (on a door)|frapper|v\nto push|pousser|v\nto lift; to pick up|soulever/ramasser|v\nto hang|accrocher/suspendre|v\nto hide|cacher/se cacher|v\nto get lost|se perdre|v\nto be late|être en retard|v\nto hurry|se dépêcher|v\nto get dressed|s'habiller|v\nto take off (clothes)|enlever/retirer|v\nto brush teeth|se brosser les dents|v\nto shave|se raser|v\nto take a shower|prendre une douche/se doucher|v\nto rain|pleuvoir|v\nto snow|neiger|v\nto plant|planter|v\nto pick (fruit)|cueillir|v\nto feed|nourrir|v\nto grow up|grandir|v\nto get old|vieillir|v\nto get divorced|divorcer|v\nto move house|déménager|v\nto drop by; to visit|passer voir/rendre visite|v\nto note down|noter|v\nto print|imprimer|v\nto type|taper|v\nto sign|signer|v\nto check|vérifier|v\nto measure|mesurer|v\nto weigh|peser|v\nnoise|bruit|m\nvoice; sound|voix/son|f\nsmell|odeur|f\ntaste; flavour|goût/saveur|m\nshape|forme|f\nweight|poids|m\nheight (of a person)|taille|f\ncelebration; festival|fête/festival|f\nhabit|habitude|f\nplan; programme|plan/programme|m\nfight; quarrel|dispute/bagarre|f\njoke|blague/plaisanterie|f\nsecret|secret|m\ninvitation|invitation|f\nlist|liste|f\nbox|boîte/carton|f\nbasket|panier|m\nrubbish|déchets/ordures|mpl\npiece|morceau|m\npart; section|partie|f\nside|côté|m\nmiddle|milieu|m\nend|fin|f\nbeginning|début/commencement|m\npot|casserole/marmite|f\npan|poêle|f\nkettle|bouilloire|f\nteapot|théière|f\noven|four|m\nstove|cuisinière|f\nblanket|couverture|f\npillow|oreiller|m\nsheet (bed)|drap|m\ncurtain|rideau|m\ndrawer|tiroir|m\nshelf|étagère|f\ntap; faucet|robinet|m\nbathtub|baignoire|f\ntoothbrush|brosse à dents|f\ntoothpaste|dentifrice|m\nshampoo|shampooing|m\ncomb|peigne|m\nscissors|ciseaux|mpl\nneedle|aiguille|f\nthread|fil|m\nbutton|bouton|m\npocket|poche|f\nbelt|ceinture|f\nboots|bottes|fpl\nslippers|chaussons/pantoufles|mpl\ngloves|gants|mpl\numbrella|parapluie|m\nwallet|portefeuille|m\njewellery|bijoux|mpl\ngold|or|m\nsilver|argent|m\niron (metal)|fer|m\nwood|bois|m\nglass (material)|verre|m\nplastic|plastique|m\ncotton|coton|m\nwool|laine|f\nleather|cuir|m\nrope|corde|f\nnail (metal)|clou|m\nhammer|marteau|m\nladder|échelle|f\nbucket|seau|m\ncandle|bougie|f\nbattery|pile/batterie|f\ncharger|chargeur|m\nscreen|écran|m\nkeyboard|clavier|m\npassword|mot de passe|m\nwebsite|site web/site internet|m\nvideo|vidéo|f\nnews programme|journal télévisé/informations|m\nchannel|chaîne|f\nradio|radio|f\nadvertisement|publicité/annonce|f\nmagazine|magazine/revue|m\npage|page|f\nlanguage school|école de langues|f\nteacher (university)|professeur/enseignant|m\nprofessor|professeur|m\nheadmaster|directeur/directrice|m\nclassmate|camarade de classe|mf\nbreak (rest)|pause/récréation|f\ncourse|cours/stage|m\nkindergarten|école maternelle/crèche|f\nbaby bottle|biberon|m\nnappy; diaper|couche|f\ntoy|jouet|m\ncradle|berceau|m\nto breastfeed|allaiter|v\nto put to sleep|endormir/coucher|v\nto teethe|faire ses dents|v\nfiancé; fiancée|fiancé/fiancée|m\nengagement|fiançailles|fpl\ncouple|couple|m\nwidow|veuve|f\norphan|orphelin/orpheline|m\nguest room|chambre d'amis|f\ncourtyard|cour|f\nfountain|fontaine|f\ntile|carreau/tuile|m\nbrick|brique|f\npalace|palais|m\ncastle|château|m\nruins|ruines|fpl\ncave|grotte|f\nvalley|vallée|f\nhill|colline|f\nfield; plain|champ/plaine|m\nwaterfall|cascade/chute d'eau|f\nspring (of water)|source|f\nbeach|plage|f\nwave|vague|f\nstorm|tempête/orage|f\nthunder|tonnerre|m\nlightning|éclair/foudre|m\nfog|brouillard|m\nrainbow|arc-en-ciel|m\nheat|chaleur|f\ncold (noun)|froid|m\ntemperature|température|f\ndegree|degré|m\nshadow; shade|ombre|f\ndust|poussière|f\nsoil|terre/sol|f\ngrass|herbe/gazon|f\nleaf|feuille|f\nroot|racine|f\nseed|graine|f\nrose|rose|f\ntulip|tulipe|f\njasmine|jasmin|m\npine tree|pin|m\nwolf|loup|m\nbear|ours|m\nfox|renard|m\nrabbit|lapin|m\nsnake|serpent|m\nfrog|grenouille|f\nduck|canard|m\npigeon|pigeon|m\neagle|aigle|m\nbee|abeille|f\nant|fourmi|f\nbutterfly|papillon|m\nmosquito|moustique|m\nspider|araignée|f\ntail|queue|f\nwing|aile|f\nfeather|plume|f\negg (bird)|œuf|m\nnest|nid|m\nzoo|zoo|m\nflour|farine|f\ndough|pâte|f\ncinnamon|cannelle|f\nmint|menthe|f\nparsley|persil|m\neggplant|aubergine|f\nspinach|épinards|mpl\npumpkin|citrouille/potiron|f\ncourgette|courgette|f\nmushroom|champignon|m\nfig|figue|f\n#B1\napricot|abricot|m\nplum|prune|f\npear|poire|f\nquince|coing|m\nalmond|amande|f\nraisin|raisin sec|m\nthick soup|potage/soupe|m\nomelette|omelette|f\nhot chocolate|chocolat chaud|m\ncup|tasse|f\ntray|plateau|m\nnapkin|serviette|f\nwaiter's tip|pourboire|m\nmenu|carte/menu|f\ndish of the day|plat du jour|m\ntakeaway|à emporter|x\nqueue; line|file d'attente/queue|f\nlift; elevator|ascenseur|m\nfloor (storey)|étage|m\nentrance|entrée|f\nexit|sortie|f\nsign (notice)|panneau/pancarte|m\nticket office|guichet/billetterie|m\nlost and found|objets trouvés|mpl\nparking|parking|m\npetrol station|station-service|f\npetrol|essence|f\ntyre|pneu|m\nseat belt|ceinture de sécurité|f\nfine (penalty)|amende|f\nspeed|vitesse|f\nlicence|permis|m\nlife|vie|f\nfact|fait|m\nto give back|rendre|v\ngeneral|général|a\nhistory|histoire|f\nworld|monde|m\nso that|pour que|x\npiece of news|nouvelle|f\ncase|cas|m\nto stop|arrêter|v\npolitics|politique|f\nmoment|moment|m\nlow|bas|a\ncontinuation|suite|f\naccount|compte|m\nto come to a stop|s'arrêter|v\nmoreover|de plus|x\nrequest|demande|f\nstate|état|m\nsafe|sûr|a\nsociety|société|f\nto follow|suivre|v\npoint|point|m\nreason|raison|f\nlocation|lieu|m\nby the way|au fait|x\nlaw|loi|f\nsimple|simple|a\nto find again|retrouver|v\nright|droit|m\nwar|guerre|f\ngroup|groupe|m\nline|ligne|f\nto avoid|éviter|v\nneed|besoin|m\nformer|ancien|a\ncause|cause|f\nin fact|en fait|x\nmeaning|sens|m\nway|façon|f\nto create|créer|v\neffect|effet|m\nidea|idée|f\nnumerous|nombreux|a\nsite|site|m\nview|vue|f\nto obtain|obtenir|v\nabsolutely|tout à fait|x\nhelp|aide|f\nknow-how|savoir-faire|m\nnational|national|a\nsituation|situation|f\nto continue|continuer|v\npolitical party|parti|m\nmanner|manière|f\nreport|rapport|m\nalthough|bien que|x\nregion|région|f\nto keep|garder|v\ngovernment|gouvernement|m\nparticular|particulier|a\nbusiness|entreprise|f\nlevel|niveau|m\nto allow|permettre|v\nfear|peur|f\npast|passé|m\npresent|présent|a\nsafety|sécurité|f\neven so|tout de même|x\nservice|service|m\nto put down|poser|v\nseries|série|f\nagreement|accord|m\nera|époque|f\ncertain|certain|a\narticle|article|m\nto discover|découvrir|v\nsorrow|peine|f\nall the same|quand même|x\npresident|président|m\nstrength|force|f\nexample|exemple|m\neconomic|économique|a\nto receive|recevoir|v\nresearch|recherche|f\nsystem|système|m\nhealth|santé|f\nto serve|servir|v\nair|air|m\nafter all|après tout|x\nmeasure|mesure|f\nwell-known|connu|a\nmatter|affaire|f\ncentre|centre|m\nto present|présenter|v\nurge|envie|f\nproject|projet|m\nsocial|social|a\npopulation|population|f\nadvice|conseil|m\nwhereas|alors que|x\nto kill|tuer|v\naction|action|f\npoint of view|point de vue|m\nculture|culture|f\naudience|public|m\npractical|pratique|a\nto protect|protéger|v\ndirection|direction|f\ntitle|titre|m\nfrom time to time|de temps en temps|x\nwalk|marche|f\nguy|type|m\nto die|mourir|v\ndouble|double|a\narmy|armée|f\nchoice|choix|m\nluck|chance|f\nto take part|participer|v\nreturn|retour|m\ntrust|confiance|f\nagainst|contre|x\ntechnical|technique|a\nlove|amour|m\nfashion|mode|f\nto leave (a place)|quitter|v\nmeans|moyen|m\nmeeting (encounter)|rencontre|f\norder|ordre|m\nimpossible|impossible|a\ntraining|formation|f\nabove all|avant tout|x\nto reach|atteindre|v\ngoal|but|m\nattention|attention|f\nsubject|sujet|m\norigin|origine|f\nnecessary|nécessaire|a\nto offer|offrir|v\njustice|justice|f\nminister|ministre|m\nunless|à moins que|x\noffer|offre|f\ndoubt|doute|m\nto prevent|empêcher|v\nserious|sérieux|a\nquality|qualité|f\nopinion|avis|m\nscene|scène|f\ndevelopment|développement|m\nto advise|conseiller|v\nproduction|production|f\nat least|au moins|x\ncentury|siècle|m\ntotal|total|a\npicture|image|f\nto call back|rappeler|v\nproduct|produit|m\ncountryside|campagne|f\nprogramme|programme|m\nserious (grave)|grave|a\ncup (trophy)|coupe|f\nto join|rejoindre|v\nthus|ainsi|x\nremark|propos|m\nstudy|étude|f\nage|âge|m\nvalue|valeur|f\nto add|ajouter|v\nunique|unique|a\njob|emploi|m\ncheek|joue|f\nin case|au cas où|x\nlack|manque|m\nhall|salle|f\nto defend|défendre|v\npleasure|plaisir|m\ncommon|commun|a\nactivity|activité|f\nrole|rôle|m\ncreation|création|f\nto carry out|réaliser|v\nmind|esprit|m\nexperience|expérience|f\nfor (because)|car|x\ncrazy|fou|a\nto prepare|préparer|v\nimpression|impression|f\ninterest|intérêt|m\nnature|nature|f\ninterior|intérieur|m\nfollowing|suivant|a\nto reduce|réduire|v\nannouncement|annonce|f\nmovement|mouvement|m\nbetter (adverb)|mieux|x\neconomy|économie|f\nauthor|auteur|m\nto smell|sentir|v\nfreedom|liberté|f\nrisk|risque|m\nclear|clair|a\norganisation|organisation|f\nframe|cadre|m\nwhile|pendant que|x\nto act|agir|v\npresence|présence|f\nlink|lien|m\nhistorical|historique|a\narea|zone|f\nobject|objet|m\nto accept|accepter|v\ncompany|compagnie|f\nposition (job)|poste|m\naverage|moyenne|f\nthen|puis|x\nfinal (adjective)|final|a\nto improve|améliorer|v\nnetwork|réseau|m\nwork of art|œuvre|f\ntext|texte|m\nreality|réalité|f\nto develop|développer|v\ncall|appel|m\nforeign|étranger|a\nload|charge|f\nseveral|plusieurs|x\ncheck|contrôle|m\nbrand|marque|f\nto handle|gérer|v\ntruth|vérité|f\nsuccess|succès|m\nperfect|parfait|a\nvictory|victoire|f\npath|chemin|m\nto take advantage|profiter|v\ntowards|vers|x\nadministration|administration|f\nspace|espace|m\ncapable|capable|a\nschool subject|matière|f\nsocial network|réseau social|m\nto save|sauver|v\nconstruction|construction|f\ndeparture|départ|m\nenergy|énergie|f\nequally|également|x\naccess|accès|m\nmain|principal|a\nto increase|augmenter|v\ninformation|information|f\nfield (area of work)|domaine|m\nmission|mission|f\nto support|soutenir|v\npeople (nation)|peuple|m\nclassic|classique|a\nerror|faute|f\ninstead of|au lieu de|x\ncode|code|m\nfinal|finale|f\nto produce|produire|v\nresult|résultat|m\ndecision|décision|f\ndirect|direct|a\nduty|devoir|m\ndefence|défense|f\nto take care|s'occuper|v\nedge|bord|m\naccording to|selon|x\nmajority|majorité|f\ncurrent|courant|m\nvaried|divers|a\npeace|paix|f\nto discuss|discuter|v\nstyle|style|m\nsolution|solution|f\ncriticism|critique|f\nplot of land|terrain|m\nto maintain|maintenir|v\nall of a sudden|tout à coup|x\nprivate|privé|a\neducation|éducation|f\nmodel|modèle|m\nproof|preuve|f\nto suggest|proposer|v\ncontract|contrat|m\nhuman|humain|a\nprison|prison|f\nfuture|avenir|m\nright away|tout de suite|x\nattack|attaque|f\nto replace|remplacer|v\nspeech|discours|m\nsale|vente|f\nstaff|personnel|m\nmagnificent|magnifique|a\nspoken word|parole|f\nto respect|respecter|v\nplace (spot)|endroit|m\nelsewhere|ailleurs|x\nanalysis|analyse|f\ndiet|régime|m\npopular|populaire|a\nto get back|récupérer|v\ncareer|carrière|f\ntrade|commerce|m\nduration|durée|f\nneighbourhood|quartier|m\nto treat|traiter|v\nmistake|erreur|f\nstarting from|à partir de|x\nsuperior|supérieur|a\nterritory|territoire|m\nspecies|espèce|f\nchange|changement|m\nto vote|voter|v\nrelationship|relation|f\nprinciple|principe|m\nexternal|extérieur|a\ndifference|différence|f\nbesides|d'ailleurs|x\nto express|exprimer|v\nmember|membre|m\nopening|ouverture|f\nvisit|visite|f\nobjective|objectif|m\ncurrent (present-day)|actuel|a\nto prove|prouver|v\nmemory|mémoire|f\nrespect|respect|m\nin general|en général|x\nprotection|protection|f\nperson in charge|responsable|m\nto think over|réfléchir|v\nhigh|élevé|a\ncrisis|crise|f\nsupport|soutien|m\nindustry|industrie|f\ncompetition|concours|m\nto withdraw|retirer|v\nillness|maladie|f\nespecially|surtout|x\njudge|juge|m\nglad|content|a\napp|application|f\ncommittee|comité|m\nto establish|établir|v\noperation|opération|f\nsign|signe|m\nenormous|énorme|a\ninvestigation|enquête|f\nto train|former|v\nvote|vote|m\nfinally|enfin|x\nevolution|évolution|f\nenvironment|environnement|m\nimportance|importance|f\nmodern|moderne|a\nto supply|fournir|v\nmayor|maire|m\nstruggle|lutte|f\ntreatment|traitement|m\nplay|pièce de théâtre|f\nonly if|seulement si|x\nto imagine|imaginer|v\nport|port|m\nweird|bizarre|a\npressure|pression|f\nmight|puissance|f\nfile|dossier|m\nto move forward|avancer|v\nreligion|religion|f\ndebate|débat|m\nthe moment that|dès que|x\nreligious|religieux|a\nabsence|absence|f\ndream|rêve|m\nto install|installer|v\nknowledge|connaissance|f\nuse|usage|m\nincredible|incroyable|a\nbroadcast|émission|f\ncontact|contact|m\nto convince|convaincre|v\nas much|autant|x\nexpression|expression|f\nfuture tense|futur|m\nrevolution|révolution|f\nto impose|imposer|v\ntrial|procès|m\nnatural|naturel|a\ntrend|tendance|f\nstop|arrêt|m\ncoast|côte|f\nbecause of|à cause de|x\nto recognise|reconnaître|v\nhappiness|bonheur|m\ndangerous|dangereux|a\nelection|élection|f\nbudget|budget|m\nvictim|victime|f\nto lead|mener|v\ncharacter (temperament)|caractère|m\nconsumption|consommation|f\nin particular|notamment|x\nlogical|logique|a\nseat|siège|m\nretirement|retraite|f\nto organise|organiser|v\ncandidate|candidat|m\nsurprise|surprise|f\nmerit|mérite|m\nofficial|officiel|a\nability|capacité|f\nto destroy|détruire|v\nnext (then)|ensuite|x\nbirth|naissance|f\ncourt|tribunal|m\ncapital city|capitale|f\nto judge|juger|v\ncourage|courage|m\nuseful|utile|a\nloss|perte|f\nfestival|festival|m\nto pursue|poursuivre|v\npossibility|possibilité|f\nrather|plutôt|x\ncourse (route)|parcours|m\navailable|disponible|a\nidentity|identité|f\nscientist|scientifique|m\nto preserve|conserver|v\nresponsibility|responsabilité|f\ndanger|danger|m\nsum|somme|f\nabove|au-dessus de|x\nmember of parliament|député|m\nworldwide|mondial|a\nto escape|échapper|v\nviolence|violence|f\ncharacter (in a story)|personnage|m\nbeauty|beauté|f\ndelay|retard|m\nto solve|résoudre|v\nrare|rare|a\nlecture|conférence|f\nexchange|échange|m\nin order to|afin de|x\nfaith|foi|f\ndaily life|quotidien|m\nto control|contrôler|v\nplanet|planète|f\nschool (adjective)|scolaire|a\ncontent|contenu|m\ntheory|théorie|f\nto struggle|lutter|v\ndamage|dommage|m\nagency|agence|f\nthanks to|grâce à|x\nhope|espoir|m\nprofessional|professionnel|a\nsoul|âme|f\nto notify|prévenir|v\ninsurance|assurance|f\nshow|spectacle|m\ncollection|collection|f\ncredit|crédit|m\nof course|bien sûr|x\neffective|efficace|a\nto bear|supporter|v\nconscience|conscience|f\nliving room|salon|m\ngrowth|croissance|f\nsilence|silence|m\nto delete|supprimer|v\nessential|essentiel|a\nexhibition|exposition|f\nuniverse|univers|m\nfor a long time|longtemps|x\nface (formal)|figure|f\nhero|héros|m\nto move|bouger|v\ninfluence|influence|f\nadvantage|avantage|m\npeaceful|tranquille|a\nreading|lecture|f\nto consider|considérer|v\nexercise|exercice|m\nthought|pensée|f\nthere you go|voilà|x\nfeeling|sentiment|m\ndiscovery|découverte|f\nuseless|inutile|a\nto commit|engager|v\nexam|examen|m\nyouth|jeunesse|f\nwork (book)|ouvrage|m\nmachine|machine|f\nto fight|combattre|v\nnuclear|nucléaire|a\nwhen (formal)|lorsque|x\nmemory (of something)|souvenir|m\nmethod|méthode|f\npurchase|achat|m\nrule|règle|f\nto bring back|ramener|v\nincrease|augmentation|f\nbrain|cerveau|m\noriginal|original|a\nbarely|à peine|x\nstage|étape|f\nequipment|matériel|m\nto miss|manquer|v\ngeneration|génération|f\nalcohol|alcool|m\nproud|fier|a\nbattle|bataille|f\nto hope|espérer|v\ncost|coût|m\ndrop (decrease)|baisse|f\namong|parmi|x\nheritage|patrimoine|m\nparticipation|participation|f\nprecise|précis|a\nto publish|publier|v\nagent|agent|m\nreform|réforme|f\nevent|événement|m\nindependence|indépendance|f\nto notice|remarquer|v\nprofession|métier|m\ncomplicated|compliqué|a\nalmost|presque|x\nreaction|réaction|f\nchance (luck)|hasard|m\nweapon|arme|f\nto complete|terminer|v\nwelcome|accueil|m\nintention|intention|f\npleasant|agréable|a\ncrime|crime|m\nin the middle of doing|en train de|x\nphase|phase|f\nto visit|visiter|v\nmeal|repas|m\nagriculture|agriculture|f\nsilly|bête|a\nfigure (number)|chiffre|m\nto abandon|abandonner|v\nhunting|chasse|f\nfault|défaut|m\njoy|joie|f\nnonsense|n'importe quoi|x\nto announce|annoncer|v\nschool trip|sortie scolaire|f\nhousing|logement|m\nsuperb|superbe|a\nanger|colère|f\nbehaviour|comportement|m\nto attract|attirer|v\ncondition|condition|f\neffort|effort|m\nobvious|évident|a\naround|autour de|x\nproposal|proposition|f\ndeath (of a person)|décès|m\nto specify|préciser|v\npublication|publication|f\nclimate|climat|m\nfall|chute|f\nactive|actif|a\nconflict|conflit|m\nto represent|représenter|v\nhowever|cependant|x\ncontest|compétition|f\ndrawing|dessin|m\ndescription|description|f\nsalary|salaire|m\nimmense|immense|a\nto disappear|disparaître|v\nemergency exit|issue de secours|f\ncomposure|sang-froid|m\nequality|égalité|f\napproximately|environ|x\nto refuse|refuser|v\ncomment|commentaire|m\nchildhood|enfance|f\nsolid|solide|a\ndetail|détail|m\ntrack|piste|f\nto hold back|retenir|v\nelement|élément|m\nstrategy|stratégie|f\nideal|idéal|a\nyet|pourtant|x\naspect|aspect|m\ndefinition|définition|f\nto invest|investir|v\nenemy|ennemi|m\ndemocracy|démocratie|f\npain|douleur|f\ntax|impôt|m\nridiculous|ridicule|a\nto modify|modifier|v\nhunger|faim|f\nfirst of all|d'abord|x\ninvestment|investissement|m\ndifficulty|difficulté|f\nprofile|profil|m\nto suffer|souffrir|v\nguilty|coupable|a\nshame|honte|f\nchapter|chapitre|m\nthreat|menace|f\nin the middle of|au milieu de|x\nfailure|échec|m\nto transform|transformer|v\npresentation|présentation|f\ncultural|culturel|a\nattempt|essai|m\nquantity|quantité|f\nto enrol|s'inscrire|v\nfunding|financement|m\nfactory|usine|f\nrhythm|rythme|m\npositive|positif|a\nin spite of|malgré|x\natmosphere|ambiance|f\nto seem|paraître|v\ntalent|talent|m\nadventure|aventure|f\ndocument|document|m\ndefeat|défaite|f\nfrank|franc|a\nto appreciate|apprécier|v\nrules|règlement|m\nwriting|écriture|f\nif not|sinon|x\nhole|trou|m\nordeal|épreuve|f\nto compare|comparer|v\ncompulsory|obligatoire|a\nbalance|équilibre|m\nliterature|littérature|f\nnation|nation|f\nprogress|progrès|m\nto accompany|accompagner|v\nhere is|voici|x\ntranslation|traduction|f\nsummary|résumé|m\nregional|régional|a\nbusiness competition|concurrence|f\nto attend|assister|v\ncircle|cercle|m\nhatred|haine|f\nmixture|mélange|m\ncurious|curieux|a\nexcept|sauf|x\nlegend|légende|f\nto lower|baisser|v\nmurder|meurtre|m\nreflection|réflexion|f\nonline magazine|magazine en ligne|m\ntradition|tradition|f\nto manage|diriger|v\nfinancial|financier|a\npartner|partenaire|m\nconversation|conversation|f\nduring|durant|x\nportrait|portrait|m\nto favour|favoriser|v\nprimary school|école primaire|f\nscore|score|m\nfavourable|favorable|a\ngratitude|reconnaissance|f\ninternship|stage|m\nto force|forcer|v\nfriendship|amitié|f\neach one|chacun|x\nextract|extrait|m\nconsequence|conséquence|f\nfaithful|fidèle|a\nbone|os|m\nto consult|consulter|v\nobservation|remarque|f\nstay|séjour|m\nsurveillance|surveillance|f\nprobable|probable|a\nout of|hors de|x\nto define|définir|v\nworry|souci|m\ntechnology|technologie|f\nposter|affiche|f\nshock|choc|m\nto adapt|s'adapter|v\nexcuse|excuse|f\ndesire|désir|m\nsensitive|sensible|a\nrise|hausse|f\nacross|à travers|x\nmicrophone|micro|m\nto confess|avouer|v\ntown hall|mairie|f\nfirst name|prénom|m\nhonest|honnête|a\nwait|attente|f\ntime limit|délai|m\nto confirm|confirmer|v\ndebt|dette|f\nindividual|individu|m\nsimply|simplement|x\nstrike|grève|f\nindependent|indépendant|a\nangle|angle|m\nto deliver|livrer|v\ncurrent events|actualité|f\ncaretaker|gardien|m\ntarget|cible|f\nto overtake|dépasser|v\nforgiveness|pardon|m\nvisible|visible|a\nsince (because)|puisque|x\ncomplaint|plainte|f\nstory|récit|m\nattitude|attitude|f\nto decrease|diminuer|v\nsleep|sommeil|m\ncrowd|foule|f\nsquare|carré|a\nworkshop|atelier|m\nstart of the school year|rentrée|f\nas for|quant à|x\nto pity|plaindre|v\nfire (blaze)|incendie|m\nmoral|morale|f\nmedical|médical|a\noil (petroleum)|pétrole|m\nobligation|obligation|f\nto complain|se plaindre|v\ntry|tentative|f\ncitizen|citoyen|m\nquickly|rapidement|x\neffectiveness|efficacité|f\nrest|repos|m\nordinary|ordinaire|a\nto react|réagir|v\nintelligence|intelligence|f\ncycle|cycle|m\nbeer|bière|f\ntool|outil|m\nto deceive|tromper|v\nastonishing|étonnant|a\nparticularly|particulièrement|x\nceremony|cérémonie|f\npayment|paiement|m\ntask|tâche|f\nto be wrong|se tromper|v\nwitness|témoin|m\ndemonstration|manifestation|f\ndisappointed|déçu|a\nlaboratory|laboratoire|m\nleak|fuite|f\nto smoke|fumer|v\non the contrary|au contraire|x\nwriter|écrivain|m\ninstitution|institution|f\nvirus|virus|m\ncute|mignon|a\nscholarship|bourse|f\nto exist|exister|v\nhousework|ménage|m\ncomparison|comparaison|f\nfrom now on|désormais|x\nrefusal|refus|m\ndestination|destination|f\nto admit|admettre|v\nprecious|précieux|a\nshelter|abri|m\nexplanation|explication|f\nadult|adulte|m\nregistration|inscription|f\nto eliminate|éliminer|v\nwell-behaved|sage|a\nwhile on the contrary|tandis que|x\nachievement|réussite|f\ndiploma|diplôme|m\nto evolve|évoluer|v\nimprovement|amélioration|f\nrecording|enregistrement|m\nsignature|signature|f\nhousehold|foyer|m\nviolent|violent|a\nto dream|rêver|v\ntension|tension|f\nsand|sable|m\nexactly|exactement|x\ndisappearance|disparition|f\ntrade union|syndicat|m\nexact|exact|a\nto conclude|conclure|v\npoetry|poésie|f\nwinner|vainqueur|m\nwealth|richesse|f\ncalendar|calendrier|m\ncompletely|complètement|x\nto denounce|dénoncer|v\nmadness|folie|f\nexceptional|exceptionnel|a\nexpert|expert|m\ncopy|copie|f\nfilm director|réalisateur|m\nto last|durer|v\nmood|humeur|f\nmail|courrier|m\nreasonable|raisonnable|a\neasily|facilement|x\nmastery|maîtrise|f\nto inform|informer|v\nsoftware|logiciel|m\ncanvas|toile|f\nstress|stress|m\navenue|avenue|f\nstupid|stupide|a\nto calm down|se calmer|v\naccent|accent|m\nclosing|fermeture|f\nobviously|évidemment|x\nchallenge|défi|m\nban|interdiction|f\nto flee|fuir|v\nurban|urbain|a\nplate (metal)|plaque|f\nmystery|mystère|m\nessay|rédaction|f\npacket|paquet|m\nto forbid|interdire|v\nbelow|au-dessous de|x\ndiversity|diversité|f\nlandscape|paysage|m\nmarvellous|merveilleux|a\ndimension|dimension|f\nreader|lecteur|m\nto foresee|prévoir|v\nrecipe|recette|f\nmetal|métal|m\nnegative|négatif|a\nweather forecast|météo|f\nmore (formal)|davantage|x\nfilm shoot|tournage|m\nto look after|soigner|v\npoverty|pauvreté|f\nopponent|adversaire|m\nuniversity department|faculté|f\nequal|égal|a\nto describe|décrire|v\nprofit|bénéfice|m\nthroat|gorge|f\nfrankly|franchement|x\nlarge river|fleuve|m\nappearance|apparence|f\nto demonstrate|démontrer|v\nmarketing|marketing|m\nrecent|récent|a\nemotion|émotion|f\nsteering wheel|volant|m\ndelivery|livraison|f\nto separate|séparer|v\notherwise|autrement|x\nbuilding site|chantier|m\ncell|cellule|f\nsudden|soudain|a\nshop section|rayon|m\nsuffering|souffrance|f\nto keep watch over|surveiller|v\ncatalogue|catalogue|m\nsuburb|banlieue|f\nfamily (adjective)|familial|a\nskill|compétence|f\non the other hand|en revanche|x\nopera|opéra|m\nto amuse|amuser|v\npatience|patience|f\npainter|peintre|m\nreward|récompense|f\nto have fun|s'amuser|v\nracism|racisme|m\nlegal|légal|a\nopportunity|opportunité|f\nargument (reason)|argument|m\nrarely|rarement|x\npowder|poudre|f\nto block|bloquer|v\nlie|mensonge|m\nanonymous|anonyme|a\ntiredness|fatigue|f\nlorry/camion|camion|m\nextreme poverty|misère|f\nto encourage|encourager|v\ncoal|charbon|m\nnaturally|naturellement|x\npollution|pollution|f\nself-reliant|autonome|a\nvolunteer|volontaire|m\ndisaster|catastrophe|f\nto function|fonctionner|v\nhelmet|casque|m\ncolumn|colonne|f\ntobacco|tabac|m\nbrilliant|brillant|a\nto interest|intéresser|v\nweakness|faiblesse|f\ntoo bad|tant pis|x\nbench|banc|m\npride|fierté|f\ngraph|graphique|m\nto guarantee|garantir|v\nprescription|ordonnance|f\ntender|tendre|a\nmisfortune|malheur|m\nbeard|barbe|f\nin the past|autrefois|x\nto be unaware of|ignorer|v\ncuriosity|curiosité|f\njourney|trajet|m\npermanent|permanent|a\nsmoke|fumée|f\nsuit|costume|m\nto negotiate|négocier|v\nrental|location|f\ntale|conte|m\ngently|doucement|x\nstatue|statue|f\nmonument|monument|m\nstrict|sévère|a\nto please|plaire|v\nimagination|imagination|f\nrate (price)|tarif|m\nleg|jambe|f\ncomfort|confort|m\nto raise (bring up)|élever|v\nlively|vif|a\nquotation|citation|f\nslowly|lentement|x\nassistant|assistant|m\nexpense|dépense|f\ndam|barrage|m\nto indicate|indiquer|v\ncellar|cave|f\nfragile|fragile|a\nreproach|reproche|m\nreduction (lessening)|diminution|f\nas soon as|aussitôt que|x\nto resist|résister|v\nliver|foie|m\nbreakdown|panne|f\npiece of information|renseignement|m\nmodest|modeste|a\nwashing machine|machine à laver|f\nto keep quiet|se taire|v\nprisoner|prisonnier|m\npreference|préférence|f\nconstantly|constamment|x\nparcel|colis|m\nrevenge|vengeance|f\nvalid|valable|a\nto be worth|valoir|v\npercentage|pourcentage|m\nsurgery|chirurgie|f\n",topics:[],
+norm(s){return String(s).normalize("NFC").toLowerCase().replace(/[’`´ʼ]/g,"'").replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[\s'.,;:!?¿¡«»"()\-–—…]/g,"");},
+loose(s){return PACKS.fr.norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");},
+build(){
+// ---------- French morphology ----------
+const HASP=new Set("haricot héros hibou hache honte haut hâte hasard hockey homard haine hall halle hamac hamster handicap hangar harpe hausse hérisson hiérarchie hors huit hurler hutte hollandais hongrois hameau hanche harceler hardi hargne hernie hêtre houx hublot huer huppe hutte hisser honteux".split(" "));
+const isVow=w=>{w=(w||"").toLowerCase();if(/^[aeiouyàâäéèêëîïôöùûüœæ]/.test(w))return true;if(w[0]==="h"){const b=w.split(/[\s']/)[0];return !HASP.has(b)&&![...HASP].some(h=>b.startsWith(h)&&b.length<=h.length+3);}return false;};
+// join word tokens applying elision and contractions
+function EL(toks){
+  const t=toks.filter(x=>x!==""&&x!=null);const out=[];
+  for(let i=0;i<t.length;i++){
+    let w=t[i];const nx=t[i+1];
+    if(nx!==undefined&&isVow(nx)&&/^(je|me|te|se|le|la|ne|de|que|jusque|lorsque|puisque)$/.test(w.toLowerCase())){out.push(w.slice(0,-1)+"'"+"\u0001");continue;}
+    if(nx!==undefined&&/^si$/i.test(w)&&/^ils?$/i.test(nx)){out.push(w[0]+"'\u0001");continue;}
+    out.push(w);}
+  let s=out.join(" ").replace(/\u0001 /g,"");
+  s=s.replace(/\bde le\b/g,"du").replace(/\bde les\b/g,"des").replace(/\bà le\b/g,"au").replace(/\bà les\b/g,"aux")
+     .replace(/\bDe le\b/g,"Du").replace(/\bÀ le\b/g,"Au");
+  return s;}
+// ---- nouns ----
+const PL_X=new Set("bijou caillou chou genou hibou joujou pou".split(" ")),PL_AIL=new Set("travail vitrail corail émail bail soupirail".split(" ")),PL_ALS=new Set("bal carnaval festival récital chacal régal cal".split(" ")),PL_EUS=new Set("pneu bleu émeu".split(" "));
+function nPl(w){
+  if(w.includes(" ")){const p=w.split(" ");p[0]=nPl(p[0]);return p.join(" ");} // chemin de fer -> chemins de fer
+  const IR={"œil":"yeux","ciel":"cieux","monsieur":"messieurs","madame":"mesdames","mademoiselle":"mesdemoiselles"};if(IR[w])return IR[w];
+  if(/[sxz]$/.test(w))return w;
+  if(/al$/.test(w)&&!PL_ALS.has(w))return w.slice(0,-2)+"aux";
+  if(PL_AIL.has(w))return w.slice(0,-3)+"aux";
+  if(/(eau|au|eu)$/.test(w)&&!PL_EUS.has(w))return w+"x";
+  if(PL_X.has(w))return w+"x";
+  return w+"s";}
+// ---- adjectives ----
+const BAGS=new Set("beau bon grand gros haut jeune joli long mauvais meilleur nouveau petit premier vieux dernier autre vrai faux court".split(" "));
+const ADJ_IRR={beau:["beau","belle","bel"],nouveau:["nouveau","nouvelle","nouvel"],vieux:["vieux","vieille","vieil"],fou:["fou","folle","fol"],mou:["mou","molle","mol"],
+ blanc:["blanc","blanche"],franc:["franc","franche"],sec:["sec","sèche"],frais:["frais","fraîche"],long:["long","longue"],doux:["doux","douce"],faux:["faux","fausse"],roux:["roux","rousse"],
+ gentil:["gentil","gentille"],gros:["gros","grosse"],bas:["bas","basse"],gras:["gras","grasse"],las:["las","lasse"],épais:["épais","épaisse"],public:["public","publique"],grec:["grec","grecque"],turc:["turc","turque"],
+ complet:["complet","complète"],secret:["secret","secrète"],inquiet:["inquiet","inquiète"],discret:["discret","discrète"],concret:["concret","concrète"],muet:["muet","muette"],
+ favori:["favori","favorite"],malin:["malin","maligne"],bénin:["bénin","bénigne"],jaloux:["jaloux","jalouse"],heureux:["heureux","heureuse"],
+ aigu:["aigu","aiguë"],ambigu:["ambigu","ambiguë"],cher:["cher","chère"],fier:["fier","fière"],premier:["premier","première"],dernier:["dernier","dernière"],
+ bon:["bon","bonne"],net:["net","nette"],nul:["nul","nulle"],pareil:["pareil","pareille"],cruel:["cruel","cruelle"]};
+function aF(m,tag){ // feminine singular
+  const t=(tag||"").split(":");if(t[1]==="inv")return m;if(t[1])return t[1];
+  if(m.includes(" "))return m.split(" ").map((w,i)=>i===0?aF(w):w).join(" ");
+  if(ADJ_IRR[m])return ADJ_IRR[m][1];
+  if(/e$/.test(m))return m;
+  if(/eux$/.test(m))return m.slice(0,-1)+"se";
+  if(/eur$/.test(m)&&/(teur)$/.test(m)&&!/(supérieur|inférieur|extérieur|intérieur|meilleur|majeur|mineur|antérieur|postérieur|ultérieur)$/.test(m))return m.slice(0,-3)+"rice";
+  if(/f$/.test(m))return m.slice(0,-1)+"ve";
+  if(/er$/.test(m))return m.slice(0,-2)+"ère";
+  if(/(el|eil|en|on|et)$/.test(m))return m+m.slice(-1)+"e";
+  if(/c$/.test(m))return m.slice(0,-1)+"que";
+  return m+"e";}
+function aPl(w,fem){if(w.includes(" "))return w.split(" ").map((x,i)=>i===0?aPl(x,fem):x).join(" ");
+  if(/[sx]$/.test(w))return w;if(!fem&&/al$/.test(w)&&!/^(final|banal|fatal|natal|naval|glacial)$/.test(w))return w.slice(0,-2)+"aux";if(/eau$/.test(w))return w+"x";return w+"s";}
+function aForm(m,tag,g,pl,nextWord){ // agree an adjective
+  if((tag||"").includes(":inv"))return m;
+  if(!pl&&g!=="f"&&ADJ_IRR[m]&&ADJ_IRR[m][2]&&nextWord&&isVow(nextWord))return ADJ_IRR[m][2];
+  const f=g==="f"?aF(m,tag):m;return pl?aPl(f,g==="f"):f;}
+// ---- determiners ----
+function det(kind,g,pl,w){ // kind: def, ind, dem, part, p0..p5 (possessives)
+  if(kind==="def")return pl?"les":(isVow(w)?"l'":g==="f"?"la":"le");
+  if(kind==="ind")return pl?"des":g==="f"?"une":"un";
+  if(kind==="dem")return pl?"ces":g==="f"?"cette":isVow(w)?"cet":"ce";
+  if(kind==="part")return pl?"des":isVow(w)?"de l'":g==="f"?"de la":"du";
+  const p=+kind.slice(1);
+  if(pl)return["mes","tes","ses","nos","vos","leurs"][p];
+  if(g==="f"&&!isVow(w))return["ma","ta","sa","notre","votre","leur"][p];
+  return["mon","ton","son","notre","votre","leur"][p];}
+const NP=(d,w)=>d.endsWith("'")?d+w:d+" "+w; // determiner + rest
+// ---- verbs ----
+const SUBJ_PR=["je","tu","il","nous","vous","ils"],SUBJ_F=["je","tu","elle","nous","vous","elles"];
+const ETRE=new Set("aller venir arriver partir sortir entrer rentrer monter descendre tomber naître mourir rester retourner devenir revenir parvenir intervenir survenir redevenir repartir ressortir remonter redescendre décéder".split(" "));
+const E_GRAVE=/^(.*)e([lmnprstvd]|vr)er$/,EE_DBL=new Set("appeler rappeler jeter rejeter épeler renouveler projeter feuilleter interpeller".split(" "));
+// irregular paradigms by suffix: pres(6), pp, fut stem, subj (array or stem), imp (3) optional, aux être
+const IRR=[
+ ["être",{p:["suis","es","est","sommes","êtes","sont"],pp:"été",f:"ser",s:["sois","sois","soit","soyons","soyez","soient"],imp:["sois","soyons","soyez"],i:"ét",ppr:"étant"}],
+ ["avoir",{p:["ai","as","a","avons","avez","ont"],pp:"eu",f:"aur",s:["aie","aies","ait","ayons","ayez","aient"],imp:["aie","ayons","ayez"],ppr:"ayant"}],
+ ["aller",{p:["vais","vas","va","allons","allez","vont"],pp:"allé",f:"ir",s:["aille","ailles","aille","allions","alliez","aillent"],imp:["va","allons","allez"]}],
+ ["faire",{p:["fais","fais","fait","faisons","faites","font"],pp:"fait",f:"fer",s:"fass"}],
+ ["dire",{p:["dis","dis","dit","disons","dites","disent"],pp:"dit",f:"dir",s:"dis"}],
+ ["pouvoir",{p:["peux","peux","peut","pouvons","pouvez","peuvent"],pp:"pu",f:"pourr",s:"puiss"}],
+ ["vouloir",{p:["veux","veux","veut","voulons","voulez","veulent"],pp:"voulu",f:"voudr",s:["veuille","veuilles","veuille","voulions","vouliez","veuillent"],imp:["veuille","veuillons","veuillez"]}],
+ ["savoir",{p:["sais","sais","sait","savons","savez","savent"],pp:"su",f:"saur",s:"sach",imp:["sache","sachons","sachez"],ppr:"sachant"}],
+ ["devoir",{p:["dois","dois","doit","devons","devez","doivent"],pp:"dû",f:"devr",s:["doive","doives","doive","devions","deviez","doivent"]}],
+ ["falloir",{p:["","","faut","","",""],pp:"fallu",f:"faudr",s:["","","faille","","",""]}],
+ ["pleuvoir",{p:["","","pleut","","",""],pp:"plu",f:"pleuvr",s:["","","pleuve","","",""]}],
+ ["valoir",{p:["vaux","vaux","vaut","valons","valez","valent"],pp:"valu",f:"vaudr",s:["vaille","vailles","vaille","valions","valiez","vaillent"]}],
+ ["venir",{p:["viens","viens","vient","venons","venez","viennent"],pp:"venu",f:"viendr",s:["vienne","viennes","vienne","venions","veniez","viennent"]}],
+ ["tenir",{p:["tiens","tiens","tient","tenons","tenez","tiennent"],pp:"tenu",f:"tiendr",s:["tienne","tiennes","tienne","tenions","teniez","tiennent"]}],
+ ["prévoir",{p:["prévois","prévois","prévoit","prévoyons","prévoyez","prévoient"],pp:"prévu",f:"prévoir",s:["prévoie","prévoies","prévoie","prévoyions","prévoyiez","prévoient"]}],
+ ["voir",{p:["vois","vois","voit","voyons","voyez","voient"],pp:"vu",f:"verr",s:["voie","voies","voie","voyions","voyiez","voient"]}],
+ ["prendre",{p:["prends","prends","prend","prenons","prenez","prennent"],pp:"pris",f:"prendr",s:["prenne","prennes","prenne","prenions","preniez","prennent"]}],
+ ["mettre",{p:["mets","mets","met","mettons","mettez","mettent"],pp:"mis",f:"mettr",s:"mett"}],
+ ["battre",{p:["bats","bats","bat","battons","battez","battent"],pp:"battu",f:"battr",s:"batt"}],
+ ["ouvrir",{p:["ouvre","ouvres","ouvre","ouvrons","ouvrez","ouvrent"],pp:"ouvert",f:"ouvrir",s:"ouvr",imp:["ouvre","ouvrons","ouvrez"]}],
+ ["couvrir",{p:["couvre","couvres","couvre","couvrons","couvrez","couvrent"],pp:"couvert",f:"couvrir",s:"couvr",imp:["couvre","couvrons","couvrez"]}],
+ ["offrir",{p:["offre","offres","offre","offrons","offrez","offrent"],pp:"offert",f:"offrir",s:"offr",imp:["offre","offrons","offrez"]}],
+ ["souffrir",{p:["souffre","souffres","souffre","souffrons","souffrez","souffrent"],pp:"souffert",f:"souffrir",s:"souffr",imp:["souffre","souffrons","souffrez"]}],
+ ["cueillir",{p:["cueille","cueilles","cueille","cueillons","cueillez","cueillent"],pp:"cueilli",f:"cueiller",s:"cueill",imp:["cueille","cueillons","cueillez"]}],
+ ["élire",{p:["élis","élis","élit","élisons","élisez","élisent"],pp:"élu",f:"élir",s:"élis"}],
+ ["lire",{p:["lis","lis","lit","lisons","lisez","lisent"],pp:"lu",f:"lir",s:"lis"}],
+ ["crire",{p:["cris","cris","crit","crivons","crivez","crivent"],pp:"crit",f:"crir",s:"criv"}],
+ ["boire",{p:["bois","bois","boit","buvons","buvez","boivent"],pp:"bu",f:"boir",s:["boive","boives","boive","buvions","buviez","boivent"]}],
+ ["naître",{p:["nais","nais","naît","naissons","naissez","naissent"],pp:"né",f:"naîtr",s:"naiss"}],
+ ["aître",{p:["ais","ais","aît","aissons","aissez","aissent"],pp:"u",f:"aîtr",s:"aiss",stemPP:1}],
+ ["croire",{p:["crois","crois","croit","croyons","croyez","croient"],pp:"cru",f:"croir",s:["croie","croies","croie","croyions","croyiez","croient"]}],
+ ["cevoir",{p:["çois","çois","çoit","cevons","cevez","çoivent"],pp:"çu",f:"cevr",s:["çoive","çoives","çoive","cevions","ceviez","çoivent"]}],
+ ["courir",{p:["cours","cours","court","courons","courez","courent"],pp:"couru",f:"courr",s:"cour"}],
+ ["mourir",{p:["meurs","meurs","meurt","mourons","mourez","meurent"],pp:"mort",f:"mourr",s:["meure","meures","meure","mourions","mouriez","meurent"]}],
+ ["vivre",{p:["vis","vis","vit","vivons","vivez","vivent"],pp:"vécu",f:"vivr",s:"viv"}],
+ ["suivre",{p:["suis","suis","suit","suivons","suivez","suivent"],pp:"suivi",f:"suivr",s:"suiv"}],
+ ["rire",{p:["ris","ris","rit","rions","riez","rient"],pp:"ri",f:"rir",s:["rie","ries","rie","riions","riiez","rient"]}],
+ ["nuire",{p:["nuis","nuis","nuit","nuisons","nuisez","nuisent"],pp:"nui",f:"nuir",s:"nuis"}],
+ ["uire",{p:["uis","uis","uit","uisons","uisez","uisent"],pp:"uit",f:"uir",s:"uis"}],
+ ["plaire",{p:["plais","plais","plaît","plaisons","plaisez","plaisent"],pp:"plu",f:"plair",s:"plais"}],
+ ["taire",{p:["tais","tais","tait","taisons","taisez","taisent"],pp:"tu",f:"tair",s:"tais"}],
+ ["asseoir",{p:["assieds","assieds","assied","asseyons","asseyez","asseyent"],pp:"assis",f:"assiér",s:"assey",imp:["assieds","asseyons","asseyez"]}],
+ ["envoyer",{p:["envoie","envoies","envoie","envoyons","envoyez","envoient"],pp:"envoyé",f:"enverr",s:["envoie","envoies","envoie","envoyions","envoyiez","envoient"],imp:["envoie","envoyons","envoyez"]}],
+ ["quérir",{p:["quiers","quiers","quiert","quérons","quérez","quièrent"],pp:"quis",f:"querr",s:["quière","quières","quière","quérions","quériez","quièrent"]}],
+ ["soudre",{p:["sous","sous","sout","solvons","solvez","solvent"],pp:"solu",f:"soudr",s:"solv"}],
+ ["vaincre",{p:["vaincs","vaincs","vainc","vainquons","vainquez","vainquent"],pp:"vaincu",f:"vaincr",s:"vainqu"}],
+ ["fuir",{p:["fuis","fuis","fuit","fuyons","fuyez","fuient"],pp:"fui",f:"fuir",s:["fuie","fuies","fuie","fuyions","fuyiez","fuient"]}],
+ ["haïr",{p:["hais","hais","hait","haïssons","haïssez","haïssent"],pp:"haï",f:"haïr",s:"haïss"}],
+ ["clure",{p:["clus","clus","clut","cluons","cluez","cluent"],pp:"clu",f:"clur",s:"clu"}],
+ ["suffire",{p:["suffis","suffis","suffit","suffisons","suffisez","suffisent"],pp:"suffi",f:"suffir",s:"suffis"}],
+ ["rompre",{p:["romps","romps","rompt","rompons","rompez","rompent"],pp:"rompu",f:"rompr",s:"romp"}],
+ ["mouvoir",{p:["meus","meus","meut","mouvons","mouvez","meuvent"],pp:"mu",f:"mouvr",s:["meuve","meuves","meuve","mouvions","mouviez","meuvent"]}],
+ ["croître",{p:["croîs","croîs","croît","croissons","croissez","croissent"],pp:"crû",f:"croîtr",s:"croiss"}],
+ ["traire",{p:["trais","trais","trait","trayons","trayez","traient"],pp:"trait",f:"trair",s:["traie","traies","traie","trayions","trayiez","traient"]}],
+ ["coudre",{p:["couds","couds","coud","cousons","cousez","cousent"],pp:"cousu",f:"coudr",s:"cous"}],
+ ["conquérir",null]];
+const PP_FIX={"inclure":"inclus","dissoudre":"dissous","absoudre":"absous","promouvoir":"promu","émouvoir":"ému","accroître":"accru","décroître":"décru","apprendre":"appris","comprendre":"compris","permettre":"permis","promettre":"promis","admettre":"admis","découvrir":"découvert","recouvrir":"recouvert","disparaître":"disparu","apparaître":"apparu","paraître":"paru","connaître":"connu","reconnaître":"reconnu"};
+const SDP=new Set("partir sortir dormir sentir mentir servir ressentir consentir repartir endormir ressortir desservir pressentir démentir".split(" "));
+const IR2_NOT=new Set("partir sortir dormir sentir mentir servir ressentir consentir repartir endormir ressortir desservir courir mourir venir tenir ouvrir offrir couvrir souffrir cueillir fuir acquérir conquérir requérir accueillir recueillir découvrir recouvrir devenir revenir obtenir maintenir retenir appartenir contenir soutenir prévenir intervenir parvenir convenir détenir entretenir survenir parcourir secourir concourir accourir bouillir vêtir haïr pressentir démentir".split(" "));
+const VCACHE=new Map();
+function conj(inf){
+  if(VCACHE.has(inf))return VCACHE.get(inf);
+  let r;
+  // irregular by suffix (longest first)
+  let hit=null;for(const[suf,d]of IRR){if(d&&inf.endsWith(suf)&&(!hit||suf.length>hit[0].length))hit=[suf,d];}
+  if(inf.endsWith("venir")||inf.endsWith("tenir"))hit=[inf.endsWith("venir")?"venir":"tenir",IRR.find(x=>x[0]===(inf.endsWith("venir")?"venir":"tenir"))[1]];
+  if(/(a|e|o)indre$/.test(inf)){const st=inf.slice(0,-4);r={p:[st+"ns",st+"ns",st+"nt",st+"gnons",st+"gnez",st+"gnent"],pp:st+"nt",f:inf.slice(0,-1),s:st+"gn"};}
+  else if(SDP.has(inf)){const sg=inf.slice(0,-3),pl=inf.slice(0,-2);r={p:[sg+"s",sg+"s",sg+"t",pl+"ons",pl+"ez",pl+"ent"],pp:pl+"i",f:inf,s:pl};}
+  else if(/(cueillir|ccueillir)$/.test(inf)){const st=inf.slice(0,-2);r={p:[st+"e",st+"es",st+"e",st+"ons",st+"ez",st+"ent"],pp:st+"i",f:st+"er",s:st,imp:[st+"e",st+"ons",st+"ez"]};}
+  else if(hit&&!(hit[0]==="dire"&&inf!=="dire"&&inf!=="redire"&&!/^(contre|inter|pré|mé)dire$/.test(inf))){
+    const pre=inf.slice(0,inf.length-hit[0].length),d=hit[1],A=x=>pre+x;
+    r={p:d.p.map(x=>x?A(x):""),pp:A(d.pp),f:A(d.f),s:Array.isArray(d.s)?d.s.map(x=>x?A(x):""):A(d.s),imp:d.imp?d.imp.map(A):null,i:d.i?A(d.i):null,ppr:d.ppr?A(d.ppr):null};
+    if(hit[0]==="dire"&&inf!=="redire"&&inf!=="dire")r.p[4]=pre+"disez";
+  }
+  else if(/^(contre|inter|pré|mé)dire$/.test(inf)){const pre=inf.slice(0,-4);r={p:[pre+"dis",pre+"dis",pre+"dit",pre+"disons",pre+"disez",pre+"disent"],pp:pre+"dit",f:pre+"dir",s:pre+"dis"};}
+  else if(/er$/.test(inf)){
+    let b=inf.slice(0,-2),bs=b,bf=inf; // bs = stem before mute e, bf = future stem
+    if(EE_DBL.has(inf)){bs=b+b.slice(-1);bf=bs+"er";}
+    else if(/e[^aeiouyéè]{1,2}$/.test(b)&&!/é[^aeiouy]{1,2}$/.test(b)&&!/(ll|tt|nn|ss|mm)$/.test(b)&&/e([lmnprstvd]|vr|br|cr)$/.test(b)){bs=b.replace(/e([^aeiouyéè]{1,2})$/,"è$1");bf=bs+"er";}
+    else if(/é[^aeiouyéè]{1,2}$/.test(b)){bs=b.replace(/é([^aeiouyéè]{1,2})$/,"è$1");bf=inf;}
+    else if(/[ou]y$/.test(b)){bs=b.slice(0,-1)+"i";bf=bs+"er";}
+    else if(/ay$/.test(b)){bs=b;bf=inf;}
+    const bn=/g$/.test(b)?b+"e":/c$/.test(b)?b.slice(0,-1)+"ç":b;
+    r={p:[bs+"e",bs+"es",bs+"e",bn+"ons",b+"ez",bs+"ent"],pp:b+"é",f:bf,s:[bs+"e",bs+"es",bs+"e",b+"ions",b+"iez",bs+"ent"],imp:[bs+"e",bn+"ons",b+"ez"],ie:bn,ib:b,ppr:bn+"ant",fAlt:/é[^aeiouy]{1,2}$/.test(b)?bs+"er":null};}
+  else if(/ir$/.test(inf)&&!IR2_NOT.has(inf)){
+    const b=inf.slice(0,-2);r={p:[b+"is",b+"is",b+"it",b+"issons",b+"issez",b+"issent"],pp:b+"i",f:inf,s:b+"iss"};}
+  else if(/re$/.test(inf)){const b=inf.slice(0,-2);r={p:[b+"s",b+"s",b,b+"ons",b+"ez",b+"ent"],pp:b+"u",f:inf.slice(0,-1),s:b};}
+  else{const b=inf.slice(0,-2);r={p:[b+"s",b+"s",b+"t",b+"ons",b+"ez",b+"ent"],pp:b+"i",f:inf,s:b};}
+  if(PP_FIX[inf])r.pp=PP_FIX[inf];
+  if(hit&&hit[1].stemPP)r.pp=PP_FIX[inf]||r.pp;
+  // derived tenses
+  const nst=r.i||r.p[3].replace(/ons$/,"");
+  r.impf=r.i?["ais","ais","ait","ions","iez","aient"].map(e=>r.i+e):r.ie?[r.ie+"ais",r.ie+"ais",r.ie+"ait",r.ib+"ions",r.ib+"iez",r.ie+"aient"]:["ais","ais","ait","ions","iez","aient"].map(e=>nst+e);
+  r.fut=["ai","as","a","ons","ez","ont"].map(e=>r.f+e);
+  r.cond=["ais","ais","ait","ions","iez","aient"].map(e=>r.f+e);
+  if(r.fAlt){r.futAlt=["ai","as","a","ons","ez","ont"].map(e=>r.fAlt+e);r.condAlt=["ais","ais","ait","ions","iez","aient"].map(e=>r.fAlt+e);}
+  if(!Array.isArray(r.s)){const st=r.s;r.s=[st+"e",st+"es",st+"e",st+"ions",st+"iez",st+"ent"];}
+  if(!r.imp)r.imp=[r.p[1]?r.p[1].replace(/([^s])s$/,/er$/.test(inf)?"$1":"$1s"):"",r.p[3],r.p[4]];
+  r.ppr=r.ppr||(nst+"ant");
+  r.etre=ETRE.has(inf)||[...ETRE].some(e=>inf.endsWith(e)&&/^(re|de|sur|inter|par)/.test(inf.slice(0,-e.length)));
+  VCACHE.set(inf,r);return r;}
+// subject pronouns (gender g used for il/elle, ils/elles)
+const subj=(p,g)=>g==="f"?SUBJ_F[p]:SUBJ_PR[p];
+const REFL=["me","te","se","nous","vous","se"],TONIC=["moi","toi","lui","nous","vous","eux"];
+// participle agreement for être / reflexive
+function ppAgree(pp,p,g){const pl=p>=3,fem=g==="f";let x=pp;if(fem&&!/e$/.test(x))x+="e";if(pl&&!/[sx]$/.test(x))x+="s";return x;}
+// build a finite clause. v={inf,refl}. tense: pres impf fut cond pc pqp futp condp subj subjp fproche imp. Returns array of alternative strings.
+function clause(v,p,tense,{neg=false,g="m",obj=null,objPre=null,pron=null,noSubj=false}={}){
+  const c=conj(v.inf),R=v.refl,s=subj(p,g);
+  const pre=[];if(R)pre.push(REFL[p]);if(pron)pre.push(pron); // clitics before the verb
+  const out=[];
+  const gens=g==="x"?["m","f"]:[g];
+  const auxE=R||c.etre;
+  const simple=(form)=>{ // ne + clitics + form + pas
+    const base=neg?["ne",...pre,form,"pas"]:[...pre,form];
+    return[EL([noSubj?"":s,...base,obj||""]),...(neg?[EL([noSubj?"":s,...pre,form,"pas",obj||""])]:[])];};
+  const compound=(auxForms)=>{
+    const res=[];
+    for(const gg of gens){const pp=auxE?ppAgree(c.pp,p,gg):c.pp;const pps=[pp];if(auxE&&p<3&&gg==="m"&&g==="x"){}
+      for(const ax of auxForms){
+        res.push(EL([noSubj?"":s,...(neg?["ne",...pre,ax,"pas",pp]:[...pre,ax,pp]),obj||""]));
+        if(neg)res.push(EL([noSubj?"":s,...pre,ax,"pas",pp,obj||""]));}}
+    return res;};
+  const AV=conj("avoir"),ET=conj("être");
+  const aux=t=>auxE?ET[t]:AV[t];
+  switch(tense){
+    case"pres":return simple(c.p[p]);
+    case"impf":return simple(c.impf[p]);
+    case"fut":return[...simple(c.fut[p]),...(c.futAlt?simple(c.futAlt[p]):[])];
+    case"cond":return[...simple(c.cond[p]),...(c.condAlt?simple(c.condAlt[p]):[])];
+    case"subj":return simple(c.s[p]);
+    case"pc":return compound([aux("p")[p]]);
+    case"pqp":return compound([aux("impf")[p]]);
+    case"futp":return compound([aux("fut")[p]]);
+    case"condp":return compound([aux("cond")[p]]);
+    case"subjp":return compound([aux("s")[p]]);
+    case"fproche":{const al=conj("aller").p[p];const inf=EL([...pre,v.inf]);
+      return neg?[EL([noSubj?"":s,"ne",al,"pas",inf,obj||""]),EL([noSubj?"":s,al,"pas",inf,obj||""])]:[EL([noSubj?"":s,al,inf,obj||""])];}
+  }}
+// imperative (p: 1=tu, 3=nous, 4=vous)
+function imper(v,p,neg,obj){const c=conj(v.inf),k={1:0,3:1,4:2}[p],f=c.imp[k];
+  if(v.refl){return neg?[EL(["ne",REFL[p],f,"pas",obj||""])]:[EL([f+"-"+(p===1?"toi":REFL[p]),obj||""])];}
+  return neg?[EL(["ne",f,"pas",obj||""]),EL([f,"pas",obj||""])]:[EL([f,obj||""])];}
+function infinitive(v,neg){const x=v.refl?EL(["se",v.inf]):v.inf;return neg?"ne pas "+x:x;}
+
+// ---- cards: 3rd field is the grammar tag (m, f, mf, mpl, fpl, a, a:fem, a:inv, v, x) ----
+for(const c of CARDS){if(c._t===undefined){c._t=LEVELS.includes(c.deck)?c.tr:"";if(LEVELS.includes(c.deck))c.tr="";}}
+const tagOf=c=>c._t||"";
+const OBJ=LEVELS;
+const byEn=new Map();for(const c of CARDS)if(OBJ.includes(c.deck)&&!byEn.has(c.en))byEn.set(c.en,c.id);
+const known=id=>!!P.p[id];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const NOUNT=/^(m|f|mf|mpl|fpl)$/;
+function nounOf(id){const c=BYID[id],t=tagOf(c);if(!NOUNT.test(t))return null;
+  return{id,f:c.fa[0],alts:c.fa,g:t.startsWith("f")?"f":"m",both:t==="mf",ipl:/pl$/.test(t),en:enOf(c)};}
+function adjOf(id){const c=BYID[id],t=tagOf(c);if(!t.startsWith("a"))return null;return{id,f:c.fa[0],alts:c.fa,tag:t,en:enOf(c)};}
+function verbOf(id){const c=BYID[id];if(tagOf(c)!=="v")return null;return c.fa.map(parseV).filter(Boolean);}
+function parseV(s){s=s.trim();let refl=false;if(/^se /.test(s)){refl=true;s=s.slice(3);}else if(/^s'/.test(s)){refl=true;s=s.slice(2);}
+  const w=s.split(/\s+/),inf=w[0];if(!/(er|ir|re|oir|ïr)$/.test(inf))return null;return{inf,refl,rest:w.slice(1).join(" ")};}
+// core lexicon mapped to French cards
+const LEX_N=CORE_N.map(r=>[byEn.get(r[0]),...r.slice(1)]).filter(r=>r[0]&&nounOf(r[0]));
+const LEX_A=CORE_A.map(r=>[byEn.get(r[0]),...r.slice(1)]).filter(r=>r[0]&&adjOf(r[0]));
+const LEX_V=CORE_V.map(v=>Object.assign({},v,{id:byEn.get(v.k)})).filter(v=>v.id&&verbOf(v.id)&&verbOf(v.id).length);
+// ---- noun phrases ----
+function NPf(n,kind,{adj=null,pl=false}={}){ // French noun phrase strings (alternatives)
+  const out=[];const gs=n.both?["m","f"]:[n.g];const plural=pl||n.ipl;
+  for(const g of gs)for(const base of n.alts.slice(0,2)){
+    const noun=plural&&!n.ipl?nPl(base):base;let words;
+    if(adj){const before=BAGS.has(adj.f.split(" ")[0]);
+      if(before){const af=aForm(adj.f,adj.tag,g,plural,noun);const d=kind?det(kind,g,plural,af):"";
+        words=(d?NP(d,af):af)+" "+noun;if(kind==="ind"&&plural)out.push("de "+af+" "+noun);}
+      else{const af=aForm(adj.f,adj.tag,g,plural);const d=kind?det(kind,g,plural,noun):"";words=(d?NP(d,noun):noun)+" "+af;}}
+    else{const d=kind?det(kind,g,plural,noun):"";words=d?NP(d,noun):noun;}
+    out.push(words);}
+  return[...new Set(out)];}
+const enC=s=>s.replace(/\s*\(.*?\)/g,"").trim();
+const enNP=(n,kind,{adj=null,pl=false}={})=>{pl=pl||n.ipl;const w=(adj?enC(adj.en)+" ":"")+(pl&&!n.ipl?(n.pl||n.en+"s"):(adj?enC(n.en):n.en));
+  return{def:"the ",ind:pl?"":(/^[aeiou]/.test(w)?"an ":"a "),dem:pl?"these ":"this ",p0:"my ",p1:"your ",p2:"his ",p3:"our ",p4:"your (pl.) ",p5:"their "}[kind]+w;};
+// ---- clause helper (handles he/she and they) ----
+function subjPick(ps){const p=rnd(ps);let g="m",en;
+  if(p===2){g=Math.random()<.5?"m":"f";en=g==="f"?"she":"he";}
+  else{en=["I","you","he","we","you (pl.)","they"][p];g=p===5?"x":"x";}
+  return{p,g,en};}
+function CL(v,s,tense,o={}){
+  const vs=Array.isArray(v)?v:[v];const out=[];
+  for(const vv of vs){const obj=[vv.rest,o.obj].filter(Boolean).join(" ");
+    if(s.p===5){for(const g of ["m","f"])out.push(...clause(vv,5,tense,Object.assign({},o,{g,obj})));}
+    else out.push(...clause(vv,s.p,tense,Object.assign({},o,{g:s.p===2?s.g:"x",obj})));}
+  return[...new Set(out)];}
+const cS=x=>x.map(s=>s[0].toUpperCase()+s.slice(1));
+// ---- word picking (known first, at most one new word) ----
+function wgt(id){const p=P.p[id];return(p.due<=today()?3:1)*(1+(MAXL-p.l)/2);}
+function pick(ids,ctx){
+  const kn=ids.filter(id=>P.p[id]&&BYID[id]),fr=ids.filter(id=>!P.p[id]&&BYID[id]);
+  const wantNew=!ctx.nw&&fr.length&&(kn.length<3||Math.random()<ctx.newRate);
+  if(kn.length&&!wantNew){let t=kn.reduce((a,id)=>a+wgt(id),0)*Math.random();for(const id of kn){t-=wgt(id);if(t<=0)return id;}return kn[0];}
+  if(!ctx.nw&&fr.length){const id=rnd(fr);ctx.nw=id;return id;}
+  return null;}
+const catOK=(n,cats)=>cats.split(" ").some(c=>n[3].split(" ").includes(c));
+function pN(ctx,f){const id=pick(LEX_N.filter(f||(()=>true)).map(n=>n[0]),ctx);if(!id)return null;const r=LEX_N.find(n=>n[0]===id),n=nounOf(id);n.pl=r[2];n.row=r;return n;}
+function pA(ctx,f){const id=pick(LEX_A.filter(f||(()=>true)).map(a=>a[0]),ctx);if(!id)return null;const r=LEX_A.find(a=>a[0]===id),a=adjOf(id);a.comp=r[2];a.row=r;return a;}
+function pV(ctx,f){const id=pick(LEX_V.filter(f||(()=>true)).map(v=>v.id),ctx);if(!id)return null;const v=LEX_V.find(x=>x.id===id);return Object.assign({},v,{fr:verbOf(id)});}
+const adjFor=n=>a=>catOK(n.row,a[3].replace("pp",""));
+// ---- skills ----
+const SKILLS={
+ art:["A1","Articles & gender","le / la / l' / les and un / une / des. Every noun is masculine or feminine; learn it with its article."],
+ adj:["A1","Adjective agreement","Adjectives agree in gender and number and usually follow the noun: une voiture rouge. Short common ones (beau, bon, grand, petit, nouveau, vieux, jeune…) come before."],
+ plural:["A1","Plural","Add -s (silent). -al → -aux, -eau → -eaux; words in -s, -x, -z don't change."],
+ poss:["A1","Possessives","mon/ma/mes, ton/ta/tes, son/sa/ses, notre/nos, votre/vos, leur/leurs. Before a vowel, mon/ton/son even for feminine: mon amie."],
+ demo:["A1","This / these","ce, cet (before a vowel), cette, ces."],
+ etre:["A1","Être & avoir","je suis, tu es, il est, nous sommes, vous êtes, ils sont · j'ai, tu as, il a, nous avons, vous avez, ils ont."],
+ pres:["A1","Present tense","-er: -e, -es, -e, -ons, -ez, -ent. Many common verbs are irregular: aller, faire, prendre, venir…"],
+ neg:["A1","Negation","ne … pas around the verb: je ne mange pas. ne → n' before a vowel. Speech often drops ne."],
+ ques:["A1","Questions","Où, qui, quoi/que, pourquoi, comment, combien, quel. Est-ce que… or rising intonation."],
+ prep:["A1","Prepositions","à + le = au, à + les = aux, de + le = du, de + les = des. sous, sur, devant, derrière, à côté de."],
+ num:["A1","Numbers + noun","The noun takes the plural after deux and up: trois livres."],
+ pc:["A2","Passé composé","avoir + past participle: j'ai mangé. Negative: je n'ai pas mangé."],
+ pce:["A2","Passé composé with être","Movement verbs and reflexives take être, and the participle agrees: elle est allée, nous sommes partis."],
+ fproche:["A2","Near future","aller + infinitive: je vais manger."],
+ imp:["A2","Imperative","tu, nous, vous forms without the pronoun; -er verbs drop the -s: mange ! Negative: ne mange pas !"],
+ comp:["A2","Comparison","plus/moins/aussi … que; le/la/les plus … Irregular: bon → meilleur."],
+ part:["A2","Partitive","du, de la, de l', des for some/any: je mange du pain. After a negative: pas de pain."],
+ impf:["B1","Imparfait","Ongoing or habitual past: nous-stem + -ais, -ais, -ait, -ions, -iez, -aient: je mangeais."],
+ fut:["B1","Future","infinitive (minus final -e) + -ai, -as, -a, -ons, -ez, -ont: je mangerai. Irregular stems: ir-, ser-, aur-, fer-…"],
+ refl:["B1","Reflexive verbs","me, te, se, nous, vous, se before the verb: je me lave. Compound tenses take être."],
+ pron:["B1","Object pronouns","le, la, les (direct) go before the verb: je le mange, je l'ai mangé."],
+ rel:["B1","Relative pronouns","qui = subject (l'ami qui vient), que = object (le livre que je lis)."],
+ cond:["B2","Conditional","future stem + imperfect endings: je mangerais. Politeness and hypotheses."],
+ subj:["B2","Subjunctive","After il faut que, vouloir que, avant que…: que je mange, que tu viennes, que nous allions."],
+ pqp:["B2","Plus-que-parfait","Imparfait of avoir/être + participle: j'avais mangé, elle était partie."],
+ passive:["B2","Passive","être + participle, agreeing with the subject: la porte est ouverte, la lettre a été écrite."],
+ condp:["C1","Past conditional","Conditional of avoir/être + participle: j'aurais mangé, elle serait venue."],
+ subjp:["C1","Past subjunctive","que + subjunctive of avoir/être + participle: je suis content que tu sois venu."],
+ ger:["C1","Gérondif","en + present participle (nous-stem + -ant) for 'while/by doing': en mangeant."],
+ si:["C1","Si-clauses","si + plus-que-parfait, conditional past: si j'avais su, je serais venu."]};
+const pickVerb=(ctx,f)=>pV(ctx,v=>(f?f(v):true));
+function vbForms(v,s,tense,o){return cS(CL(v.fr,s,tense,o));}
+// ---- grammar pattern generators (Sprint) ----
+const GEN={
+ art(ctx){const n=pN(ctx);if(!n)return null;const mass=n.row[1]===n.row[2]&&!n.ipl;const k=mass?"def":rnd(["def","ind"]);const pl=Math.random()<.3&&n.pl!==n.en;
+   return{en:enNP(n,k,{pl}),seqs:[[NPf(n,k,{pl})]],skills:pl?["art","plural"]:["art"],words:[n.id]};},
+ adj(ctx){const n=pN(ctx);if(!n)return null;const a=pA(ctx,adjFor(n));if(!a)return null;const k=n.row[1]===n.row[2]?"def":rnd(["def","ind"]);const pl=Math.random()<.3&&n.pl!==n.en;
+   return{en:enNP(n,k,{adj:a,pl}),seqs:[[NPf(n,k,{adj:a,pl})]],skills:pl?["adj","plural"]:["adj","art"],words:[n.id,a.id]};},
+ plural(ctx){const n=pN(ctx,r=>r[1]!==r[2]);if(!n)return null;const a=Math.random()<.4?pA(ctx,adjFor(n)):null;
+   return{en:enNP(n,"def",{adj:a,pl:true}),seqs:[[NPf(n,"def",{adj:a,pl:true})]],skills:a?["plural","adj"]:["plural"],words:[n.id].concat(a?[a.id]:[])};},
+ poss(ctx){const n=pN(ctx,r=>r[4]);if(!n)return null;const p=Math.floor(Math.random()*6);let k="p"+p;const e=enNP(n,k).replace(/^his /,Math.random()<.5?"his ":"her ");
+   return{en:e,seqs:[[NPf(n,k)]],skills:["poss"],words:[n.id]};},
+ demo(ctx){const n=pN(ctx);if(!n)return null;const pl=Math.random()<.3&&n.pl!==n.en;
+   return{en:enNP(n,"dem",{pl}),seqs:[[NPf(n,"dem",{pl})]],skills:pl?["demo","plural"]:["demo"],words:[n.id]};},
+ etre(ctx,fneg){
+   if(fneg||Math.random()<.5){const a=pA(ctx,a=>a[3].includes("pp"));if(!a)return null;const s=subjPick([0,1,2,3,5]);const neg=fneg||ctx.has("neg")&&Math.random()<.3;
+     const alts=[];for(const g of (s.p===2?[s.g]:["m","f"])){const af=aForm(a.f,a.tag,g,s.p>=3);
+       const sp=s.p===5?(g==="f"?"elles":"ils"):subj(s.p,g);const be=conj("être").p[s.p];
+       alts.push(EL([sp,...(neg?["ne",be,"pas"]:[be]),af]));if(neg)alts.push(EL([sp,be,"pas",af]));}
+     return{en:`${cap(s.en)} ${["am","are","is","are","are","are"][s.p]}${neg?" not":""} ${a.en}`,seqs:[[cS(alts)]],skills:neg?["etre","neg"]:["etre"],words:[a.id]};}
+   const n=pN(ctx,r=>/thing|animal/.test(r[3])&&r[1]!==r[2]);if(!n)return null;const s=subjPick([0,3]);
+   return{en:`${cap(s.en)} ${s.p===2?"has":"have"} ${enNP(n,"ind")}`,seqs:[[cS(NPf(n,"ind").map(x=>EL([subj(s.p,"m"),conj("avoir").p[s.p],x])))]],skills:["etre","art"],words:[n.id]};},
+ verb(ctx,tense,{neg=false,force=null}={}){
+   const v=pickVerb(ctx,v=>{if(force==="obj"&&!v.obj)return false;if(force==="to"&&!v.place)return false;if(!force&&!v.intr&&!v.obj)return false;if(v.stative&&!["pres","impf","pc","cond","fut"].includes(tense))return false;return true;});
+   if(!v)return null;
+   let n=null,obj=null,enO="";
+   const useObj=force==="obj"||(force!=="to"&&v.obj&&(!v.intr||Math.random()<.45));
+   const useTo=force==="to"||(!useObj&&v.place&&Math.random()<.6);
+   if(useObj){n=pN(ctx,r=>catOK(r,v.obj));if(!n)return null;obj=NPf(n,"def")[0];enO=" "+enNP(n,"def");}
+   else if(useTo){n=pN(ctx,r=>r[5]);if(!n)return null;const home=n.row[5]==="home";obj=home?"à la maison":EL(["à",NPf(n,"def")[0]]).replace(/^à le /,"au ").replace(/ à le /," au ");obj=obj.replace(/^à le\b/,"au");enO=" "+n.row[5];}
+   else if(!v.intr)return null;
+   const s=subjPick([0,1,2,3,4,5]);
+   const enMap={pres:"pres",pc:"past",pce:"past",impf:"pastprog",fut:"fut",cond:"cond",pqp:"pluperf",condp:"condperf",fproche:"fproche"};
+   let en;
+   if(tense==="fproche")en=`${cap(s.en)} ${["am","are","is","are","are","are"][s.p]}${neg?" not":""} going to ${v.en[0]}`;
+   else en=`${cap(s.en)} ${enV(v,s.p,enMap[tense]||tense,neg)}`;
+   const alts=vbForms(v,s,tense==="pce"?"pc":tense,{neg,obj:obj&&obj.startsWith("à")?obj.replace(/^à le /,"au "):obj});
+   const sk={pres:"pres",pc:"pc",impf:"impf",fut:"fut",cond:"cond",pqp:"pqp",condp:"condp",fproche:"fproche"}[tense];
+   const etreV=v.fr.some(x=>conj(x.inf).etre||x.refl);
+   return{en:en+enO,seqs:[[alts]],skills:[etreV&&["pc","pqp","condp"].includes(tense)?"pce":sk].concat(neg?["neg"]:[],useObj?["art"]:[],useTo?["prep"]:[]),words:[v.id].concat(n?[n.id]:[])};},
+ imp(ctx){const v=pickVerb(ctx,v=>!v.stative&&(v.intr||v.obj));if(!v)return null;const neg=Math.random()<.35,p=rnd([1,1,4,3]);
+   let n=null,obj="";if(v.obj&&(!v.intr||Math.random()<.5)){n=pN(ctx,r=>catOK(r,v.obj));if(!n)return null;obj=NPf(n,"def")[0];}
+   const alts=v.fr.flatMap(x=>imper(x,p,neg,[x.rest,obj].filter(Boolean).join(" ")));
+   const en=(p===3?(neg?"Let's not ":"Let's ")+v.en[0]:(neg?"Don't "+v.en[0]:cap(v.en[0])))+(n?" "+enNP(n,"def"):"")+"!"+(p===4?" (pl.)":"");
+   return{en,seqs:[[cS(alts)]],skills:["imp"].concat(neg?["neg"]:[]),words:[v.id].concat(n?[n.id]:[])};},
+ comp(ctx){const n=pN(ctx,r=>r[1]!==r[2]);if(!n)return null;const a=pA(ctx,adjFor(n));if(!a)return null;
+   const sup=Math.random()<.4;
+   if(sup){const g=n.g,good=a.f==="bon";const af=good?aForm("meilleur","a",g,false):aForm(a.f,a.tag,g,false);
+     let alts;if(good||BAGS.has(a.f)){const rest=(good?"":"plus ")+af;alts=[NP(det("def",g,false,rest),rest)+" "+n.f];}
+     else alts=[NP(det("def",g,false,n.f),n.f)+" "+(g==="f"?"la":"le")+" plus "+af];
+     return{en:`the ${good?"best":a.comp.startsWith("more ")?"most "+a.en:a.comp.replace(/er$/,"est").replace("better","best").replace("worse","worst")} ${n.en}`,seqs:[[alts]],skills:["comp","adj"],words:[n.id,a.id]};}
+   const af=a.f==="bon"?aForm("meilleur","a",n.g,false):aForm(a.f,a.tag,n.g,false);
+   const alts=a.f==="bon"?[EL([NPf(n,"def")[0],"est",af])]:[EL([NPf(n,"def")[0],"est","plus",af])];
+   return{en:`The ${n.en} is ${a.comp}`,seqs:[[cS(alts)]],skills:["comp","adj"],words:[n.id,a.id]};},
+ part(ctx){const n=pN(ctx,r=>/food|drink/.test(r[3]));if(!n)return null;const v=LEX_V.find(v=>v.k===(n.row[3].includes("drink")?"to drink":"to eat"));if(!v||!known(v.id)&&ctx.nw)return null;
+   if(!known(v.id))ctx.nw=v.id;const s=subjPick([0,3]);const neg=ctx.has("neg")&&Math.random()<.35;const vv=Object.assign({},v,{fr:verbOf(v.id)});
+   const pd=neg?(isVow(n.f)?"d'"+n.f:"de "+n.f):NP(det("part",n.g,false,n.f),n.f);
+   return{en:`${cap(s.en)} ${neg?(s.p===2?"doesn't":"don't")+" "+v.en[0]+" any":v.en[0]+(s.p===2?"s":"")+" some"} ${n.en}`.replace(" eats some"," eats some"),seqs:[[vbForms(vv,s,"pres",{neg,obj:pd})]],skills:["part"].concat(neg?["neg"]:[]),words:[v.id,n.id]};},
+ refl(ctx){const cands=CARDS.filter(c=>OBJ.includes(c.deck)&&tagOf(c)==="v"&&/^(se |s')/.test(c.fa[0])&&known(c.id));
+   const fresh=CARDS.filter(c=>OBJ.includes(c.deck)&&tagOf(c)==="v"&&/^(se |s')/.test(c.fa[0])&&!known(c.id)&&c.deck==="A1"||c.deck==="A2"&&tagOf(c)==="v"&&/^(se |s')/.test(c.fa[0])&&!known(c.id));
+   let c=cands.length?rnd(cands):null;if(!c&&!ctx.nw&&fresh.length){c=rnd(fresh);ctx.nw=c.id;}if(!c)return null;
+   const vs=verbOf(c.id);if(!vs.length)return null;const s=subjPick([0,1,2,3,5]);const t=rnd(ctx.has("pc")?["pres","pres","pc"]:["pres"]);const base=enBase(c);
+   const en=t==="pc"?`${cap(s.en)} ${base.replace(/^(\w+)/,m=>enPast(m))}`:`${cap(s.en)} ${s.p===2?base.replace(/^(\w+)/,m=>en3(m)):base}`;
+   return{en,seqs:[[cS(CL(vs,s,t))]],skills:t==="pc"?["refl","pce"]:["refl"],words:[c.id]};},
+ pron(ctx){const v=pickVerb(ctx,v=>v.obj&&!v.stative);if(!v)return null;const n=pN(ctx,r=>catOK(r,v.obj)&&r[1]!==r[2]);if(!n)return null;
+   const s=subjPick([0,3,5]);const t=ctx.has("pc")&&Math.random()<.4?"pc":"pres";const pr=n.g==="f"?"la":"le";
+   let alts=CL(v.fr,s,t,{pron:pr});if(t==="pc"&&n.g==="f")alts=alts.map(x=>x.replace(/(é|[^u]i|u|is|it|rt)$/,"$1e")).concat(alts); // l'ai mangée
+   return{en:`${cap(s.en)} ${enV(v,s.p,t==="pc"?"past":"pres")} it (the ${n.en})`,seqs:[[cS(alts)]],skills:["pron"].concat(t==="pc"?["pc"]:[]),words:[v.id,n.id]};},
+ rel(ctx){const n=pN(ctx,r=>/person|thing|text|food/.test(r[3]));if(!n)return null;
+   if(n.row[3].includes("person")){const v=pickVerb(ctx,v=>v.intr&&!v.stative);if(!v)return null;
+     return{en:`the ${n.en} who ${v.en[1]}`,seqs:[[NPf(n,"def").flatMap(np=>CL(v.fr,{p:2,g:n.g,en:""},"pres").map(x=>np+" qui "+x.replace(/^(il|elle) /,"")))]],skills:["rel","art"],words:[n.id,v.id]};}
+   const v=pickVerb(ctx,v=>v.obj&&catOK(n.row,v.obj));if(!v)return null;
+   return{en:`the ${n.en} that I ${v.en[0]}`,seqs:[[NPf(n,"def").flatMap(np=>CL(v.fr,{p:0,g:"x",en:""},"pres").map(x=>EL([np,"que",x])))]],skills:["rel","art"],words:[n.id,v.id]};},
+ subj(ctx){const v=pickVerb(ctx,v=>v.intr&&!v.stative);if(!v)return null;const p=rnd([1,3,4,2]);const s=p===2?subjPick([2]):{p,g:"x",en:["","you","","we","you (pl.)",""][p]};
+   const lead=rnd(["want","must"]);
+   const clauses=CL(v.fr,s,"subj");
+   if(lead==="want")return{en:`I want ${s.p===2?(s.g==="f"?"her":"him"):s.p===3?"us":"you"+(s.p===4?" (pl.)":"")} to ${v.en[0]}`,seqs:[[cS(clauses.map(x=>EL(["je","veux","que",x])))]],skills:["subj"],words:[v.id]};
+   return{en:`It is necessary that ${s.en||"he"} ${v.en[0]}`,seqs:[[clauses.map(x=>EL(["il","faut","que",x])).map(cap)]],skills:["subj"],words:[v.id]};},
+ passive(ctx){const v=pickVerb(ctx,v=>v.pass);if(!v)return null;const n=pN(ctx,r=>catOK(r,v.obj));if(!n)return null;
+   const pp=ppAgree(conj(v.fr[0].inf).pp,n.ipl?3:0,n.g);const np=NPf(n,"def");const past=Math.random()<.5;
+   const alts=np.flatMap(x=>past?[EL([x,n.ipl?"ont":"a","été",pp]),EL([x,n.ipl?"étaient":"était",pp])]:[EL([x,n.ipl?"sont":"est",pp])]);
+   return{en:`The ${n.en} ${past?(n.ipl?"were":"was"):(n.ipl?"are":"is")} ${v.en[3]}`,seqs:[[cS(alts)]],skills:["passive"],words:[v.id,n.id]};},
+ ger(ctx){const G1=["to read","to write","to speak","to work","to play","to learn","to eat"],G2=["to eat","to drink","to work","to read","to cook","to play","to sit"];
+   const v1=pickVerb(ctx,v=>G1.includes(v.k));const v2=pickVerb(ctx,v=>G2.includes(v.k));if(!v1||!v2||v1.id===v2.id)return null;const s=subjPick([0,2,3]);
+   const ppr=conj(v2.fr[0].inf).ppr;const g2=v2.fr[0].refl?EL(["en",REFL[s.p],ppr]):"en "+ppr;
+   return{en:`${cap(s.en)} ${enV(v1,s.p,"pres")} while ${v2.en[4]}`,seqs:[[cS(CL(v1.fr,s,"pres",{obj:g2}))]],skills:["ger"],words:[v1.id,v2.id]};},
+ subjp(ctx){const v=pickVerb(ctx,v=>v.intr&&!v.stative);if(!v)return null;const s={p:1,g:"x",en:"you"};
+   return{en:`I'm glad that you ${v.en[2]}`,seqs:[[CL(v.fr,s,"subjp").flatMap(x=>["content","contente"].map(c=>cap(EL(["je","suis",c,"que",x]))))]],skills:["subjp"],words:[v.id]};},
+ si(ctx){const v1=pickVerb(ctx,v=>v.intr&&!v.stative);const v2=pickVerb(ctx,v=>v.intr&&!v.stative);if(!v1||!v2||v1.id===v2.id)return null;const s=subjPick([0,3]);
+   const a=CL(v1.fr,s,"pqp"),b=CL(v2.fr,s,"condp");
+   return{en:`If ${s.en} had ${v1.en[3]}, ${s.en} would have ${v2.en[3]}`,seqs:[[a.flatMap(x=>b.map(y=>cap(EL(["si",x+",",y]))))]],skills:["si"],words:[v1.id,v2.id]};}
+};
+const en3=w=>/(s|sh|ch|x|o)$/.test(w)?w+"es":/[^aeiou]y$/.test(w)?w.slice(0,-1)+"ies":w+"s";
+const EN_IRR={wake:"woke",get:"got",sit:"sat",go:"went",feel:"felt",make:"made",take:"took",lie:"lay",hurry:"hurried",dress:"dressed"};
+const enPast=w=>EN_IRR[w]||(/e$/.test(w)?w+"d":/[^aeiou]y$/.test(w)?w.slice(0,-1)+"ied":w+"ed");
+function genFor(skill,ctx){
+  const t={pres:"pres",pc:"pc",pce:"pc",impf:"impf",fut:"fut",cond:"cond",pqp:"pqp",condp:"condp",fproche:"fproche"};
+  switch(skill){
+    case"art":return Math.random()<.5?GEN.art(ctx):GEN.adj(ctx);
+    case"adj":return GEN.adj(ctx);case"plural":return GEN.plural(ctx);case"poss":return GEN.poss(ctx);case"demo":return GEN.demo(ctx);
+    case"etre":return GEN.etre(ctx);
+    case"neg":return Math.random()<.3?GEN.etre(ctx,true):GEN.verb(ctx,ctx.has("pc")&&Math.random()<.4?"pc":"pres",{neg:true});
+    case"pres":return GEN.verb(ctx,"pres",{neg:ctx.has("neg")&&Math.random()<.2});
+    case"ques":return wordQ(ctx);
+    case"prep":return Math.random()<.5?GEN.verb(ctx,"pres",{force:"to"}):prepQ(ctx);
+    case"num":return numQ(ctx);
+    case"pc":return GEN.verb(ctx,"pc",{neg:ctx.has("neg")&&Math.random()<.25,force:Math.random()<.5?"obj":null});
+    case"pce":return GEN.verb(ctx,"pc",{force:"to"})||GEN.refl(ctx);
+    case"fproche":return GEN.verb(ctx,"fproche",{neg:ctx.has("neg")&&Math.random()<.2});
+    case"fut":case"impf":case"cond":case"pqp":case"condp":return GEN.verb(ctx,t[skill],{});
+    case"imp":return GEN.imp(ctx);case"comp":{const r=GEN.comp(ctx);return r&&/\b(readi|clos|open|dead|alive|marri|same|firs|las|nex)/.test(r.en)?null:r;}case"part":return GEN.part(ctx);
+    case"refl":return GEN.refl(ctx);case"pron":return GEN.pron(ctx);case"rel":return GEN.rel(ctx);
+    case"subj":return GEN.subj(ctx);case"passive":return GEN.passive(ctx);case"ger":return GEN.ger(ctx);
+    case"subjp":return GEN.subjp(ctx);case"si":return GEN.si(ctx);}}
+// ---- question/prep/number helpers used by Sprint ----
+function knownN(f){const k=LEX_N.filter(n=>known(n[0])&&f(n));if(!k.length)return null;const r=rnd(k),n=nounOf(r[0]);n.pl=r[2];n.row=r;return n;}
+function knownV(f){const k=LEX_V.filter(v=>known(v.id)&&f(v));if(!k.length)return null;const v=rnd(k);return Object.assign({},v,{fr:verbOf(v.id)});}
+function wordQ(ctx){const ids=["where","what","who","how","how much","which","why"].map(k=>byEn.get(k)).filter(Boolean);const id=pick(ids,ctx);return id?(qFrame(id)||null):null;}
+function prepQ(ctx){const ids=["in","on","under","behind","next to","in front of"].map(k=>byEn.get(k)).filter(Boolean);const id=pick(ids,ctx);return id?prepFrame(id):null;}
+function numQ(ctx){const ids=NUMS.map(k=>byEn.get(k)).filter(Boolean);const id=pick(ids,ctx);return id?numFrame(id):null;}
+// ---- every word asked through a sentence ----
+const ADV={"always":["always","pre","pres","post"],"sometimes":["sometimes","pre","pres","post"],"often":["often","pre","pres","post"],"usually":["usually","pre","pres","any"],
+"never":["never","pre","never",""],"already; previously":["already","pre","pc","mid"],"recently":["recently","pre","pc","any"],"finally":["finally","pre","pc","any"],"suddenly":["suddenly","pre","pc","any"],
+"definitely":["will definitely","modal","fut","post"],"probably":["will probably","modal","fut","post"],"maybe":["maybe","maybe","fut","any"],"perhaps":["perhaps","maybe","fut","any"],
+"also; too":["too","also","pres","post"],"today":["today","end","pres","any"],"tomorrow":["tomorrow","end","fut","any"],"yesterday":["yesterday","end","pc","any"],"now":["now","end","pres","any"],
+"tonight":["tonight","end","fut","any"],"this year":["this year","end","pres","any"],"last year":["last year","end","pc","any"],"day after tomorrow":["the day after tomorrow","end","fut","any"],
+"day before yesterday":["the day before yesterday","end","pc","any"],"later":["later","end","fut","any"],"soon":["soon","end","fut","any"],"immediately":["immediately","end","fut","any"],
+"early":["early","end","pres","post"],"late":["late","end","pc","post"],"together":["together","end","together","post"],"alone":["alone","end","pres","post"],"again":["again","end","pres","post"],
+"every day":["every day","end","pres","any"],"Saturday":["on Saturday","end","fut","any"],"Sunday":["on Sunday","end","fut","any"],"Monday":["on Monday","end","fut","any"],"Tuesday":["on Tuesday","end","fut","any"],
+"Wednesday":["on Wednesday","end","fut","any"],"Thursday":["on Thursday","end","fut","any"],"Friday":["on Friday","end","fut","any"],"morning":["in the morning","end","pres","any"],"afternoon":["in the afternoon","end","pres","any"],"night":["at night","end","pres","any"]};
+const PREPS={"in":"in","on":"on","under":"under","behind":"behind","next to":"next to","in front of":"in front of","inside":"inside"};
+const PREP_OBJ={"in":["house; home","room","car","bag","garden"],"on":["table","chair","bed"],"under":["table","chair","bed","car"],"behind":["door","house; home","car"],"next to":["window","door","table"],"in front of":["house; home","school","door"],"inside":["house; home","room","car"]};
+const PREP_SUBJ=["cat","dog","book","key","phone","bag","pen","child","letter"];
+const NUMS="one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|two hundred|thousand|million".split("|");
+const PRONS={"I":0,"you (singular)":1,"he; she":2,"we":3,"you (plural, polite)":4,"they":5};
+const QW=new Set(["far","near","very","a lot; much","what","who","where","why","how","how many","how much","which","here","there","this","that","and","or","without","with"]);
+const WT={};
+for(const c of CARDS){if(!OBJ.includes(c.deck))continue;const e=c.en,t=tagOf(c);
+  if(t==="v"){const vs=verbOf(c.id);if(vs.length)WT[c.id]={t:"V",vs};continue;}
+  if(e in PRONS){WT[c.id]={t:"PRON",p:PRONS[e]};continue;}
+  if(ADV[e]){WT[c.id]={t:"ADV",a:ADV[e]};continue;}
+  if(PREPS[e]){WT[c.id]={t:"PREP",k:e};continue;}
+  if(NUMS.includes(e)){WT[c.id]={t:"NUM"};continue;}
+  if(QW.has(e)){WT[c.id]={t:"Q",k:e};continue;}
+  if(NOUNT.test(t)){WT[c.id]={t:"N"};continue;}
+  if(t.startsWith("a")){WT[c.id]={t:"A",p:/\bpp\b/.test(t)};continue;}}
+const ADJP=new Set(["old (person)","young","happy","sad","tired","hungry","thirsty","sick","ready","fat","thin","alive","dead","married","single (unmarried)","healthy","full (after eating)","strong","weak","rich","poor","angry","kind","lazy","clever","funny","famous","bored","excited","surprised","jealous","shy","brave","friendly; close","rude","hardworking","talkative","patient (adjective)","lucky","unlucky","unemployed","busy (person)","sure; certain","successful","honest","polite","careful","worried","calm","absent","present (here)","anxious","aware","blind","deaf","capable","cheerful","confident","confused","cruel","curious","disappointed","educated","embarrassed","generous","grateful","guilty","homesick","innocent","lonely","loyal","mature","proud","religious","responsible","selfish","strict","stupid","wise","pregnant","independent","sensitive","aggressive","bold","competent","conservative","desperate","eager","elderly","emotional","hostile","humble","ignorant","influential","optimistic","pessimistic","passionate","persistent","reckless","reluctant","resilient","willing","nervous","glad","proud"]);
+const COLORS=new Set("white|black|red|blue|green|yellow|brown|grey|pink|orange (colour)|purple".split("|"));
+function sentRank(c){const k=c.en;if(CORE_N.some(r=>r[0]===k)||CORE_A.some(r=>r[0]===k)||CORE_V.some(v=>v.k===k))return 0;const w=WT[c.id];if(!w)return 3;return["N","A","V"].includes(w.t)?1:2;}
+function framesFor(id,has){
+  const c=BYID[id],w=WT[id],out=[];if(!w)return out;const E=enOf(c);
+  if(w.t==="N"){const n=nounOf(id);n.pl=E+"s";
+    out.push(()=>{const k=rnd(["def","ind"]);return{en:enNP(n,k),seqs:[[NPf(n,k)]],skills:["art"],words:[id]};});
+    out.push(()=>({en:`this ${E}`,seqs:[[NPf(n,"dem")]],skills:["demo"],words:[id]}));
+    out.push(()=>{const p=rnd([0,1,3]);return{en:enNP(n,"p"+p),seqs:[[NPf(n,"p"+p)]],skills:["poss"],words:[id]};});
+    out.push(()=>({en:`without ${E}`,seqs:[[n.alts.map(x=>"sans "+x)]],skills:["prep"],words:[id]}));
+    out.push(()=>({en:`about the ${E}`,seqs:[[NPf(n,"def").flatMap(x=>["à propos "+EL(["de",x]),"sur "+x])]],skills:["prep"],words:[id]}));
+    out.push(()=>{const imp=aForm("important","a",n.g,n.ipl);return{en:`The ${E} ${n.ipl?"are":"is"} important`,seqs:[[cS(NPf(n,"def").map(x=>EL([x,n.ipl?"sont":"est",imp])))]],skills:["etre","adj"],words:[id]};});
+    if(has("neg"))out.push(()=>({en:`I don't like the ${E}`,seqs:[[cS(NPf(n,"def").flatMap(x=>[EL(["je","ne","aime","pas",x]),EL(["je","aime","pas",x])]))]],skills:["neg","art"],words:[id]}));
+    if(has("adj"))out.push(()=>{const a=LEX_A.filter(r=>known(r[0])&&/thing|place|text/.test(r[3]));if(!a.length)return null;const A=adjOf(rnd(a)[0]);return{en:enNP(n,"ind",{adj:A}),seqs:[[NPf(n,"ind",{adj:A})]],skills:["adj","art"],words:[id,A.id]};});}
+  if(w.t==="A"){const a=adjOf(id),person=ADJP.has(c.en),color=COLORS.has(c.en);
+    out.push(()=>({en:`very ${E}`,seqs:[[["très "+a.f,"très "+aF(a.f,a.tag)]]],skills:[],words:[id]}));
+    if(person){out.push(()=>{const s=subjPick([0,2,2,3,5]);const forms=[];for(const g of (s.p===2?[s.g]:["m","f"])){const sp=s.p===5?(g==="f"?"elles":"ils"):subj(s.p,g);forms.push(EL([sp,conj("être").p[s.p],aForm(a.f,a.tag,g,s.p>=3)]));}
+        return{en:`${cap(s.en)} ${["am","are","is","are","are","are"][s.p]} ${E}`,seqs:[[cS(forms)]],skills:["etre","adj"],words:[id]};});}
+    else{out.push(()=>({en:`It is ${E}`,seqs:[[["C'est "+a.f,"Il est "+a.f,"Elle est "+aF(a.f,a.tag),"Ça, c'est "+a.f]]],skills:["etre"],words:[id]}));
+      out.push(()=>{const n=knownN(r=>/thing|place|food|text/.test(r[3]));if(!n)return null;return{en:enNP(n,rnd(["def","ind"])==="def"?"def":"def",{adj:a}),seqs:[[NPf(n,"def",{adj:a})]],skills:["adj","art"],words:[id,n.id]};});
+      if(has("neg"))out.push(()=>({en:`It isn't ${E}`,seqs:[[["Ce n'est pas "+a.f,"C'est pas "+a.f,"Il n'est pas "+a.f,"Elle n'est pas "+aF(a.f,a.tag),"Il est pas "+a.f]]],skills:["etre","neg"],words:[id]}));}
+    if(color)out.push(()=>{const n=knownN(r=>/thing/.test(r[3])&&r[1]!==r[2]);if(!n)return null;return{en:enNP(n,"ind",{adj:a}),seqs:[[NPf(n,"ind",{adj:a})]],skills:["adj"],words:[id,n.id]};});}
+  if(w.t==="V"){const vs=w.vs,base=enBase(c),isBe=/^to be /.test(c.en);const V={fr:vs,en:[base,en3(base),"","",""]};
+    if(!isBe){out.push(()=>{const s=subjPick([0,3,5]);return{en:`${cap(s.en)} ${base}`,seqs:[[vbForms(V,s,"pres",{})]],skills:["pres"],words:[id]};});
+      if(has("neg"))out.push(()=>{const s=subjPick([0,3]);return{en:`${cap(s.en)} don't ${base}`,seqs:[[vbForms(V,s,"pres",{neg:true})]],skills:["pres","neg"],words:[id]};});
+      if(has("pc"))out.push(()=>{const s=subjPick([0,3]);return{en:`${cap(s.en)} didn't ${base}`,seqs:[[vbForms(V,s,"pc",{neg:true})]],skills:[vs.some(x=>x.refl||conj(x.inf).etre)?"pce":"pc","neg"],words:[id]};});
+      if(has("imp"))out.push(()=>{const ng=Math.random()<.4;return{en:ng?`Don't ${base}!`:`${cap(base)}!`,seqs:[[cS(vs.flatMap(x=>imper(x,1,ng,x.rest)))]],skills:["imp"].concat(ng?["neg"]:[]),words:[id]};});}
+    if(has("fproche"))out.push(()=>{const s=subjPick([0,3]);return{en:`${cap(s.en)} ${s.p===0?"am":"are"} going to ${base}`,seqs:[[vbForms(V,s,"fproche",{})]],skills:["fproche"],words:[id]};});
+    out.push(()=>{const s=subjPick([0,1,3]);const m=rnd(["vouloir","pouvoir","devoir"]);const mod=conj(m).p[s.p];
+      const alts=vs.map(x=>EL([subj(s.p,"m"),mod,...(x.refl?[REFL[s.p]]:[]),x.inf,x.rest||""]));
+      return{en:`${cap(s.en)} ${m==="vouloir"?"want to":m==="pouvoir"?"can":"must"} ${base}`,seqs:[[cS(alts)]],skills:["pres"],words:[id]};});
+    if(has("fut"))out.push(()=>{const s=subjPick([0,3]);return{en:`${cap(s.en)} will ${base}`,seqs:[[vbForms(V,s,"fut",{})]],skills:["fut"],words:[id]};});
+    if(has("cond"))out.push(()=>{const s=subjPick([0,3]);return{en:`${cap(s.en)} would ${base}`,seqs:[[vbForms(V,s,"cond",{})]],skills:["cond"],words:[id]};});}
+  if(w.t==="ADV"){const[ae,pos,tense,fpos]=w.a;
+    out.push(()=>{const v=knownV(v=>v.intr&&!v.stative&&!v.noProg);if(!v)return null;
+      let ps=[0,1,3,5];if(tense==="together")ps=[3,5];const s=subjPick(ps);
+      const t=tense==="pc"&&has("pc")?"pc":tense==="fut"&&has("fut")?"fut":tense==="never"?"pres":tense==="together"?"pres":tense==="pc"?null:"pres";if(!t)return null;
+      const A=c.fa;let alts=[];
+      const base=CL(v.fr,s,t,{neg:tense==="never"});
+      if(tense==="never"){alts=CL(v.fr,s,t,{}).flatMap(x=>{const sp=x.split(" ");return[EL([sp[0],"ne",...sp.slice(1,2),"jamais",...sp.slice(2)]),EL([sp[0],...sp.slice(1,2),"jamais",...sp.slice(2)])];});}
+      else if(pos==="also"){alts=base.map(x=>x+" aussi");}
+      else for(const a of A){for(const x of base){
+        const sp=x.split(" ");
+        if(fpos==="post"||fpos==="mid"){ // after the conjugated verb (or auxiliary)
+          const i=sp.findIndex((w,j)=>j>0&&!/^(me|te|se|nous|vous|m'|t'|s')$/.test(w));alts.push([...sp.slice(0,i+1),a,...sp.slice(i+1)].join(" "));}
+        if(fpos!=="post"&&fpos!=="mid"){alts.push(x+" "+a);alts.push(a+" "+x);alts.push(a+", "+x);}
+        if(pos==="maybe")alts.push(EL(["peut-être","que",x]));}}
+      let en;const S=cap(s.en);
+      if(tense==="never")en=`${S} never ${enV(v,s.p,"pres")}`;
+      else if(pos==="also")en=`${S} ${enV(v,s.p,"pres")} too`;
+      else if(pos==="maybe")en=`${cap(ae)} ${s.en} will ${v.en[0]}`;
+      else if(pos==="modal")en=`${S} ${ae} ${v.en[0]}`;
+      else if(pos==="pre")en=`${S} ${ae} ${enV(v,s.p,t==="pc"?"past":"pres")}`;
+      else en=`${S} ${t==="fut"?"will "+v.en[0]:enV(v,s.p,t==="pc"?"past":"pres")} ${ae}`;
+      return{en,seqs:[[cS(alts)]],skills:[{pres:"pres",pc:"pc",fut:"fut"}[t]],words:[id,v.id]};});}
+  if(w.t==="PREP")out.push(()=>prepFrame(id));
+  if(w.t==="NUM")out.push(()=>numFrame(id));
+  if(w.t==="Q")out.push(()=>qFrame(id));
+  if(w.t==="PRON")out.push(()=>{const v=knownV(v=>v.intr&&!v.stative);if(!v)return null;const s={p:w.p,g:"x",en:EN_SUBJ()[w.p]};
+    const alts=CL(v.fr,s,"pres").flatMap(x=>[x+" aussi",TONIC[w.p]+" aussi, "+x]);return{en:`${cap(s.en)} ${enV(v,w.p,"pres")} too`,seqs:[[cS(alts)]],skills:["pres"],words:[id,v.id]};});
+  return out;}
+function prepFrame(id){const c=BYID[id],k=c.en;const subjK=PREP_SUBJ.filter(x=>byEn.get(x)&&known(byEn.get(x))),objK=(PREP_OBJ[k]||[]).filter(x=>byEn.get(x)&&known(byEn.get(x)));
+  if(!subjK.length||!objK.length)return null;const sn=nounOf(byEn.get(rnd(subjK))),on=nounOf(byEn.get(rnd(objK)));if(!sn||!on||sn.id===on.id)return null;
+  const alts=[];for(const s of NPf(sn,"def"))for(const o of NPf(on,"def"))for(const p of c.fa)alts.push(EL([s,"est",p.replace(/ de$/,""),...(/ de$|^à côté de$|^près de$/.test(p)?["de",o]:[o])]));
+  return{en:`The ${sn.en} is ${k} the ${on.en}`,seqs:[[cS(alts)]],skills:["prep","art"],words:[id,sn.id,on.id]};}
+function numFrame(id){const c=BYID[id],E=enOf(c);const n=knownN(r=>r[1]!==r[2]&&/thing|animal|person|text/.test(r[3]));if(!n)return null;
+  const one=E==="one";const alts=c.fa.map(x=>one?(n.g==="f"?"une "+n.f:"un "+n.f):x+" "+nPl(n.f));
+  return{en:`${/^(hundred|thousand|million)$/.test(E)?"a "+E:E} ${one?n.en:n.pl}`,seqs:[[alts]],skills:["num"],words:[id,n.id]};}
+function qFrame(id){const k=BYID[id].en;const N=f=>knownN(f||(()=>true));let n;
+  switch(k){
+    case"where":n=N();return n&&{en:`Where is the ${n.en}?`,seqs:[[NPf(n,"def").flatMap(x=>[EL(["Où","est",x]),EL([x,"est","où"]),EL(["Où","est-ce","que",x,"est"])])]],skills:["ques"],words:[id,n.id]};
+    case"what":return{en:"What is this?",seqs:[[["Qu'est-ce que c'est","C'est quoi","Qu'est-ce que c'est que ça","C'est quoi ça"]]],skills:["ques"],words:[id]};
+    case"who":n=N(r=>r[3].includes("person"));return n?{en:`Who is the ${n.en}?`,seqs:[[NPf(n,"def").map(x=>EL(["Qui","est",x]))]],skills:["ques"],words:[id,n.id]}:{en:"Who is it?",seqs:[[["Qui est-ce","C'est qui"]]],skills:["ques"],words:[id]};
+    case"why":{const v=knownV(v=>v.intr&&!v.stative);if(!v)return null;const s={p:1,g:"x",en:"you"};const cl=CL(v.fr,s,"pres");
+      return{en:`Why do you ${v.en[0]}?`,seqs:[[cl.flatMap(x=>[EL(["Pourquoi",x]),EL(["Pourquoi","est-ce","que",x])])]],skills:["ques"],words:[id,v.id]};}
+    case"how":n=N(r=>/person|place|food/.test(r[3]));return n&&{en:`How is the ${n.en}?`,seqs:[[NPf(n,"def").flatMap(x=>[EL(["Comment","est",x]),EL([x,"est","comment"])])]],skills:["ques"],words:[id,n.id]};
+    case"how many":n=N(r=>r[1]!==r[2]&&/thing|person|animal/.test(r[3]));return n&&{en:`How many ${n.pl}?`,seqs:[[[EL(["Combien","de",nPl(n.f)])]]],skills:["ques"],words:[id,n.id]};
+    case"how much":n=N(r=>/thing|food|drink/.test(r[3]));return n&&!n.ipl&&{en:`How much is the ${n.en}?`,seqs:[[NPf(n,"def").flatMap(x=>[EL(["Combien","coûte",x]),EL([x,"coûte","combien"]),EL(["C'est","combien",x]),EL(["Ça","coûte","combien",x])])]],skills:["ques"],words:[id,n.id]};
+    case"which":n=N();return n&&{en:`Which ${n.en}?`,seqs:[[[(n.g==="f"?"Quelle ":"Quel ")+n.f]]],skills:["ques"],words:[id,n.id]};
+    case"here":case"there":n=N();return n&&{en:`The ${n.en} is ${k}`,seqs:[[NPf(n,"def").flatMap(x=>(k==="here"?["ici","là"]:["là","là-bas"]).map(a=>EL([x,"est",a])))]],skills:["etre"],words:[id,n.id]};
+    case"this":case"that":n=N();return n&&{en:`${k} ${n.en}`,seqs:[[NPf(n,"dem").flatMap(x=>k==="that"?[x,x+"-là"]:[x,x+"-ci"])]],skills:["demo"],words:[id,n.id]};
+    case"and":case"or":{const a=N(r=>/food|drink/.test(r[3])),b=N(r=>/food|drink/.test(r[3])&&a&&r[0]!==a.id);if(!a||!b)return null;
+      return{en:`${k==="and"?"":"the "}${a.en} ${k} ${k==="and"?"":"the "}${b.en}`.replace(/^ /,"").replace(/^(\w)/,m=>m)+(k==="or"?"?":""),seqs:[[NPf(a,k==="and"?"part":"def").flatMap(x=>NPf(b,k==="and"?"part":"def").flatMap(y=>[x+(k==="and"?" et ":" ou ")+y]))]],skills:["art"],words:[id,a.id,b.id]};}
+    case"far":case"near":n=N(r=>/place/.test(r[3]));return n&&{en:`The ${n.en} is ${k}`,seqs:[[NPf(n,"def").flatMap(x=>(k==="far"?["loin"]:["près","tout près","proche"]).map(a=>EL([x,"est",a])))]],skills:["etre"],words:[id,n.id]};
+    case"very":{const a=LEX_A.filter(r=>known(r[0]));if(!a.length)return null;const A=adjOf(rnd(a)[0]);return{en:`It is very ${enC(A.en)}`,seqs:[[["C'est très "+A.f]]],skills:["etre"],words:[id,A.id]};}
+    case"a lot; much":{const v=knownV(v=>v.intr&&!v.stative);if(!v)return null;const s=subjPick([0,3]);return{en:`${cap(s.en)} ${enV(v,s.p,"pres")} a lot`,seqs:[[cS(CL(v.fr,s,"pres",{obj:"beaucoup"}))]],skills:["pres"],words:[id,v.id]};}
+    case"with":case"without":n=N(r=>/person|food|drink|thing/.test(r[3]));return n&&{en:`${k} ${k==="with"?"the ":""}${n.en}`,seqs:[[k==="with"?NPf(n,"def").map(x=>"avec "+x):[ "sans "+n.f]]],skills:["prep"],words:[id,n.id]};}
+  return null;}
+const PHR=[];
+{const idx=new Map();for(const c of CARDS){if(!OBJ.includes(c.deck))continue;for(const f of c.fa){if(!f.includes(" ")){const k=PACKS.fr.norm(f);if(k&&!idx.has(k))idx.set(k,c.id);}}}
+ for(const c of CARDS){if(OBJ.includes(c.deck)||c.fa[0].split(/\s+/).length<2)continue;
+   const ids=[...new Set(c.fa[0].replace(/[?!.,]/g," ").split(/[\s']+/).map(t=>idx.get(PACKS.fr.norm(t))).filter(Boolean))];if(ids.length)PHR.push({c,ids});}}
+function phraseFor(id){const ok=PHR.filter(x=>x.ids.includes(id)&&x.ids.every(o=>o===id||known(o)));if(!ok.length)return null;const x=rnd(ok);return{en:x.c.en,seqs:[[x.c.fa]],skills:[],words:x.ids};}
+function askFor(id,lv){
+  const has=k=>!SKILLS[k]||SK_LV(k)<=lv;
+  const fr=shuffle(framesFor(id,has));
+  if(Math.random()<.25){const p=phraseFor(id);if(p)fr.unshift(()=>p);}
+  for(const f of fr){let r=null;try{r=f();}catch(e){r=null;}if(r&&r.seqs&&r.seqs[0][0].length)return{...r,target:id,acc:accepts(r.seqs),canon:canon(r.seqs),newId:known(id)?null:id};}
+  const p=phraseFor(id);if(p)return{...p,target:id,acc:accepts(p.seqs),canon:canon(p.seqs),newId:known(id)?null:id};
+  return null;}
+for(const k in SKILLS)if(SKILLS[k][0]==="C1")delete SKILLS[k]; // the app goes to B2
+return{tagOf,aF,skills:SKILLS,genFor:(k,ctx)=>{try{return genFor(k,ctx);}catch(e){return null;}},askFor,sentRank};
+}};
+
+{let lvl="A1";PACKS[CFG.code].raw.trim().split("\n").forEach(l=>{if(!l.trim())return;if(l[0]==="#"){lvl=l.slice(1).trim();return;}const[en,t,tr]=l.split("|");CARDS.push({id:lvl+":"+en,deck:lvl,en,fa:t.split("/"),tr:tr||""});});}
+BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const KEY=CFG.key,SECS=120;
+const LV=["A1","A2","B1","B2"];
+// Goal plan: stage 1 = 500 A1 + 500 A2 (1000); stage 2 adds 1000 B1 (2000); stage 3 adds 2 x 1000 B2 (4000).
+// A block with fewer words in the app than its size shows the missing ones as empty rings.
+const PLAN=[{lv:"A1",n:500,st:0,from:0,z:1.5},{lv:"A2",n:500,st:0,from:0,z:1.25},{lv:"B1",n:1000,st:0,from:0,z:1}];  // z: dot size relative to B1
+const STAGE_UP=.9;  // share of the current stage's words known (3 right in a row) that opens the next stage
+// ---------- words ----------
+const W=[];{let lv="A1";PACKS[CFG.code].raw.split("\n").forEach(l=>{if(!l.trim())return;if(l[0]==="#"){lv=l.slice(1).trim();return;}
+  if(!LV.includes(lv))return;const[en,fa,tr]=l.split("|");W.push({id:lv+":"+en,i:W.length,lv,en,fa:fa.split("/"),tr:tr||""});});}
+// interface language: Persian (default) or English; numbers follow it
+const EN=()=>S.lang==="en",L=(own,en)=>EN()?en:CFG.ui?CFG.ui(en):own; // own: Persian text; other languages translate the English one
+const faN=x=>EN()?String(x):CFG.num(String(x));
+const GW=[],NQ=[];let BLOCKS=[];  // GW: goal words of the current stage; NQ: order new words come in
+const known=w=>(S.s[w.id]||0)>=3;
+function buildGoal(){
+  if(S.stage===undefined)S.stage=0;
+  for(;;){BLOCKS=PLAN.filter(b=>b.st<=S.stage).map(b=>({...b,w:W.filter(w=>w.lv===b.lv).slice(b.from,b.from+b.n)}));
+    GW.length=0;BLOCKS.forEach(b=>GW.push(...b.w));
+    const k=GW.filter(known).length,last=Math.max(...PLAN.map(b=>b.st));
+    if(S.stage<last&&GW.length&&k>=STAGE_UP*GW.length){S.stage++;save();continue;}break;}
+  const g=new Set(GW);NQ.length=0;NQ.push(...GW,...W.filter(w=>!g.has(w)));}
+const goalSize=()=>BLOCKS.reduce((a,b)=>a+b.n,0);
+const qOf=w=>w.s?w.en:enOf(w);  // w.s marks a sentence item (src/sent.js)
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=CFG.norm||(s=>String(s).normalize("NFKC").replace(/[يىئ]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[أإآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/ء/g,"")
+  .replace(/[\u064B-\u065F\u0670\u0640\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"").replace(/[\s\u00a0.,،؛;:!?؟«»"'()\-…]/g,"").toLowerCase());
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function correct(w,input){if(CFG.correct)return CFG.correct(w,input);const x=norm(input);if(!x)return false;const acc=w.fa.map(norm);
+  if(acc.includes(x))return true;return x.length>=4&&acc.some(a=>Math.abs(a.length-x.length)<=1&&lev(a,x)<=1);}
+// ---------- progress: one streak number per word (+n correct in a row, -n wrong in a row) ----------
+let S={s:{},best:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+const save=q=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(!q)syncSoon();};
+// colour class: 0 new, 1 yellow-green, 2 green, 3 dark green, 4 blue, 5 orange, 6 red
+// four states: 0 new, 1 learning (1–2 right in a row), 3 known (3+), 5 missed (last answer wrong)
+function band(w){const s=S.s[w.id];if(s===undefined)return 0;if(s>=3)return 3;if(s>0)return 1;return 5;}
+// one order for legend and sorted map: best known → least known → misses → new
+const LEG=[[3,["بلد","Known"],"var(--known)"],[1,["در راه","Learning"],"var(--learn)"],[5,["خطا","Missed"],"var(--miss)"],[0,["تازه","New"],"var(--un)"]];
+const RANK={};LEG.forEach((x,i)=>RANK[x[0]]=i);
+const legOf=b=>LEG.find(x=>x[0]===b);
+function legend(){const n={0:0,1:0,3:0,5:0};GW.forEach(w=>n[band(w)]++);
+  document.getElementById("legend").innerHTML=LEG.map(([k,t,c])=>`<span><i style="background:${c}"></i>${L(...t)} <b>${faN(n[k])}</b></span>`).join("");}
+// ---------- sprint ----------
+let run=null,nextNew=0,lastIds=[],RQ=[];
+const WT=s=>s<=-2?8:s===-1?6:s===1?3:s===2?1.6:s===3?.8:.25;
+function pick(){
+  while(nextNew<NQ.length&&S.s[NQ[nextNew].id]!==undefined)nextNew++;
+  const seen=W.filter(w=>S.s[w.id]!==undefined&&!lastIds.includes(w.id)),weak=W.filter(w=>S.s[w.id]!==undefined&&S.s[w.id]<4).length;
+  if(nextNew<NQ.length&&(weak<8||!seen.length||Math.random()<.15))return NQ[nextNew];
+  const wt=w=>WT(S.s[w.id])*(wDue(w.id)?1:.12)*(run&&run.up.has(w.id)?.3:1);let tot=0;seen.forEach(w=>tot+=wt(w));let r=Math.random()*tot;
+  for(const w of seen){r-=wt(w);if(r<=0)return w;}return seen[seen.length-1]||W[0];}
+
+const $=i=>document.getElementById(i);
+function goFull(){const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return Promise.resolve();return d.requestFullscreen({navigationUI:"hide"}).catch(()=>{noFull=true;});}
+// opening the app: the first tap, anywhere, makes it full screen; the centre asks for it until then (also after full screen was left)
+let noFull=!document.fullscreenEnabled||matchMedia("(display-mode: fullscreen)").matches,lastR;
+const gate=()=>!noFull&&!document.fullscreenElement&&!run;
+document.addEventListener("click",e=>{if(!gate()||!e.isTrusted||document.getElementById("set").open)return;e.preventDefault();e.stopPropagation();goFull().then(()=>idle(lastR));},true);
+document.addEventListener("fullscreenchange",()=>{if(!run)idle(lastR);});
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
+
+// ---------- built-in keyboard (option) ----------
+const KROWS=CFG.keys;
+const appKbd=()=>S.kbd==="app";
+function buildKbd(){const k=document.getElementById("kbd");if(k.firstChild)return;
+  const sp=`<svg viewBox="0 0 96 22" aria-hidden="true"><path d="${ST.bloom(48,11,9)}" fill="currentColor"/><path d="M36 11H22q-7 0-7-5t5-4q3 1 1 4M60 11h14q7 0 7 5t-5 4q-3-1-1-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+  const bk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z M12.5 9.5l5 5M17.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  const up='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 8.5h-4.2V19H8.2v-6.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',kl=CFG.kl;
+  const special={BK:["w",bk],SH:["w",up],ZW:["zw",kl.ZW],SP:["sp",sp],PS:["ps",kl.PS],GO:["gok",kl.GO]};
+  k.innerHTML=KROWS.map(r=>`<div class="kr">${r.map(c=>special[c]?`<button class="k ${special[c][0]}" data-k="${c}" aria-label="${kl[c]}">${special[c][1]}</button>`:`<button class="k" data-k="${c}">${CFG.hold[c]?`<small>${CFG.hold[c]}</small>`:""}<span>${c}</span></button>`).join("")}</div>`).join("");
+  let sh=false;const shift=on=>{sh=on;k.classList.toggle("sh",on);k.querySelectorAll(".k[data-k]>span").forEach(x=>{const c=x.parentNode.dataset.k;x.textContent=on&&CFG.hold[c]||c;});};
+  let rep=null;const stop=()=>{clearTimeout(rep);clearInterval(rep);rep=null;k.querySelectorAll(".on").forEach(x=>{x.classList.remove("on","alt");if(x.dataset.r){delete x.dataset.r;x.lastElementChild.textContent=x.dataset.k;}});};
+  const press=c=>{const a=document.getElementById("a");if(!a||!run)return;
+    if(c==="GO"){document.getElementById("af").requestSubmit?document.getElementById("af").requestSubmit():submit(a.value);return;}
+    if(c==="PS"){submit("");return;}if(run.lock)return;if(c==="SH"){shift(!sh);return;}
+    if(sh&&CFG.hold[c]){c=CFG.hold[c];shift(false);}
+    if(c==="BK")a.value=[...a.value].slice(0,-1).join("");else a.value+=c==="SP"?" ":c==="ZW"?"\u200c":c;
+    try{navigator.vibrate&&navigator.vibrate(6);}catch(e){}};
+  k.addEventListener("pointerdown",e=>{const b=e.target.closest(".k");if(!b)return;e.preventDefault();stop();b.classList.add("on");const c=b.dataset.k;press(c);
+    const alt=!sh&&CFG.hold[c];if(alt)rep=setTimeout(()=>{const a=document.getElementById("a");if(a&&!run.lock&&a.value.endsWith(c)){a.value=a.value.slice(0,-1)+alt;b.classList.add("alt");b.lastElementChild.textContent=alt;b.dataset.r=1;try{navigator.vibrate(12);}catch(e){}}},380); // hold a letter for its accent
+    if(c==="BK")rep=setTimeout(()=>{rep=setInterval(()=>press("BK"),70);},420);});
+  ["pointerup","pointercancel","pointerleave"].forEach(t=>k.addEventListener(t,stop));}
+function kbdMode(on){const a=document.getElementById("a");if(on)buildKbd();document.getElementById("dn").hidden=!on;document.body.classList.toggle("akb",on);
+  if(a){a.readOnly=on;a.setAttribute("inputmode",on?"none":"text");}}
+// a hardware keyboard still types when the built-in one is on
+document.addEventListener("keydown",e=>{if(!run||!appKbd()||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.getElementById("a");if(!a||e.target!==a&&e.target!==document.body)return;
+  if(e.key==="Backspace"){e.preventDefault();if(!run.lock)a.value=[...a.value].slice(0,-1).join("");}
+  else if(e.key.length===1&&!run.lock){e.preventDefault();a.value+=e.key;}});
+function newRun(){run={t0:performance.now(),ok:0,n:0,miss:[],w:null,lock:false,up:new Set(),seenS:new Set(),lastK:[],timed:1};lastIds=[];RQ=[];}
+const RING="";
+// ---------- the circle: Start, the test, or the hands-free lesson; the rest of the page never changes ----------
+function idle(r){
+  if(gate()){lastR=r;$("ctr").innerHTML=`<button class="disc go" id="go"><b>${L("لمس کن","Tap")}</b><small>${L("تمام‌صفحه","full screen")}</small></button>`;document.body.classList.remove("typing");clock(1);return;}lastR=undefined;
+  $("ctr").innerHTML=`<button class="disc go" id="go">${r?`<em>${faN(r.ok)} ${L("درست","right")}${r.nb?L(" · رکورد"," · best yet"):""}</em>`:""}<b>${L("شروع","Start")}</b><small>${faN("2:00")}</small>${weekDots()}</button>`;$("go").onclick=start;
+  document.body.classList.remove("typing");clock(1);
+  if(r&&r.miss.length){const sh=$("sheet");sh.innerHTML=`<div class="sheet-in"><div class="sheet-top"><b class="hd2">${L("خطاها","Missed")}</b><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div><div class="miss">${r.miss.map(w=>`<button data-say="${esc(w.fa[0])}">${esc(w.fa[0])}<small>${esc(qOf(w))}</small></button>`).join("")}</div></div>`;sh.hidden=false;$("sx").onclick=()=>{sh.hidden=true;};}}
+const weekDots=()=>{const t=today(),mon=t-((t+3)%7),c=S.cal||{};return`<span class="wd">${[0,1,2,3,4,5,6].map(i=>`<i class="${c[mon+i]?"on":""}"></i>`).join("")}</span>`;};
+function start(){goFull();newRun();$("sheet").hidden=true;document.body.classList.add("typing");
+  $("ctr").innerHTML=`<div class="disc run">${RING}<div class="hd"><span id="tl">${faN("2:00")}</span><b id="sc">${faN(0)}</b></div><div class="q" id="q"></div>
+    <form id="af" action="#" autocomplete="off"><input class="ans" id="a" enterkeyhint="go" lang="${CFG.code}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${L("به فارسی","in "+CFG.name)}" aria-label="${L("پاسخ به فارسی","Answer in "+CFG.name)}"></form><div class="fb" id="fb"></div></div>`;
+  const a=$("a");let last=0;const go=()=>{const t=performance.now();if(t-last<150)return;last=t;setTimeout(()=>submit(a.value),40);};
+  a.onkeydown=e=>{if((e.key==="Enter"||e.keyCode===13)&&!e.isComposing){e.preventDefault();go();}};a.oninput=fitAns;
+  $("af").onsubmit=e=>{e.preventDefault();go();};
+  passBar();kbdMode(appKbd());run.tm=setInterval(tick,200);ask();a.focus({preventScroll:true});}
+const fitAns=()=>{const a=$("a");if(a){a.classList.toggle("long",a.value.length>13);a.classList.toggle("xl",a.value.length>21);}};
+const setQ=(t,f)=>{const q=$("q");if(q){q.textContent=t;q.className="q"+(f?" qf":"")+(t.length>22?" l":t.length>11?" m":"");}};
+// words and sentences in one test; what was missed returns after three questions
+function next_(){RQ.forEach(r=>r.d--);const due=RQ.findIndex(r=>r.d<=0);if(due>=0)return RQ.splice(due,1)[0].w;
+  const m=S.mix||"mix";if(m==="s"||(m==="mix"&&run.n%2===1)){const q=makeSentence();if(q)return q;}
+  return pick();}
+function ask(){const w=next_();run.w=w;if(!w.s){lastIds.push(w.id);if(lastIds.length>4)lastIds.shift();}
+  setQ(qOf(w));const a=$("a");a.value="";a.className="ans";}
+function tick(){if(!run||run.pausedAt||V.paused)return;const all=run.voice?VSECS:SECS,left=all-(performance.now()-run.t0)/1000;if(left<=0){finish();return;}
+  const T=Math.ceil(left);$("tl").textContent=faN(Math.floor(T/60)+":"+String(T%60).padStart(2,"0"));clock(left/all);}
+// ---------- Haiku check (key shared with the main Kāshi app; spend counted per month, capped) ----------
+const AI_CAP=1;  // US$ per month
+const aiKey=()=>{try{return localStorage.getItem("kashi-ai");}catch(e){return null;}};
+function aiUse(u){if(!u)return;try{const m=new Date().toISOString().slice(0,7);let x=JSON.parse(localStorage.getItem("kashi-aiuse")||"null");if(!x||x.m!==m)x={m,i:0,o:0,n:0};x.i+=u.input_tokens||0;x.o+=u.output_tokens||0;x.n++;localStorage.setItem("kashi-aiuse",JSON.stringify(x));}catch(e){}}
+function aiSpend(){try{const x=JSON.parse(localStorage.getItem("kashi-aiuse")||"null");if(!x||x.m!==new Date().toISOString().slice(0,7))return 0;return x.i*.1e-6+x.o*.5e-6;}catch(e){return 0;}}
+const aiReady=()=>!!aiKey()&&S.ai!==false&&aiSpend()<AI_CAP;
+const regOk=(w,v)=>!!(S.la&&S.la[w.id]&&S.la[w.id][norm(v)]);
+function reg(w,v){S.la=S.la||{};const r=S.la[w.id]=S.la[w.id]||{};r[norm(v)]=1;const k=Object.keys(r);if(k.length>8)delete r[k[0]];save();}
+async function judge(w,v,heard){
+  const prompt=`You grade a ${CFG.full} ${w.s?"translation":"vocabulary"} exercise for an English speaker.
+English prompt: ${qOf(w)}${!w.s&&w.en.includes(";")?" (also: "+w.en+")":""}
+Reference answers: ${w.fa.join(" | ")}
+Learner ${heard?"said (speech recognition, may contain small errors)":"typed"}: ${v}
+"right" = correct ${CFG.name} for the prompt (synonyms, colloquial forms, other word order or spellings, dropped pronoun are fine). "partial" = right but with a small spelling slip. "wrong" = different meaning${w.s?", wrong person, tense, negation or missing word":""}, or not ${CFG.name}. Reply with ONLY compact JSON: {"v":"right"|"partial"|"wrong","tip":"<max 10 words in ${EN()?"English":CFG.name}: what to fix>"}`;
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+  try{const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal:ctl.signal,
+      headers:{"content-type":"application/json","x-api-key":aiKey(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:"claude-haiku-5-5",max_tokens:80,messages:[{role:"user",content:prompt}]})});
+    if(!r.ok)return null;const j=await r.json();aiUse(j.usage);const m=((j.content&&j.content[0]&&j.content[0].text)||"").match(/\{[\s\S]*\}/);if(!m)return null;
+    const o=JSON.parse(m[0]);return ["right","partial","wrong"].includes(o.v)?{v:o.v,tip:String(o.tip||"").slice(0,80)}:null;
+  }catch(e){return null;}finally{clearTimeout(to);}}
+function submit(v){
+  if(!run||run.lock||run.voice)return;const w=run.w;run.typed=v.trim();
+  const m=match(w,v);if(m||regOk(w,v)){grade(w,true,m===.5?{v:"partial",tip:""}:null);return;}
+  if(!v.trim()||!aiReady()){grade(w,false,null);return;}
+  run.lock=true;run.pausedAt=performance.now();
+  $("fb").innerHTML=`<span class="aiw" aria-label="${L("در حال بررسی","Checking")}"><i></i><i></i><i></i></span>`;
+  judge(w,v).then(r=>{if(!run||run.w!==w)return;run.t0+=performance.now()-run.pausedAt;run.pausedAt=0;run.lock=false;
+    if(r&&r.v!=="wrong"){reg(w,v);grade(w,true,r);}else grade(w,false,r);});}
+function passBar(){const b=$("fb");if(!b)return;b.innerHTML=`<button class="pass" id="pass">${L("رد کن","Pass")}</button>`;$("pass").onclick=()=>{submit("");$("a").focus({preventScroll:true});};}
+// a word gains at most one step per test, so three in a row means three separate tests
+function bump(id,ok){const w=W.find(x=>x.id===id);if(!w)return;const s=S.s[id];S.d=S.d||{};S.at=S.at||{};
+  if(ok){if(run.up.has(id))return;run.up.add(id);S.s[id]=s>0?s+1:1;}else{S.s[id]=s<0?s-1:-1;}
+  S.d[id]=today();S.at[id]=Math.floor(Date.now()/6e4);paint(w);}
+function credit(w,score){ // right answer; a repeat of a missed item does not raise the grammar score
+  if(w.s){if(!w.again)recSkills(w.skills,score);w.words.forEach(id=>bump(id,true));}else bump(w.id,true);save();goalCount();}
+function grade(w,ok,r){
+  if(!ok&&run.typed){S.rej=(S.rej||[]).concat([{en:qOf(w),fa:w.fa[0],t:run.typed,cp:[...run.typed].map(c=>c.codePointAt(0).toString(16)).join(" ")}]).slice(-20);}
+  run.n++;
+  if(ok)credit(w,r&&r.v==="partial"?.5:1);
+  else{if(w.s){if(!w.again)recSkills(w.skills,0);missedWords(w,run.typed).forEach(id=>bump(id,false));if(w.newId&&S.s[w.newId]===undefined)bump(w.newId,false);w.again=1;}else bump(w.id,false);save();goalCount();}
+  if(w.s)drawGrammar();
+  const a=$("a"),fb=$("fb");
+  // the right answer stays for ms; press and hold keeps it until release (the clock runs on)
+  const show=ms=>{fb.innerHTML=`<span class="hold${w.fa[0].length>13?" long":""}" style="--ms:${ms}ms"><span class="fa">${esc(w.fa[0])}</span><span class="tr">${esc(w.tr)}</span>${r&&r.tip?`<span class="tip">${esc(r.tip)}</span>`:""}<i class="cd"></i></span>`;run.lock=true;
+    const my=run,h=fb.firstElementChild;let held=false,due=false,done=false;
+    const next=()=>{if(done||run!==my)return;if(held){due=true;return;}done=true;run.lock=false;passBar();ask();$("a").focus({preventScroll:true});};
+    const down=e=>{e.preventDefault();held=true;h.classList.add("held");},up=()=>{if(!held)return;held=false;h.classList.remove("held");if(due)next();};
+    h.addEventListener("touchstart",down,{passive:false});h.addEventListener("mousedown",down);["touchend","touchcancel","mouseup","mouseleave"].forEach(t=>h.addEventListener(t,up));
+    setTimeout(next,ms);};
+  if(S.aloud)sayFa(w.fa[0]);
+  if(ok){run.ok++;$("sc").textContent=faN(run.ok);a.className="ans ok";if(r&&r.v==="partial"){show(1300);return;}
+    if(r)passBar();setTimeout(()=>{if(run&&!run.lock)a.classList.remove("ok");},250);ask();a.classList.add("ok");return;}
+  run.miss.push(w);RQ.push({w,d:3});a.classList.add("no");if(w.s&&!(r&&r.tip))r={tip:w.skills.map(skName).join(" · ")};show(3000);}
+function finish(){if(!run)return;clearInterval(run.tm);const r=run;run=null;vStop();kbdMode(false);if(document.activeElement)document.activeElement.blur();
+  if(r.n>2)countDay();const nb=!r.voice&&r.ok>S.best;if(nb)S.best=r.ok;save();
+  const seen=new Set();idle({ok:r.ok,nb,miss:r.miss.filter(w=>!seen.has(w.id)&&seen.add(w.id))});drawAll();}
+function goalCount(){legend();$("goal").innerHTML=`<b>${faN(GW.filter(known).length)}</b> / ${faN(goalSize())}`;}
+function openSheet(w){const s=S.s[w.id],c=legOf(band(w))[2];
+  const st=s===undefined?L("هنوز دیده نشده","Not seen yet"):s>0?L(`${faN(s)} بار پشت سر هم درست`,`${s} right in a row`):L(`${faN(-s)} بار پشت سر هم غلط`,`${-s} wrong in a row`),sh=$("sheet");
+  sh.innerHTML=`<div class="sheet-in"><div class="sheet-top"><div class="en">${esc(w.en)}</div><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div><div class="f" data-say="${esc(w.fa[0])}">${esc(w.fa[0])}</div><div class="t2">${esc(w.tr)}</div><div class="st"><i style="background:${c}"></i>${st} · <span dir="ltr">${w.lv}</span></div></div>`;
+  sh.hidden=false;$("sx").onclick=()=>{sh.hidden=true;const m=$("msel");if(m)m.setAttribute("d","");};}
+// ---------- settings ----------
+function openSet(){const d=$("set"),q=i=>d.querySelector("#"+i);
+  const seg=(lab,attr,cur,o)=>`<div><div class="lab">${lab}</div><div class="seg" role="group" aria-label="${lab}">${o.map(([v,t])=>`<button type="button" data-set="${attr}" data-v="${v}" aria-pressed="${cur===v}">${t}</button>`).join("")}</div></div>`;
+  const key_=(id,has,lab,ph,info)=>`<div><div class="lab">${lab}</div>${has?`<div class="rw"><span>${info}</span><button type="button" class="btn alt" data-del="${id}">Remove</button></div>`:`<div class="rw"><input type="password" id="in-${id}" placeholder="${ph}" aria-label="${lab}" autocomplete="off"><button type="button" class="btn" data-save="${id}">Save</button></div>`}</div>`;
+  d.innerHTML=`<form method="dialog"><h2>Settings<button class="x" value="x" aria-label="Close">×</button></h2>
+    ${seg("Questions","mix",S.mix||"mix",[["mix","Mixed"],["w","Words"],["s","Sentences"]])}
+    ${seg("Grammar up to","gmax",S.gmax||"auto",[["auto","Auto"],["A1","A1"],["A2","A2"],["B1","B1"],["B2","B2"]])}
+    ${seg("Keyboard","kbd",S.kbd||"phone",[["phone","Phone"],["app","Built-in "+CFG.name]])}
+    ${seg("App language","lang",S.lang||"fa",[["fa",CFG.own],["en","English"]])}
+    <div class="rw"><span>Read answers aloud</span><button type="button" class="sw" id="swaloud" role="switch" aria-checked="${!!S.aloud}" aria-label="Read answers aloud"></button></div>
+    ${document.fullscreenEnabled?`<div class="rw"><span>Full screen</span><button type="button" class="btn alt" id="fsb">${document.fullscreenElement?"Exit":"Enter"}</button></div>`:IOS?`<p class="hint">Full screen on iPhone: Share → Add to Home Screen.</p>`:""}
+    <details${openSet.keys?" open":""} id="dk"><summary>Keys and backup</summary><div class="dk">
+    ${key_("ai",aiKey(),"Claude Haiku: checks answers not on the list","sk-ant-…",`Saved · $${aiSpend().toFixed(3)} of $${AI_CAP} this month`)}
+    ${key_("az",AZ.key,"Azure voice: "+CFG.name+" speech","Azure key",`Saved · ${Math.round(azUsed()/1000)}k of ${Math.round(AZ.cap/1000)}k characters`)}
+    <div class="rw"><span class="lab">Azure region</span><input type="text" id="azr" value="${esc(AZ.region)}" aria-label="Azure region" autocapitalize="off"></div>
+    ${key_("gh",GT.tok,"GitHub token: backup in a private gist","ghp_…",`Saved · ${GT.st==="ok"?"backed up":GT.st==="err"?"backup failed":"backs up after each test"}`)}</div></details>
+    ${(S.rej||[]).length?`<details><summary>Recently rejected answers</summary><div class="dk rj">${S.rej.slice().reverse().map(x=>`<div>${esc(x.en)}: typed <b dir="${CFG.dir}">${esc(x.t)}</b>, expected <b dir="${CFG.dir}">${esc(x.fa)}</b><br><code>${x.cp}</code></div>`).join("")}</div></details>`:""}</form>`;
+  const KS={ai:"kashi-ai",az:"kashi-az",gh:"kashi-gh"};q("dk").ontoggle=()=>{openSet.keys=q("dk").open;};
+  d.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const k=b.dataset.save,i=q("in-"+k),v=i.value.trim();if(v.length<20){i.focus();toast("That key looks too short.");return;}try{localStorage.setItem(KS[k],v);}catch(e){}openSet();if(k==="gh")syncNow().then(()=>d.open&&openSet());});
+  d.querySelectorAll("input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const b=i.parentNode.querySelector("[data-save]");b?b.click():i.blur();}});
+  d.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{try{localStorage.removeItem(KS[b.dataset.del]);}catch(e){}openSet();});
+  q("azr").onchange=()=>{try{localStorage.setItem("kashi-azr",q("azr").value.trim().toLowerCase().replace(/\s+/g,"")||"westeurope");}catch(e){}};
+  q("swaloud").onclick=()=>{S.aloud=!S.aloud;save();openSet();};
+  if(q("fsb"))q("fsb").onclick=()=>{document.fullscreenElement?document.exitFullscreen():goFull();d.close();};
+  d.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const k=b.dataset.set;S[k]=b.dataset.v;save();if(k==="lang"){applyLang();if(!run)idle();drawAll();}if(k==="kbd"&&run&&!run.voice)kbdMode(appKbd());if(k==="gmax")drawGrammar();openSet();});
+  if(!d.open)d.showModal();}
+function applyLang(){const h=document.documentElement;h.lang=EN()?"en":CFG.code;h.dir=EN()?"ltr":CFG.dir;h.style.setProperty("--dir",CFG.dir);$("gear").setAttribute("aria-label",L("تنظیمات","Settings"));$("vgo").setAttribute("aria-label",L("گفتاری، بدون دست","Hands-free, by voice"));$("cnt").setAttribute("title",L("پیشرفت","Progress"));}
+$("gear").onclick=()=>{if(!run)openSet();};$("vgo").onclick=()=>{if(!run)drive();};
+// ---------- the mosaic: the whole page is one tiling ----------
+// One tile per goal word: A1 large, A2 medium, B1 small, in nested regions. One medallion per grammar topic; its 12 petals fill as it is mastered.
+// The centre is a 24-petal medallion: Start, the test and the hands-free lesson run inside it, and its petals are the clock.
+// Shapes and ornament come from ST (src/style-*.js).
+const MO={key:"",lv:[],gr:[]},NS=n=>n.toFixed(1).replace(/\.0$/,"");
+const poly=p=>"M"+p.map(q=>NS(q[0])+" "+NS(q[1])).join("L")+"Z";
+const starP=(n,r,q,x,y)=>Array.from({length:2*n},(_,i)=>{const a=-Math.PI/2+Math.PI*i/n,d=i%2?r*q:r;return[x+d*Math.cos(a),y+d*Math.sin(a)];});
+const petal=(i,n,r0,rm,r1,f,x,y)=>{const a=-Math.PI/2+2*Math.PI*i/n,h=Math.PI/n*f,p=(r,b)=>[x+r*Math.cos(b),y+r*Math.sin(b)];return[p(r0,a),p(rm,a-h),p(r1,a),p(rm,a+h)];};
+const S2=q=>q.map(NS).join();
+
+// ===================== look: stained glass (diamond panes in rings, pearl borders, rose-window medallions with round-headed lights) =====================
+const xy=(x,y)=>NS(x)+" "+NS(y);
+// a light of the rose: a wedge with a round head; r0 inner tip, r1 where the head starts
+function light(i,n,r0,r1,f,x,y){const a=-Math.PI/2+2*Math.PI*i/n,h=Math.PI/n*f,R=NS(r1*Math.sin(h)),P=(r,b)=>xy(x+r*Math.cos(b),y+r*Math.sin(b));return`M${P(r0,a-h*.35)}L${P(r1,a-h)}A${R} ${R} 0 0 1 ${P(r1,a+h)}L${P(r0,a+h*.35)}Z`;}
+// a scalloped disc of n lobes
+function foil(n,r,x,y){const s=r*.955,R=NS(s*Math.sin(Math.PI/n)*1.04),P=i=>{const a=-Math.PI/2+Math.PI*(2*i-1)/n;return xy(x+s*Math.cos(a),y+s*Math.sin(a));};let d="M"+P(0);for(let i=1;i<=n;i++)d+=`A${R} ${R} 0 0 1 ${P(i)}`;return d+"Z";}
+const dot=(x,y,r)=>`M${xy(x-r,y)}a${NS(r)} ${NS(r)} 0 1 0 ${NS(2*r)} 0a${NS(r)} ${NS(r)} 0 1 0 ${NS(-2*r)} 0`;
+// fleur-de-lis pointing outward from the centre
+function lis(cx,cy,r,a,s){const c=Math.cos(a),n=Math.sin(a),T=(x,y)=>xy(cx+(r-y*s)*c-x*s*n,cy+(r-y*s)*n+x*s*c);
+  return`M${T(0,-1)}C${T(.3,-.6)} ${T(.3,-.25)} ${T(0,.15)}C${T(-.3,-.25)} ${T(-.3,-.6)} ${T(0,-1)}Z`+[1,-1].map(m=>`M${T(.1*m,.12)}C${T(.2*m,-.4)} ${T(.72*m,-.72)} ${T(.84*m,-.22)}C${T(.86*m,.08)} ${T(.58*m,.14)} ${T(.52*m,-.06)}C${T(.46*m,-.22)} ${T(.3*m,-.06)} ${T(.22*m,.12)}Z`).join("")
+    +`M${T(-.36,.2)}L${T(.36,.2)}L${T(.36,.31)}L${T(-.36,.31)}ZM${T(0,.36)}L${T(.17,.62)}L${T(0,.78)}L${T(-.17,.62)}Z`;}
+const ST={metric:(x,y)=>Math.hypot(x,y),ring:1.55,
+ bloom:(x,y,r)=>[0,1,2,3].map(i=>dot(x+r*.42*Math.cos(i*Math.PI/2),y+r*.42*Math.sin(i*Math.PI/2),r*.36)).join(""), // quatrefoil
+ cells(s,M,cx,cy,o,lo,hi,put){const a=.64,b=.78125;for(let i=-2*M;i<=2*M;i++)for(let j=-2*M;j<=2*M;j++){if((i+j)%2)continue;const u=i*a*s,v=j*b*s;if(Math.abs(u)>o.w/2+2*s||cy+v<-2*s||cy+v>o.h+2*s)continue;const d=Math.hypot(u,v);if(d<lo-2*s||d>hi+2*s)continue;
+   const x=cx+u,y=cy+v,t=(Math.abs(i)*7+(j+400)*5+Math.abs(i*j))%11;put([[x,y-b*s],[x+a*s,y],[x,y+b*s],[x-a*s,y]],[x,y],t<4?1:0,u,v,(i%6===0&&j%6===0)?1:0,d);}},
+ flowers:f=>f.filter(e=>e.q).map(e=>e.c),
+ clip:(a,o)=>`<circle cx="${NS(o.cx)}" cy="${NS(o.cy)}" r="${NS(a)}"/>`,
+ border(a,o){const c=k=>`<circle class="${k}" cx="${NS(o.cx)}" cy="${NS(o.cy)}" r="${NS(a)}"/>`;return c("sw1")+c("sw2")+c("sw3");},
+ plate:(x,y,r)=>`<path class="hl" d="${foil(12,r*1.13,x,y)}"/><path class="pl" d="${foil(12,r,x,y)}"/><circle class="ln" cx="${NS(x)}" cy="${NS(y)}" r="${NS(r*.86)}"/>`,
+ medal(x,y,r,f,used){const on=[],off=[],eye=[];for(let i=0;i<12;i++){(i<f?on:off).push(light(i,12,r*.33,r*.7,.8,x,y));const a=-Math.PI/2+Math.PI*(2*i+1)/12;eye.push(dot(x+r*.83*Math.cos(a),y+r*.83*Math.sin(a),r*.042));}
+  return`<path class="hl" d="${foil(12,r*1.11,x,y)}"/><path class="pl" d="${foil(12,r,x,y)}"/><circle class="ln" cx="${NS(x)}" cy="${NS(y)}" r="${NS(r*.915)}"/><path class="tp" d="${eye.join("")}"/>`+(off.length?`<path class="po" d="${off.join("")}"/>`:"")+(on.length?`<path class="pg" d="${on.join("")}"/>`:"")
+   +`<circle class="lt" cx="${NS(x)}" cy="${NS(y)}" r="${NS(r*.27)}"/><path class="${f===12?"pg":used?"ps":"po"}" d="${ST.bloom(x,y,r*.27)}"/>`;},
+ centre({cx,cy,ro,ri}){const k=[...Array(24).keys()],w=ro-ri,A=i=>-Math.PI/2+Math.PI*i/12;
+  return`<path class="hl" d="${foil(24,ro*1.04,cx,cy)}"/><path class="pl" d="${foil(24,ro,cx,cy)}"/><circle class="ln" cx="${NS(cx)}" cy="${NS(cy)}" r="${NS(ri)}"/>`
+   +`<path class="el" d="${k.filter(i=>i%2).map(i=>dot(cx+ri*.835*Math.cos(A(i)),cy+ri*.835*Math.sin(A(i)),ri*.05)).join("")}"/><path class="ev" d="${k.filter(i=>!(i%2)).map(i=>{const P=(r,a)=>xy(cx+ri*r*Math.cos(a),cy+ri*r*Math.sin(a)),R=NS(ri*.2);return`M${P(.7,A(i-1))}A${R} ${R} 0 0 1 ${P(.7,A(i+1))}`;}).join("")}"/>`
+   +`<path class="ef" d="${k.filter(i=>!(i%2)).map(i=>lis(cx,cy,ri*.83,A(i),ri*.092)).join("")}"/><g id="clk">${k.map(i=>`<path d="${light(i,24,ri+w*.12,ri+w*.6,.74,cx,cy)}"/>`).join("")}</g>`;}};
+
+function layout(w,h,kb){
+  const cx=w/2,up=h*(1-kb/100),room=(up-30-50)/2,ro=Math.min(w*.345,room),ri=ro*.815,cy=50+room,o={w,h,cx,cy,ro,ri};
+  o.gear=[28,30,20];o.cnt=[w-120,13,w-8,47];o.voice=[cx,h-42,31];
+  // grammar: a symmetric diamond lattice with exactly one place per topic, as wide apart as it fits
+  const n=Object.keys(SKILLS).length,base=Math.min(27,Math.sqrt(w*h)*.0445);let best=null;
+  const clear=(x,y,r,g)=>Math.hypot(x-cx,y-cy)>ro+r+g&&Math.hypot(x-o.gear[0],y-o.gear[1])>o.gear[2]+r+g&&Math.hypot(x-cx,y-o.voice[1])>o.voice[2]+r+g&&!(x>o.cnt[0]-r-g&&y<o.cnt[3]+r+g);
+  for(let r=base;r>9&&!best;r-=1.5)for(let dx=w*.55;dx>2.1*r;dx-=3)for(let f=.34;f<1.05;f+=.03)for(let ph=0;ph<2;ph++)for(let s=0;s<1;s+=.125){
+    const dy=dx*f,p=[],sp=Math.min(dx,2*dy,Math.hypot(dx/2,dy));if(sp<2.25*r||(best&&sp<=best.sp))continue;
+    for(let j=0,y=r+5+s*dy;y<h-r-5;y+=dy,j++)for(let i=-6;i<=6;i++){const x=cx+(i+((j+ph)%2)/2)*dx;if(x<r+4||x>w-r-4)continue;if(clear(x,y,r,5)&&clear(2*cx-x,y,r,5))p.push([x,y]);}
+    if(p.length===n)best={sp,p,r};}
+  o.rg=best?best.r:12;o.gp=(best?best.p:[]).sort((a,b)=>Math.round(Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy))||a[1]-b[1]||b[0]-a[0]);
+  const rr=o.rg*1.09,free=(x,y)=>x>0&&y>0&&x<w&&y<h&&Math.hypot(x-cx,y-cy)>ro+2&&Math.hypot(x-o.gear[0],y-o.gear[1])>o.gear[2]+2&&Math.hypot(x-cx,y-o.voice[1])>o.voice[2]+2&&!(x>o.cnt[0]-2&&y<o.cnt[3]+2&&y>o.cnt[1]-2&&x<o.cnt[2]+2)&&!o.gp.some(g=>Math.hypot(x-g[0],y-g[1])<rr);
+  // level borders: shares of the free area follow number x size of the tiles
+  const m=[];for(let x=2;x<w;x+=4)for(let y=2;y<h;y+=4)if(free(x,y))m.push(ST.metric(x-cx,y-cy));m.sort((a,b)=>a-b);
+  const wt=BLOCKS.map(b=>b.n*b.z*b.z),T=wt.reduce((a,b)=>a+b,0);let acc=0;o.b=wt.map(v=>{acc+=v;return acc>=T-1e-6?1e9:m[Math.floor(m.length*acc/T)];});
+  const far=Math.hypot(w,h);
+  o.t=BLOCKS.map((b,k)=>{const lo=k?o.b[k-1]+2:0,hi=o.b[k]-2,ok=(x,y)=>{const q=ST.metric(x-cx,y-cy);return q>=lo&&q<=hi&&free(x,y);};
+    const at=s=>{const full=[],cut=[],M=Math.ceil(far/s/2)+2;
+      ST.cells(s,M,cx,cy,o,lo,hi,(p,c,tn,u,v,q,hm)=>{const good=ok(c[0],c[1])&&p.every(z=>ok(c[0]+(z[0]-c[0])*.6,c[1]+(z[1]-c[1])*.6));(good?full:cut).push({p,c,tn,d:hm,a:Math.atan2(u,-v),q});});
+      return[full,cut];};
+    let a=3,z=40;for(let i=0;i<13;i++){const s=(a+z)/2;if(at(s)[0].length>=b.n)a=s;else z=s;}
+    const[f,c]=at(a);f.forEach(e=>{e.rk=Math.round(e.d/(ST.ring*a));e.aa=Math.round(Math.abs(e.a)*50);});f.sort((x,y)=>x.rk-y.rk||x.aa-y.aa||x.a-y.a||x.q-y.q);return{s:a,fl:ST.flowers(f.slice(0,b.n)),full:f.slice(0,b.n),cut:c.concat(f.slice(b.n))};});
+  return o;}
+// share of a topic mastered, 0..1: five ranks, each asking for more sentences, on more days, more often right
+function skShare(k){const r=skRank(k),s=gs(k);if(r>=RANKS.length)return 1;if(!s.n)return 0;const n=RANKS[r],o=r?RANKS[r-1]:[0,0,0,0],p=(v,i)=>Math.max(0,Math.min(1,(v-o[i])/(n[i]-o[i]||1)));
+  return(r+.95*Math.min(p(s.n,0),p(s.dc||0,2)))/RANKS.length;}
+function medalG(k,x,y,r){const f=Math.floor(12*skShare(k)+1e-6),lock=SK_LV(k)>gLevel()&&!gs(k).n;
+  return`<g class="md${lock?" lock":""}${f===12?" full":""}" data-sk="${k}" role="button" tabindex="0" aria-label="${skName(k)}, ${f}/12">${ST.medal(x,y,r,f,!!gs(k).n)}</g>`;}
+function drawTiles(k){const b=MO.lv[k],c={};b.pos.forEach((e,i)=>{const w=b.w[i],q=w?band(w):0,id=q+"_"+e.tn;(c[id]=c[id]||[]).push(poly(e.p));});
+  document.getElementById("lv"+k).innerHTML=Object.keys(c).map(id=>`<path class="w t${id}" d="${c[id].join("")}"/>`).join("");}
+function drawGrammar(){const o=MO.o;if(!o)return;const ks=Object.keys(SKILLS).map((k,i)=>[SK_LV(k),i,k]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  document.getElementById("mgr").innerHTML=o.gp.map((g,i)=>medalG(ks[i][2],g[0],g[1],o.rg)).join("");}
+function clock(f){document.querySelectorAll("#clk path").forEach((p,i)=>p.classList.toggle("off",i<Math.round(24*(1-f))));}
+function drawAll(){const el=document.getElementById("mos"),w=el.clientWidth,h=el.clientHeight,kb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--kb"))||43;if(!w||!h)return;
+  const key=[w,h,kb,goalSize()].join();if(key!==MO.key||!MO.o){MO.key=key;MO.o=layout(w,h,kb);}
+  const o=MO.o,st=document.documentElement.style;
+  st.setProperty("--hole",Math.round(2*o.ri-6)+"px");st.setProperty("--cy",o.cy+"px");
+  MO.lv=BLOCKS.map((b,k)=>({pos:o.t[k].full,w:b.w.slice().sort((x,y)=>RANK[band(x)]-RANK[band(y)]||x.i-y.i)}));
+  const n=BLOCKS.length;let s=`<defs>${BLOCKS.map((_,k)=>k<n-1?`<clipPath id="cp${k}">${ST.clip(o.b[k],o)}</clipPath>`:"").join("")}</defs>`;
+  for(let k=n-1;k>=0;k--)s+=`<g${k<n-1?` clip-path="url(#cp${k})"`:""}>${k<n-1?`<rect class="gt" width="${w}" height="${h}"/>`:""}<path class="cut" d="${o.t[k].cut.map(e=>poly(e.p)).join("")}"/><g id="lv${k}"></g><path class="bl" d="${o.t[k].fl.map(q=>ST.bloom(q[0],q[1],o.t[k].s*.86)).join("")}"/></g>${k<n-1?`${ST.border(o.b[k],o)}`:""}`;
+  const pl=ST.plate,[a,b,c,d]=o.cnt,car=e=>poly([[a-e+2,30],[a+12,b-e],[c-12,b-e],[c+e-2,30],[c-12,d+e],[a+12,d+e]]);
+  s+=`<g id="mgr"></g><path id="msel" class="sel"/>`+pl(...o.gear)+pl(...o.voice)+`<path class="hl" d="${car(2.5)}"/><path class="pl" d="${car(0)}"/><path class="ln" d="${car(-2.5)}"/>`;
+  s+=ST.centre(o);
+  el.innerHTML=s;for(let k=0;k<n;k++)drawTiles(k);drawGrammar();goalCount();}
+const drawGrid=drawAll;
+function paint(w){buildGoal();const k=MO.lv.findIndex(b=>b.w.includes(w));if(k>=0)drawTiles(k);}
+document.getElementById("mos").onclick=e=>{if(run)return;const m=e.target.closest("[data-sk]"),sel=document.getElementById("msel");sel.setAttribute("d","");e.stopPropagation();if(m){openSkill(m.dataset.sk);return;}
+  const b=document.getElementById("mos").getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let d0=12,hit=null;
+  MO.lv.forEach(l=>l.pos.forEach((q,i)=>{const d=Math.hypot(q.c[0]-x,q.c[1]-y);if(d<d0&&l.w[i]){d0=d;hit=[l.w[i],q];}}));
+  if(hit){sel.setAttribute("d",poly(hit[1].p));openSheet(hit[0]);}else document.getElementById("sheet").hidden=true;};
+document.getElementById("mos").onkeydown=e=>{const m=(e.key==="Enter"||e.key===" ")&&e.target.closest("[data-sk]");if(m&&!run){e.preventDefault();openSkill(m.dataset.sk);}};
+// the count opens a card: words per level, what the colours mean, this week
+function openCount(){const n={0:0,1:0,3:0,5:0};GW.forEach(w=>n[band(w)]++);const sh=document.getElementById("sheet"),full=Object.keys(SKILLS).filter(k=>skShare(k)>=1).length;
+  sh.innerHTML=`<div class="sheet-in"><div class="sheet-top"><b class="hd2">${faN(n[3])} / ${faN(goalSize())}</b><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div>
+    ${BLOCKS.map(b=>{const k=b.w.filter(known).length;return`<div class="lvr"><b>${b.lv}</b><span class="bar"><i style="width:${100*k/b.n}%"></i></span><span>${faN(k)} / ${faN(b.n)}</span></div>`;}).join("")}
+    <div class="key">${LEG.map(([k,t,c])=>`<span><i style="background:${c}"></i>${L(...t)} <b>${faN(n[k])}</b></span>`).join("")}<span><i style="background:var(--gold)"></i>${L("دستور","Grammar")} <b>${faN(full)} / ${faN(Object.keys(SKILLS).length)}</b></span></div>${weekHTML()}</div>`;
+  sh.hidden=false;document.getElementById("sx").onclick=()=>{sh.hidden=true;};}
+document.getElementById("cnt").onclick=()=>{if(!run)openCount();};
+
+// ===================== sentences + grammar (generator from ../src/lang/fa/pack.js) =====================
+// The pack reads P.p (words met so far); here it is rebuilt from the one progress record S.s before each question.
+function syncP(){const p={},t=today();for(const id in S.s)if(BYID[id])p[id]={l:Math.max(0,Math.min(MAXL,S.s[id])),due:wDue(id)?t:t+1};P.p=p;}
+// words come back after a gap that grows with the streak (days)
+const GAPS=[0,0,1,3,7,16,35];
+function wDue(id){const s=S.s[id];if(!(s>1))return true;return today()-((S.d||{})[id]||0)>=GAPS[Math.min(s,GAPS.length-1)];}
+// ---------- grammar mastery: 5 dots per skill; thresholds as in the main app ----------
+const SK_LV=k=>SKILLS[k]?LEVELS.indexOf(SKILLS[k][0]):-1;
+const gs=k=>(S.g=S.g||{})[k]||{n:0,r:[],dc:0,ld:0};
+function sAcc(k){const r=gs(k).r;if(!r.length)return null;let n=0,d=0;r.forEach((x,i)=>{const w=Math.pow(.96,r.length-1-i);n+=w*x;d+=w;});return n/d;}
+const RANKS=[[15,.65,2,0],[40,.78,4,5],[80,.86,7,10],[150,.92,12,17],[300,.96,20,26]]; // sentences, recent accuracy, days, perfect answers among the last 40
+function skRank(k){const s=gs(k),a=sAcc(k);if(a==null)return 0;let r=0;RANKS.forEach(([n,ac,d,ru],i)=>{if(s.n>=n&&a>=ac&&(s.dc||1)>=d&&s.r.filter(x=>x>=1).length>=ru)r=i+1;});
+  return Math.max(0,r-Math.floor(Math.max(0,(s.ld?today()-s.ld:0)-7)/7));}
+function gLevel(){if(S.gmax&&S.gmax!=="auto")return Math.max(0,LV.indexOf(S.gmax));let lv=0;
+  for(let l=0;l<LV.length-1;l++){const ks=Object.keys(SKILLS).filter(k=>SK_LV(k)===l),a=ks.map(sAcc);
+    if(ks.every(k=>skRank(k)>=3)&&a.reduce((x,y)=>x+(y||0),0)/ks.length>=.88)lv=l+1;else break;}
+  return lv;}
+function recSkills(ks,score){S.g=S.g||{};ks.forEach(k=>{if(!SKILLS[k])return;const s=S.g[k]||(S.g[k]={n:0,ok:0,r:[],dc:0,ld:0});
+  s.n++;s.ok=(s.ok||0)+score;s.r.push(score);if(s.r.length>40)s.r.shift();if(s.ld!==today()){s.dc=(s.dc||0)+1;s.ld=today();}});}
+// ---------- making a sentence: words already met, at most one new one ----------
+function makeSentence(only){syncP();const lv=gLevel(),ks=only?[only]:Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv&&!run.lastK.slice(-2).includes(k));
+  const wt=ks.map(k=>{const n=gs(k).n,a=sAcc(k);return(n<8?3:.6+2.5*(1-a))*(SK_LV(k)===lv&&lv?1.5:1);});
+  for(let t=0;t<40;t++){let k=ks[0],x=wt.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<ks.length;i++){x-=wt[i];if(x<=0){k=ks[i];break;}}
+    const ctx={nw:null,newRate:.12,lv,has:q=>SK_LV(q)<=lv};let r=null;
+    if(!only&&Math.random()<.4){const ids=Object.keys(P.p);if(ids.length)r=PK.askFor(rnd(ids),lv);if(r)ctx.nw=r.newId||null;}else r=PK.genFor(k,ctx);
+    if(!r||!r.skills.length||run.seenS.has(r.en))continue;
+    if(/^(these|those) /.test(r.en)&&!/(s|people|children|men|women|teeth|feet|mice)$/.test(r.en))continue; // "these tea"
+    const canonT=canon(r.seqs);if(!canonT||canonT.split(" ").length>CFG.words)continue;
+    run.seenS.add(r.en);run.lastK.push(k);
+    const en=r.en.replace(/ \((person|thing)\)/g,"");return{s:1,id:"s:"+en,en,fa:[canonT],tr:PK.translit?PK.translit(canonT):"",acc:accepts(r.seqs),skills:r.skills,words:r.words,newId:ctx.nw};}
+  return null;}
+// letters that sound the same count as a spelling slip; a different ending or a missing negation does not
+const FOLD={"ص":"س","ث":"س","ذ":"ز","ض":"ز","ظ":"ز","ط":"ت","ح":"ه","غ":"ق","ع":"ا"};
+const fold=CFG.fold||(x=>[...x].map(c=>FOLD[c]||c).join(""));
+function match(w,v){ // 1 right, .5 spelling slip, 0 no match
+  if(!w.s)return +correct(w,v);const x=norm(v);if(!x)return 0;if(w.acc.has(x))return 1;
+  const f=fold(x);for(const a of w.acc)if(fold(a)===f)return .5;return 0;}
+// words that are plainly missing from a wrong answer lose their streak; a new word is never held against you
+function missedWords(w,v){const x=fold(norm(v||""));return w.words.filter(id=>id!==w.newId&&BYID[id]&&!BYID[id].en.startsWith("to ")&&!BYID[id].fa.some(f=>x.includes(fold(norm(f)).slice(0,4))));}
+// ---------- grammar topics: names and the card behind a medallion ----------
+const SKFA={ezafe:"اضافه",demo:"این / آن",plural:"جمع",poss:"مالکیت",be:"بودن",pres:"حال ساده",neg:"منفی",ra:"را",prep:"حرف اضافه",ques:"پرسش",num:"عدد",to:"به + مکان",past:"گذشته",prog:"حال جاری",fut:"آینده",imp:"امری",comp:"تر / ترین",pastprog:"گذشتهٔ استمراری",perf:"ماضی نقلی",subj:"التزامی",pluperf:"ماضی بعید",pastsubj:"التزامی گذشته",passive:"مجهول"};
+const SKEN={ezafe:"Ezafe",demo:"This / that",plural:"Plural",poss:"My, your…",be:"To be",pres:"Present",neg:"Negation",ra:"Object rā",prep:"Prepositions",ques:"Questions",num:"Numbers",to:"Going to",past:"Past",prog:"-ing now",fut:"Future",imp:"Imperative",comp:"More / most",pastprog:"Was -ing",perf:"Have done",subj:"Want to, must",pluperf:"Had done",pastsubj:"May have",passive:"Passive"};
+const skName=k=>CFG.sk?(EN()?SKILLS[k][1]:CFG.sk[k])||k:L(SKFA[k],SKEN[k])||k;
+function openSkill(k){const s=gs(k),a=sAcc(k),r=skRank(k),sh=document.getElementById("sheet"),n=RANKS[r];
+  const tp=CFG.ex?{d:CFG.ex[k]||[]}:(PACKS.fa.topics||[]).find(t=>t.t===(PACKS.fa.skillTopic||{})[k]);
+  sh.innerHTML=`<div class="sheet-in" dir="ltr"><div class="sheet-top"><div class="en">${esc(SKILLS[k][1])}</div><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div>
+    <p class="sn">${esc(SKILLS[k][2])}</p>${tp?tp.d.slice(0,3).map(([e,f])=>`<button class="ex" data-say="${esc(f.split("/")[0])}"><span>${esc(e)}</span><b dir="${CFG.dir}">${esc(f.split("/")[0])}</b></button>`).join(""):""}
+    <div class="st">${s.n?`${s.n} sentences · ${Math.round(a*100)}% recent · ${s.dc||0} days`:"Not practised yet"}${n?` · next step: ${n[0]} sentences, ${Math.round(n[1]*100)}%, ${n[2]} days${n[3]?`, ${n[3]} of the last 40 perfect`:""}`:""}</div></div>`;
+  sh.hidden=false;document.getElementById("sx").onclick=()=>{sh.hidden=true;};}
+// ---------- first run: bring over what the main Kāshi app already knows ----------
+function seedMain(){if(S.seed||!CFG.seed)return;S.seed=1;try{const x=JSON.parse(localStorage.getItem("kashi-v2")||"null"),m=x&&x.L&&x.L.fa;if(m){S.d=S.d||{};
+    for(const id in m.p||{})if(BYID[id]&&S.s[id]===undefined&&LV.includes(BYID[id].deck)){const l=m.p[id].l||0;S.s[id]=l>0?Math.min(l,3):-1;S.d[id]=today();}
+    if(!S.g||!Object.keys(S.g).length)S.g=JSON.parse(JSON.stringify(m.g||{}));for(const k in S.g)S.g[k].r=S.g[k].r||[];}}catch(e){}save();}
+// ---------- the week, one dot a day ----------
+function weekHTML(){const t=today(),mon=t-((t+3)%7),c=S.cal||{};
+  return`<div class="wk" aria-label="${L("این هفته","This week")}">${[0,1,2,3,4,5,6].map(i=>{const n=c[mon+i]||0;return`<i class="${n?"on":""}${mon+i===t?" now":""}">${n?faN(n):""}</i>`;}).join("")}</div>`;}
+function countDay(){S.cal=S.cal||{};S.cal[today()]=(S.cal[today()]||0)+1;}
+
+// ===================== voice: Persian speech, and the hands-free lesson + test =====================
+// Persian: Azure if a key is saved (shared with the main app, cached, monthly cap), else a Persian voice on the device.
+const ls=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const AZ={get key(){return ls("kashi-az");},get region(){return ls("kashi-azr")||"westeurope";},get cap(){return+ls("kashi-azcap")||400000;}};
+const mon=()=>new Date().toISOString().slice(0,7);
+function azUsed(){try{const x=JSON.parse(ls("kashi-azuse")||"null");return x&&x.m===mon()?x.c:0;}catch(e){return 0;}}
+const player=new Audio();let stopSay=null,audioCtx=null;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.className="show";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",4500);}
+const devVoice=l=>{try{return speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().replace("_","-").startsWith(l));}catch(e){return null;}};
+const canFa=()=>!!(AZ.key||devVoice(CFG.code));
+async function azBlob(text,lang,voice){const url="https://kashi.local/tts/"+lang+"/"+encodeURIComponent(text);let c=null;
+  try{c=await caches.open("kashi-tts");const h=await c.match(url);if(h)return h.blob();}catch(e){}
+  if(azUsed()+text.length>AZ.cap)throw new Error("cap");
+  const x=text.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const r=await fetch(`https://${AZ.region}.tts.speech.microsoft.com/cognitiveservices/v1`,{method:"POST",headers:{"Ocp-Apim-Subscription-Key":AZ.key,"Content-Type":"application/ssml+xml","X-Microsoft-OutputFormat":"audio-24khz-48kbitrate-mono-mp3"},
+    body:`<speak version="1.0" xml:lang="${lang}"><voice xml:lang="${lang}" name="${voice}"><prosody rate="-8%">${x}</prosody></voice></speak>`});
+  if(!r.ok)throw new Error(r.status===401||r.status===403?"key":"http");const b=await r.blob();
+  try{localStorage.setItem("kashi-azuse",JSON.stringify({m:mon(),c:azUsed()+text.length}));if(c)await c.put(url,new Response(b,{headers:{"content-type":"audio/mpeg"}}));}catch(e){}
+  return b;}
+// each say resolves when the phrase has finished, was stopped, or could not be played; true = it was heard
+function playBlob(b){return new Promise(res=>{const u=URL.createObjectURL(b);let d=false;const end=ok=>{if(d)return;d=true;clearTimeout(t);stopSay=null;player.onended=player.onerror=null;URL.revokeObjectURL(u);res(ok);};
+  const t=setTimeout(()=>end(false),20000);stopSay=()=>{player.pause();end(false);};player.onended=()=>end(true);player.onerror=()=>end(false);player.src=u;player.play().catch(()=>end(false));});}
+function devSay(text,l){return new Promise(res=>{const v=devVoice(l);if(!v&&l===CFG.code){res(false);return;}let d=false;const end=ok=>{if(d)return;d=true;clearTimeout(t);stopSay=null;res(ok);};
+  try{const u=new SpeechSynthesisUtterance(text);if(v)u.voice=v;u.lang=v?v.lang:"en-US";u.rate=l===CFG.code?.85:1;u.onend=()=>end(true);u.onerror=()=>end(false);
+    stopSay=()=>{speechSynthesis.cancel();end(false);};speechSynthesis.speak(u);}catch(e){res(false);return;}
+  const t=setTimeout(()=>end(false),4000+text.length*130);});}
+async function sayFa(text){if(stopSay)stopSay();
+  if(AZ.key){try{return await playBlob(await azBlob(text,CFG.speech,CFG.az));}catch(e){
+    if(devVoice(CFG.code))return devSay(text,"fa");
+    toast(e.message==="cap"?"Monthly voice cap reached.":e.message==="key"?"Azure rejected the key or region (Settings).":"Could not reach the "+CFG.name+" voice.");return false;}}
+  if(devVoice(CFG.code))return devSay(text,"fa");
+  toast("No "+CFG.name+" voice on this phone. Add your Azure key in Settings.");return false;}
+async function sayEn(text){if(stopSay)stopSay();if(devVoice("en")||!AZ.key)return devSay(text,"en");try{return await playBlob(await azBlob(text,"en-US","en-US-JennyNeural"));}catch(e){return false;}}
+function tone(ok){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
+  o.frequency.setValueAtTime(ok?660:240,t);if(ok)o.frequency.setValueAtTime(880,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.26);}catch(e){}}
+// ---------- listening ----------
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(ms){return new Promise(res=>{if(!SR||V.noMic){res(null);return;}let d=false,r;const end=x=>{if(d)return;d=true;clearTimeout(t);V.rec=null;try{r.abort();}catch(e){}res(x);};
+  const t=setTimeout(()=>end([]),ms);
+  try{r=new SR();r.lang=CFG.speech;r.maxAlternatives=5;r.interimResults=false;r.onresult=e=>end([...e.results[0]].map(a=>a.transcript));
+    r.onerror=e=>{if(/not-allowed|service-not-allowed|language-not-supported|audio-capture/.test(e.error)){V.noMic=true;end(null);}else end([]);};r.onend=()=>end([]);
+    V.rec={stop:()=>end([])};r.start();}catch(e){V.noMic=true;end(null);}});}
+const DIG=CFG.digits;
+const spoken=t=>t.replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/\d+/g,n=>DIG[+n]||n);
+async function playParts(t){for(const[i,p]of t.split("|").entries()){if(!V.on)return;await gate_();const x=p.trim();if(!x)continue;if(i%2){vShow(x,1);await sayFa(x);}else await sayEn(x);}}
+// ---------- the session ----------
+const V={on:false,paused:false,rec:null,noMic:false,wl:null,res:null};
+const VSECS=150;
+const gate_=()=>V.paused?new Promise(r=>V.res=r):Promise.resolve();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const vShow=(t,f)=>setQ(t,f);
+function vState(c,label){const o=document.getElementById("vd");if(o)o.className="disc run v "+c;const b=document.getElementById("vs");if(b)b.textContent=label;const p=document.getElementById("orb");if(p)p.setAttribute("aria-label",label);}
+async function wake(){try{V.wl=await navigator.wakeLock.request("screen");}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(V.on&&document.visibilityState==="visible")wake();});
+function vPause(){V.paused=!V.paused;if(V.paused){V.p0=performance.now();if(stopSay)stopSay();if(V.rec)V.rec.stop();vState("pause",L("مکث","Paused"));}
+  else{run.t0+=performance.now()-V.p0;vState("",L("ادامه","Go on"));if(V.res){V.res();V.res=null;}}}
+async function drive(){
+  if(!canFa()){speechSynthesis&&speechSynthesis.getVoices();await wait(250);if(!canFa()){toast("Hands-free needs a "+CFG.name+" voice: add your Azure key in Settings.");openSet();return;}}
+  goFull();player.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";player.play().catch(()=>{});wake();
+  newRun();run.voice=1;V.on=true;V.paused=false;V.noMic=false;
+  $("sheet").hidden=true;$("ctr").innerHTML=`<div class="disc run v" id="vd">${RING}<button class="orb" id="orb"></button><div class="hd"><span id="tl">${faN("2:30")}</span><b id="sc">${faN(0)}</b></div><div class="q" id="q"></div><span id="vs"></span><button class="pass" id="vend">${L("پایان","End")}</button></div>`;
+  document.getElementById("orb").onclick=vPause;document.getElementById("vend").onclick=()=>finish();
+  const my=run,alive=()=>V.on&&run===my;
+  // lesson: grammar and five new words take turns
+  syncP();const lv=gLevel(),nNew=NQ.filter(w=>S.s[w.id]===undefined).slice(0,5),weak=Object.keys(SKILLS).filter(k=>SK_LV(k)<=lv).sort((a,b)=>skRank(a)-skRank(b)||gs(a).n-gs(b).n)[0];
+  const words=nNew.length&&(Object.keys(S.s).length<15||!S.lastL||S.lastL==="g");S.lastL=words?"w":"g";save();
+  vState("talk",words?L("پنج واژهٔ تازه","Five new words"):skName(weak));
+  if(words){for(const w of nNew){if(!alive())return;await gate_();vShow(qOf(w));await sayEn(qOf(w));if(!alive())return;vShow(w.fa[0],1);await sayFa(w.fa[0]);await wait(350);}}
+  else await playParts(CFG.les[weak]||"");
+  if(!alive())return;
+  // test
+  run.t0=performance.now();run.timed=1;run.tm=setInterval(tick,250);
+  const plan=words?[...nNew]:[];let last=null;
+  while(alive()){await gate_();if(!alive())return;
+    let w=null;const due=RQ.findIndex(r=>--r.d<=0);
+    if(due>=0)w=RQ.splice(due,1)[0].w;else if(plan.length&&Math.random()<.7)w=plan.shift();
+    else if(!words&&Math.random()<.65)w=makeSentence(weak);
+    if(!w)w=(Math.random()<.45&&makeSentence())||pick();
+    if(w===last&&!w.s)w=pick();last=w;run.w=w;run.n++;
+    let again=true;
+    while(again&&alive()){again=false;vShow(qOf(w));vState("talk",L("گوش کن","Listen"));await sayEn(qOf(w));await gate_();if(!alive())return;
+      vState("hear",V.noMic||!SR?L("بلند بگو","Say it aloud"):L("بگو","Say it"));
+      const h=await listen(7000);if(!alive())return;if(V.paused){await gate_();again=true;continue;}
+      if(h===null){await wait(2200+qOf(w).length*90);if(!alive())return;await gate_();vShow(w.fa[0],1);vState("talk",w.tr);await sayFa(w.fa[0]);await wait(900);break;}
+      const hs=h.map(spoken),n0=norm(hs[0]||"");
+      if(n0===norm(CFG.cmd.again)){again=true;continue;}if(n0===norm(CFG.cmd.stop)){finish();return;}
+      let ok=hs.some(x=>match(w,x)>0||regOk(w,x));
+      if(!ok&&n0&&n0!==norm(CFG.cmd.next)&&aiReady()){vState("think","…");const r=await judge(w,hs[0],1);if(!alive())return;ok=!!r&&r.v!=="wrong";if(ok)reg(w,hs[0]);}
+      if(h.length){tone(ok);await wait(260);}if(!alive())return;
+      if(ok){run.ok++;document.getElementById("sc").textContent=faN(run.ok);credit(w,1);}
+      else{w.again=1;RQ.push({w,d:3});run.miss.push(w);} // a miss by ear repeats the question but costs no streak: the phone may have misheard
+      if(!alive())return;vShow(w.fa[0],1);vState(ok?"yes":"no",w.tr);await sayFa(w.fa[0]);await wait(ok?350:900);}}
+}
+function vStop(){V.on=false;V.paused=false;if(V.res){V.res();V.res=null;}if(stopSay)stopSay();if(V.rec)V.rec.stop();try{V.wl&&V.wl.release();}catch(e){}V.wl=null;}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-say]");if(b)sayFa(b.dataset.say);});
+
+// ===================== optional backup in a private GitHub gist (same token as the main app) =====================
+const GF=CFG.gist+".json",GT={get tok(){try{return localStorage.getItem("kashi-gh");}catch(e){return null;}},id:null,st:""};
+try{GT.id=localStorage.getItem(CFG.gist+"-gist");}catch(e){}
+async function ghc(path,o={}){const r=await fetch("https://api.github.com"+path,{cache:"no-store",...o,headers:{Authorization:"Bearer "+GT.tok,Accept:"application/vnd.github+json"}});if(!r.ok){const e=new Error("gh");e.status=r.status;throw e;}return r.json();}
+const gSet=id=>{GT.id=id;try{id?localStorage.setItem(CFG.gist+"-gist",id):localStorage.removeItem(CFG.gist+"-gist");}catch(e){}};
+// word by word the most recent answer wins; grammar: the longer record; days and best: the larger number
+function mergeIn(o){if(!o||!o.s)return;S.at=S.at||{};S.d=S.d||{};const oa=o.at||{};
+  for(const id in o.s)if(S.s[id]===undefined||(oa[id]||0)>(S.at[id]||0)){S.s[id]=o.s[id];if(oa[id])S.at[id]=oa[id];if((o.d||{})[id])S.d[id]=o.d[id];}
+  S.g=S.g||{};for(const k in o.g||{})if((o.g[k].n||0)>((S.g[k]||{}).n||0))S.g[k]=o.g[k];
+  S.cal=S.cal||{};for(const d in o.cal||{})S.cal[d]=Math.max(S.cal[d]||0,o.cal[d]);
+  S.la=S.la||{};for(const k in o.la||{})S.la[k]=Object.assign({},o.la[k],S.la[k]||{});
+  S.best=Math.max(S.best||0,o.best||0);S.stage=Math.max(S.stage||0,o.stage||0);}
+let gBusy=false;
+async function syncNow(){if(!GT.tok||gBusy||run)return;gBusy=true;GT.st="…";
+  try{if(!GT.id){for(let p=1;p<=5&&!GT.id;p++){const l=await ghc(`/gists?per_page=100&page=${p}`),g=l.find(x=>x.files&&x.files[GF]);if(g)gSet(g.id);if(l.length<100)break;}}
+    if(GT.id){const g=await ghc("/gists/"+GT.id),f=g.files[GF];if(f)mergeIn(JSON.parse(f.truncated?await(await fetch(f.raw_url)).text():f.content));}
+    if(run){gBusy=false;return;}save(1);const {rej,...out}=S,body=JSON.stringify({description:CFG.say+" progress",...(GT.id?{}:{public:false}),files:{[GF]:{content:JSON.stringify(out)}}});
+    if(GT.id)await ghc("/gists/"+GT.id,{method:"PATCH",body});else gSet((await ghc("/gists",{method:"POST",body})).id);
+    GT.st="ok";buildGoal();drawGrid();
+  }catch(e){if(e.status===404)gSet(null);GT.st="err";}gBusy=false;}
+let gT=null;const syncSoon=()=>{if(!GT.tok)return;clearTimeout(gT);gT=setTimeout(syncNow,4000);};
+
+PK=PACKS[CFG.code].build();SKILLS=PK.skills;if(CFG.after)CFG.after();
+// learn the keyboard height: with the keyboard up, the visual viewport shrinks by exactly its height
+(()=>{const root=document.documentElement;let kb=+(localStorage.getItem(KEY+"kb")||0);if(kb)root.style.setProperty("--kb",kb);const vv=window.visualViewport;if(!vv)return;
+  vv.addEventListener("resize",()=>{const cover=innerHeight-vv.height-vv.offsetTop;if(cover<innerHeight*.2||cover>innerHeight*.6)return;const f=Math.round(1000*cover/innerHeight)/10;if(Math.abs(f-kb)<.5)return;
+    kb=f;root.style.setProperty("--kb",f);try{localStorage.setItem(KEY+"kb",f);}catch(e){}});})();
+seedMain();buildGoal();applyLang();drawAll();idle();syncNow();
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!run)drawAll();},120);});
+// a new version loads by itself: checked when the app comes back to the front, applied when no test is running
+if("serviceWorker"in navigator&&location.protocol==="https:"){const sw=navigator.serviceWorker;let had=!!sw.controller,fresh=false;
+  const swap=()=>{if(fresh&&!run&&!$("set").open)location.reload();};
+  sw.addEventListener("controllerchange",()=>{if(had){fresh=true;swap();}had=true;});
+  sw.register("sw.js").then(r=>document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){r.update().catch(()=>{});swap();}})).catch(()=>{});}
+</script>
+</body>
+</html>
