@@ -1,8 +1,8 @@
-// ===================== this app teaches French; look: stained glass (Vitrail) =====================
+// ===================== this app teaches French; look: an Impressionist painting (Tableau) =====================
 const FRUI={"Close":"Fermer","in French":"en français","Settings":"Réglages","Missed":"Ratés","Checking":"Vérification","right":"sans faute"," · best yet":" · record","Pass":"Passer","Start":"Départ","Tap":"Touchez","full screen":"plein écran",
  "Not seen yet":"Pas encore vu","Answer in French":"Réponse en français","Progress":"Progrès","Hands-free, by voice":"Mains libres, à la voix","Known":"Acquis","Learning":"En cours","New":"À voir","Grammar":"Grammaire","This week":"Cette semaine",
  "Go on":"On reprend","Say it aloud":"Dites-le tout haut","Say it":"À vous","Paused":"Pause","End":"Fin","Five new words":"Cinq mots nouveaux","Listen":"Écoutez"};
-const CFG={code:"fr",name:"French",full:"French",own:"Français",dir:"ltr",key:"vitrail-v1",gist:"vitrail",say:"Vitrail",speech:"fr-FR",az:"fr-FR-DeniseNeural",seed:false,words:8,
+const CFG={code:"fr",name:"French",full:"French",own:"Français",dir:"ltr",key:"vitrail-v1",gist:"vitrail",say:"Tableau",speech:"fr-FR",az:"fr-FR-DeniseNeural",seed:false,words:8,
  num:x=>x,
  ui:en=>FRUI[en]||en.replace(/^(\d+) right in a row$/,"$1 fois juste de suite").replace(/^(\d+) wrong in a row$/,"$1 fois faux de suite"),
  norm:s=>PACKS.fr.norm(s),fold:x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,""),

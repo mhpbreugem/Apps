@@ -1,0 +1,17 @@
+/* ---------- an Impressionist canvas: linen ground, ultramarine, sun yellow, vermilion for misses, pink lilies for grammar ---------- */
+:root{--bg:#F3EAD6;--card:#FFFBF1;--ink:#27315C;--muted:#5F6279;--line:#E4D9C2;--un:#D9D6CC;--un2:#E6E0D0;--cut:#EDE3CE;--accent:#27315C;--plate:#2F4A8A;--plate2:#6D7FB0;--on:#FFFBF1;--gold:#F0A530;--gold2:#FBD66E;--gram:#E47F9E;--turq:#3F7CA8;--turq2:#CFE0F4;--turq3:#F0A530;
+ --learn:#7FA6D6;--learn2:#A9C6E6;--known:#3C66AE;--known2:#4F7CC4;--miss:#C73A26;--miss2:#E25B3A;--fa:"Alegreya Sans","Gill Sans",Optima,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#141A2C;--card:#1F2740;--ink:#F4EBD8;--muted:#A9B0C8;--line:#36405F;--un:#2A3350;--un2:#333D5C;--cut:#1A2136;--accent:#FBD66E;--plate:#3E5DA8;--plate2:#5D6E9E;--known:#6E97DC;--known2:#7FA6E4;--learn:#4D6A9C;--learn2:#33507E}}
+.pen{fill:none;stroke:#3A3F66;stroke-width:.9;stroke-linejoin:round;stroke-linecap:round;opacity:.62;pointer-events:none}
+.cut{stroke:none}.gt{fill:none}.ln{stroke:none}
+.pad{fill:#4C8A57;stroke:#2F6344;stroke-width:.8}.vein{fill:none;stroke:#7DB07A;stroke-width:.8}.md .po{fill:#FFF8EA;stroke:#A98C9A;stroke-width:.6}.md .pg{fill:#E47F9E;stroke:#B24E72;stroke-width:.6}.pg2{fill:#F4B3C2;stroke:#B24E72;stroke-width:.6}.ey{fill:#F2BE2E}.ey0{fill:#E9DDB8}
+.md.lock .pad{fill:#A9C4A6;stroke:#8BAA8B}.md.lock .vein{stroke:#C3D6BD}.md.lock .po{fill:#E9EBDB;stroke:#B9C4AE}.md.full .pad{fill:#2F7A4C;stroke:#F0A530;stroke-width:2}.md:focus-visible .pad{stroke:#27315C;stroke-width:2.5}
+.halo{fill:#FBE7B4}.sun{fill:#FBD66E}.s1,.s2,.s3{fill:none;stroke-width:5;stroke-linecap:round}.s1{stroke:#F6BC4B}.s2{stroke:#FDE7A3}.s3{stroke:#F3A93C;opacity:.75}#clk path{fill:#F0A530}#clk path:nth-child(even){fill:#F4BE55}#clk path.off{fill:#E8D9BC}
+.disc.go{color:#27315C}.go small{opacity:1}.go b{font-family:"Playfair Display",Georgia,serif;font-size:calc(var(--hole)*.165)}.wd i{background:#E2A94A}.wd i.on{background:#27315C}
+body.gate .disc.go{background:#FBD66E}
+@media(prefers-color-scheme:dark){.halo{fill:#5A4A2A}#clk path.off{fill:#4A4436}.pen{stroke:#9DAEDB;opacity:.5}.md.lock .pad{fill:#33513F;stroke:#2A4334}.md.lock .vein{stroke:#44664F}.md.lock .po{fill:#4C5F58;stroke:#33453E}}
+.kbd::before{height:7px;border-block:0;background:linear-gradient(#B98430,#F6D789 45%,#C79240)}
+.k,.k::before{clip-path:none;border-radius:9px}.k{background:none;font-weight:700}.k::before{inset:0}.k.gok{background:none}
+.dn{--key:#FFFBF1;--keyt:#27315C;background:#D8C7A4}.k.w{--f:#3C66AE}.k.sp{--f:#3F7CA8}.k.ps{flex:2;--f:#6D7FB0}.k.gok{--f:#F0A530;color:#27315C}.k.on{--f:#CFE0F4;color:#27315C}.k.alt{--f:#FBD66E}
+@media(prefers-color-scheme:dark){.dn{background:#0C1120}}
+.sheet .f{font-size:34px}

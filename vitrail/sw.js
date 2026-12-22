@@ -1,8 +1,8 @@
-// Kāshi offline shell. Built by build.py (version c02a5803a9).
+// Kāshi offline shell. Built by build.py (version 3cceceb177).
 // - the app page: network first, cached copy when offline
 // - fonts and the speech runtime from CDNs: cache first
 // - the speech model itself is cached by Transformers.js in its own cache ("transformers-cache")
-const VER="vitrail-c02a5803a9",SHELL="vitrail-shell",LIBS="vitrail-libs";
+const VER="vitrail-3cceceb177",SHELL="vitrail-shell",LIBS="vitrail-libs";
 const LIB_HOSTS=["cdn.jsdelivr.net","fonts.googleapis.com","fonts.gstatic.com"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(SHELL).then(c=>c.addAll(["./"])).catch(()=>{}).then(()=>self.skipWaiting()));});

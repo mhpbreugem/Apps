@@ -142,7 +142,7 @@ const LEG=[[3,["بلد","Known"],"var(--known)"],[1,["در راه","Learning"],"
 const RANK={};LEG.forEach((x,i)=>RANK[x[0]]=i);
 const legOf=b=>LEG.find(x=>x[0]===b);
 function legend(){const n={0:0,1:0,3:0,5:0};GW.forEach(w=>n[band(w)]++);
-  document.getElementById("legend").innerHTML=LEG.map(([k,t,c])=>`<span><i style="background:${c}"></i>${L(...t)} <b>${faN(n[k])}</b></span>`).join("");}
+  document.getElementById("legend").innerHTML=LEG.map(([k,t,c])=>`<span><i style="background:${ST.leg&&ST.leg[k]||c}"></i>${L(...t)} <b>${faN(n[k])}</b></span>`).join("");}
 // ---------- sprint ----------
 let run=null,nextNew=0,lastIds=[],RQ=[];
 const WT=s=>s<=-2?8:s===-1?6:s===1?3:s===2?1.6:s===3?.8:.25;
@@ -305,6 +305,7 @@ function openSet(){const d=$("set"),q=i=>d.querySelector("#"+i);
   d.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const k=b.dataset.set;S[k]=b.dataset.v;save();if(k==="lang"){applyLang();if(!run)idle();drawAll();}if(k==="kbd"&&run&&!run.voice)kbdMode(appKbd());if(k==="gmax")drawGrammar();openSet();});
   if(!d.open)d.showModal();}
 function applyLang(){const h=document.documentElement;h.lang=EN()?"en":CFG.code;h.dir=EN()?"ltr":CFG.dir;h.style.setProperty("--dir",CFG.dir);$("gear").setAttribute("aria-label",L("تنظیمات","Settings"));$("vgo").setAttribute("aria-label",L("گفتاری، بدون دست","Hands-free, by voice"));$("cnt").setAttribute("title",L("پیشرفت","Progress"));}
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{if(!run)drawAll();});
 $("gear").onclick=()=>{if(!run)openSet();};$("vgo").onclick=()=>{if(!run)drive();};
 __MORE__
 // learn the keyboard height: with the keyboard up, the visual viewport shrinks by exactly its height

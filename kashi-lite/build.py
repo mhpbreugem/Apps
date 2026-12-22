@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One engine, one app per language: Persian -> kashi-lite/ (look: Isfahan), French -> vitrail/ (look: stained glass).
+"""One engine, one app per language: Persian -> kashi-lite/ (look: Isfahan), French -> vitrail/ (look: an Impressionist painting of Paris).
 src/app.html, mosaic.js, sent.js, voice.js, sync.js are shared; lang-XX.js holds the texts and rules of a language, style-*.js (+ .css) its look."""
 import json,os,re,hashlib,sys
 R=os.path.dirname(os.path.abspath(__file__))
@@ -11,7 +11,7 @@ def grab(a,b): # a block of the main app's core, from the line starting with a u
 FONT='https://fonts.googleapis.com/css2?family=%s&display=swap'
 APPS={
  'fa':dict(out='.',title='کاشی',dir='rtl',theme='#122E5E',style='isfahan',cache='klite',fonts=FONT%'Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900'),
- 'fr':dict(out='../vitrail',title='Vitrail',dir='ltr',theme='#1D1F42',bg='#E9E1D0',style='vitrail',cache='vitrail',fonts=FONT%'Alegreya+Sans:wght@400;500;700;800;900'),
+ 'fr':dict(out='../vitrail',title='Tableau',dir='ltr',theme='#F3EAD6',bg='#F3EAD6',style='tableau',cache='vitrail',fonts=FONT%'Alegreya+Sans:wght@400;500;700;800;900&family=Playfair+Display:wght@800'),
 }
 def build(code,a):
     vocab=rd(f'../src/lang/{code}/vocab.txt')
