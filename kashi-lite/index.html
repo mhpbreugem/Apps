@@ -29,8 +29,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .gear{width:40px;height:36px;color:var(--muted);display:flex;align-items:center;justify-content:center}
 /* the flower */
 .flw{flex:1;min-height:0;position:relative}
-.t{position:absolute;border-radius:50%;background:var(--un)}
-.k1{background:var(--learn)}.k3{background:var(--known)}.k5{background:var(--miss)}.t.sel{outline:2px solid var(--ink);outline-offset:1px}
+#dots svg{position:absolute;inset:0;width:100%;height:100%}.t{fill:var(--un)}
+.k1{fill:var(--learn)}.k3{fill:var(--known)}.k5{fill:var(--miss)}.t.sel{stroke:var(--ink);stroke-width:2}
 .lv{position:absolute;font:600 11px/1.3 var(--fa);color:var(--muted);direction:ltr}.lv b{color:var(--ink)}
 .disc{position:absolute;left:50%;top:50%;width:var(--hole);height:var(--hole);transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .disc.go{background:var(--accent);color:var(--bg)}.go b{font:800 calc(var(--hole)*.17)/1.25 var(--fa)}.go small{font-size:calc(var(--hole)*.085);opacity:.85}.go em{font:600 calc(var(--hole)*.075)/1.5 var(--fa);opacity:.9;margin-bottom:4px}
@@ -686,7 +686,7 @@ const KEY="kashi-lite-v1",SECS=120;
 const LV=["A1","A2","B1","B2"];
 // Goal plan: stage 1 = 500 A1 + 500 A2 (1000); stage 2 adds 1000 B1 (2000); stage 3 adds 2 x 1000 B2 (4000).
 // A block with fewer words in the app than its size shows the missing ones as empty rings.
-const PLAN=[{lv:"A1",n:500,st:0,from:0},{lv:"A2",n:500,st:0,from:0},{lv:"B1",n:1000,st:1,from:0},{lv:"B2",n:1000,st:2,from:0},{lv:"B2",n:1000,st:2,from:1000}];
+const PLAN=[{lv:"A1",n:500,st:0,from:0,z:1.5},{lv:"A2",n:500,st:0,from:0,z:1.25},{lv:"B1",n:1000,st:0,from:0,z:1}];  // z: dot size relative to B1
 const STAGE_UP=.9;  // share of the current stage's words known (3 right in a row) that opens the next stage
 // ---------- words ----------
 const W=[];{let lv="A1";PACKS.fa.raw.split("\n").forEach(l=>{if(!l.trim())return;if(l[0]==="#"){lv=l.slice(1).trim();return;}
@@ -843,18 +843,18 @@ function finish(){if(!run)return;clearInterval(run.tm);const r=run;run=null;vSto
 // ---------- the flower: every goal word is a dot; levels are rings, best known innermost ----------
 const GOLD=Math.PI*(3-Math.sqrt(5));let PTS=[],sel=-1;
 function goalCount(){legend();$("goal").innerHTML=`<b>${faN(GW.filter(known).length)}</b> / ${faN(goalSize())}`;}
-function drawFlower(){const f=$("flw"),Wd=f.clientWidth,H=f.clientHeight,R=Math.max(80,Math.min(Wd,H)/2-3),h=R*.64,g=6;
-  const rings=[];BLOCKS.forEach(b=>{const l=rings[rings.length-1];if(l&&l.lv===b.lv){l.w.push(...b.w);l.n+=b.n;}else rings.push({lv:b.lv,w:[...b.w],n:b.n});});
-  const N=rings.reduce((a,b)=>a+b.n,0),r0=h+3,u=(R*R-r0*r0-(rings.length-1)*2*g*(R+h)/2)/N,sz=.76*Math.sqrt(1.155*Math.PI*u);let ri=r0,html="";PTS=[];
+function drawFlower(){const f=$("flw"),Wd=f.clientWidth,H=f.clientHeight,R=Math.max(80,Math.min(Wd,H)/2-3),h=R*.6,g=4;let tags="";
+  const rings=[];BLOCKS.forEach(b=>{const l=rings[rings.length-1];if(l&&l.lv===b.lv){l.w.push(...b.w);l.n+=b.n;}else rings.push({lv:b.lv,w:[...b.w],n:b.n,z:b.z});});
+  const N=rings.reduce((a,b)=>a+b.n*b.z*b.z,0),r0=h+3,u=(R*R-r0*r0-(rings.length-1)*2*g*(R+h)/2)/N;let ri=r0,html="";PTS=[];
   f.style.setProperty("--hole",Math.round(h*2-4)+"px");
-  rings.forEach((x,k)=>{x.w.map(w=>[RANK[band(w)],w.i,w]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(([,,w],j)=>{const r=Math.sqrt((ri+sz*.4)**2+j*(( Math.sqrt(ri*ri+x.n*u)-sz*.4)**2-(ri+sz*.4)**2)/x.n),a=j*GOLD,cx=Wd/2+r*Math.cos(a),cy=H/2+r*Math.sin(a);PTS.push([cx,cy,w.i]);
-      html+=`<i class="t k${band(w)}${w.i===sel?" sel":""}" data-i="${w.i}" style="left:${(cx-sz/2).toFixed(1)}px;top:${(cy-sz/2).toFixed(1)}px;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px"></i>`;});
-    const kn=x.w.filter(known).length;html+=`<span class="lv" style="${(k%2===0)===(document.documentElement.dir==="rtl")?"right":"left"}:16px;${k<2?"top":"bottom"}:0">${x.lv} <b>${faN(kn)}</b></span>`;
-    ri=Math.sqrt(ri*ri+x.n*u)+g;});
-  $("dots").innerHTML=html;goalCount();}
+  rings.forEach((x,k)=>{const ux=u*x.z*x.z,sz=.76*Math.sqrt(1.155*Math.PI*ux);x.w.map(w=>[RANK[band(w)],w.i,w]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(([,,w],j)=>{const r=Math.sqrt((ri+sz*.4)**2+j*(( Math.sqrt(ri*ri+x.n*ux)-sz*.4)**2-(ri+sz*.4)**2)/x.n),a=j*GOLD,cx=Wd/2+r*Math.cos(a),cy=H/2+r*Math.sin(a);PTS.push([cx,cy,w.i]);
+      html+=`<circle class="t k${band(w)}${w.i===sel?" sel":""}" data-i="${w.i}" cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(sz/2).toFixed(2)}"/>`;});
+    const kn=x.w.filter(known).length;tags+=`<span class="lv" style="${(k%2===0)===(document.documentElement.dir==="rtl")?"right":"left"}:16px;${k<2?"top":"bottom"}:0">${x.lv} <b>${faN(kn)}</b></span>`;
+    ri=Math.sqrt(ri*ri+x.n*ux)+g;});
+  $("dots").innerHTML=`<svg aria-hidden="true">${html}</svg>`+tags;goalCount();}
 function drawAll(){drawFlower();drawGrammar();}
 const drawGrid=drawAll;
-function paint(w){const st=S.stage;buildGoal();if(S.stage!==st){drawFlower();return;}const el=document.querySelector(`#dots [data-i="${w.i}"]`);if(el)el.className="t k"+band(w);}
+function paint(w){const st=S.stage;buildGoal();if(S.stage!==st){drawFlower();return;}const el=document.querySelector(`#dots [data-i="${w.i}"]`);if(el)el.setAttribute("class","t k"+band(w));}
 function openSheet(w){const s=S.s[w.id],c=legOf(band(w))[2];
   const st=s===undefined?L("هنوز دیده نشده","Not seen yet"):s>0?L(`${faN(s)} بار پشت سر هم درست`,`${s} right in a row`):L(`${faN(-s)} بار پشت سر هم غلط`,`${-s} wrong in a row`),sh=$("sheet");
   sh.innerHTML=`<div class="sheet-in"><div class="sheet-top"><div class="en">${esc(w.en)}</div><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div><div class="f" data-say="${esc(w.fa[0])}">${esc(w.fa[0])}</div><div class="t2">${esc(w.tr)}</div><div class="st"><i style="background:${c}"></i>${st} · <span dir="ltr">${w.lv}</span></div></div>`;
