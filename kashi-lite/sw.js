@@ -1,8 +1,8 @@
-// Kāshi offline shell. Built by build.py (version a3ef71bbe1).
+// Kāshi offline shell. Built by build.py (version 42ecd463c9).
 // - the app page: network first, cached copy when offline
 // - fonts and the speech runtime from CDNs: cache first
 // - the speech model itself is cached by Transformers.js in its own cache ("transformers-cache")
-const VER="klite-a3ef71bbe1",SHELL="klite-shell",LIBS="klite-libs";
+const VER="klite-42ecd463c9",SHELL="klite-shell",LIBS="klite-libs";
 const LIB_HOSTS=["cdn.jsdelivr.net","fonts.googleapis.com","fonts.gstatic.com"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(SHELL).then(c=>c.addAll(["./"])).catch(()=>{}).then(()=>self.skipWaiting()));});

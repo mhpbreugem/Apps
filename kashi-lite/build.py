@@ -13,7 +13,7 @@ engine='\n'.join(['const PACKS={},MAXL=8,LEVELS=["A1","A2","B1","B2","C1"];let P
   grab('const CORE_N=','document.addEventListener("pointerover"'),pack,
   '''{let lvl="A1";PACKS.fa.raw.trim().split("\\n").forEach(l=>{if(!l.trim())return;if(l[0]==="#"){lvl=l.slice(1).trim();return;}const[en,t,tr]=l.split("|");CARDS.push({id:lvl+":"+en,deck:lvl,en,fa:t.split("/"),tr:tr||""});});}
 BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));'''])
-more='\n'.join([rd('src/sent.js'),rd('src/voice.js'),rd('src/sync.js'),'PK=PACKS.fa.build();SKILLS=PK.skills;'])
+more='\n'.join([rd('src/mosaic.js'),rd('src/sent.js'),rd('src/voice.js'),rd('src/sync.js'),'PK=PACKS.fa.build();SKILLS=PK.skills;'])
 html=rd('src/app.html').replace('__ENGINE__',engine).replace('__MORE__',more)
 open(os.path.join(R,'index.html'),'w',encoding='utf-8').write(html)
 open(os.path.join(R,'sw.js'),'w',encoding='utf-8').write(rd('../src/sw.js').replace('kashi-shell','klite-shell').replace('kashi-libs','klite-libs').replace('"kashi-__VER__"','"klite-__VER__"').replace('startsWith("kashi-")','startsWith("klite-")').replace('__VER__',hashlib.sha1(html.encode()).hexdigest()[:10]))
