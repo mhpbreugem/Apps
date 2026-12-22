@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="__LANG__" dir="__DIR__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
-<meta name="theme-color" content="#122E5E">
-<title>کاشی</title>
+<meta name="theme-color" content="__THEME__">
+<title>__TITLE__</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="کاشی">
+<meta name="apple-mobile-web-app-title" content="__TITLE__">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="__FONTS__" rel="stylesheet">
 <style>
 :root{--bg:#FBF5E6;--card:#FFFCF3;--ink:#132B4F;--muted:#5D6472;--line:#E6DCC3;--un:#E2CDA3;--un2:#EBDBB8;--cut:#F0E5CB;--accent:#14366B;--plate:#122E5E;--plate2:#3A5C96;--on:#FBF5E6;--gold:#DDA83A;--gold2:#F0CB74;--turq:#1F9FA0;--turq2:#8ED6CF;--turq3:#3DBDB6;--bloom:#FBF5E6;
  --learn:#2BA6A4;--learn2:#55BFB8;--known:#1B4A96;--known2:#2A62B8;--miss:#B9502F;--miss2:#CC6A42;--lock:#CDB381;
@@ -40,9 +40,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .disc.run{background:var(--card);padding:0 calc(var(--hole)*.09)}
 .wd{display:flex;gap:5px;margin-top:6px}.wd i{width:6px;height:6px;border-radius:50%;background:var(--plate2)}.wd i.on{background:var(--gold)}
 .hd{position:absolute;top:8%;left:0;right:0;display:flex;justify-content:center;gap:10px;font:700 14px/1.2 var(--fa);font-variant-numeric:tabular-nums;color:var(--muted)}.hd b{color:var(--known)}
-.q{font:400 calc(var(--hole)*.13)/1.12 var(--en);direction:ltr;max-width:calc(var(--hole)*.7);text-wrap:balance;overflow-wrap:break-word;min-height:2.24em;display:flex;align-items:center}.q.m{font-size:calc(var(--hole)*.105)}.q.l{font-size:calc(var(--hole)*.092)}.q.qf{font-family:var(--fa);font-weight:800;direction:rtl}
+.q{font:400 calc(var(--hole)*.13)/1.12 var(--en);direction:ltr;max-width:calc(var(--hole)*.7);text-wrap:balance;overflow-wrap:break-word;min-height:2.24em;display:flex;align-items:center}.q.m{font-size:calc(var(--hole)*.105)}.q.l{font-size:calc(var(--hole)*.092)}.q.qf{font-family:var(--fa);font-weight:800;direction:var(--dir)}
 #af{width:100%;margin-top:4%}
-.ans{width:100%;height:calc(var(--hole)*.19);border:0;border-bottom:3px solid var(--ink);background:transparent;color:var(--ink);font:700 calc(var(--hole)*.115) var(--fa);text-align:center;outline:none;border-radius:0;padding:0;direction:rtl}
+.ans{width:100%;height:calc(var(--hole)*.19);border:0;border-bottom:3px solid var(--ink);background:transparent;color:var(--ink);font:700 calc(var(--hole)*.115) var(--fa);text-align:center;outline:none;border-radius:0;padding:0;direction:var(--dir)}
 .ans.long{font-size:calc(var(--hole)*.08)}.ans.xl{font-size:calc(var(--hole)*.066)}.ans::placeholder{color:var(--muted);opacity:.6;font-weight:500}.ans.ok{border-color:var(--learn)}.ans.no{border-color:var(--miss);color:var(--miss)}
 .fb{height:calc(var(--hole)*.25);width:100%;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1.3;color:var(--muted)}
 .pass{min-width:64px;height:40px;font:700 14px var(--fa);color:var(--muted)}
@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .k{--f:var(--key);--cr:7px;flex:1;min-width:0;position:relative;z-index:0;background:var(--gold);color:var(--keyt);font:700 clamp(17px,5.4vw,22px)/1 var(--fa);display:flex;align-items:center;justify-content:center;padding-bottom:2px}
 .k,.k::before{clip-path:polygon(var(--cr) 0,calc(100% - var(--cr)) 0,100% var(--cr),100% calc(100% - var(--cr)),calc(100% - var(--cr)) 100%,var(--cr) 100%,0 calc(100% - var(--cr)),0 var(--cr))}
 .k::before{content:"";position:absolute;inset:1.2px;z-index:-1;background:var(--f)}
-.k.w{flex:1.6;font-size:13px;--f:var(--known);color:#FBF5E6}.k.sp{flex:4;--f:var(--turq);color:#FBF5E6}.k.gok{flex:2;--f:var(--gold);color:#122E5E;font-size:16px}.k.gok{background:#FBF5E6}.k.on{--f:var(--turq2);color:#122E5E}.k svg{width:23px;height:23px}.k.sp svg{width:96px;height:22px}
+.k.w{flex:1.5;--f:var(--known);color:#FBF5E6}.k.zw{flex:2;--f:var(--known);color:#FBF5E6;font-size:13px}.k.ps{flex:3.4;--f:var(--plate2);color:#FBF5E6;font-size:15px}.k small{position:absolute;left:5px;top:3px;font:600 11px/1 var(--fa);opacity:.6}.sh .k small{visibility:hidden}.sh .k[data-k="SH"]{--f:var(--turq2);color:#122E5E}.k.alt{--f:var(--gold2)}.k.sp{flex:3.2;--f:var(--turq);color:#FBF5E6}.k.gok{flex:1.4;--f:var(--gold);color:#122E5E;font-size:14px}.k.gok{background:#FBF5E6}.k.on{--f:var(--turq2);color:#122E5E}.k svg{width:23px;height:23px}.k.sp svg{width:96px;height:22px}
 /* word and grammar card, settings */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 10px calc(10px + env(safe-area-inset-bottom))}.sheet-in{max-width:600px;margin:0 auto;background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 -8px 40px rgba(0,0,0,.18)}
 .sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sheet .en{font:400 22px/1.2 var(--en);direction:ltr}.x{width:40px;height:40px;border-radius:50%;background:var(--bg);font-size:20px;flex:none}
@@ -83,35 +83,35 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 summary{cursor:pointer;padding:4px 0}.dk{display:flex;flex-direction:column;gap:14px;padding-top:10px}.rj{font-size:12px;max-height:160px;overflow:auto;gap:8px}.rj code{font-size:10px;color:var(--muted)}.hint{margin:0;font-size:13px;color:var(--muted)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:60;max-width:88vw;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;opacity:0;pointer-events:none;transition:.2s}#toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.disc.hear,.aiw i{animation:none!important}}
-</style>
+__CSS__</style>
 </head>
 <body>
 <main>
-<svg id="mos" role="group" aria-label="Kāshi"></svg>
+<svg id="mos" role="group" aria-label="__TITLE__"></svg>
 <button class="ov" id="gear"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <button class="ov" id="cnt"><span id="goal"></span></button>
 <div id="ctr"></div>
 <button class="ov" id="vgo"><i></i><i></i><i></i><i></i></button>
 <div class="legend" id="legend"></div>
 </main>
-<section class="dn" id="dn" hidden><div class="kbd" id="kbd" dir="rtl" role="group" aria-label="صفحه‌کلید فارسی"></div></section>
+<section class="dn" id="dn" hidden><div class="kbd" id="kbd" dir="ltr" role="group" aria-label="Keyboard"></div></section>
 <div class="sheet" id="sheet" hidden></div>
 <div id="toast" role="status"></div>
 <dialog class="set" id="set" aria-label="Settings" dir="ltr" lang="en"></dialog>
 <script>
 __ENGINE__
-const KEY="kashi-lite-v1",SECS=120;
+const KEY=CFG.key,SECS=120;
 const LV=["A1","A2","B1","B2"];
 // Goal plan: stage 1 = 500 A1 + 500 A2 (1000); stage 2 adds 1000 B1 (2000); stage 3 adds 2 x 1000 B2 (4000).
 // A block with fewer words in the app than its size shows the missing ones as empty rings.
 const PLAN=[{lv:"A1",n:500,st:0,from:0,z:1.5},{lv:"A2",n:500,st:0,from:0,z:1.25},{lv:"B1",n:1000,st:0,from:0,z:1}];  // z: dot size relative to B1
 const STAGE_UP=.9;  // share of the current stage's words known (3 right in a row) that opens the next stage
 // ---------- words ----------
-const W=[];{let lv="A1";PACKS.fa.raw.split("\n").forEach(l=>{if(!l.trim())return;if(l[0]==="#"){lv=l.slice(1).trim();return;}
+const W=[];{let lv="A1";PACKS[CFG.code].raw.split("\n").forEach(l=>{if(!l.trim())return;if(l[0]==="#"){lv=l.slice(1).trim();return;}
   if(!LV.includes(lv))return;const[en,fa,tr]=l.split("|");W.push({id:lv+":"+en,i:W.length,lv,en,fa:fa.split("/"),tr:tr||""});});}
 // interface language: Persian (default) or English; numbers follow it
-const EN=()=>S.lang==="en",L=(fa,en)=>EN()?en:fa;
-const faN=x=>EN()?String(x):String(x).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const EN=()=>S.lang==="en",L=(own,en)=>EN()?en:CFG.ui?CFG.ui(en):own; // own: Persian text; other languages translate the English one
+const faN=x=>EN()?String(x):CFG.num(String(x));
 const GW=[],NQ=[];let BLOCKS=[];  // GW: goal words of the current stage; NQ: order new words come in
 const known=w=>(S.s[w.id]||0)>=3;
 function buildGoal(){
@@ -124,11 +124,11 @@ function buildGoal(){
 const goalSize=()=>BLOCKS.reduce((a,b)=>a+b.n,0);
 const qOf=w=>w.s?w.en:enOf(w);  // w.s marks a sentence item (src/sent.js)
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const norm=s=>String(s).normalize("NFKC").replace(/[يىئ]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[أإآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/ء/g,"")
-  .replace(/[\u064B-\u065F\u0670\u0640\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"").replace(/[\s\u00a0.,،؛;:!?؟«»"'()\-…]/g,"").toLowerCase();
+const norm=CFG.norm||(s=>String(s).normalize("NFKC").replace(/[يىئ]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[أإآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/ء/g,"")
+  .replace(/[\u064B-\u065F\u0670\u0640\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"").replace(/[\s\u00a0.,،؛;:!?؟«»"'()\-…]/g,"").toLowerCase());
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);
   for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
-function correct(w,input){const x=norm(input);if(!x)return false;const acc=w.fa.map(norm);
+function correct(w,input){if(CFG.correct)return CFG.correct(w,input);const x=norm(input);if(!x)return false;const acc=w.fa.map(norm);
   if(acc.includes(x))return true;return x.length>=4&&acc.some(a=>Math.abs(a.length-x.length)<=1&&lev(a,x)<=1);}
 // ---------- progress: one streak number per word (+n correct in a row, -n wrong in a row) ----------
 let S={s:{},best:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
@@ -162,19 +162,24 @@ document.addEventListener("fullscreenchange",()=>{if(!run)idle(lastR);});
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
 
 // ---------- built-in keyboard (option) ----------
-const KROWS=[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"],["ش","س","ی","ب","ل","ا","ت","ن","م","ک","گ"],["ظ","ط","ز","ر","ذ","د","پ","و","ژ","BK"],["آ","ئ","ZW","SP","GO"]];
+const KROWS=CFG.keys;
 const appKbd=()=>S.kbd==="app";
 function buildKbd(){const k=document.getElementById("kbd");if(k.firstChild)return;
-  const sp=`<svg viewBox="0 0 96 22" aria-hidden="true"><path d="${bloom(48,11,9)}" fill="currentColor"/><path d="M36 11H22q-7 0-7-5t5-4q3 1 1 4M60 11h14q7 0 7 5t-5 4q-3-1-1-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+  const sp=`<svg viewBox="0 0 96 22" aria-hidden="true"><path d="${ST.bloom(48,11,9)}" fill="currentColor"/><path d="M36 11H22q-7 0-7-5t5-4q3 1 1 4M60 11h14q7 0 7 5t-5 4q-3-1-1-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
   const bk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z M12.5 9.5l5 5M17.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-  k.innerHTML=KROWS.map(r=>`<div class="kr">${r.map(c=>c==="BK"?`<button class="k w" data-k="BK" aria-label="پاک کردن">${bk}</button>`:c==="ZW"?`<button class="k w" data-k="ZW" aria-label="نیم‌فاصله">نیم‌فاصله</button>`:c==="SP"?`<button class="k sp" data-k="SP" aria-label="فاصله">${sp}</button>`:c==="GO"?`<button class="k gok" data-k="GO">بررسی</button>`:`<button class="k" data-k="${c}">${c}</button>`).join("")}</div>`).join("");
-  let rep=null;const stop=()=>{clearTimeout(rep);clearInterval(rep);rep=null;k.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));};
+  const up='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 8.5h-4.2V19H8.2v-6.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',kl=CFG.kl;
+  const special={BK:["w",bk],SH:["w",up],ZW:["zw",kl.ZW],SP:["sp",sp],PS:["ps",kl.PS],GO:["gok",kl.GO]};
+  k.innerHTML=KROWS.map(r=>`<div class="kr">${r.map(c=>special[c]?`<button class="k ${special[c][0]}" data-k="${c}" aria-label="${kl[c]}">${special[c][1]}</button>`:`<button class="k" data-k="${c}">${CFG.hold[c]?`<small>${CFG.hold[c]}</small>`:""}<span>${c}</span></button>`).join("")}</div>`).join("");
+  let sh=false;const shift=on=>{sh=on;k.classList.toggle("sh",on);k.querySelectorAll(".k[data-k]>span").forEach(x=>{const c=x.parentNode.dataset.k;x.textContent=on&&CFG.hold[c]||c;});};
+  let rep=null;const stop=()=>{clearTimeout(rep);clearInterval(rep);rep=null;k.querySelectorAll(".on").forEach(x=>{x.classList.remove("on","alt");if(x.dataset.r){delete x.dataset.r;x.lastElementChild.textContent=x.dataset.k;}});};
   const press=c=>{const a=document.getElementById("a");if(!a||!run)return;
     if(c==="GO"){document.getElementById("af").requestSubmit?document.getElementById("af").requestSubmit():submit(a.value);return;}
-    if(run.lock)return;
+    if(c==="PS"){submit("");return;}if(run.lock)return;if(c==="SH"){shift(!sh);return;}
+    if(sh&&CFG.hold[c]){c=CFG.hold[c];shift(false);}
     if(c==="BK")a.value=[...a.value].slice(0,-1).join("");else a.value+=c==="SP"?" ":c==="ZW"?"\u200c":c;
     try{navigator.vibrate&&navigator.vibrate(6);}catch(e){}};
   k.addEventListener("pointerdown",e=>{const b=e.target.closest(".k");if(!b)return;e.preventDefault();stop();b.classList.add("on");const c=b.dataset.k;press(c);
+    const alt=!sh&&CFG.hold[c];if(alt)rep=setTimeout(()=>{const a=document.getElementById("a");if(a&&!run.lock&&a.value.endsWith(c)){a.value=a.value.slice(0,-1)+alt;b.classList.add("alt");b.lastElementChild.textContent=alt;b.dataset.r=1;try{navigator.vibrate(12);}catch(e){}}},380); // hold a letter for its accent
     if(c==="BK")rep=setTimeout(()=>{rep=setInterval(()=>press("BK"),70);},420);});
   ["pointerup","pointercancel","pointerleave"].forEach(t=>k.addEventListener(t,stop));}
 function kbdMode(on){const a=document.getElementById("a");if(on)buildKbd();document.getElementById("dn").hidden=!on;document.body.classList.toggle("akb",on);
@@ -194,7 +199,7 @@ function idle(r){
 const weekDots=()=>{const t=today(),mon=t-((t+3)%7),c=S.cal||{};return`<span class="wd">${[0,1,2,3,4,5,6].map(i=>`<i class="${c[mon+i]?"on":""}"></i>`).join("")}</span>`;};
 function start(){goFull();newRun();$("sheet").hidden=true;document.body.classList.add("typing");
   $("ctr").innerHTML=`<div class="disc run">${RING}<div class="hd"><span id="tl">${faN("2:00")}</span><b id="sc">${faN(0)}</b></div><div class="q" id="q"></div>
-    <form id="af" action="#" autocomplete="off"><input class="ans" id="a" enterkeyhint="go" lang="fa" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${L("به فارسی","in Persian")}" aria-label="${L("پاسخ به فارسی","Answer in Persian")}"></form><div class="fb" id="fb"></div></div>`;
+    <form id="af" action="#" autocomplete="off"><input class="ans" id="a" enterkeyhint="go" lang="${CFG.code}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${L("به فارسی","in "+CFG.name)}" aria-label="${L("پاسخ به فارسی","Answer in "+CFG.name)}"></form><div class="fb" id="fb"></div></div>`;
   const a=$("a");let last=0;const go=()=>{const t=performance.now();if(t-last<150)return;last=t;setTimeout(()=>submit(a.value),40);};
   a.onkeydown=e=>{if((e.key==="Enter"||e.keyCode===13)&&!e.isComposing){e.preventDefault();go();}};a.oninput=fitAns;
   $("af").onsubmit=e=>{e.preventDefault();go();};
@@ -218,11 +223,11 @@ const aiReady=()=>!!aiKey()&&S.ai!==false&&aiSpend()<AI_CAP;
 const regOk=(w,v)=>!!(S.la&&S.la[w.id]&&S.la[w.id][norm(v)]);
 function reg(w,v){S.la=S.la||{};const r=S.la[w.id]=S.la[w.id]||{};r[norm(v)]=1;const k=Object.keys(r);if(k.length>8)delete r[k[0]];save();}
 async function judge(w,v,heard){
-  const prompt=`You grade a Persian (Farsi) ${w.s?"translation":"vocabulary"} exercise for an English speaker.
+  const prompt=`You grade a ${CFG.full} ${w.s?"translation":"vocabulary"} exercise for an English speaker.
 English prompt: ${qOf(w)}${!w.s&&w.en.includes(";")?" (also: "+w.en+")":""}
 Reference answers: ${w.fa.join(" | ")}
 Learner ${heard?"said (speech recognition, may contain small errors)":"typed"}: ${v}
-"right" = correct Persian for the prompt (synonyms, colloquial forms, other word order or spellings, dropped pronoun are fine). "partial" = right but with a small spelling slip. "wrong" = different meaning${w.s?", wrong person, tense, negation or missing word":""}, or not Persian. Reply with ONLY compact JSON: {"v":"right"|"partial"|"wrong","tip":"<max 10 words in ${EN()?"English":"Persian"}: what to fix>"}`;
+"right" = correct ${CFG.name} for the prompt (synonyms, colloquial forms, other word order or spellings, dropped pronoun are fine). "partial" = right but with a small spelling slip. "wrong" = different meaning${w.s?", wrong person, tense, negation or missing word":""}, or not ${CFG.name}. Reply with ONLY compact JSON: {"v":"right"|"partial"|"wrong","tip":"<max 10 words in ${EN()?"English":CFG.name}: what to fix>"}`;
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
   try{const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal:ctl.signal,
       headers:{"content-type":"application/json","x-api-key":aiKey(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
@@ -278,16 +283,16 @@ function openSet(){const d=$("set"),q=i=>d.querySelector("#"+i);
   d.innerHTML=`<form method="dialog"><h2>Settings<button class="x" value="x" aria-label="Close">×</button></h2>
     ${seg("Questions","mix",S.mix||"mix",[["mix","Mixed"],["w","Words"],["s","Sentences"]])}
     ${seg("Grammar up to","gmax",S.gmax||"auto",[["auto","Auto"],["A1","A1"],["A2","A2"],["B1","B1"],["B2","B2"]])}
-    ${seg("Keyboard","kbd",S.kbd||"phone",[["phone","Phone"],["app","Built-in Persian"]])}
-    ${seg("App language","lang",S.lang||"fa",[["fa","فارسی"],["en","English"]])}
+    ${seg("Keyboard","kbd",S.kbd||"phone",[["phone","Phone"],["app","Built-in "+CFG.name]])}
+    ${seg("App language","lang",S.lang||"fa",[["fa",CFG.own],["en","English"]])}
     <div class="rw"><span>Read answers aloud</span><button type="button" class="sw" id="swaloud" role="switch" aria-checked="${!!S.aloud}" aria-label="Read answers aloud"></button></div>
     ${document.fullscreenEnabled?`<div class="rw"><span>Full screen</span><button type="button" class="btn alt" id="fsb">${document.fullscreenElement?"Exit":"Enter"}</button></div>`:IOS?`<p class="hint">Full screen on iPhone: Share → Add to Home Screen.</p>`:""}
     <details${openSet.keys?" open":""} id="dk"><summary>Keys and backup</summary><div class="dk">
     ${key_("ai",aiKey(),"Claude Haiku: checks answers not on the list","sk-ant-…",`Saved · $${aiSpend().toFixed(3)} of $${AI_CAP} this month`)}
-    ${key_("az",AZ.key,"Azure voice: Persian speech","Azure key",`Saved · ${Math.round(azUsed()/1000)}k of ${Math.round(AZ.cap/1000)}k characters`)}
+    ${key_("az",AZ.key,"Azure voice: "+CFG.name+" speech","Azure key",`Saved · ${Math.round(azUsed()/1000)}k of ${Math.round(AZ.cap/1000)}k characters`)}
     <div class="rw"><span class="lab">Azure region</span><input type="text" id="azr" value="${esc(AZ.region)}" aria-label="Azure region" autocapitalize="off"></div>
     ${key_("gh",GT.tok,"GitHub token: backup in a private gist","ghp_…",`Saved · ${GT.st==="ok"?"backed up":GT.st==="err"?"backup failed":"backs up after each test"}`)}</div></details>
-    ${(S.rej||[]).length?`<details><summary>Recently rejected answers</summary><div class="dk rj">${S.rej.slice().reverse().map(x=>`<div>${esc(x.en)}: typed <b dir="rtl">${esc(x.t)}</b>, expected <b dir="rtl">${esc(x.fa)}</b><br><code>${x.cp}</code></div>`).join("")}</div></details>`:""}</form>`;
+    ${(S.rej||[]).length?`<details><summary>Recently rejected answers</summary><div class="dk rj">${S.rej.slice().reverse().map(x=>`<div>${esc(x.en)}: typed <b dir="${CFG.dir}">${esc(x.t)}</b>, expected <b dir="${CFG.dir}">${esc(x.fa)}</b><br><code>${x.cp}</code></div>`).join("")}</div></details>`:""}</form>`;
   const KS={ai:"kashi-ai",az:"kashi-az",gh:"kashi-gh"};q("dk").ontoggle=()=>{openSet.keys=q("dk").open;};
   d.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const k=b.dataset.save,i=q("in-"+k),v=i.value.trim();if(v.length<20){i.focus();toast("That key looks too short.");return;}try{localStorage.setItem(KS[k],v);}catch(e){}openSet();if(k==="gh")syncNow().then(()=>d.open&&openSet());});
   d.querySelectorAll("input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const b=i.parentNode.querySelector("[data-save]");b?b.click():i.blur();}});
@@ -297,7 +302,7 @@ function openSet(){const d=$("set"),q=i=>d.querySelector("#"+i);
   if(q("fsb"))q("fsb").onclick=()=>{document.fullscreenElement?document.exitFullscreen():goFull();d.close();};
   d.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const k=b.dataset.set;S[k]=b.dataset.v;save();if(k==="lang"){applyLang();if(!run)idle();drawAll();}if(k==="kbd"&&run&&!run.voice)kbdMode(appKbd());if(k==="gmax")drawGrammar();openSet();});
   if(!d.open)d.showModal();}
-function applyLang(){const h=document.documentElement;h.lang=EN()?"en":"fa";h.dir=EN()?"ltr":"rtl";$("gear").setAttribute("aria-label",L("تنظیمات","Settings"));$("vgo").setAttribute("aria-label",L("گفتاری، بدون دست","Hands-free, by voice"));$("cnt").setAttribute("title",L("پیشرفت","Progress"));}
+function applyLang(){const h=document.documentElement;h.lang=EN()?"en":CFG.code;h.dir=EN()?"ltr":CFG.dir;h.style.setProperty("--dir",CFG.dir);$("gear").setAttribute("aria-label",L("تنظیمات","Settings"));$("vgo").setAttribute("aria-label",L("گفتاری، بدون دست","Hands-free, by voice"));$("cnt").setAttribute("title",L("پیشرفت","Progress"));}
 $("gear").onclick=()=>{if(!run)openSet();};$("vgo").onclick=()=>{if(!run)drive();};
 __MORE__
 // learn the keyboard height: with the keyboard up, the visual viewport shrinks by exactly its height

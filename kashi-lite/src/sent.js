@@ -25,30 +25,30 @@ function makeSentence(only){syncP();const lv=gLevel(),ks=only?[only]:Object.keys
     if(!only&&Math.random()<.4){const ids=Object.keys(P.p);if(ids.length)r=PK.askFor(rnd(ids),lv);if(r)ctx.nw=r.newId||null;}else r=PK.genFor(k,ctx);
     if(!r||!r.skills.length||run.seenS.has(r.en))continue;
     if(/^(these|those) /.test(r.en)&&!/(s|people|children|men|women|teeth|feet|mice)$/.test(r.en))continue; // "these tea"
-    const canonT=canon(r.seqs);if(!canonT||canonT.split(" ").length>5)continue;
+    const canonT=canon(r.seqs);if(!canonT||canonT.split(" ").length>CFG.words)continue;
     run.seenS.add(r.en);run.lastK.push(k);
-    const en=r.en.replace(/ \((person|thing)\)/g,"");return{s:1,id:"s:"+en,en,fa:[canonT],tr:PK.translit(canonT),acc:accepts(r.seqs),skills:r.skills,words:r.words,newId:ctx.nw};}
+    const en=r.en.replace(/ \((person|thing)\)/g,"");return{s:1,id:"s:"+en,en,fa:[canonT],tr:PK.translit?PK.translit(canonT):"",acc:accepts(r.seqs),skills:r.skills,words:r.words,newId:ctx.nw};}
   return null;}
 // letters that sound the same count as a spelling slip; a different ending or a missing negation does not
 const FOLD={"ص":"س","ث":"س","ذ":"ز","ض":"ز","ظ":"ز","ط":"ت","ح":"ه","غ":"ق","ع":"ا"};
-const fold=x=>[...x].map(c=>FOLD[c]||c).join("");
+const fold=CFG.fold||(x=>[...x].map(c=>FOLD[c]||c).join(""));
 function match(w,v){ // 1 right, .5 spelling slip, 0 no match
-  if(!w.s)return correct(w,v)?1:0;const x=norm(v);if(!x)return 0;if(w.acc.has(x))return 1;
+  if(!w.s)return +correct(w,v);const x=norm(v);if(!x)return 0;if(w.acc.has(x))return 1;
   const f=fold(x);for(const a of w.acc)if(fold(a)===f)return .5;return 0;}
 // words that are plainly missing from a wrong answer lose their streak; a new word is never held against you
 function missedWords(w,v){const x=fold(norm(v||""));return w.words.filter(id=>id!==w.newId&&BYID[id]&&!BYID[id].en.startsWith("to ")&&!BYID[id].fa.some(f=>x.includes(fold(norm(f)).slice(0,4))));}
 // ---------- grammar topics: names and the card behind a medallion ----------
 const SKFA={ezafe:"اضافه",demo:"این / آن",plural:"جمع",poss:"مالکیت",be:"بودن",pres:"حال ساده",neg:"منفی",ra:"را",prep:"حرف اضافه",ques:"پرسش",num:"عدد",to:"به + مکان",past:"گذشته",prog:"حال جاری",fut:"آینده",imp:"امری",comp:"تر / ترین",pastprog:"گذشتهٔ استمراری",perf:"ماضی نقلی",subj:"التزامی",pluperf:"ماضی بعید",pastsubj:"التزامی گذشته",passive:"مجهول"};
 const SKEN={ezafe:"Ezafe",demo:"This / that",plural:"Plural",poss:"My, your…",be:"To be",pres:"Present",neg:"Negation",ra:"Object rā",prep:"Prepositions",ques:"Questions",num:"Numbers",to:"Going to",past:"Past",prog:"-ing now",fut:"Future",imp:"Imperative",comp:"More / most",pastprog:"Was -ing",perf:"Have done",subj:"Want to, must",pluperf:"Had done",pastsubj:"May have",passive:"Passive"};
-const skName=k=>L(SKFA[k],SKEN[k])||k;
+const skName=k=>CFG.sk?(EN()?SKILLS[k][1]:CFG.sk[k])||k:L(SKFA[k],SKEN[k])||k;
 function openSkill(k){const s=gs(k),a=sAcc(k),r=skRank(k),sh=document.getElementById("sheet"),n=RANKS[r];
-  const tp=(PACKS.fa.topics||[]).find(t=>t.t===(PACKS.fa.skillTopic||{})[k]);
+  const tp=CFG.ex?{d:CFG.ex[k]||[]}:(PACKS.fa.topics||[]).find(t=>t.t===(PACKS.fa.skillTopic||{})[k]);
   sh.innerHTML=`<div class="sheet-in" dir="ltr"><div class="sheet-top"><div class="en">${esc(SKILLS[k][1])}</div><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div>
-    <p class="sn">${esc(SKILLS[k][2])}</p>${tp?tp.d.slice(0,3).map(([e,f])=>`<button class="ex" data-say="${esc(f.split("/")[0])}"><span>${esc(e)}</span><b dir="rtl">${esc(f.split("/")[0])}</b></button>`).join(""):""}
+    <p class="sn">${esc(SKILLS[k][2])}</p>${tp?tp.d.slice(0,3).map(([e,f])=>`<button class="ex" data-say="${esc(f.split("/")[0])}"><span>${esc(e)}</span><b dir="${CFG.dir}">${esc(f.split("/")[0])}</b></button>`).join(""):""}
     <div class="st">${s.n?`${s.n} sentences · ${Math.round(a*100)}% recent · ${s.dc||0} days`:"Not practised yet"}${n?` · next step: ${n[0]} sentences, ${Math.round(n[1]*100)}%, ${n[2]} days${n[3]?`, ${n[3]} of the last 40 perfect`:""}`:""}</div></div>`;
   sh.hidden=false;document.getElementById("sx").onclick=()=>{sh.hidden=true;};}
 // ---------- first run: bring over what the main Kāshi app already knows ----------
-function seedMain(){if(S.seed)return;S.seed=1;try{const x=JSON.parse(localStorage.getItem("kashi-v2")||"null"),m=x&&x.L&&x.L.fa;if(m){S.d=S.d||{};
+function seedMain(){if(S.seed||!CFG.seed)return;S.seed=1;try{const x=JSON.parse(localStorage.getItem("kashi-v2")||"null"),m=x&&x.L&&x.L.fa;if(m){S.d=S.d||{};
     for(const id in m.p||{})if(BYID[id]&&S.s[id]===undefined&&LV.includes(BYID[id].deck)){const l=m.p[id].l||0;S.s[id]=l>0?Math.min(l,3):-1;S.d[id]=today();}
     if(!S.g||!Object.keys(S.g).length)S.g=JSON.parse(JSON.stringify(m.g||{}));for(const k in S.g)S.g[k].r=S.g[k].r||[];}}catch(e){}save();}
 // ---------- the week, one dot a day ----------
