@@ -109,6 +109,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .gate::before{content:"";position:absolute;width:150vw;height:150vw;border-radius:50%;background:var(--card);top:-70vw;left:-25vw}
 .gate::after{content:"";position:absolute;width:44vw;height:60vw;border-radius:22vw 22vw 0 0;background:var(--learn);opacity:.35;bottom:0;right:12vw}
 .gate>*{position:relative}.gate b{font:400 64px/1.2 var(--title)}.gate span{font:600 18px var(--fa);color:var(--muted)}.gate small{max-width:80vw;text-align:center;font-size:13px;color:var(--muted);line-height:1.7}
+/* built-in Persian keyboard: same place and height as the dot panel */
+.kbd{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-radius:20px 20px 0 0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.kbd[hidden],.grid[hidden]{display:none}
+.kr{flex:1;min-height:0;display:flex;gap:4px}
+.k{flex:1;min-width:0;border-radius:10px;background:var(--bg);color:var(--ink);font:600 clamp(17px,5.6vw,23px) var(--fa);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 var(--line)}
+.k.on{background:var(--learn)}
+.k.w{flex:1.6;font-size:15px}.k.sp{flex:4;font-size:13px;color:var(--muted)}.k.go{flex:2;background:var(--accent);color:var(--bg);font-size:16px}
+.k svg{width:24px;height:24px}
 /* settings pop-up */
 .set{border:0;border-radius:22px;padding:0;width:min(92vw,420px);max-height:86dvh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .set::backdrop{background:rgba(20,28,20,.35)}
@@ -141,6 +149,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <section class="prog" aria-label="پیشرفت">
 
 <div class="grid" id="grid"></div>
+<div class="kbd" id="kbd" hidden dir="rtl" role="group" aria-label="صفحه‌کلید فارسی"></div>
 </section>
 <div class="sheet" id="sheet" hidden></div>
 <button class="gate" id="gate" hidden><b>کاشی</b><span>برای شروع ضربه بزن</span><small id="gtip"></small></button>
@@ -204,6 +213,28 @@ function idle(msg){
 function goFull(){const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;d.requestFullscreen({navigationUI:"hide"}).catch(()=>{});}
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
 
+// ---------- built-in keyboard (option) ----------
+const KROWS=[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"],["ش","س","ی","ب","ل","ا","ت","ن","م","ک","گ"],["ظ","ط","ز","ر","ذ","د","پ","و","ژ","BK"],["آ","ئ","ZW","SP","GO"]];
+const appKbd=()=>S.kbd==="app";
+function buildKbd(){const k=document.getElementById("kbd");if(k.firstChild)return;
+  const bk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z M12.5 9.5l5 5M17.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  k.innerHTML=KROWS.map(r=>`<div class="kr">${r.map(c=>c==="BK"?`<button class="k w" data-k="BK" aria-label="پاک کردن">${bk}</button>`:c==="ZW"?`<button class="k w" data-k="ZW" aria-label="نیم‌فاصله">نیم‌فاصله</button>`:c==="SP"?`<button class="k sp" data-k="SP" aria-label="فاصله">فاصله</button>`:c==="GO"?`<button class="k go" data-k="GO">بررسی</button>`:`<button class="k" data-k="${c}">${c}</button>`).join("")}</div>`).join("");
+  let rep=null;const stop=()=>{clearTimeout(rep);clearInterval(rep);rep=null;k.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));};
+  const press=c=>{const a=document.getElementById("a");if(!a||!run)return;
+    if(c==="GO"){document.getElementById("af").requestSubmit?document.getElementById("af").requestSubmit():submit(a.value);return;}
+    if(run.lock)return;
+    if(c==="BK")a.value=[...a.value].slice(0,-1).join("");else a.value+=c==="SP"?" ":c==="ZW"?"\u200c":c;
+    try{navigator.vibrate&&navigator.vibrate(6);}catch(e){}};
+  k.addEventListener("pointerdown",e=>{const b=e.target.closest(".k");if(!b)return;e.preventDefault();stop();b.classList.add("on");const c=b.dataset.k;press(c);
+    if(c==="BK")rep=setTimeout(()=>{rep=setInterval(()=>press("BK"),70);},420);});
+  ["pointerup","pointercancel","pointerleave"].forEach(t=>k.addEventListener(t,stop));}
+function kbdMode(on){const k=document.getElementById("kbd"),g=document.getElementById("grid"),a=document.getElementById("a");
+  if(on)buildKbd();k.hidden=!on;g.hidden=on;
+  if(a){a.readOnly=on;a.setAttribute("inputmode",on?"none":"text");}}
+// a hardware keyboard still types when the built-in one is on
+document.addEventListener("keydown",e=>{if(!run||!appKbd()||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.getElementById("a");if(!a||e.target!==a&&e.target!==document.body)return;
+  if(e.key==="Backspace"){e.preventDefault();if(!run.lock)a.value=[...a.value].slice(0,-1).join("");}
+  else if(e.key.length===1&&!run.lock){e.preventDefault();a.value+=e.key;}});
 function start(){goFull();run={t0:performance.now(),ok:0,n:0,miss:[],w:null,lock:false};lastIds=[];RQ=[];
   document.getElementById("sp").className="run";document.getElementById("sp").innerHTML=`<div class="hd"><span class="score">درست<b id="sc">۰</b></span><span class="clock" id="tl">۲:۰۰</span></div><div class="bar"><i id="pb"></i></div>
     <div class="q" id="q"></div><form id="af" action="#" autocomplete="off"><input class="ans" id="a" enterkeyhint="go" dir="rtl" lang="fa" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اینجا بنویس…" aria-label="پاسخ به فارسی"></form>
@@ -213,7 +244,7 @@ function start(){goFull();run={t0:performance.now(),ok:0,n:0,miss:[],w:null,lock
   a.onkeydown=e=>{if((e.key==="Enter"||e.keyCode===13)&&!e.isComposing){e.preventDefault();go();}};
   document.getElementById("af").onsubmit=e=>{e.preventDefault();go();};
   document.getElementById("pass").onclick=()=>{submit("");a.focus();};
-  run.tm=setInterval(tick,200);ask();a.focus();if(!page)setTimeout(drawGrid,60);}
+  kbdMode(appKbd());run.tm=setInterval(tick,200);ask();a.focus();if(!page)setTimeout(drawGrid,60);}
 function ask(){const w=pick();run.w=w;lastIds.push(w.id);if(lastIds.length>4)lastIds.shift();
   document.getElementById("q").textContent=enOf(w);const a=document.getElementById("a");a.value="";a.className="ans";}
 function tick(){if(run.pausedAt)return;const left=SECS-(performance.now()-run.t0)/1000;
@@ -267,7 +298,7 @@ function grade(w,ok,r){const s=S.s[w.id];
     if(r&&r.v==="partial"){show(1300);return;}
     if(r)passBar();setTimeout(()=>{if(run&&run.w===w&&!run.lock)a.className="ans";},250);ask();return;}
   run.miss.push(w);RQ.push({w,d:3});a.className="ans no";show(3000);}
-function finish(){clearInterval(run.tm);const r=run;run=null;setTimeout(drawGrid,0);if(r.ok>S.best){S.best=r.ok;save();}
+function finish(){clearInterval(run.tm);const r=run;run=null;kbdMode(false);setTimeout(drawGrid,0);if(r.ok>S.best){S.best=r.ok;save();}
   const seen=new Set(),miss=r.miss.filter(w=>!seen.has(w.id)&&seen.add(w.id));
   idle(`<div class="end"><h2>${faN(r.ok)} درست</h2><p>${faN(r.n)} پاسخ${r.ok===S.best&&r.ok>0?" · رکورد تازه":""}</p>${miss.length?`<div class="miss">${miss.map(w=>`<div><span class="fa">${esc(w.fa[0])}</span><span class="en">${esc(enOf(w))}</span></div>`).join("")}</div>`:""}</div>`);}
 // ---------- map ----------
@@ -330,6 +361,7 @@ function openSet(){const d=document.getElementById("set"),key=aiKey(),fsOk=docum
     ${key?`<div class="rw"><span>Key saved · this month $${aiSpend().toFixed(3)} of $${AI_CAP}</span><button type="button" class="btn alt" id="kdel">Remove</button></div>`:
       `<div class="rw"><input type="password" id="kin" placeholder="sk-ant-…" aria-label="Anthropic API key" autocomplete="off"><button type="button" class="btn" id="ksave">Save</button></div>`}</div>
     ${key?sw("swai",S.ai!==false,"Check unlisted answers with AI"):""}
+    <div><div class="lab">Keyboard during a test</div><div class="seg" role="group" aria-label="Keyboard">${[["phone","Phone keyboard"],["app","Built-in Persian"]].map(([v,t])=>`<button type="button" data-kb="${v}" aria-pressed="${(S.kbd||"phone")===v}">${t}</button>`).join("")}</div></div>
     ${sw("swsort",sorted,"Sort map by colour")}
     <div><div class="lab">Map view</div><div class="seg" role="group" aria-label="Map view">${["Dots","Cards","Large"].map((t,i)=>`<button type="button" data-z="${i}" aria-pressed="${zoom===i}">${t}</button>`).join("")}</div></div>
     ${fsOk?`<div class="rw"><span>Full screen</span><button type="button" class="btn alt" id="fsb">${document.fullscreenElement?"Exit":"Enter"}</button></div>`:IOS?`<p class="hint">Full screen on iPhone: Share → Add to Home Screen.</p>`:""}
@@ -341,6 +373,7 @@ function openSet(){const d=document.getElementById("set"),key=aiKey(),fsOk=docum
   if($("kdel"))$("kdel").onclick=()=>{try{localStorage.removeItem("kashi-ai");}catch(e){}openSet();};
   if($("swai"))$("swai").onclick=()=>{S.ai=S.ai===false;save();openSet();};
   $("swsort").onclick=()=>{sorted=!sorted;try{localStorage.setItem(KEY+"srt",sorted?"1":"0");}catch(e){}drawGrid();openSet();};
+  d.querySelectorAll("[data-kb]").forEach(b=>b.onclick=()=>{S.kbd=b.dataset.kb;save();if(run)kbdMode(appKbd());openSet();});
   d.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{setZoom(+b.dataset.z);openSet();});
   if($("fsb"))$("fsb").onclick=()=>{document.fullscreenElement?document.exitFullscreen():goFull();d.close();};
   if(!d.open)d.showModal();}
