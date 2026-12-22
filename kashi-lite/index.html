@@ -739,7 +739,12 @@ function pick(){
   for(const w of seen){r-=wt(w);if(r<=0)return w;}return seen[seen.length-1]||W[0];}
 
 const $=i=>document.getElementById(i);
-function goFull(){const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;d.requestFullscreen({navigationUI:"hide"}).catch(()=>{});}
+function goFull(){const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return Promise.resolve();return d.requestFullscreen({navigationUI:"hide"}).catch(()=>{noFull=true;});}
+// opening the app: the first tap, anywhere, makes it full screen; the centre asks for it until then (also after full screen was left)
+let noFull=!document.fullscreenEnabled||matchMedia("(display-mode: fullscreen)").matches,lastR;
+const gate=()=>!noFull&&!document.fullscreenElement&&!run;
+document.addEventListener("click",e=>{if(!gate()||!e.isTrusted||document.getElementById("set").open)return;e.preventDefault();e.stopPropagation();goFull().then(()=>idle(lastR));},true);
+document.addEventListener("fullscreenchange",()=>{if(!run)idle(lastR);});
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
 
 // ---------- built-in keyboard (option) ----------
@@ -768,6 +773,7 @@ function newRun(){run={t0:performance.now(),ok:0,n:0,miss:[],w:null,lock:false,u
 const RING="";
 // ---------- the circle: Start, the test, or the hands-free lesson; the rest of the page never changes ----------
 function idle(r){
+  if(gate()){lastR=r;$("ctr").innerHTML=`<button class="disc go" id="go"><b>${L("لمس کن","Tap")}</b><small>${L("تمام‌صفحه","full screen")}</small></button>`;document.body.classList.remove("typing");clock(1);return;}lastR=undefined;
   $("ctr").innerHTML=`<button class="disc go" id="go">${r?`<em>${faN(r.ok)} ${L("درست","right")}${r.nb?L(" · رکورد"," · best yet"):""}</em>`:""}<b>${L("شروع","Start")}</b><small>${faN("2:00")}</small>${weekDots()}</button>`;$("go").onclick=start;
   document.body.classList.remove("typing");clock(1);
   if(r&&r.miss.length){const sh=$("sheet");sh.innerHTML=`<div class="sheet-in"><div class="sheet-top"><b class="hd2">${L("خطاها","Missed")}</b><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div><div class="miss">${r.miss.map(w=>`<button data-say="${esc(w.fa[0])}">${esc(w.fa[0])}<small>${esc(qOf(w))}</small></button>`).join("")}</div></div>`;sh.hidden=false;$("sx").onclick=()=>{sh.hidden=true;};}}
