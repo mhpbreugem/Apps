@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <div class="kbd" id="kbd" hidden dir="rtl" role="group" aria-label="صفحه‌کلید فارسی"></div>
 </section>
 <div class="sheet" id="sheet" hidden></div>
-<button class="gate" id="gate" hidden><b>کاشی</b><span>برای شروع ضربه بزن</span><small id="gtip"></small></button>
+<button class="gate" id="gate" hidden><b>کاشی</b><span id="gtap">برای شروع ضربه بزن</span><small id="gtip"></small></button>
 <dialog class="set" id="set" aria-label="Settings" dir="ltr" lang="en"></dialog>
 <script>
 const VOCAB=__VOCAB__;
@@ -165,7 +165,9 @@ const STAGE_UP=.9;  // share of the current stage's words known (3 right in a ro
 // ---------- words ----------
 const W=[];{let lv="A1";VOCAB.split("\n").forEach(l=>{if(!l.trim())return;if(l[0]==="#"){lv=l.slice(1).trim();return;}
   const[en,fa,tr]=l.split("|");W.push({id:lv+":"+en,i:W.length,lv,en,fa:fa.split("/"),tr:tr||""});});}
-const faN=x=>String(x).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+// interface language: Persian (default) or English; numbers follow it
+const EN=()=>S.lang==="en",L=(fa,en)=>EN()?en:fa;
+const faN=x=>EN()?String(x):String(x).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 const GW=[],NQ=[];let BLOCKS=[];  // GW: goal words of the current stage; NQ: order new words come in
 const known=w=>(S.s[w.id]||0)>=3;
 function buildGoal(){
@@ -191,11 +193,11 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 // four states: 0 new, 1 learning (1–2 right in a row), 3 known (3+), 5 missed (last answer wrong)
 function band(w){const s=S.s[w.id];if(s===undefined)return 0;if(s>=3)return 3;if(s>0)return 1;return 5;}
 // one order for legend and sorted map: best known → least known → misses → new
-const LEG=[[3,"بلد","var(--known)"],[1,"در راه","var(--learn)"],[5,"خطا","var(--miss)"],[0,"تازه","var(--un)"]];
+const LEG=[[3,["بلد","Known"],"var(--known)"],[1,["در راه","Learning"],"var(--learn)"],[5,["خطا","Missed"],"var(--miss)"],[0,["تازه","New"],"var(--un)"]];
 const RANK={};LEG.forEach((x,i)=>RANK[x[0]]=i);
 const legOf=b=>LEG.find(x=>x[0]===b);
 function legend(){const n={0:0,1:0,3:0,5:0};GW.forEach(w=>n[band(w)]++);
-  document.getElementById("legend").innerHTML=LEG.map(([k,t,c])=>`<span><i style="background:${c}"></i>${t} <b>${faN(n[k])}</b></span>`).join("");}
+  document.getElementById("legend").innerHTML=LEG.map(([k,t,c])=>`<span><i style="background:${c}"></i>${L(...t)} <b>${faN(n[k])}</b></span>`).join("");}
 // ---------- sprint ----------
 let run=null,nextNew=0,lastIds=[],RQ=[];
 const WT=s=>s<=-2?8:s===-1?6:s===1?3:s===2?1.6:s===3?.8:.25;
@@ -208,7 +210,7 @@ function pick(){
   for(const w of seen){r-=WT(S.s[w.id]);if(r<=0)return w;}return seen[seen.length-1]||W[0];}
 function idle(msg){
   const sp=document.getElementById("sp");
-  sp.className="idle";sp.innerHTML=(msg||"")+`<div class="row"><button class="go" id="go">شروع <small>۲:۰۰</small></button><div class="best"><b>${faN(S.best)}</b>بهترین</div></div>`;
+  sp.className="idle";sp.innerHTML=(msg||"")+`<div class="row"><button class="go" id="go">${L("شروع","Start")} <small>${faN("2:00")}</small></button><div class="best"><b>${faN(S.best)}</b>${L("بهترین","best")}</div></div>`;
   document.getElementById("go").onclick=start;}
 function goFull(){const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;d.requestFullscreen({navigationUI:"hide"}).catch(()=>{});}
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
@@ -236,9 +238,9 @@ document.addEventListener("keydown",e=>{if(!run||!appKbd()||e.ctrlKey||e.metaKey
   if(e.key==="Backspace"){e.preventDefault();if(!run.lock)a.value=[...a.value].slice(0,-1).join("");}
   else if(e.key.length===1&&!run.lock){e.preventDefault();a.value+=e.key;}});
 function start(){goFull();run={t0:performance.now(),ok:0,n:0,miss:[],w:null,lock:false};lastIds=[];RQ=[];
-  document.getElementById("sp").className="run";document.getElementById("sp").innerHTML=`<div class="hd"><span class="score">درست<b id="sc">۰</b></span><span class="clock" id="tl">۲:۰۰</span></div><div class="bar"><i id="pb"></i></div>
-    <div class="q" id="q"></div><form id="af" action="#" autocomplete="off"><input class="ans" id="a" enterkeyhint="go" dir="rtl" lang="fa" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اینجا بنویس…" aria-label="پاسخ به فارسی"></form>
-    <div class="fb" id="fb"><span></span><button class="pass" id="pass">رد کن</button></div>`;
+  document.getElementById("sp").className="run";document.getElementById("sp").innerHTML=`<div class="hd"><span class="score">${L("درست","right")}<b id="sc">${faN(0)}</b></span><span class="clock" id="tl">${faN("2:00")}</span></div><div class="bar"><i id="pb"></i></div>
+    <div class="q" id="q"></div><form id="af" action="#" autocomplete="off"><input class="ans" id="a" enterkeyhint="go" dir="rtl" lang="fa" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${L("اینجا بنویس…","Type in Persian…")}" aria-label="${L("پاسخ به فارسی","Answer in Persian")}"></form>
+    <div class="fb" id="fb"><span></span><button class="pass" id="pass">${L("رد کن","Pass")}</button></div>`;
   const a=document.getElementById("a");
   let last=0;const go=()=>{const t=performance.now();if(t-last<150)return;last=t;setTimeout(()=>submit(a.value),40);};
   a.onkeydown=e=>{if((e.key==="Enter"||e.keyCode===13)&&!e.isComposing){e.preventDefault();go();}};
@@ -264,7 +266,7 @@ async function judge(w,v){
 English prompt: ${enOf(w)}${w.en.includes(";")?" (also: "+w.en+")":""}
 Reference answers: ${w.fa.join(" | ")}
 Learner typed: ${v}
-"right" = a correct Persian word or phrase for the prompt (synonyms, colloquial forms, other spellings or with/without ezafe are fine). "partial" = the right word with a small spelling slip. "wrong" = a different meaning or not Persian. Reply with ONLY compact JSON: {"v":"right"|"partial"|"wrong","tip":"<max 10 words in Persian>"}`;
+"right" = a correct Persian word or phrase for the prompt (synonyms, colloquial forms, other spellings or with/without ezafe are fine). "partial" = the right word with a small spelling slip. "wrong" = a different meaning or not Persian. Reply with ONLY compact JSON: {"v":"right"|"partial"|"wrong","tip":"<max 10 words in ${EN()?"English":"Persian"}>"}`;
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
   try{const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal:ctl.signal,
       headers:{"content-type":"application/json","x-api-key":aiKey(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
@@ -277,10 +279,10 @@ function submit(v){
   if(correct(w,v)||regOk(w,v)){grade(w,true,null);return;}
   if(!v.trim()||!aiReady()){grade(w,false,null);return;}
   run.lock=true;run.pausedAt=performance.now();
-  document.getElementById("fb").innerHTML=`<span class="aiw" aria-label="در حال بررسی"><i></i><i></i><i></i></span><span></span>`;
+  document.getElementById("fb").innerHTML=`<span class="aiw" aria-label="${L("در حال بررسی","Checking")}"><i></i><i></i><i></i></span><span></span>`;
   judge(w,v).then(r=>{if(!run||run.w!==w)return;run.t0+=performance.now()-run.pausedAt;run.pausedAt=0;run.lock=false;
     if(r&&r.v!=="wrong"){reg(w,v);grade(w,true,r);}else grade(w,false,r);});}
-function passBar(){const b=document.getElementById("fb");if(!b)return;b.innerHTML=`<span></span><button class="pass" id="pass">رد کن</button>`;
+function passBar(){const b=document.getElementById("fb");if(!b)return;b.innerHTML=`<span></span><button class="pass" id="pass">${L("رد کن","Pass")}</button>`;
   document.getElementById("pass").onclick=()=>{submit("");document.getElementById("a").focus();};}
 function grade(w,ok,r){const s=S.s[w.id];
   if(!ok&&run.typed){S.rej=(S.rej||[]).concat([{en:enOf(w),fa:w.fa[0],t:run.typed,cp:[...run.typed].map(c=>c.codePointAt(0).toString(16)).join(" ")}]).slice(-20);}
@@ -300,12 +302,12 @@ function grade(w,ok,r){const s=S.s[w.id];
   run.miss.push(w);RQ.push({w,d:3});a.className="ans no";show(3000);}
 function finish(){clearInterval(run.tm);const r=run;run=null;kbdMode(false);setTimeout(drawGrid,0);if(r.ok>S.best){S.best=r.ok;save();}
   const seen=new Set(),miss=r.miss.filter(w=>!seen.has(w.id)&&seen.add(w.id));
-  idle(`<div class="end"><h2>${faN(r.ok)} درست</h2><p>${faN(r.n)} پاسخ${r.ok===S.best&&r.ok>0?" · رکورد تازه":""}</p>${miss.length?`<div class="miss">${miss.map(w=>`<div><span class="fa">${esc(w.fa[0])}</span><span class="en">${esc(enOf(w))}</span></div>`).join("")}</div>`:""}</div>`);}
+  idle(`<div class="end"><h2>${faN(r.ok)} ${L("درست","right")}</h2><p>${faN(r.n)} ${L("پاسخ","answered")}${r.ok===S.best&&r.ok>0?L(" · رکورد تازه"," · new best"):""}</p>${miss.length?`<div class="miss">${miss.map(w=>`<div><span class="fa">${esc(w.fa[0])}</span><span class="en">${esc(enOf(w))}</span></div>`).join("")}</div>`:""}</div>`);}
 // ---------- map ----------
 let sorted=localStorage.getItem(KEY+"srt")!=="0",page=0,sel=-1,zoom=Math.min(2,+(localStorage.getItem(KEY+"z2")||0)),fit={c:20,h:0};
 function drawPages(){}
 const listFor=p=>p?W.filter(w=>w.lv===LV[p-1]):GW;
-function goalCount(){legend();const k=GW.filter(known).length;document.getElementById("goal").innerHTML=`بلد <b>${faN(k)}</b> از ${faN(goalSize())} · مرحلهٔ ${faN(S.stage+1)}`;}
+function goalCount(){legend();const k=GW.filter(known).length;document.getElementById("goal").innerHTML=L(`بلد <b>${faN(k)}</b> از ${faN(goalSize())} · مرحلهٔ ${faN(S.stage+1)}`,`Known <b>${faN(k)}</b> of ${faN(goalSize())} · stage ${faN(S.stage+1)}`);}
 // "fit": the fewest columns for which one page of squares fits the screen below the map's top, rows stretched to fill it
 function bestCols(n,Wd,H,gap){let c=4;for(;c<80;c++){const r=Math.ceil(n/c);if(r*((Wd-(c-1)*gap)/c)+(r-1)*gap<=H)break;}return c;}
 function measureFit(){const g=document.getElementById("grid"),n=listFor(page).length,gap=3,Wd=g.clientWidth;
@@ -339,9 +341,9 @@ function paint(w){const st=S.stage;buildGoal();if(S.stage!==st){drawGrid();}cons
 function setZoom(z){zoom=Math.min(ZOOMS.length-1,Math.max(0,z));try{localStorage.setItem(KEY+"z2",zoom);}catch(e){}drawGrid();
   const el=document.querySelector(`#grid [data-i="${sel}"]`);if(el)el.scrollIntoView({block:"center"});}
 function openSheet(w){const s=S.s[w.id],b=band(w),c=legOf(b)[2];
-  const st=s===undefined?"هنوز دیده نشده":s>0?`${faN(s)} بار پشت سر هم درست`:`${faN(-s)} بار پشت سر هم غلط`;
+  const st=s===undefined?L("هنوز دیده نشده","Not seen yet"):s>0?L(`${faN(s)} بار پشت سر هم درست`,`${s} right in a row`):L(`${faN(-s)} بار پشت سر هم غلط`,`${-s} wrong in a row`);
   const sh=document.getElementById("sheet");
-  sh.innerHTML=`<div class="sheet-in"><div class="sheet-top"><div class="en">${esc(w.en)}</div><button class="x" id="sx" aria-label="بستن">×</button></div>
+  sh.innerHTML=`<div class="sheet-in"><div class="sheet-top"><div class="en">${esc(w.en)}</div><button class="x" id="sx" aria-label="${L("بستن","Close")}">×</button></div>
     <div class="f">${esc(w.fa[0])}</div><div class="t2">${esc(w.tr)}</div><div class="st"><i style="background:${c}"></i>${st} · <span dir="ltr">${w.lv}</span></div></div>`;
   sh.hidden=false;document.getElementById("sx").onclick=()=>{sh.hidden=true;};}
 
@@ -361,6 +363,7 @@ function openSet(){const d=document.getElementById("set"),key=aiKey(),fsOk=docum
     ${key?`<div class="rw"><span>Key saved · this month $${aiSpend().toFixed(3)} of $${AI_CAP}</span><button type="button" class="btn alt" id="kdel">Remove</button></div>`:
       `<div class="rw"><input type="password" id="kin" placeholder="sk-ant-…" aria-label="Anthropic API key" autocomplete="off"><button type="button" class="btn" id="ksave">Save</button></div>`}</div>
     ${key?sw("swai",S.ai!==false,"Check unlisted answers with AI"):""}
+    <div><div class="lab">App language</div><div class="seg" role="group" aria-label="App language">${[["fa","فارسی"],["en","English"]].map(([v,t])=>`<button type="button" data-lang="${v}" aria-pressed="${(S.lang||"fa")===v}">${t}</button>`).join("")}</div></div>
     <div><div class="lab">Keyboard during a test</div><div class="seg" role="group" aria-label="Keyboard">${[["phone","Phone keyboard"],["app","Built-in Persian"]].map(([v,t])=>`<button type="button" data-kb="${v}" aria-pressed="${(S.kbd||"phone")===v}">${t}</button>`).join("")}</div></div>
     ${sw("swsort",sorted,"Sort map by colour")}
     <div><div class="lab">Map view</div><div class="seg" role="group" aria-label="Map view">${["Dots","Cards","Large"].map((t,i)=>`<button type="button" data-z="${i}" aria-pressed="${zoom===i}">${t}</button>`).join("")}</div></div>
@@ -373,10 +376,15 @@ function openSet(){const d=document.getElementById("set"),key=aiKey(),fsOk=docum
   if($("kdel"))$("kdel").onclick=()=>{try{localStorage.removeItem("kashi-ai");}catch(e){}openSet();};
   if($("swai"))$("swai").onclick=()=>{S.ai=S.ai===false;save();openSet();};
   $("swsort").onclick=()=>{sorted=!sorted;try{localStorage.setItem(KEY+"srt",sorted?"1":"0");}catch(e){}drawGrid();openSet();};
+  d.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();applyLang();if(!run)idle();goalCount();drawGrid();openSet();});
   d.querySelectorAll("[data-kb]").forEach(b=>b.onclick=()=>{S.kbd=b.dataset.kb;save();if(run)kbdMode(appKbd());openSet();});
   d.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{setZoom(+b.dataset.z);openSet();});
   if($("fsb"))$("fsb").onclick=()=>{document.fullscreenElement?document.exitFullscreen():goFull();d.close();};
   if(!d.open)d.showModal();}
+function applyLang(){const h=document.documentElement;h.lang=EN()?"en":"fa";h.dir=EN()?"ltr":"rtl";
+  document.getElementById("gtap").textContent=L("برای شروع ضربه بزن","Tap to start");
+  document.getElementById("gear").setAttribute("aria-label",L("تنظیمات","Settings"));
+  document.querySelector(".prog").setAttribute("aria-label",L("پیشرفت","Progress"));}
 document.getElementById("gear").onclick=openSet;
 // learn the keyboard height: with the keyboard up, the visual viewport shrinks by exactly its height
 (()=>{const root=document.documentElement;let kb=+(localStorage.getItem(KEY+"kb")||0);if(kb)root.style.setProperty("--kb",kb);
@@ -387,11 +395,11 @@ document.getElementById("gear").onclick=openSet;
 // full screen on open: show the tap layer until the page is full screen; show it again if full screen is left
 (()=>{const g=document.getElementById("gate"),stand=matchMedia("(display-mode: fullscreen),(display-mode: standalone)").matches||navigator.standalone;
   if(stand)return;
-  if(!document.fullscreenEnabled){if(IOS){document.getElementById("gtip").textContent="برای تمام‌صفحه در آیفون: دکمهٔ اشتراک ← «افزودن به صفحهٔ اصلی»";g.hidden=false;g.onclick=()=>{g.hidden=true;};}return;}
+  if(!document.fullscreenEnabled){if(IOS){document.getElementById("gtip").textContent=L("برای تمام‌صفحه در آیفون: دکمهٔ اشتراک ← «افزودن به صفحهٔ اصلی»","Full screen on iPhone: Share → Add to Home Screen");g.hidden=false;g.onclick=()=>{g.hidden=true;};}return;}
   const show=()=>{g.hidden=!!document.fullscreenElement;};
   g.onclick=()=>{document.documentElement.requestFullscreen({navigationUI:"hide"}).then(()=>{g.hidden=true;setTimeout(drawGrid,200);}).catch(()=>{g.hidden=true;});};
   document.addEventListener("fullscreenchange",()=>{show();if(!run)setTimeout(drawGrid,200);});show();})();
-buildGoal();idle();legend();drawGrid();
+buildGoal();applyLang();idle();legend();drawGrid();
 let rz;addEventListener("resize",()=>{if(run&&page)return;clearTimeout(rz);rz=setTimeout(drawGrid,150);});
 if(document.fonts)document.fonts.ready.then(()=>{if(!run&&ZOOMS[zoom]==="fit")drawGrid();});
 </script>
