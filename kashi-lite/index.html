@@ -24,6 +24,7 @@ input{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 [hidden]{display:none!important}
 /* one fixed page: the mosaic fills it; keyboard and colour counts lie over its lower part (--kb: the keyboard's share of the height) */
+body.gate #mos{opacity:.5}body.gate .disc.go{background:var(--plate);animation:gt 1.6s ease-in-out infinite}@keyframes gt{50%{box-shadow:0 0 0 12px var(--gold)}}body.gate .ov{visibility:hidden}
 #mos{position:absolute;inset:0;width:100%;height:100%;display:block}
 .w{stroke:var(--bg);stroke-width:.9;stroke-linejoin:round}
 .t0_0{fill:var(--un)}.t0_1{fill:var(--un2)}.t1_0{fill:var(--learn)}.t1_1{fill:var(--learn2)}.t3_0{fill:var(--known)}.t3_1{fill:var(--known2)}.t5_0{fill:var(--miss)}.t5_1{fill:var(--miss2)}
@@ -82,7 +83,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .sw{width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.sw[aria-checked=true]{background:var(--known)}.sw[aria-checked=true]::after{left:23px}
 summary{cursor:pointer;padding:4px 0}.dk{display:flex;flex-direction:column;gap:14px;padding-top:10px}.rj{font-size:12px;max-height:160px;overflow:auto;gap:8px}.rj code{font-size:10px;color:var(--muted)}.hint{margin:0;font-size:13px;color:var(--muted)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:60;max-width:88vw;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;opacity:0;pointer-events:none;transition:.2s}#toast.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.disc.hear,.aiw i{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.disc.hear,.disc.go,.aiw i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -772,9 +773,9 @@ function pick(){
   for(const w of seen){r-=wt(w);if(r<=0)return w;}return seen[seen.length-1]||W[0];}
 
 const $=i=>document.getElementById(i);
-function goFull(){const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return Promise.resolve();return d.requestFullscreen({navigationUI:"hide"}).catch(()=>{noFull=true;});}
+function goFull(){const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return Promise.resolve();return d.requestFullscreen({navigationUI:"hide"}).catch(()=>{noFull=true;toast("This browser window cannot go full screen. Open the link in Chrome or Samsung Internet.");});}
 // opening the app: the first tap, anywhere, makes it full screen; the centre asks for it until then (also after full screen was left)
-let noFull=!document.fullscreenEnabled||matchMedia("(display-mode: fullscreen)").matches,lastR;
+let noFull=!document.documentElement.requestFullscreen,lastR; // also asked when opened from the Home Screen, where the system bars can still show
 const gate=()=>!noFull&&!document.fullscreenElement&&!run;
 document.addEventListener("click",e=>{if(!gate()||!e.isTrusted||document.getElementById("set").open)return;e.preventDefault();e.stopPropagation();goFull().then(()=>idle(lastR));},true);
 document.addEventListener("fullscreenchange",()=>{if(!run)idle(lastR);});
@@ -811,6 +812,7 @@ function newRun(){run={t0:performance.now(),ok:0,n:0,miss:[],w:null,lock:false,u
 const RING="";
 // ---------- the circle: Start, the test, or the hands-free lesson; the rest of the page never changes ----------
 function idle(r){
+  document.body.classList.toggle("gate",gate());
   if(gate()){lastR=r;$("ctr").innerHTML=`<button class="disc go" id="go"><b>${L("لمس کن","Tap")}</b><small>${L("تمام‌صفحه","full screen")}</small></button>`;document.body.classList.remove("typing");clock(1);return;}lastR=undefined;
   $("ctr").innerHTML=`<button class="disc go" id="go">${r?`<em>${faN(r.ok)} ${L("درست","right")}${r.nb?L(" · رکورد"," · best yet"):""}</em>`:""}<b>${L("شروع","Start")}</b><small>${faN("2:00")}</small>${weekDots()}</button>`;$("go").onclick=start;
   document.body.classList.remove("typing");clock(1);
