@@ -115,6 +115,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .kr{flex:1;min-height:0;display:flex;gap:4px}
 .k{flex:1;min-width:0;border-radius:10px;background:var(--bg);color:var(--ink);font:600 clamp(17px,5.6vw,23px) var(--fa);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 var(--line)}
 .k.on{background:var(--learn)}
+.k{position:relative}.k small{position:absolute;top:2px;left:4px;font:600 9px/1 var(--sans,system-ui);color:var(--muted);direction:ltr}
+.kbd[dir=ltr] .k{font-size:clamp(16px,5.2vw,22px)}
 .k.w{flex:1.6;font-size:15px}.k.sp{flex:4;font-size:13px;color:var(--muted)}.k.go{flex:2;background:var(--accent);color:var(--bg);font-size:16px}
 .k svg{width:24px;height:24px}
 /* settings pop-up */
@@ -215,10 +217,18 @@ const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
 
 // ---------- built-in keyboard (option) ----------
 const KROWS=[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","چ"],["ش","س","ی","ب","ل","ا","ت","ن","م","ک","گ"],["ظ","ط","ز","ر","ذ","د","پ","و","ژ","BK"],["آ","ئ","ZW","SP","GO"]];
-const appKbd=()=>S.kbd==="app";
-function buildKbd(){const k=document.getElementById("kbd");if(k.firstChild)return;
+// QWERTY layout typing Persian by sound; top row holds the letters English has no key for
+const QROWS=[[["آ","aa"],["ث","s"],["ح","h"],["ذ","z"],["ژ","zh"],["ش","sh"],["ص","s"],["ض","z"],["ط","t"],["ظ","z"],["غ","gh"]],
+  [["ق","q"],["و","w"],["ع","e"],["ر","r"],["ت","t"],["ی","y"],["ئ","u"],["ی","i"],["و","o"],["پ","p"]],
+  [["ا","a"],["س","s"],["د","d"],["ف","f"],["گ","g"],["ه","h"],["ج","j"],["ک","k"],["ل","l"]],
+  [["ز","z"],["خ","x"],["چ","c"],["و","v"],["ب","b"],["ن","n"],["م","m"],["BK"]],[["ZW"],["SP"],["GO"]]];
+const QMAP={};QROWS.slice(1).flat().forEach(([c,h])=>{if(h&&h.length===1)QMAP[h]=c;});
+const appKbd=()=>S.kbd==="app"||S.kbd==="qwerty";
+function buildKbd(){const k=document.getElementById("kbd"),mode=S.kbd;if(k.dataset.mode===mode)return;k.dataset.mode=mode;k.dir=mode==="qwerty"?"ltr":"rtl";
   const bk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z M12.5 9.5l5 5M17.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-  k.innerHTML=KROWS.map(r=>`<div class="kr">${r.map(c=>c==="BK"?`<button class="k w" data-k="BK" aria-label="پاک کردن">${bk}</button>`:c==="ZW"?`<button class="k w" data-k="ZW" aria-label="نیم‌فاصله">نیم‌فاصله</button>`:c==="SP"?`<button class="k sp" data-k="SP" aria-label="فاصله">فاصله</button>`:c==="GO"?`<button class="k go" data-k="GO">بررسی</button>`:`<button class="k" data-k="${c}">${c}</button>`).join("")}</div>`).join("");
+  const rows=mode==="qwerty"?QROWS:KROWS.map(r=>r.map(c=>[c]));
+  k.innerHTML=rows.map(r=>`<div class="kr">${r.map(([c,h])=>c==="BK"?`<button class="k w" data-k="BK" aria-label="پاک کردن">${bk}</button>`:c==="ZW"?`<button class="k w" data-k="ZW" aria-label="نیم‌فاصله">نیم‌فاصله</button>`:c==="SP"?`<button class="k sp" data-k="SP" aria-label="فاصله">فاصله</button>`:c==="GO"?`<button class="k go" data-k="GO">بررسی</button>`:`<button class="k" data-k="${c}">${c}${h?`<small>${h}</small>`:""}</button>`).join("")}</div>`).join("");
+  if(k.dataset.wired)return;k.dataset.wired=1;
   let rep=null;const stop=()=>{clearTimeout(rep);clearInterval(rep);rep=null;k.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));};
   const press=c=>{const a=document.getElementById("a");if(!a||!run)return;
     if(c==="GO"){document.getElementById("af").requestSubmit?document.getElementById("af").requestSubmit():submit(a.value);return;}
@@ -234,7 +244,7 @@ function kbdMode(on){const k=document.getElementById("kbd"),g=document.getElemen
 // a hardware keyboard still types when the built-in one is on
 document.addEventListener("keydown",e=>{if(!run||!appKbd()||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.getElementById("a");if(!a||e.target!==a&&e.target!==document.body)return;
   if(e.key==="Backspace"){e.preventDefault();if(!run.lock)a.value=[...a.value].slice(0,-1).join("");}
-  else if(e.key.length===1&&!run.lock){e.preventDefault();a.value+=e.key;}});
+  else if(e.key.length===1&&!run.lock){e.preventDefault();a.value+=S.kbd==="qwerty"&&QMAP[e.key.toLowerCase()]?QMAP[e.key.toLowerCase()]:e.key;}});
 function start(){goFull();run={t0:performance.now(),ok:0,n:0,miss:[],w:null,lock:false};lastIds=[];RQ=[];
   document.getElementById("sp").className="run";document.getElementById("sp").innerHTML=`<div class="hd"><span class="score">درست<b id="sc">۰</b></span><span class="clock" id="tl">۲:۰۰</span></div><div class="bar"><i id="pb"></i></div>
     <div class="q" id="q"></div><form id="af" action="#" autocomplete="off"><input class="ans" id="a" enterkeyhint="go" dir="rtl" lang="fa" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اینجا بنویس…" aria-label="پاسخ به فارسی"></form>
@@ -361,7 +371,7 @@ function openSet(){const d=document.getElementById("set"),key=aiKey(),fsOk=docum
     ${key?`<div class="rw"><span>Key saved · this month $${aiSpend().toFixed(3)} of $${AI_CAP}</span><button type="button" class="btn alt" id="kdel">Remove</button></div>`:
       `<div class="rw"><input type="password" id="kin" placeholder="sk-ant-…" aria-label="Anthropic API key" autocomplete="off"><button type="button" class="btn" id="ksave">Save</button></div>`}</div>
     ${key?sw("swai",S.ai!==false,"Check unlisted answers with AI"):""}
-    <div><div class="lab">Keyboard during a test</div><div class="seg" role="group" aria-label="Keyboard">${[["phone","Phone keyboard"],["app","Built-in Persian"]].map(([v,t])=>`<button type="button" data-kb="${v}" aria-pressed="${(S.kbd||"phone")===v}">${t}</button>`).join("")}</div></div>
+    <div><div class="lab">Keyboard during a test</div><div class="seg" role="group" aria-label="Keyboard">${[["phone","Phone"],["app","Persian"],["qwerty","English (QWERTY)"]].map(([v,t])=>`<button type="button" data-kb="${v}" aria-pressed="${(S.kbd||"phone")===v}">${t}</button>`).join("")}</div></div>
     ${sw("swsort",sorted,"Sort map by colour")}
     <div><div class="lab">Map view</div><div class="seg" role="group" aria-label="Map view">${["Dots","Cards","Large"].map((t,i)=>`<button type="button" data-z="${i}" aria-pressed="${zoom===i}">${t}</button>`).join("")}</div></div>
     ${fsOk?`<div class="rw"><span>Full screen</span><button type="button" class="btn alt" id="fsb">${document.fullscreenElement?"Exit":"Enter"}</button></div>`:IOS?`<p class="hint">Full screen on iPhone: Share → Add to Home Screen.</p>`:""}
