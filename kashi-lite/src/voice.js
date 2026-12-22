@@ -73,8 +73,8 @@ const V={on:false,paused:false,rec:null,noMic:false,wl:null,res:null};
 const VSECS=150;
 const gate_=()=>V.paused?new Promise(r=>V.res=r):Promise.resolve();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function vShow(t,fa){const q=document.getElementById("q");if(q){q.textContent=t;q.className="q"+(fa?" qf":"");}}
-function vState(c,label){const o=document.getElementById("orb");if(o){o.className="orb "+c;o.setAttribute("aria-label",label);}const b=document.getElementById("vs");if(b)b.textContent=label;}
+const vShow=(t,f)=>setQ(t,f);
+function vState(c,label){const o=document.getElementById("vd");if(o)o.className="disc run v "+c;const b=document.getElementById("vs");if(b)b.textContent=label;const p=document.getElementById("orb");if(p)p.setAttribute("aria-label",label);}
 async function wake(){try{V.wl=await navigator.wakeLock.request("screen");}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(V.on&&document.visibilityState==="visible")wake();});
 function vPause(){V.paused=!V.paused;if(V.paused){V.p0=performance.now();if(stopSay)stopSay();if(V.rec)V.rec.stop();vState("pause",L("مکث","Paused"));}
@@ -83,9 +83,7 @@ async function drive(){
   if(!canFa()){speechSynthesis&&speechSynthesis.getVoices();await wait(250);if(!canFa()){toast("Hands-free needs a Persian voice: add your Azure key in Settings.");openSet();return;}}
   goFull();player.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";player.play().catch(()=>{});wake();
   newRun();run.voice=1;V.on=true;V.paused=false;V.noMic=false;
-  const $=i=>document.getElementById(i);if($("grid").dataset.pg==="0")$("grid").dataset.pg=1;if(zoom)setZoom(0);mode("voice");$("res").innerHTML="";$("sp").className="run";
-  $("sp").innerHTML=`<div class="hd"><span class="score">${L("درست","right")}<b id="sc">${faN(0)}</b></span><span class="clock" id="tl">${faN("2:30")}</span></div><div class="bar"><i id="pb"></i></div><div class="q" id="q"></div>`;
-  $("ctr").innerHTML=`<button class="orb" id="orb"></button>`;$("bb").innerHTML=`<span id="vs"></span><button class="pass alt" id="vend">${L("پایان","End")}</button>`;drawGrid();
+  $("miss").innerHTML="";$("ctr").innerHTML=`<div class="disc run v" id="vd">${RING}<button class="orb" id="orb"></button><div class="hd"><span id="tl">${faN("2:30")}</span><b id="sc">${faN(0)}</b></div><div class="q" id="q"></div><span id="vs"></span><button class="pass" id="vend">${L("پایان","End")}</button></div>`;
   document.getElementById("orb").onclick=vPause;document.getElementById("vend").onclick=()=>finish();
   const my=run,alive=()=>V.on&&run===my;
   // lesson: grammar and five new words take turns
@@ -113,7 +111,7 @@ async function drive(){
       if(n0===norm("تکرار")){again=true;continue;}if(n0===norm("بس")){finish();return;}
       let ok=hs.some(x=>match(w,x)>0||regOk(w,x));
       if(!ok&&n0&&n0!==norm("بعدی")&&aiReady()){vState("think","…");const r=await judge(w,hs[0],1);if(!alive())return;ok=!!r&&r.v!=="wrong";if(ok)reg(w,hs[0]);}
-      if(h.length){tone(ok);await wait(260);}
+      if(h.length){tone(ok);await wait(260);}if(!alive())return;
       if(ok){run.ok++;document.getElementById("sc").textContent=faN(run.ok);credit(w,1);}
       else{w.again=1;RQ.push({w,d:3});run.miss.push(w);} // a miss by ear repeats the question but costs no streak: the phone may have misheard
       if(!alive())return;vShow(w.fa[0],1);vState(ok?"yes":"no",w.tr);await sayFa(w.fa[0]);await wait(ok?350:900);}}
