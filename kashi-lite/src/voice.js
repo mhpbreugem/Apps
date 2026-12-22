@@ -83,9 +83,9 @@ async function drive(){
   if(!canFa()){speechSynthesis&&speechSynthesis.getVoices();await wait(250);if(!canFa()){toast("Hands-free needs a Persian voice: add your Azure key in Settings.");openSet();return;}}
   goFull();player.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";player.play().catch(()=>{});wake();
   newRun();run.voice=1;V.on=true;V.paused=false;V.noMic=false;
-  const sp=document.getElementById("sp");sp.className="run voice";
-  sp.innerHTML=`<div class="hd"><span class="score">${L("درست","right")}<b id="sc">${faN(0)}</b></span><span class="clock" id="tl">${faN("2:30")}</span></div><div class="bar"><i id="pb"></i></div><div class="q" id="q"></div>
-    <button class="orb" id="orb"></button><div class="vf"><span id="vs"></span><button class="pass alt" id="vend">${L("پایان","End")}</button></div>`;
+  const $=i=>document.getElementById(i);if($("grid").dataset.pg==="0")$("grid").dataset.pg=1;if(zoom)setZoom(0);mode("voice");$("res").innerHTML="";$("sp").className="run";
+  $("sp").innerHTML=`<div class="hd"><span class="score">${L("درست","right")}<b id="sc">${faN(0)}</b></span><span class="clock" id="tl">${faN("2:30")}</span></div><div class="bar"><i id="pb"></i></div><div class="q" id="q"></div>`;
+  $("ctr").innerHTML=`<button class="orb" id="orb"></button>`;$("bb").innerHTML=`<span id="vs"></span><button class="pass alt" id="vend">${L("پایان","End")}</button>`;drawGrid();
   document.getElementById("orb").onclick=vPause;document.getElementById("vend").onclick=()=>finish();
   const my=run,alive=()=>V.on&&run===my;
   // lesson: grammar and five new words take turns

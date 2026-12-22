@@ -24,6 +24,7 @@ function makeSentence(only){syncP();const lv=gLevel(),ks=only?[only]:Object.keys
     const ctx={nw:null,newRate:.12,lv,has:q=>SK_LV(q)<=lv};let r=null;
     if(!only&&Math.random()<.4){const ids=Object.keys(P.p);if(ids.length)r=PK.askFor(rnd(ids),lv);if(r)ctx.nw=r.newId||null;}else r=PK.genFor(k,ctx);
     if(!r||!r.skills.length||run.seenS.has(r.en))continue;
+    if(/^(these|those) /.test(r.en)&&!/(s|people|children|men|women|teeth|feet|mice)$/.test(r.en))continue; // "these tea"
     const canonT=canon(r.seqs);if(!canonT||canonT.split(" ").length>5)continue;
     run.seenS.add(r.en);run.lastK.push(k);
     const en=r.en.replace(/ \((person|thing)\)/g,"");return{s:1,id:"s:"+en,en,fa:[canonT],tr:PK.translit(canonT),acc:accepts(r.seqs),skills:r.skills,words:r.words,newId:ctx.nw};}
