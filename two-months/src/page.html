@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Two months</title>
+<meta name="description" content="A calm phone planner: two months, five categories, hours as dots, planned days as squares, deadlines as triangles.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ece8df">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Two months">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+__FONTS__
+__STYLE__
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="Two months as a calendar. A dot is an hour done, a square an hour that is planned, a triangle a deadline. Below it five categories."></canvas>
+<script>
+__SYNC__
+__APP__
+SY9.start(planner);
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
