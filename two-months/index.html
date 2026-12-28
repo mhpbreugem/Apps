@@ -4912,9 +4912,10 @@ function planner(K9) {
        left: e.left,
        due: e.due || null,
        dz: e.due || null,
-       ug: !e.cat,
+       ug: !e.cat || !!e.up,
        pd: e.pd || null,
        own: 1,
+       sr: e.sr || "",
        lk: "a" + e.id
       })) ].map(x => ({
        ...x,
@@ -5057,6 +5058,15 @@ function planner(K9) {
        if ("own" === x.k) act("delete " + x.g.slice(0, 16), () => {
         ST.pr = ST.pr.filter(v => v.id !== x.key);
        }); else delT(x.pid, x.g0);
+      }, SRC = [ [ "Personal", "Personal" ], [ "Admin", "Chair & Admin" ], [ "Chair", "Chair & Admin" ], [ "Teaching", "Teaching" ], [ "Research", "Research" ] ], src9 = (n, pj) => {
+       const e = SRC.find(e => e[0] === n) || SRC[1];
+       return {
+        cat: e[1],
+        pid: pj ? pj.a.o.id : "",
+        pn: pj ? pj.n : e[0],
+        sr: e[0],
+        up: 1
+       };
       }, pl9 = () => {
        const el = document.getElementById("ls9"), G = V.g9;
        if (!el || !el.dataset.l9 || !G || V.lv < 2) return;
@@ -5085,7 +5095,9 @@ function planner(K9) {
          due: null,
          ug: 0,
          pj: null,
-         on: 0
+         on: 0,
+         sr: ST.sr9 || SRC[0][0],
+         sp: null
         }
        }, pr = "Priority" === cat;
        n22Sheet(cat, (go, shut) => {
@@ -5222,21 +5234,37 @@ function planner(K9) {
           rm9(x);
           L.op = null;
           go();
-         }, "Delete " + x.g)) : null);
+         }, "Delete " + x.g)) : null, op && pr && "own" === x.k ? src(x.sr, x.pid, (n, p) => {
+          act("from " + n, () => {
+           ST.pr = ST.pr.map(v => v.id === x.key ? {
+            ...v,
+            ...src9(n, k.PR.find(e => e.a.o.id === p))
+           } : v);
+          });
+          go();
+         }) : null);
         }, more = (key, L_, n, tag, bare) => {
          const a = L.mr[key] ? L_ : L_.slice(0, L_.length === n + 1 ? n + 1 : n);
          return [ ...a.map(x => one(x, tag)), a.length < L_.length && !bare ? mr9(key, L_.length - a.length) : null ];
         }, mr9 = (key, n) => B_(n + " more", () => {
          L.mr[key] = 1;
          go();
-        }, n + " more of " + key, "background:none;min-height:25px;padding:0 3px 0 12px;font-size:13.5px;color:" + P9.s), hot1 = L_ => [ ...L_.filter(x => x.hot), ...L_.filter(x => !x.hot) ], hdg = (s, r_, c, m9) => e6("div", "", {
+        }, n + " more of " + key, "background:none;min-height:25px;padding:0 3px 0 12px;font-size:13.5px;color:" + P9.s), lo9 = x => "own" === x.k && !pjs.some(p => p.id === x.pid), hot1 = L_ => [ ...L_.filter(x => x.hot), ...L_.filter(x => !x.hot) ], hdg = (s, r_, c, m9) => e6("div", "", {
          css: "display:flex;align-items:center;min-height:25px;margin:3px 3px 0;font-weight:600;font-size:14.5px;color:" + mix(c || P9.s, P9.t, c ? .45 : 0)
         }, e6("span", "", {
          textContent: s
         }), e6("span", "", {
          textContent: r_ || "",
          css: "font-weight:400;font-size:13.5px;margin-left:8px;flex:1;white-space:pre-wrap"
-        }), m9 || null), frm = () => {
+        }), m9 || null), src = (v, p, fn) => {
+         const q = SRC.find(e => e[0] === v), c_ = n => gC(SRC.find(e => e[0] === n)[1]), P_ = q && /^[TR]/.test(v) ? k.PR.filter(p => p.cat === q[1]) : [];
+         return e6("div", "", {
+          at: {
+           role: "group",
+           "aria-label": "Where it comes from"
+          }
+         }, row(...SRC.map(([n]) => B_(n, () => fn(n, null), "From " + n, "flex:1 1 auto;min-width:0;padding:0 3px;font-size:13.5px;min-height:32px;" + (n === v ? "" : "background:" + mix(c_(n), P9.g, .62) + ";"), n === v))), P_.length ? row(...P_.map(e => B_(e.n, () => fn(v, p === e.a.o.id ? null : e.a.o.id), "For " + e.n, "flex:1;min-width:0;padding:0 2px;font-size:13.5px;min-height:30px;" + (p === e.a.o.id ? "" : "background:" + mix(e.c, P9.g, .8) + ";"), p === e.a.o.id))) : null);
+        }, frm = () => {
          const pjx = 2 === lv ? L.pj : np.pj || (pjs[0] || {}).id, inp = e6("input", "", {
           value: np.g,
           maxLength: 60,
@@ -5292,7 +5320,7 @@ function planner(K9) {
             h: np.h,
             due: np.due,
             pd: np.pd || null,
-            ...pr ? {} : {
+            ...pr ? src9(np.sr, k.PR.find(p => p.a.o.id === np.sp)) : {
              cat,
              pid: pjx,
              pn: P_ ? P_.n : "",
@@ -5300,17 +5328,26 @@ function planner(K9) {
             }
            } ];
           });
+          if (pr && ST.sr9 !== np.sr) {
+           ST.sr9 = np.sr;
+           keepS();
+          }
           np.g = "";
           np.due = null;
           np.pd = null;
           np.ug = 0;
+          np.sp = null;
           L.mr[pjx] = 1;
           go();
           const i = document.querySelector("#ls9 input");
           if (i) i.focus();
          }, opt = e6("div", "", {
           css: np.on ? "" : "display:none"
-         }, !pr && 2 !== lv && pjs.length > 1 ? row(...pjs.map(e => B_(e.n, () => {
+         }, pr ? src(np.sr, np.sp, (n, p) => {
+          np.sr = n;
+          np.sp = p;
+          go();
+         }) : null, !pr && 2 !== lv && pjs.length > 1 ? row(...pjs.map(e => B_(e.n, () => {
           np.pj = e.id;
           go();
          }, "For " + e.n, "flex:1;min-width:0;padding:0 2px;font-size:13.5px;min-height:30px;", e.id === pjx))) : null, row(...(pr ? [ [ .25, "¼ h" ], [ .5, "½ h" ], [ 1, "1 h" ], [ 2, "2 h" ] ] : [ [ 1, "1 h" ], [ 2, "2" ], [ 3, "3" ] ]).map(([v, s]) => B_(s, () => {
@@ -5319,10 +5356,10 @@ function planner(K9) {
          }, "Takes " + (/h/.test(s) ? s : s + " h"), "padding:0 7px;", np.h === v)), dt(np.due, v => {
           np.due = v;
           go();
-         }, "Deadline of the new task", "padding:0 4px;"), dt(np.pd, v => {
+         }, "Deadline of the new task", "padding:0 4px;flex:1 1 auto;"), dt(np.pd, v => {
           np.pd = v;
           go();
-         }, "Planned day of the new task", "", "■", "Plan")));
+         }, "Planned day of the new task", "flex:1 1 auto;", "■", "Plan")));
          inp.oninput = () => np.g = inp.value;
          inp.onfocus = () => {
           np.on = 1;
@@ -5367,7 +5404,7 @@ function planner(K9) {
          draw();
          go();
         }, "Back to today")) : null, none = e6("p", "ms9", {
-         textContent: pr ? (x => "Nothing is due in the next 7 days." + (x ? " First: " + (x.pn ? x.pn + ", " : "") + x.g + ", " + n32Dt(x.due) + "." : ""))(k.X9.filter(x => x.due).sort((a, b) => a.due.localeCompare(b.due))[0]) : "Nothing to do here.",
+         textContent: pr ? (x => "Nothing is urgent." + (x ? " Next: " + (x.pn ? x.pn + ", " : "") + x.g + ", " + n32Dt(x.due) + "." : ""))(k.X9.filter(x => x.due).sort((a, b) => a.due.localeCompare(b.due))[0]) : "Nothing to do here.",
          css: "margin:5px 4px"
         });
         if (pr) {
@@ -5377,12 +5414,15 @@ function planner(K9) {
          }
          return [ head, day, frm(), ...X.length ? X.map(x => one(x, 1)) : [ none ] ];
         }
-        if (1 === lv) return [ head, day, frm(), ...pjs.sort((a, b) => (b.id === k.th.id) - (a.id === k.th.id)).flatMap(e => {
+        if (1 === lv) return [ head, day, frm(), ...[ ...new Set(X.filter(lo9).map(x => x.pn)) ].flatMap(n => {
+         const L_ = X.filter(x => lo9(x) && x.pn === n);
+         return [ hdg(n === cn.n && SRC.every(e => e[0] !== n || e[1] === cat) && "Chair & Admin" !== cat ? "Urgent" : n, qf(L_.reduce((v, x) => v + x.left, 0)) + " h", cn.c), ...L_.map(x => one(x)) ];
+        }), ...pjs.sort((a, b) => (b.id === k.th.id) - (a.id === k.th.id)).flatMap(e => {
          const L_ = hot1(X.filter(x => x.pid === e.id));
          if (e.wk) return [ ...e === pjs.find(v => v.wk) ? [ hdg("Every week") ] : [], one(e.wk), ...L_.map(x => one(x)) ];
          const n3 = pjs.filter(e => !e.wk).length > 3 ? 2 : 3, cut = !L.mr[e.id] && L_.length > n3 + 1;
          const fx = fx9(e.id);
-         return L_.length || fx ? [ hdg(e.n, L_.length ? qf(e.left) + " h" : "", e.c, cut ? mr9(e.id, L_.length - n3) : null), fx, ...more(e.id, L_, n3, 0, 1) ] : [];
+         return L_.length || fx ? [ hdg(e.n, L_.length ? qf(e.left + L_.reduce((v, x) => v + ("own" === x.k ? x.left : 0), 0)) + " h" : "", e.c, cut ? mr9(e.id, L_.length - n3) : null), fx, ...more(e.id, L_, n3, 0, 1) ] : [];
         }), "Research" === cat && k.th.id ? B_("Theme until " + n32Dt(sZ(ci)) + ": " + k.th.n + ", " + qf(k.th.dn) + " of " + k.th.h + " h", () => {
          V.l9 = null;
          shut();
