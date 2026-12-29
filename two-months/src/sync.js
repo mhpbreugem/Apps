@@ -45,7 +45,7 @@ const SY9 = window.SY9 = (() => {
   };
   const load = async () => { const f = await (get('repo') ? repo : gist).load(); return hollow(f.data) ? { ...f, data: null } : f; }, write = (data, sha) => (get('repo') ? repo : gist).write(data, sha);
   /* the link that another app of his made in this browser */
-  const other = () => { for (const [k, n] of [['hours-gh', 'Hours'], ['kashi-gh', 'Kāshi'], ['mdr-gh', 'MDR']]) try { const t = localStorage.getItem(k); if (t) return { t, n }; } catch (e) {} return null; };
+  const other = () => { try { const k = window.Android && Android.key ? JSON.parse(Android.key() || 'null') : null; if (k && k.t) return { t: k.t, r: k.r || '', n: 'in Chrome' }; } catch (e) {} for (const [k, n] of [['hours-gh', 'Hours'], ['kashi-gh', 'Kāshi'], ['mdr-gh', 'MDR']]) try { const t = localStorage.getItem(k); if (t) return { t, n }; } catch (e) {} return null; };
 
   /* Two devices changed something: take both. b = what both had, l = here, r = there. Where both changed the same thing, this device wins */
   function merge(b, l, r) {
@@ -118,8 +118,11 @@ const SY9 = window.SY9 = (() => {
     return [e6('h3', '', { textContent: 'Your data', css: 'margin-top:14px' }),
       e6('p', 'ms9', { textContent: says(), id: 'sy9', css: 'margin:0 0 4px' }),
       e6('p', 'ms9', { textContent: get('repo') ? 'Private repository ' + get('repo') : 'Secret gist on your GitHub, like your other apps', css: 'margin:0 0 4px;font-size:14px;overflow-wrap:anywhere' }),
-      row(bt9('Save now', () => { sync(); go(); }), bt9('Change the link', () => { put('token', null); put('gist', null); put('base', null); location.reload(); }))];
+      row(bt9('Save now', () => { sync(); go(); }), bt9('Change the link', () => { put('token', null); put('gist', null); put('base', null); location.reload(); })),
+      /* Chrome hands the link to his own Android app, to that app only. There one tap uses it */
+      !window.Android && /Android/.test(navigator.userAgent) ? row(bt9('Link the Android app', () => { location.href = hand(); })) : null].filter(Boolean);
   }
+  const hand = () => 'intent://link#Intent;scheme=twomonths;package=io.github.mhpbreugem.twomonths;S.key=' + encodeURIComponent(get('token')) + ';S.repo=' + encodeURIComponent(get('repo') || '') + ';end';
 
   /* first time, or without a token: one tap when another app is linked already, else a token */
   function door(start) {
@@ -137,8 +140,8 @@ const SY9 = window.SY9 = (() => {
     const links = () => { const [o, n] = $('dr').value.trim().split('/'); $('d1').href = 'https://github.com/new?name=' + encodeURIComponent(n || 'planner-data') + '&visibility=private'; $('d2').href = n ? 'https://github.com/settings/personal-access-tokens/new?name=Two+months&description=Planner+data&contents=write&expires_in=366' + (o ? '&target_name=' + encodeURIComponent(o) : '') : 'https://github.com/settings/tokens/new?scopes=gist&description=Two+months'; };
     links(); $('dr').oninput = links;
     const enter = o => { if (!store(o)) return say('This browser does not let me save. Turn off private browsing.'); D.remove(); start(); };
-    const go = async t => {
-      const r = t ? '' : $('dr').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/+$|\.git$/g, ''); t = t || $('dt').value.trim();
+    const go = async (t, r_) => {
+      const r = t ? r_ || '' : $('dr').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/+$|\.git$/g, ''); t = t || $('dt').value.trim();
       if (r && !/^[\w.-]+\/[\w.-]+$/.test(r)) return say('Write the repository as name/repository.');
       if (!t) return say('Paste the token.');
       if ((get('repo') || '') !== r) { put('base', null); put('gist', null); }
@@ -156,7 +159,7 @@ const SY9 = window.SY9 = (() => {
       }
       D.querySelectorAll('button').forEach(b => b.disabled = false);
     };
-    if (o_) { $('do').textContent = 'Same GitHub as ' + o_.n; $('do').onclick = () => go(o_.t); }
+    if (o_) { $('do').textContent = 'Same GitHub as ' + o_.n; $('do').onclick = () => go(o_.t, o_.r); }
     $('dg').onclick = () => go(); $('dt').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
     function paste() {
       D.innerHTML = '<h1>Bring your plan</h1><p>There is no plan on your GitHub yet. In the Claude version tap the three dots, then Copy. Paste it here.</p><textarea id="dp" rows="6" aria-label="Your plan"></textarea><button id="dg">Start</button><p id="dm" role="status"></p>';

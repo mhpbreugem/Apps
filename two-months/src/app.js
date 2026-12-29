@@ -1454,6 +1454,20 @@ function planner(K9) {
    addEventListener("keydown", e => {
     if ("Escape" === e.key) cl();
    });
+   window.TWO = {
+    resume() {
+     V.eQ = null;
+     if (!document.getElementById("ls9")) draw();
+    },
+    back() {
+     if (!document.getElementById("ls9")) return 0;
+     cl();
+     return 1;
+    }
+   };
+   if (window.Android && Android.events) setInterval(() => {
+    if (!document.hidden && !document.getElementById("ls9") && !V.sr) window.TWO.resume();
+   }, 6e4);
    {
     const de = document.documentElement, isF = () => !!(document.fullscreenElement || document.webkitFullscreenElement), ask = de.requestFullscreen || de.webkitRequestFullscreen;
     let was = 0, g = null;
@@ -1497,7 +1511,7 @@ function planner(K9) {
       g.click();
      }
     });
-    if (!isF()) show();
+    if (!isF() && !window.Android) show();
    }
    {
     let s = null, raf = 0, on = 0, wt = 0;
@@ -3197,7 +3211,7 @@ function planner(K9) {
       g,
       x: x - 4 + i * (w + 12) / 4,
       w: (w + 12) / 4 - 5
-     })), MXp = [ "cx", "win", "lv", "no", "hh", "hc", "mx", "pl", "sp", "pr", "prl", "te" ], act = (lb, fn) => {
+     })), MXp = [ "cx", "win", "lv", "no", "hh", "hc", "mx", "pl", "sp", "pr", "prl", "te", "evx" ], act = (lb, fn) => {
       const u = V.td.u = V.td.u || [], n0 = u.length, o = JSON.stringify(MXp.map(k => void 0 === ST[k] ? null : ST[k]));
       fn();
       const L_ = V.td.u = V.td.u || [], ad = L_.splice(n0);
@@ -5132,8 +5146,187 @@ function planner(K9) {
        el.style.pointerEvents = "none";
        pl9();
        draw();
-      }, HHs = k => k.HH, clr9 = () => {
-       const a = n35Dd(now, -6), in9 = d => "string" === typeof d && d >= a && d <= now, h_ = Object.keys(LG).filter(in9).reduce((v, d) => v + LG[d].reduce((s, l) => s + l.q, 0), 0), W_ = (ST.win || []).filter(w => in9(w.d)), O_ = (ST.pr || []).filter(e => in9(e.dn));
+      }, HHs = k => k.HH, eH = s => {
+       let a = 3735928559, b = 1103547991;
+       for (const c of String(s)) {
+        const k = c.charCodeAt(0);
+        a = Math.imul(a ^ k, 2654435761);
+        b = Math.imul(b ^ k, 1597334677);
+       }
+       a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909);
+       b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909);
+       return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+      }, eC = () => {
+       let c = null;
+       try {
+        c = JSON.parse(localStorage.getItem("two-cal"));
+       } catch (e) {}
+       return {
+        map: {},
+        on: null,
+        since: 0,
+        no: 0,
+        ...c || {}
+       };
+      }, eCs = o => {
+       try {
+        localStorage.setItem("two-cal", JSON.stringify({
+         ...eC(),
+         ...o
+        }));
+       } catch (e) {}
+      }, eN = s => String(s || "").toLowerCase().replace(/\d+/g, " ").replace(/[^\p{L}]+/gu, " ").trim(), eJ = f => {
+       try {
+        const v = JSON.parse(f());
+        return Array.isArray(v) ? v : [];
+       } catch (e) {
+        return [];
+       }
+      }, eSt = () => {
+       try {
+        return window.Android && Android.events ? Android.calState() : "";
+       } catch (e) {
+        return "";
+       }
+      }, eD = ms => {
+       const d = new Date(ms), p = n => String(n).padStart(2, "0");
+       return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      }, eT = ms => {
+       const d = new Date(ms);
+       return d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
+      }, eCal = () => {
+       const c = eC();
+       return eJ(() => Android.calendars()).map(k => ({
+        ...k,
+        on: c.on ? c.on.includes(k.i) : !/google|local|osp\.app|samsung(?!.*exchange)/i.test(k.y)
+       }));
+      }, eQ = () => {
+       if ("ok" !== eSt()) return [];
+       const t = Date.now();
+       let c = eC();
+       if (!c.since) {
+        eCs({
+         since: new Date((new Date).setHours(0, 0, 0, 0)).getTime()
+        });
+        c = eC();
+       }
+       if (!V.eQ || t - V.eQ.t > 45e3) {
+        const on = eCal().filter(k => k.on).map(k => k.i), a = Math.max(c.since, t - 5 * 864e5);
+        V.eQ = {
+         t,
+         L: on.length ? eJ(() => Android.events(a, t)).filter(e => on.includes(e.c) && !e.d && e.b <= t && e.a >= a && e.b - e.a >= 6e5 && e.b - e.a <= 432e5 && 2 !== e.s && 2 !== e.x && 1 !== e.v && !/^\s*(cancell?ed|geannuleerd|afgezegd)\b/i.test(e.t || "")).sort((p, q) => p.a - q.a || p.b - q.b || (String(p.t) < String(q.t) ? -1 : 1)).map((e, i, L) => ({
+          ...e,
+          k: eH(e.a + "-" + e.b + "-" + L.slice(0, i).filter(o => o.a === e.a && o.b === e.b).length)
+         })) : []
+        };
+       }
+       const f9 = e => {
+        const f = FX[e.day];
+        if (!f) return 0;
+        const h = v => {
+         const d = new Date(v);
+         return d.getHours() + d.getMinutes() / 60;
+        }, a = h(e.a), b = h(e.b);
+        return b > a && (Math.min(b, f.b) - Math.max(a, f.a)) / (b - a) >= .5;
+       };
+       return V.eQ.L.map(e => ({
+        ...e,
+        day: eD(e.a),
+        q: Math.max(1, Math.round((e.b - e.a) / 9e5))
+       })).filter(e => !f9(e) && !(ST.evx || {})[e.k] && !(ST.pr || []).some(p => p.ev === e.k));
+      }, eS = t => {
+       const s = " " + eN(t) + " ", c = eC().map[eH(s)];
+       if (c) return c;
+       const p = V.sk && V.sk.PR.find(p => eN(p.n) && s.includes(" " + eN(p.n) + " "));
+       if (p) return "Chair & Admin" === p.cat ? "Admin" : p.cat;
+       for (const [n, r] of [ [ "Teaching", / (exam|exams|tentamen|student|students|studenten|lecture|class|college|thesis|theses|scriptie|course|vak|teaching|onderwijs|grading|supervision) / ], [ "Research", / (seminar|paper|research|onderzoek|conference|referee|coauthor|coauthors) / ], [ "Chair", / (mt|staff|department|afdeling|vakgroep|dean|decaan|head|chair|recruitment|recruiting|sollicitatie|interview|functioneringsgesprek) / ], [ "Admin", / (meeting|overleg|call|vergadering|committee|commissie) / ] ]) if (r.test(s)) return n;
+       return null;
+      }, eL = (e, sr, q) => {
+       const id = "c" + e.k;
+       act(qf(q / 4) + " h " + sr, () => {
+        ST.pr = [ ...ST.pr || [], {
+         id,
+         g: "Calendar",
+         h: q / 4,
+         due: null,
+         pd: null,
+         ...src9(sr),
+         dn: e.day,
+         cal: 1,
+         ev: e.k
+        } ];
+        ST.prl = {
+         ...ST.prl || {},
+         [e.day]: [ ...(ST.prl || {})[e.day] || [], {
+          id,
+          qs: [ ...Array(q >> 2).fill(4), ...3 & q ? [ 3 & q ] : [] ],
+          at: e.a
+         } ]
+        };
+       });
+       eCs({
+        map: {
+         ...eC().map,
+         [eH(" " + eN(e.t) + " ")]: sr
+        }
+       });
+      }, eX = e => act("not work", () => {
+       const a = n35Dd(now, -20);
+       ST.evx = Object.fromEntries([ ...Object.entries(ST.evx || {}).filter(v => v[1] >= a), [ e.k, e.day ] ]);
+      }), eA = () => {
+       const s = eSt();
+       if ("ask" === s) return eC().no ? null : {
+        ask: 1
+       };
+       if ("ok" !== s) return null;
+       const L = eQ();
+       return L.length ? {
+        e: L[0],
+        n: L.length,
+        sr: eS(L[0].t)
+       } : null;
+      }, eW = e => e.day === now ? "today" : "on " + dl(e.day), eP = e => {
+       let q = e.q;
+       const sg = eS(e.t);
+       n22Sheet("Calendar", (go, shut) => {
+        const b9 = (s, fn, l, st = "") => e6("button", "", {
+         type: "button",
+         textContent: s,
+         css: "flex:1;min-width:0;min-height:36px;height:auto;padding:0 2px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap;color:" + P9.t + ";background:" + P9.k + ";" + st,
+         at: {
+          "aria-label": l || s
+         },
+         on: {
+          click: fn
+         }
+        }), row = (...a) => e6("div", "", {
+         css: "display:flex;gap:5px;margin:5px 0"
+        }, ...a);
+        return [ e6("div", "hd8", {}, e6("b", "", {
+         textContent: e.t || "No title",
+         css: "flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+        }), b6("Close", "dn8", shut)), e6("p", "ms9", {
+         textContent: eT(e.a) + " to " + eT(e.b) + ", " + eW(e) + ". Which hours were these?",
+         css: "margin:0 0 6px"
+        }), row(b9("−¼", () => {
+         q = Math.max(1, q - 1);
+         go();
+        }, "a quarter less"), e6("b", "", {
+         textContent: qf(q / 4) + " h",
+         css: "flex:1;text-align:center;font-size:18px;align-self:center;color:" + P9.t
+        }), b9("+¼", () => {
+         q = Math.min(48, q + 1);
+         go();
+        }, "a quarter more")), row(...SRC.map(([n, c]) => b9(n, () => {
+         eL(e, n, q);
+         shut();
+        }, qf(q / 4) + " h to " + n, "flex:1 1 auto;padding:0 1px;font-size:12.8px;" + (n === sg ? "color:" + P9.ot + ";background:" + P9.o : "background:" + mix(gC(c), P9.g, .62))))), row(b9("Leave this one out", () => {
+         eX(e);
+         shut();
+        }, "Leave this one out", "font-weight:400")) ];
+       });
+      }, clr9 = () => {
+       const a = n35Dd(now, -6), in9 = d => "string" === typeof d && d >= a && d <= now, h_ = Object.keys(LG).filter(in9).reduce((v, d) => v + LG[d].reduce((s, l) => s + l.q, 0), 0), W_ = (ST.win || []).filter(w => in9(w.d)), O_ = (ST.pr || []).filter(e => in9(e.dn) && !e.cal);
        return {
         h: h_,
         n: W_.length + O_.length,
@@ -5143,6 +5336,16 @@ function planner(K9) {
           S.bk = S.bk.filter(b => !("m" === String(b.id)[0] && b.qs && !b.fix && in9(b.d)));
          });
          for (const d in ST.prl || {}) if (in9(d)) delete ST.prl[d];
+         {
+          const C_ = (ST.pr || []).filter(e => e.cal && in9(e.dn));
+          if (C_.length) {
+           ST.evx = {
+            ...ST.evx || {},
+            ...Object.fromEntries(C_.map(e => [ e.ev, e.dn ]))
+           };
+           ST.pr = ST.pr.filter(e => !C_.includes(e));
+          }
+         }
          ST.pr = (ST.pr || []).map(e => {
           if (!in9(e.dn)) return e;
           const {dn, ...o} = e;
@@ -5255,6 +5458,42 @@ function planner(K9) {
           cl_ = 1;
           go();
          })) ];
+        })(), ...(() => {
+         const s = eSt();
+         if (!s) return [];
+         const H = e6("h3", "", {
+          textContent: "Calendar",
+          css: "margin-top:10px"
+         }), p = t => e6("p", "ms9", {
+          textContent: t,
+          css: "margin:0 0 4px"
+         });
+         if ("ask" === s) return [ H, p("After a meeting the top bar can ask where its hours go. The titles stay on this phone."), row(bt9("Allow", () => {
+          eCs({
+           no: 0
+          });
+          Android.calAsk();
+          shut();
+         })) ];
+         const L = eCal();
+         return [ H, p(L.length ? "Events that are over are asked about once. The titles stay on this phone." : "There is no calendar on this phone."), ...L.map(k => row(e6("button", "", {
+          type: "button",
+          textContent: (k.on ? "✓  " : "") + k.n + (k.o && k.o !== k.n && !/group\.calendar/.test(k.o) ? ", " + k.o : ""),
+          css: "flex:1;min-width:0;min-height:36px;height:auto;padding:4px 10px;text-align:left;border-radius:10px;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;color:" + (k.on ? P9.ot : P9.t) + ";background:" + (k.on ? P9.o : P9.k),
+          at: {
+           "aria-pressed": k.on ? "true" : "false"
+          },
+          on: {
+           click: () => {
+            eCs({
+             on: L.filter(e => e.i === k.i ? !k.on : e.on).map(e => e.i)
+            });
+            V.eQ = null;
+            draw();
+            go();
+           }
+          }
+         }))) ];
         })(), ...window.SY9 ? SY9.box({
          e6,
          row,
@@ -5487,7 +5726,8 @@ function planner(K9) {
        PB,
        FX,
        DU,
-       cnt9
+       cnt9,
+       eA
       };
       f({
        ...o,
@@ -5565,13 +5805,20 @@ function planner(K9) {
        HH,
        lst,
        pl9,
+       eA,
+       eP,
+       eL,
+       eX,
+       eCs,
+       SRC,
+       gC,
        dOn_: dOn,
        stack2_: (d, a, b, cw, ch, f) => {
         const T = toks(d), R = Math.ceil(T.length / f.c);
         T.forEach((k, i) => unit(k, a + (i % f.c + .5) * f.p, b + ch / 2 + (Math.floor(i / f.c) - (R - 1) / 2) * f.p, .45 * f.p));
        }
       });
-     }), PRI = (nw, vr = 1, st = "tree", lv = 0) => SP(({x, y, w, h, m, Wt, ink, t, now, sA, wd, md, brk, FX, LG, CN, LT, th, Zn, fT, toks, unit, pop, popD, PR, dots, nmT2, wr_, AD, DU, PL_, PH, AH, popP, popR, set9, dws, add, edT, delT, PB, cnt9, X9, HOT, HH, lst, pl9}) => {
+     }), PRI = (nw, vr = 1, st = "tree", lv = 0) => SP(({x, y, w, h, m, Wt, ink, t, now, sA, wd, md, brk, FX, LG, CN, LT, th, Zn, fT, toks, unit, pop, popD, PR, dots, nmT2, wr_, AD, DU, PL_, PH, AH, popP, popR, set9, dws, add, edT, delT, PB, cnt9, X9, HOT, HH, lst, pl9, eA, eP, eL, eX, eCs, SRC, gC}) => {
       V.sk.pri = 1;
       V.lv = lv;
       V.lst = lv ? lst : null;
@@ -6069,6 +6316,31 @@ function planner(K9) {
        hits[hits.length - 1].tk = {
         k: "undo"
        };
+      }
+      if (cal && !V.yr && Math.abs(V.sr || 0) < .4) {
+       const P = eA();
+       if (P) {
+        const xe = uD ? yk9 - 41 : yk9 - 6, w_ = xe - x0, cg = P.sr ? gC(SRC.find(e => e[0] === P.sr)[1]) : null, lb = P.ask ? "Allow" : P.sr ? P.sr + " " + qf(P.e.q / 4) + " h" : qf(P.e.q / 4) + " h to …", kw = mW(lb, 12.5, 600) + 14, kx = xe - 22 - kw, pl = P.n > 1 ? "+" + (P.n - 1) : "", pw = pl ? mW(pl, 12, 400) + 5 : 0;
+        box(x0 - 4, yt - 4, w_ + 8, th_ + 7, T9.bg || "#0a0b0e", 0);
+        box(x0, yt - 1, w_, th_ + 1, cg ? m(c9(cg), T9.k1 || .72) : T9.day || ink(.88), 7);
+        ff(P.ask ? "Hours from your calendar?" : P.e.t || "No title", x0 + 8, ym + .5, 13, Wt, 600, kx - x0 - 15 - pw);
+        if (pl) t(pl, kx - 6, ym + .5, 12, ink(.25), 400, "right");
+        box(kx, yt + 1, kw, th_ - 3, T9.me || ink(.2), 6);
+        t(lb, kx + kw / 2, ym + .3, 12.5, T9.mt || "#ffffff", 600, "center");
+        [ [ -1, -1, 1, 1 ], [ -1, 1, 1, -1 ] ].forEach(([a, b, c, d]) => seg(xe - 11 + 3.6 * a, ym + 3.6 * b, xe - 11 + 3.6 * c, ym + 3.6 * d, Wt, 1.5));
+        Zn(x0, yt - 8, kx - x0 - 2, th_ + 14, P.ask ? () => {
+         Android.calAsk();
+        } : () => eP(P.e), "evt");
+        Zn(kx - 2, yt - 8, kw + 3, th_ + 14, P.ask ? () => {
+         Android.calAsk();
+        } : P.sr ? () => eL(P.e, P.sr, P.e.q) : () => eP(P.e), "evk");
+        Zn(xe - 21, yt - 8, 21, th_ + 14, P.ask ? () => {
+         eCs({
+          no: 1
+         });
+         draw();
+        } : () => eX(P.e), "evx");
+       }
       }
       if (!cal) {
        pages9();

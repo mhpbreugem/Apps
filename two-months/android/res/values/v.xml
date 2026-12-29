@@ -1,0 +1,1 @@
+<resources><color name="back">#ECE8DF</color><color name="paper">#ECE8DF</color><style name="Page" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/paper</item><item name="android:statusBarColor">@color/paper</item><item name="android:navigationBarColor">@color/paper</item></style></resources>
