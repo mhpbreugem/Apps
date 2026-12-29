@@ -6075,24 +6075,28 @@ function planner(K9) {
        return;
       }
       const grid = full => {
-       const r0 = 2 * so + (V.sr || 0), rT = Math.ceil(r0 - .35);
-       X.save();
-       if (!full) {
-        X.setTransform(M9);
-        FF = f9;
-       }
-       X.beginPath();
-       X.rect(0, y1 - 1, 360, yk - y1 - g9 / 2 + 1);
-       X.clip();
-       X.fillStyle = T9.bg || "#0a0b0e";
-       X.fillRect(0, y1 - 1, 360, yk - y1 - g9 / 2 + 1);
-       for (let r = Math.max(0, Math.floor(r0)); r < Math.min(NR, r0 + nW); r++) for (let i = 0; i < nc; i++) {
-        const d = n35Dd(sA(0), 7 * r + i), d2 = i > 4 ? n35Dd(d, 1) : null, G = d2 ? [ d, d2 ] : [ d ], a = x0 + i * cw, Y = y1 + (r - r0) * rh, me = G.includes(now), past = G[G.length - 1] < now, go = () => popD(d2 && (now === d2 || now > d2 && (LG[d2] || []).length && !(LG[d] || []).length) ? d2 : d), pb = (PB[d] || d2 && PB[d2] || [])[0], e = FX[d] || d2 && FX[d2] || pb && {
+       const r0 = 2 * so + (V.sr || 0), rT = Math.ceil(r0 - .35), bg = T9.bg || "#0a0b0e", mo = d => d.slice(0, 7), D = {}, pies = (G, n) => {
+        const Q = G.flatMap(d => (LG[d] || []).map((l, i) => ({
+         c: l.c,
+         i,
+         o: CN.findIndex(c => c.cat === l.cat),
+         q: l.qs.reduce((v, q) => v + q, 0)
+        }))).sort((a, b) => a.o - b.o || a.i - b.i).flatMap(l => Array.from({
+         length: l.q
+        }, () => l.c));
+        return Array.from({
+         length: Math.max(n, Math.ceil(Q.length / 4))
+        }, (_, i) => ({
+         pie: Q.slice(4 * i, 4 * i + 4)
+        }));
+       }, dat = (r, i) => {
+        if (r < 0 || r >= NR || i < 0 || i >= nc) return null;
+        const k = 9 * r + i;
+        if (D[k]) return D[k];
+        const d = n35Dd(sA(0), 7 * r + i), d2 = i > 4 ? n35Dd(d, 1) : null, G = d2 ? [ d, d2 ] : [ d ], me = G.includes(now), pb = (PB[d] || d2 && PB[d2] || [])[0], e = FX[d] || d2 && FX[d2] || pb && {
          n: pb.pn || "Prio",
          c: pb.c
-        };
-        box(a + g9 / 2, Y + g9 / 2, cw - g9, rh - g9, me ? T9.me || ink(.76) : d2 || brk(d) ? T9.we || ink(.965) : T9.day || ink(.925), 6);
-        const xl = a + 1.5 * g9 + .3, xr = a + cw - 1.5 * g9, w4 = cw - 3 * g9, dd = d2 && now === d2 ? d2 : d, s = 1 === md(dd) ? n32Dt(dd) : r !== rT ? "" + md(dd) : wd(dd).slice(0, 2) + " " + md(dd), nb = me || 1 === md(dd), yl = Y + 1.5 * g9 + hd9 / 2, D_ = [ ...DU.filter(v => G.includes(v.d) && v.nd > 0 && !("Teaching" === v.p.cat && G.some(g => FX[g] && FX[g].id === v.p.a.o.id))).map(v => ({
+        } || null, D_ = [ ...DU.filter(v => G.includes(v.d) && v.nd > 0 && !("Teaching" === v.p.cat && G.some(g => FX[g] && FX[g].id === v.p.a.o.id))).map(v => ({
          tr: 1,
          c: v.c,
          h: v.nd
@@ -6102,16 +6106,67 @@ function planner(K9) {
           c: PRC
          }).c : PRC,
          h: v.left
-        })) ], T_9 = G.flatMap(toks), nT = Math.min(T_9.length, 9 - Math.min(3, D_.length)), T = [ ...T_9.slice(0, nT), ...D_.slice(0, 3) ], pls = T_9.length > nT ? nT - 1 : -1, z8 = .8 * zz, nm = e && mW(s, zz, nb ? 600 : 400) + mW(e.n, z8, 600) + 4 < w4 ? e.n : "";
+        })) ], tk = G.flatMap(toks), sq = tk.filter(k => k.sq), A = me ? [ ...sq, ...pies(G, d2 ? 0 : Math.max(0, 4 - sq.length)) ] : tk, nT = Math.min(A.length, 9 - Math.min(3, D_.length));
+        return D[k] = {
+         d,
+         d2,
+         G,
+         e,
+         me,
+         past: G[G.length - 1] < now,
+         T: [ ...A.slice(0, nT), ...D_.slice(0, 3) ],
+         pls: A.length > nT ? nT - 1 : -1
+        };
+       }, sm = (p, q) => p && q && mo(p.d) === mo(q.d), run = (p, q) => !!(p && q && p.e && q.e && p.e.n === q.e.n && !p.me && !q.me);
+       X.save();
+       if (!full) {
+        X.setTransform(M9);
+        FF = f9;
+       }
+       X.beginPath();
+       X.rect(0, y1 - 1, 360, yk - y1 - g9 / 2 + 1);
+       X.clip();
+       X.fillStyle = bg;
+       X.fillRect(0, y1 - 1, 360, yk - y1 - g9 / 2 + 1);
+       for (let r = Math.max(0, Math.floor(r0)); r < Math.min(NR, r0 + nW); r++) for (let i = 0; i < nc; i++) {
+        const o = dat(r, i), {d, d2, e, me, past, T, pls} = o, a = x0 + i * cw, Y = y1 + (r - r0) * rh, h2 = g9 / 2, go = () => popD(d2 && (now === d2 || now > d2 && (LG[d2] || []).length && !(LG[d] || []).length) ? d2 : d), lf = dat(r, i - 1), L = run(lf, o), band = e && !me;
+        if (band) {
+         const R = run(o, dat(r, i + 1)), cL = L || !i && run(dat(r - 1, nc - 1), o), cR = R || i === nc - 1 && run(o, dat(r + 1, 0)), x1 = L ? a : a + h2, x2 = R ? a + cw + .4 : a + cw - h2;
+         X.beginPath();
+         X.roundRect(x1, Y + h2, x2 - x1, rh - g9, [ cL ? 0 : 6, cR ? 0 : 6, cR ? 0 : 6, cL ? 0 : 6 ]);
+         X.fillStyle = m(c9(e.c), T9.light ? .8 : .76);
+         X.fill();
+        } else if (me || !past || T.length) box(a + h2, Y + h2, cw - g9, rh - g9, me ? T9.me || ink(.76) : d2 || brk(d) ? T9.we || ink(.965) : T9.day || ink(.925), 6);
+        const xl = a + 1.5 * g9 + .3, xr = a + cw - 1.5 * g9, w4 = cw - 3 * g9, dd = d2 && now === d2 ? d2 : d, s = 1 === md(dd) ? n32Dt(dd) : r !== rT ? "" + md(dd) : wd(dd).slice(0, 2) + " " + md(dd), nb = me || 1 === md(dd), yl = Y + 1.5 * g9 + hd9 / 2, z8 = .8 * zz, nm = e && !L && mW(s, zz, nb ? 600 : 400) + mW(e.n, z8, 600) + 4 < w4 ? e.n : "";
         t(s, xl, yl, Math.min(zz, w4 / mW(s, 1, nb ? 600 : 400)), me ? T9.mt || Wt : ink(past ? .6 : .3), nb ? 600 : 400);
         if (nm) t(nm, xr, yl + .5, z8, nc9(e.c), 600, "right");
+        const four = me && 4 === T.length && T.every(k => k.pie);
         T.forEach((k, j) => {
-         const q_ = Math.floor(j / 3), nn = Math.min(3, T.length - 3 * q_), ka = a + cw / 2 + (j % 3 - (nn - 1) / 2) * p, kb = Y + rh - 1.5 * g9 - s9 / 2 - q_ * p;
+         const nr = four ? 2 : 3, q_ = Math.floor(j / nr), nn = Math.min(nr, T.length - q_ * nr), px = p * (four ? 1.22 : 1), R_ = s9 * (four ? .56 : .5), ka = a + cw / 2 + (j % nr - (nn - 1) / 2) * px, kb = Y + rh - 1.5 * g9 - s9 / 2 - q_ * p * (four ? 1.12 : 1) - (four ? 1 : 0);
          if (k.tr) return tri(ka, kb, c9(k.c), qf(k.h));
-         unit(k, ka, kb, k.sq && !k.ps ? s9 / 1.86 : s9 / 2);
+         if (k.pie) {
+          if (k.pie.length < 4) {
+           X.beginPath();
+           X.arc(ka, kb, R_ - .8, 0, 2 * pi);
+           X.strokeStyle = mix(T9.mt || "#ffffff", T9.me || "#343a47", .42);
+           X.lineWidth = 1.5;
+           X.stroke();
+          }
+          if (4 === k.pie.length && k.pie.every(c => c === k.pie[0])) disc(ka, kb, R_, c9(k.pie[0])); else k.pie.forEach((c, q) => {
+           X.beginPath();
+           X.moveTo(ka, kb);
+           X.arc(ka, kb, R_, -pi / 2 + q * pi / 2, -pi / 2 + (q + 1) * pi / 2);
+           X.closePath();
+           X.fillStyle = c9(c);
+           X.fill();
+          });
+         } else if (band && k.sq && !k.ps) {
+          const z = .93 * s9;
+          box(ka - z / 2, kb - z / 2, z, z, m(c9(k.c), T9.light ? .22 : .3), Math.max(1.2, .12 * s9));
+         } else unit(k, ka, kb, k.sq && !k.ps ? s9 / 1.86 : s9 / 2);
          if (j === pls) {
           const q = .26 * s9;
-          X.strokeStyle = T9.light ? "#1d212b" : "#ffffff";
+          X.strokeStyle = T9.light && !me ? "#1d212b" : "#ffffff";
           X.lineWidth = 1.5;
           X.lineCap = "round";
           X.beginPath();
@@ -6122,9 +6177,8 @@ function planner(K9) {
           X.stroke();
          }
         });
-        const mo = e => e.slice(0, 7);
-        if (r && mo(d) !== mo(n35Dd(d, -7))) seg(a + (i ? 0 : 2), Y, a + cw - (i > 4 ? 2 : 0), Y, ink(.5), 1.1);
-        if (i && mo(d) !== mo(n35Dd(d, -1))) seg(a, Y, a, Y + rh, ink(.5), 1.1);
+        if (r && !sm(dat(r - 1, i), o)) seg(a + (i ? 0 : 2), Y, a + cw - (i > 4 ? 2 : 0), Y, ink(.5), 1.1);
+        if (i && !sm(lf, o)) seg(a, Y, a, Y + rh, ink(.5), 1.1);
         if (full && Y > y1 - 3 && Y + rh < yk + 3) Zn(a, Y, cw, rh, go, "d" + (d2 && now === d2 ? d2 : d));
        }
        X.restore();
