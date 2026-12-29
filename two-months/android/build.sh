@@ -7,6 +7,6 @@ dalvik-exchange --dex --min-sdk-version=26 --output=$O/classes.dex $O/cls
 aapt package -f -M AndroidManifest.xml -S res -I $J -F $O/raw.apk >/dev/null
 (cd $O && aapt add raw.apk classes.dex >/dev/null)
 zipalign -f -p 4 $O/raw.apk $O/al.apk
-apksigner sign --v4-signing-enabled false --ks key.jks --ks-pass file:key.pass --out $O/TwoMonths_v1.0.apk $O/al.apk
-apksigner verify -v $O/TwoMonths_v1.0.apk | head -5
-aapt dump badging $O/TwoMonths_v1.0.apk | grep -E "^package|sdkVersion|targetSdk|launchable|uses-permission|application-icon-640|application:"
+apksigner sign --v4-signing-enabled false --ks key.jks --ks-pass file:key.pass --out $O/TwoMonths_v1.1.apk $O/al.apk
+apksigner verify -v $O/TwoMonths_v1.1.apk | head -5
+aapt dump badging $O/TwoMonths_v1.1.apk | grep -E "^package|sdkVersion|targetSdk|launchable|uses-permission|application-icon-640|application:"

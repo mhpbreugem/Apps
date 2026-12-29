@@ -137,16 +137,18 @@ public class Main extends Activity {
     /** The events between two moments: i event, c calendar, t title, a start, b end, d whole day, s my answer (2 declined), x state (2 cancelled), v shown as (1 free). */
     @JavascriptInterface public String events(double from, double to) {
       JSONArray a = new JSONArray(); if (!ours || !may()) return a.toString();
-      long now = System.currentTimeMillis(), day = 86400000L, lo = Math.max((long) from, now - 14 * day), hi = Math.min((long) to, now + day);
+      long now = System.currentTimeMillis(), day = 86400000L, lo = Math.max((long) from, now - 14 * day), hi = Math.min((long) to, now + 100 * day);
       Uri.Builder u = CalendarContract.Instances.CONTENT_URI.buildUpon(); ContentUris.appendId(u, lo); ContentUris.appendId(u, hi);
       String[] f = { CalendarContract.Instances.EVENT_ID, CalendarContract.Instances.CALENDAR_ID, CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END, CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.SELF_ATTENDEE_STATUS, CalendarContract.Instances.STATUS, CalendarContract.Instances.AVAILABILITY };
       try (Cursor c = getContentResolver().query(u.build(), f, null, null, CalendarContract.Instances.BEGIN)) {
-        while (c != null && c.moveToNext() && a.length() < 400)
+        while (c != null && c.moveToNext() && a.length() < 1000)
           a.put(new JSONObject().put("i", c.getLong(0)).put("c", c.getLong(1)).put("t", text(c, 2)).put("a", c.getLong(3)).put("b", c.getLong(4)).put("d", c.getInt(5)).put("s", c.getInt(6)).put("x", c.isNull(7) ? 1 : c.getInt(7)).put("v", c.getInt(8)));
       } catch (Exception e) { /* nothing to ask about */ }
       return a.toString();
     }
 
+    /** Lets the page know what this version can do: 11 reads events that are still to come. */
+    @JavascriptInterface public int ver() { return 11; }
     @JavascriptInterface public boolean dark() { return Main.this.dark(); }
     @JavascriptInterface public String key() { return ours ? key : ""; }
 
