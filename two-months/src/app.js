@@ -4137,22 +4137,46 @@ function planner(K9) {
         k: "mx",
         i
        });
-      }, fT = (s, a, b, zz, c, wt, ww, al) => t(s, a, b, Math.min(zz, ww / Math.max(.1, mW(s, 1, wt || 400))), c, wt || 400, al), toks = d => [ ...FX[d] ? Array.from({
-       length: Math.max(1, Math.round(FX[d].h))
-      }, () => ({
-       sq: 1,
-       c: FX[d].c,
-       ps: d < now
-      })) : [], ...(PB[d] || []).flatMap(x => Array.from({
-       length: Math.max(1, Math.round(x.left))
-      }, () => ({
-       sq: 1,
-       c: x.c
-      }))), ...(LG[d] || []).flatMap(l => l.qs.map(v => ({
-       c: l.c,
-       f: v / 4,
-       n: l.n
-      }))) ], unit = (k0, a, b, r) => {
+      }, fT = (s, a, b, zz, c, wt, ww, al) => t(s, a, b, Math.min(zz, ww / Math.max(.1, mW(s, 1, wt || 400))), c, wt || 400, al), tkG = G => {
+       const B = new Map, add = (k, h, o) => {
+        const e = B.get(k);
+        if (e) e.h += h; else B.set(k, {
+         ...o,
+         h
+        });
+       };
+       G.forEach(d => {
+        const f = FX[d];
+        if (f) add((d < now ? "p" : "s") + ((PR.find(p => p.a.o.id === f.id) || {}).cat || f.c) + (f.ab ? "+" : ""), f.h, {
+         sq: 1,
+         c: f.c,
+         ps: d < now
+        });
+        (PB[d] || []).forEach(x => add("s" + (x.cat || x.c), x.left, {
+         sq: 1,
+         c: x.c
+        }));
+       });
+       G.forEach(d => (LG[d] || []).forEach(l => add("d" + (l.cat || l.c), l.q, {
+        c: l.c,
+        n: l.n
+       })));
+       return [ ...B.values() ].flatMap(e => {
+        if (e.sq) return Array.from({
+         length: Math.max(1, Math.round(e.h + 1e-6))
+        }, () => ({
+         sq: 1,
+         c: e.c,
+         ps: e.ps
+        }));
+        const n = Math.round(4 * e.h);
+        return [ ...Array(n >> 2).fill(4), ...3 & n ? [ 3 & n ] : [] ].map(v => ({
+         c: e.c,
+         f: v / 4,
+         n: e.n
+        }));
+       });
+      }, toks = d => tkG([ d ]), unit = (k0, a, b, r) => {
        const T9 = V.tn, k = T9 && T9.cf ? {
         ...k0,
         c: T9.cf(k0.c)
@@ -6463,6 +6487,7 @@ function planner(K9) {
        Zn,
        fT,
        toks,
+       tkG,
        unit,
        pop,
        popT,
@@ -6514,7 +6539,7 @@ function planner(K9) {
         T.forEach((k, i) => unit(k, a + (i % f.c + .5) * f.p, b + ch / 2 + (Math.floor(i / f.c) - (R - 1) / 2) * f.p, .45 * f.p));
        }
       });
-     }), PRI = (nw, vr = 1, st = "tree", lv = 0) => SP(({x, y, w, h, m, Wt, ink, t, now, sA, wd, md, brk, FX, LG, CN, LT, th, Zn, fT, toks, unit, pop, popD, PR, dots, nmT2, wr_, AD, DU, PL_, PH, AH, popP, popR, set9, dws, add, edT, delT, PB, cnt9, X9, HOT, HH, lst, pl9, eSt, eL9, eT9}) => {
+     }), PRI = (nw, vr = 1, st = "tree", lv = 0) => SP(({x, y, w, h, m, Wt, ink, t, now, sA, wd, md, brk, FX, LG, CN, LT, th, Zn, fT, tkG, unit, pop, popD, PR, dots, nmT2, wr_, AD, DU, PL_, PH, AH, popP, popR, set9, dws, add, edT, delT, PB, cnt9, X9, HOT, HH, lst, pl9, eSt, eL9, eT9}) => {
       V.sk.pri = 1;
       V.lv = lv;
       V.lst = lv ? lst : null;
@@ -6918,9 +6943,8 @@ function planner(K9) {
          const a = n35Dd(a0, 7 * i), D = wkD(a), xa = x0 + Math.floor(i / R_) * (cw + gc), b = y1 + i % R_ * rh, c = b + rh / 2, me = D.includes(now), old = D[6] < now, f = !i || i > 1 && mI(a) !== mI(n35Dd(a, -7)), X1 = xa + lx, mk = (L, k) => {
           const by = [];
           L.forEach(e => {
-           const o = by.find(o => o.n === e.n && o.c === e.c);
+           const o = by.find(o => o.c === e.c);
            o ? o.h += e.h : by.push({
-            n: e.n,
             c: e.c,
             h: e.h
            });
@@ -7052,7 +7076,7 @@ function planner(K9) {
           c: PRC
          }).c : PRC,
          h: v.left
-        })) ], A = G.flatMap(toks), nT = Math.min(A.length, 9 - Math.min(3, D_.length));
+        })) ], A = tkG(G), nT = Math.min(A.length, 9 - Math.min(3, D_.length));
         return D[k] = {
          d,
          d2,
