@@ -4291,7 +4291,7 @@ function planner(K9) {
        length: 14
       }, (_, i) => n35Dd(S0, 14 * k + i)), wd = d => n35Wn[n35Wd(d)], md = d => +d.slice(8), dl = d => wd(d) + " " + n32Dt(d), brk = d => d < K9.year.work, we = d => n35Wd(d) > 4, ABR = /frankfurt|berlin|munich|cologne|turin|torino|milan|paris|lyon|london|brussels|antwerp|zurich|geneva|vienna|madrid|barcelona|lisbon|copenhagen|stockholm|oslo|tehran|isfahan|istanbul/i, abC = (e, c) => ABR.test(e.f || "") ? {
        ab: 1,
-       c: mix(c, "#4a2c08", .3)
+       c
       } : {
        c
       }, FX = (() => {
@@ -4536,7 +4536,7 @@ function planner(K9) {
        };
        G.forEach(d => {
         const f = FX[d];
-        if (f) add((d < now ? "p" : "s") + ((PR.find(p => p.a.o.id === f.id) || {}).cat || f.c) + (f.ab ? "+" : ""), f.h, {
+        if (f) add((d < now ? "p" : "s") + ((PR.find(p => p.a.o.id === f.id) || {}).cat || f.c), f.h, {
          sq: 1,
          c: f.c,
          ps: d < now
@@ -7493,7 +7493,7 @@ function planner(K9) {
          const R = run(o, dat(r, i + 1)), cL = L || !i && run(dat(r - 1, nc - 1), o), cR = R || i === nc - 1 && run(o, dat(r + 1, 0)), x1 = L ? a : a + h2, x2 = R ? a + cw + .4 : a + cw - h2;
          X.beginPath();
          X.roundRect(x1, Y + h2, x2 - x1, rh - g9, [ cL ? 0 : 6, cR ? 0 : 6, cR ? 0 : 6, cL ? 0 : 6 ]);
-         X.fillStyle = m(c9(e.c), (T9.light ? .8 : .76) - (e.ab ? .13 : 0));
+         X.fillStyle = e.ab ? T9.light ? "#f0dfb0" : "#5c4a20" : m(c9(e.c), T9.light ? .8 : .76);
          X.fill();
         } else if (me || !past || T.length) box(a + h2, Y + h2, cw - g9, rh - g9, me ? T9.me || ink(.76) : d2 || brk(d) ? T9.we || ink(.965) : T9.day || ink(.925), 6);
         const xl = a + 1.5 * g9 + .3, xr = a + cw - 1.5 * g9, w4 = cw - 3 * g9, dd = d2 && now === d2 ? d2 : d, s = 1 === md(dd) ? n32Dt(dd) : r !== rT ? "" + md(dd) : wd(dd).slice(0, 2) + " " + md(dd), nb = me || 1 === md(dd), yl = Y + 1.5 * g9 + hd9 / 2, z8 = .8 * zz, nm = e && !L && mW(s, zz, nb ? 600 : 400) + mW(e.n, z8, 600) + 4 < w4 ? e.n : "";
