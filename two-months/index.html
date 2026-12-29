@@ -334,7 +334,7 @@ const SY9 = window.SY9 = (() => {
 })();
 function planner(K9) {
  "use strict";
- const WD = [ "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" ], MN = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ], TAU = 2 * Math.PI, $ = i => document.getElementById(i), pad = n => String(n).padStart(2, "0"), copy = o => JSON.parse(JSON.stringify(o)), KEY = "two-hours", CATS = [ "Research", "Teaching", "Chair & Admin", "Personal", "Chores" ];
+ const WD = [ "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" ], MN = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ], TAU = 2 * Math.PI, $ = i => document.getElementById(i), pad = n => String(n).padStart(2, "0"), copy = o => JSON.parse(JSON.stringify(o)), KEY = "two-hours", CATS = [ "Research", "Teaching", "Chair & Admin", "Chores", "Personal" ];
  const MON = 28;
  let DAYS = [], TD = 0, Q = 0;
  function clock() {
@@ -3765,7 +3765,7 @@ function planner(K9) {
       };
       f(z, E, K);
      }, md), SHT = K9.short, SHW = K9.wkShort, DT = f => MX("dots", "", (z, E, K) => {
-      const {q, P_, G_, x, y, w, h, m, Wt, ink, t, big, ct} = K, now = n9D(), IT = E.IT, ci = c => [ "Research", "Teaching", "Chair & Admin", "Personal", "Chores" ].indexOf(c), PR = [ ...q.A ].sort((a, b) => ci(a.cat) - ci(b.cat)).map(a => {
+      const {q, P_, G_, x, y, w, h, m, Wt, ink, t, big, ct} = K, now = n9D(), IT = E.IT, ci = c => [ "Research", "Teaching", "Chair & Admin", "Chores", "Personal" ].indexOf(c), PR = [ ...q.A ].sort((a, b) => ci(a.cat) - ci(b.cat)).map(a => {
        const c = (V.n30.C || []).find(c => c.k === a.k), S_ = a.S.map(s => ({
         s,
         a,
@@ -5075,8 +5075,8 @@ function planner(K9) {
        if ("own" === x.k) act("delete " + x.g.slice(0, 16), () => {
         ST.pr = ST.pr.filter(v => v.id !== x.key);
        }); else delT(x.pid, x.g0);
-      }, SRC = [ [ "Personal", "Personal" ], [ "Chores", "Chores" ], [ "Admin", "Chair & Admin" ], [ "Chair", "Chair & Admin" ], [ "Teaching", "Teaching" ], [ "Research", "Research" ] ], src9 = (n, pj) => {
-       const e = SRC.find(e => e[0] === n) || SRC[1];
+      }, SRC = [ [ "Research", "Research" ], [ "Teaching", "Teaching" ], [ "Admin", "Chair & Admin" ], [ "Chair", "Chair & Admin" ], [ "Chores", "Chores" ], [ "Personal", "Personal" ] ], src9 = (n, pj) => {
+       const e = SRC.find(e => e[0] === n) || SRC[2];
        return {
         cat: e[1],
         pid: pj ? pj.a.o.id : "",
@@ -5113,7 +5113,7 @@ function planner(K9) {
          ug: 0,
          pj: null,
          on: 0,
-         sr: ST.sr9 || SRC[0][0],
+         sr: ST.sr9 || "Admin",
          sp: null
         }
        }, pr = "Priority" === cat;
@@ -6253,7 +6253,7 @@ function planner(K9) {
        wk: c.wk,
        f: c.left / Math.max(.1, c.tot),
        fn: op9(c.cat, () => pop(c.cat)),
-       i: "c" + (i > 3 ? i + 1 : i)
+       i: "Chores" === c.cat ? "c5" : "c" + Math.min(i, 3)
       })) ];
       const YR = () => {
        const y1 = yt + th_ + 4, H_ = yk - y1 - 5, W0 = sA(0), mI = d => +d.slice(5, 7) - 1, go9 = d => () => {
