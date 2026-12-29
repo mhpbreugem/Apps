@@ -5269,7 +5269,15 @@ function planner(K9) {
         ...k,
         on: c.on ? c.on.includes(k.i) : !/google|local|osp\.app|samsung(?!.*exchange)/i.test(k.y)
        }));
-      }, eOk = (e, on) => on.includes(e.c) && e.b - e.a >= 3e5 && 2 !== e.s && 2 !== e.x && !/^\s*(cancell?ed|geannuleerd|afgezegd)\b/i.test(e.t || ""), eId = (e, o = {}) => ({
+      }, eOk = (e, on) => on.includes(e.c) && e.b - e.a >= 3e5 && 2 !== e.s && 2 !== e.x && !/^\s*(cancell?ed|geannuleerd|afgezegd)\b/i.test(e.t || ""), eOo = e => {
+       if (!/^\W*(ooo|o\.o\.o\.?|out of (the )?office|afwezig|vakantie|verlof|annual leave|on leave|vacation|holidays?)(\W|$)/i.test(e.t || "")) return [];
+       const L = [];
+       for (let t = e.a, i = 0; t < e.b + 864e5 && i < 120; t += 864e5, i++) {
+        const d = e.d ? new Date(t).toISOString().slice(0, 10) : eD(t), n = e.d ? t < e.b ? 8 : 0 : (Math.min(e.b, new Date(d + "T17:00:00").getTime()) - Math.max(e.a, new Date(d + "T09:00:00").getTime())) / 36e5;
+        if (n >= 4 && !L.includes(d)) L.push(d);
+       }
+       return L;
+      }, eId = (e, o = {}) => ({
        ...o,
        [e.k]: {
         i: e.c + ":" + e.i,
@@ -5340,6 +5348,7 @@ function planner(K9) {
            }))(e.d ? new Date(e.a).toISOString().slice(0, 10) : eD(e.a)),
            wh,
            md: e.b - e.a > 9e7,
+           oo: eOo(e),
            q: wh ? 24 : Math.max(1, Math.round((e.b - e.a) / 9e5))
           };
          }) : []
@@ -5415,6 +5424,9 @@ function planner(K9) {
         sr: SRC.some(s => s[0] === o.sr) ? o.sr : "Admin",
         pid: "",
         lg: 1
+       };
+       if (e.oo && e.oo.length) return {
+        st: "oo"
        };
        if ((ST.evx || {})[e.k]) return {
         st: "out"
@@ -5682,7 +5694,7 @@ function planner(K9) {
        const R = eL9(), n = R.filter(eTo).length;
        return (!R.length ? "Your phone holds no events for the past two weeks and the next two months." : R.length + (1 === R.length ? " event" : " events") + (n ? ", " + n + " not allocated yet." : ", nothing left to allocate.")) + (window.Android && Android.ver ? "" : " Upcoming events need version 1.1 of the app.");
       }, eDy = d => {
-       const c = eC(), R = eL9().filter(r => r.e.day === d || "days" === r.st && r.e.day <= d && eD(r.e.b - 1) >= d), K_ = new Set(R.map(r => r.e.k)), ev = {}, f = FXR[d], mk = (kd, k, t, q, o) => ({
+       const c = eC(), R = eL9().filter(r => r.e.day === d || "days" === r.st && r.e.day <= d && eD(r.e.b - 1) >= d || "oo" === r.st && r.e.oo.includes(d)), K_ = new Set(R.map(r => r.e.k)), ev = {}, f = FXR[d], mk = (kd, k, t, q, o) => ({
         kd,
         e: {
          k: kd + k,
@@ -5809,7 +5821,7 @@ function planner(K9) {
        }, lgH = (r, n) => {
         const d = n - Math.round(4 * r.h);
         if (d) act((n ? qf(n / 4) + " h " : "removed ") + r.nm, () => {
-         if ("a" !== r.p[0]) return eAd(r.p, d, {
+         if (S.p.some(p => p.id === r.p)) return eAd(r.p, d, {
           day: D,
           a: tnow(),
           k: ""
@@ -5918,9 +5930,9 @@ function planner(K9) {
        };
        let d0 = "";
        const cells = R.flatMap(r => {
-        const e = r.e, op = s_.op === e.k, g = r.g || {}, q9 = "plan" === r.st || "days" === r.st, dim = q9 || "out" === r.st || "open" === r.st && !r.n, nw = !D && e.day !== d0;
+        const e = r.e, op = s_.op === e.k, g = r.g || {}, q9 = "plan" === r.st || "days" === r.st || "oo" === r.st, dim = q9 || "out" === r.st || "open" === r.st && !r.n, nw = !D && e.day !== d0;
         d0 = e.day;
-        const lb = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : "out" === r.st ? "Left out" : "plan" === r.st ? "In plan" : "days" === r.st ? "Several days" : void 0 !== g.pid ? nm9(g.sr, g.pid) + " ?" : g.sr ? g.sr + " ?" : "Choose", c = "set" === r.st ? r.c || cC(r.sr) : g.sr ? cC(g.sr) : null, fixh = q9 || e.gone || "tk" === r.kd || "dl" === r.kd || e.wh && "set" !== r.st, kids = [ D ? null : e6("span", "", {
+        const lb = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : "out" === r.st ? "Left out" : "plan" === r.st ? "In plan" : "days" === r.st ? "Several days" : "oo" === r.st ? "OOO" : void 0 !== g.pid ? nm9(g.sr, g.pid) + " ?" : g.sr ? g.sr + " ?" : "Choose", c = "set" === r.st ? r.c || cC(r.sr) : g.sr ? cC(g.sr) : null, fixh = q9 || e.gone || "tk" === r.kd || "dl" === r.kd || e.wh && "set" !== r.st, kids = [ D ? null : e6("span", "", {
          textContent: nw ? e.day === now ? "Today" : wd(e.day).slice(0, 2) + " " + n32Dt(e.day) : "",
          css: "font-size:13px;white-space:nowrap;color:" + (e.day === now ? P9.t : P9.s) + (e.day === now ? ";font-weight:600" : "")
         }), e6("span", "", {
@@ -6457,6 +6469,7 @@ function planner(K9) {
        FX,
        DU,
        cnt9,
+       eAll,
        eL9,
        eSt,
        ePn
@@ -7069,7 +7082,7 @@ function planner(K9) {
        return;
       }
       const grid = full => {
-       const r0 = 2 * so + (V.sr || 0), rT = Math.ceil(r0 - .35), bg = T9.bg || "#0a0b0e", mo = d => d.slice(0, 7), D = {}, dat = (r, i) => {
+       const r0 = 2 * so + (V.sr || 0), rT = Math.ceil(r0 - .35), bg = T9.bg || "#0a0b0e", mo = d => d.slice(0, 7), D = {}, OO = new Set("ok" === eSt() ? V.sk.eAll().flatMap(e => e.oo || []) : []), dat = (r, i) => {
         if (r < 0 || r >= NR || i < 0 || i >= nc) return null;
         const k = 9 * r + i;
         if (D[k]) return D[k];
@@ -7087,7 +7100,7 @@ function planner(K9) {
          }).c : PRC,
          h: v.left
         })) ], A = tkG(G), nT = Math.min(A.length, 9 - Math.min(3, D_.length));
-        const full_ = G.reduce((s, d) => s + (FX[d] ? FX[d].h : 0) + (PB[d] || []).reduce((v, x) => v + x.left, 0) + (LG[d] || []).reduce((v, l) => v + l.q, 0), 0), gr = me ? 0 : G.some(d => FX[d] && FX[d].ab) ? 2 : full_ >= 3.49 ? 1 : 0;
+        const full_ = G.reduce((s, d) => s + (FX[d] ? FX[d].h : 0) + (PB[d] || []).reduce((v, x) => v + x.left, 0) + (LG[d] || []).reduce((v, l) => v + l.q, 0), 0), oo = OO.has(d), gr = me ? 0 : G.some(d => FX[d] && FX[d].ab) ? 2 : oo ? 3 : full_ >= 3.99 ? 1 : 0;
         return D[k] = {
          d,
          d2,
@@ -7095,11 +7108,23 @@ function planner(K9) {
          e,
          me,
          gr,
+         oo,
          past: G[G.length - 1] < now,
          T: [ ...A.slice(0, nT), ...D_.slice(0, 3) ],
          pls: A.length > nT ? nT - 1 : -1
         };
-       }, sm = (p, q) => p && q && mo(p.d) === mo(q.d), run = (p, q) => !!(p && q && p.e && q.e && p.e.n === q.e.n && p.gr && p.gr === q.gr);
+       }, sm = (p, q) => p && q && mo(p.d) === mo(q.d), same = (p, q) => !!(p && q && p.e && q.e && p.e.n === q.e.n), run = (p, q) => !!(p && q && p.gr && p.gr === q.gr && (3 === p.gr || same(p, q))), hat = (x1, x2, Y, H_, c) => {
+        const p = 6.4, o = ((x1 + Y - (y1 - r0 * rh)) % p + p) % p;
+        X.beginPath();
+        for (let x = x1 - o; x < x2 + H_; x += p) {
+         X.moveTo(x, Y);
+         X.lineTo(x - H_, Y + H_);
+        }
+        X.strokeStyle = c;
+        X.lineWidth = 1.9;
+        X.lineCap = "butt";
+        X.stroke();
+       };
        X.save();
        if (!full) {
         X.setTransform(M9);
@@ -7111,17 +7136,36 @@ function planner(K9) {
        X.fillStyle = bg;
        X.fillRect(0, y1 - 1, 360, yk - y1 - g9 / 2 + 1);
        for (let r = Math.max(0, Math.floor(r0)); r < Math.min(NR, r0 + nW); r++) for (let i = 0; i < nc; i++) {
-        const o = dat(r, i), {d, d2, e, me, gr, past, T, pls} = o, a = x0 + i * cw, Y = y1 + (r - r0) * rh, h2 = g9 / 2, go = () => popD(d), lf = dat(r, i - 1), L = run(lf, o);
+        const o = dat(r, i), {d, d2, e, me, gr, oo, past, T, pls} = o, a = x0 + i * cw, Y = y1 + (r - r0) * rh, h2 = g9 / 2, tz = 1.5 * g9 + hd9 / 2 + .66 * zz, go = () => popD(d), lf = dat(r, i - 1), L = run(lf, o);
         if (gr) {
          const R = run(o, dat(r, i + 1)), cL = L || !i && run(dat(r - 1, nc - 1), o), cR = R || i === nc - 1 && run(o, dat(r + 1, 0)), x1 = L ? a : a + h2, x2 = R ? a + cw + .4 : a + cw - h2;
          X.beginPath();
          X.roundRect(x1, Y + h2, x2 - x1, rh - g9, [ cL ? 0 : 6, cR ? 0 : 6, cR ? 0 : 6, cL ? 0 : 6 ]);
-         X.fillStyle = 2 === gr ? T9.light ? "#f0dfb0" : "#5c4a20" : T9.light ? "#d5d3cd" : "#474a54";
-         X.fill();
+         const gy = T9.light ? "#d5d3cd" : "#474a54";
+         if (3 === gr) {
+          X.save();
+          if (past) X.globalAlpha = .55;
+          X.fillStyle = T9.day || ink(.925);
+          X.fill();
+          X.clip();
+          hat(x1, x2, Y + tz, rh - tz - h2, gy);
+          X.restore();
+         } else {
+          X.fillStyle = 2 === gr ? T9.light ? "#f0dfb0" : "#5c4a20" : gy;
+          X.fill();
+         }
         } else if (me || !past || T.length) box(a + h2, Y + h2, cw - g9, rh - g9, me ? T9.me || ink(.76) : d2 || brk(d) ? T9.we || ink(.965) : T9.day || ink(.925), 6);
-        const xl = a + 1.5 * g9 + .3, xr = a + cw - 1.5 * g9, w4 = cw - 3 * g9, s = 1 === md(d) ? n32Dt(d) : r !== rT ? "" + md(d) : wd(d).slice(0, 2) + " " + md(d), nb = me || 1 === md(d), yl = Y + 1.5 * g9 + hd9 / 2, z8 = .8 * zz, nm = e && !L && mW(s, zz, nb ? 600 : 400) + mW(e.n, z8, 600) + 4 < w4 ? e.n : "";
+        if (me && oo) {
+         X.save();
+         X.beginPath();
+         X.roundRect(a + h2, Y + h2, cw - g9, rh - g9, 6);
+         X.clip();
+         hat(a + h2, a + cw - h2, Y + tz, rh - tz - h2, mix(T9.me || "#343a47", T9.light ? "#ffffff" : "#000000", .13));
+         X.restore();
+        }
+        const xl = a + 1.5 * g9 + .3, xr = a + cw - 1.5 * g9, w4 = cw - 3 * g9, s = 1 === md(d) ? n32Dt(d) : r !== rT ? "" + md(d) : wd(d).slice(0, 2) + " " + md(d), nb = me || 1 === md(d), yl = Y + 1.5 * g9 + hd9 / 2, z8 = .8 * zz, n_ = e ? same(lf, o) && L ? "" : e.n : 3 === gr && !L ? "OOO" : "", nm = n_ && mW(s, zz, nb ? 600 : 400) + mW(n_, z8, 600) + 4 < w4 ? n_ : "";
         t(s, xl, yl, Math.min(zz, w4 / mW(s, 1, nb ? 600 : 400)), me ? T9.mt || Wt : ink(past ? .6 : .3), nb ? 600 : 400);
-        if (nm) t(nm, xr, yl + .5, z8, nc9(e.c), 600, "right");
+        if (nm) t(nm, xr, yl + .5, z8, e ? nc9(e.c) : ink(past ? .6 : .3), 600, "right");
         T.forEach((k, j) => {
          const q_ = Math.floor(j / 3), nn = Math.min(3, T.length - 3 * q_), ka = a + cw / 2 + (j % 3 - (nn - 1) / 2) * p, kb = Y + rh - 1.5 * g9 - s9 / 2 - q_ * p;
          if (k.tr) return tri(ka, kb, c9(k.c), qf(k.h));
