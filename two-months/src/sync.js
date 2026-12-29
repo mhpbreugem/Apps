@@ -5,6 +5,7 @@ const SY9 = window.SY9 = (() => {
   const get = k => { try { const v = localStorage.getItem(NS + k); if (v != null) return v; } catch (e) {} return k in mem ? mem[k] : null; };
   const put = (k, v) => { delete mem[k]; try { v == null ? localStorage.removeItem(NS + k) : localStorage.setItem(NS + k, v); return true; } catch (e) { if (v != null) mem[k] = v; return false; } };
   const read = k => { try { return JSON.parse(get(k)); } catch (e) { return null; } };
+  const plain = x => !!x && typeof x === 'object' && !Array.isArray(x);
   const same = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
   let busy = false, again = false, timer = 0, state = '', at = 0;
 
@@ -12,6 +13,9 @@ const SY9 = window.SY9 = (() => {
   const good = o => !!o && o.v === 9 && !!o.plan && Array.isArray(o.plan.plan) && !!o.own && !!o.hours && Array.isArray(o.hours.p) && Array.isArray(o.hours.bk);
   const store = o => [['plan', o.plan], ['own', o.own], ['hours', o.hours]].map(([k, v]) => put(k, JSON.stringify(v))).every(Boolean);
   const ready = () => good(local());
+  /* a file without a plan in it, as an earlier version could write it: the same as no file yet */
+  const hollow = o => plain(o) && o.v === 9 && !o.plan && !o.hours;
+  const parse = s => { try { return JSON.parse(s); } catch (e) { return 'unreadable'; } };
 
   /* ---- GitHub ---- */
   const b64 = s => { const b = new TextEncoder().encode(s); let o = ''; for (let i = 0; i < b.length; i += 8192) o += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(o); };
@@ -24,7 +28,7 @@ const SY9 = window.SY9 = (() => {
   const stamp = () => 'Two months, ' + new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   const repo = {
     load: async () => {
-      try { const f = await api('/repos/' + get('repo') + '/contents/' + FILE); return { sha: f.sha, data: JSON.parse(un64(f.content)) }; }
+      try { const f = await api('/repos/' + get('repo') + '/contents/' + FILE); return { sha: f.sha, data: parse(un64(f.content)) }; }
       catch (e) { if (e.status === 404) return { sha: null, data: null }; throw e; }
     },
     write: (data, sha) => api('/repos/' + get('repo') + '/contents/' + FILE, { method: 'PUT', body: JSON.stringify({ message: stamp(), content: b64(JSON.stringify(data, null, 1)), ...(sha ? { sha } : {}) }) }),
@@ -35,16 +39,15 @@ const SY9 = window.SY9 = (() => {
       if (!get('gist')) return { sha: null, data: null };
       let g; try { g = await api('/gists/' + get('gist')); } catch (e) { if (e.status === 404) { put('gist', null); return { sha: null, data: null }; } throw e; }
       const f = g.files[FILE]; if (!f) return { sha: null, data: null };
-      return { sha: g.updated_at, data: JSON.parse(f.truncated ? await (await fetch(f.raw_url, { cache: 'no-store' })).text() : f.content) };
+      return { sha: g.updated_at, data: parse(f.truncated ? await (await fetch(f.raw_url, { cache: 'no-store' })).text() : f.content) };
     },
     write: async data => { const files = { [FILE]: { content: JSON.stringify(data) } }; if (get('gist')) return api('/gists/' + get('gist'), { method: 'PATCH', body: JSON.stringify({ files }) }); put('gist', (await api('/gists', { method: 'POST', body: JSON.stringify({ description: 'Two months, planner data', public: false, files }) })).id); },
   };
-  const load = () => (get('repo') ? repo : gist).load(), write = (data, sha) => (get('repo') ? repo : gist).write(data, sha);
+  const load = async () => { const f = await (get('repo') ? repo : gist).load(); return hollow(f.data) ? { ...f, data: null } : f; }, write = (data, sha) => (get('repo') ? repo : gist).write(data, sha);
   /* the link that another app of his made in this browser */
   const other = () => { for (const [k, n] of [['hours-gh', 'Hours'], ['kashi-gh', 'Kāshi'], ['mdr-gh', 'MDR']]) try { const t = localStorage.getItem(k); if (t) return { t, n }; } catch (e) {} return null; };
 
   /* Two devices changed something: take both. b = what both had, l = here, r = there. Where both changed the same thing, this device wins */
-  const plain = x => !!x && typeof x === 'object' && !Array.isArray(x);
   function merge(b, l, r) {
     if (same(l, r) || same(b, r)) return l;
     if (same(b, l)) return r;
@@ -70,12 +73,13 @@ const SY9 = window.SY9 = (() => {
   const open = () => !!document.getElementById('ls9');
   /* Fetch, merge, save. What came from elsewhere is shown at once, never while a window is open. Only a changed plan loads the page again */
   async function sync() {
-    if (!get('token')) return;
+    /* never save before there is a plan here: he may be on the first screen, copying it from elsewhere */
+    if (!get('token') || !ready()) return;
     if (busy) { again = true; return; }
     busy = true; state = 'busy';
     try {
       for (let n = 0; n < 4; n++) {
-        const far = await load(), base = read('base'), here = local();
+        const far = await load(), b0 = read('base'), base = good(b0) ? b0 : null, here = local();
         if (far.data && !good(far.data)) throw Object.assign(new Error('file'), { status: 'file' });
         const out = far.data ? merge(base, here, far.data) : here, news = !same(out, here);
         if (news && open()) { later(4000); break; }
@@ -142,7 +146,7 @@ const SY9 = window.SY9 = (() => {
       try {
         if (r) { const i = await api('/repos/' + r); if (!i.private) throw Object.assign(new Error('public'), { say: 'That repository is public: everybody could read your plan. Make it private first.' }); }
         const f = await load();
-        if (f.data && good(f.data)) { const here = local(), o = good(here) ? merge(read('base'), here, f.data) : f.data; if (!good(here)) put('base', JSON.stringify(f.data)); enter(o); later(300); return; }
+        if (f.data && good(f.data)) { const here = local(), o = good(here) ? merge(good(read('base')) ? read('base') : null, here, f.data) : f.data; if (!good(here)) put('base', JSON.stringify(f.data)); enter(o); later(300); return; }
         if (f.data) throw Object.assign(new Error('file'), { say: 'The file ' + FILE + ' there is not a plan of this app.' });
         if (ready()) { enter(local()); later(300); return; }
         return paste();
