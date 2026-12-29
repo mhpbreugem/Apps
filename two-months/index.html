@@ -7466,17 +7466,19 @@ function planner(K9) {
          }).c : PRC,
          h: v.left
         })) ], A = tkG(G), nT = Math.min(A.length, 9 - Math.min(3, D_.length));
+        const full_ = Math.max(...G.map(d => (FX[d] ? FX[d].h : 0) + (PB[d] || []).reduce((v, x) => v + x.left, 0) + (LG[d] || []).reduce((v, l) => v + l.q, 0))), gr = me ? 0 : G.some(d => FX[d] && FX[d].ab) ? 2 : full_ >= 3.49 ? 1 : 0;
         return D[k] = {
          d,
          d2,
          G,
          e,
          me,
+         gr,
          past: G[G.length - 1] < now,
          T: [ ...A.slice(0, nT), ...D_.slice(0, 3) ],
          pls: A.length > nT ? nT - 1 : -1
         };
-       }, sm = (p, q) => p && q && mo(p.d) === mo(q.d), run = (p, q) => !!(p && q && p.e && q.e && p.e.n === q.e.n && !p.me && !q.me);
+       }, sm = (p, q) => p && q && mo(p.d) === mo(q.d), run = (p, q) => !!(p && q && p.e && q.e && p.e.n === q.e.n && p.gr && p.gr === q.gr);
        X.save();
        if (!full) {
         X.setTransform(M9);
@@ -7488,12 +7490,12 @@ function planner(K9) {
        X.fillStyle = bg;
        X.fillRect(0, y1 - 1, 360, yk - y1 - g9 / 2 + 1);
        for (let r = Math.max(0, Math.floor(r0)); r < Math.min(NR, r0 + nW); r++) for (let i = 0; i < nc; i++) {
-        const o = dat(r, i), {d, d2, e, me, past, T, pls} = o, a = x0 + i * cw, Y = y1 + (r - r0) * rh, h2 = g9 / 2, go = () => popD(d2 && (now === d2 || now > d2 && (LG[d2] || []).length && !(LG[d] || []).length) ? d2 : d), lf = dat(r, i - 1), L = run(lf, o), band = e && !me;
-        if (band) {
+        const o = dat(r, i), {d, d2, e, me, gr, past, T, pls} = o, a = x0 + i * cw, Y = y1 + (r - r0) * rh, h2 = g9 / 2, go = () => popD(d2 && (now === d2 || now > d2 && (LG[d2] || []).length && !(LG[d] || []).length) ? d2 : d), lf = dat(r, i - 1), L = run(lf, o);
+        if (gr) {
          const R = run(o, dat(r, i + 1)), cL = L || !i && run(dat(r - 1, nc - 1), o), cR = R || i === nc - 1 && run(o, dat(r + 1, 0)), x1 = L ? a : a + h2, x2 = R ? a + cw + .4 : a + cw - h2;
          X.beginPath();
          X.roundRect(x1, Y + h2, x2 - x1, rh - g9, [ cL ? 0 : 6, cR ? 0 : 6, cR ? 0 : 6, cL ? 0 : 6 ]);
-         X.fillStyle = e.ab ? T9.light ? "#f0dfb0" : "#5c4a20" : m(c9(e.c), T9.light ? .8 : .76);
+         X.fillStyle = 2 === gr ? T9.light ? "#f0dfb0" : "#5c4a20" : T9.light ? "#d5d3cd" : "#474a54";
          X.fill();
         } else if (me || !past || T.length) box(a + h2, Y + h2, cw - g9, rh - g9, me ? T9.me || ink(.76) : d2 || brk(d) ? T9.we || ink(.965) : T9.day || ink(.925), 6);
         const xl = a + 1.5 * g9 + .3, xr = a + cw - 1.5 * g9, w4 = cw - 3 * g9, dd = d2 && now === d2 ? d2 : d, s = 1 === md(dd) ? n32Dt(dd) : r !== rT ? "" + md(dd) : wd(dd).slice(0, 2) + " " + md(dd), nb = me || 1 === md(dd), yl = Y + 1.5 * g9 + hd9 / 2, z8 = .8 * zz, nm = e && !L && mW(s, zz, nb ? 600 : 400) + mW(e.n, z8, 600) + 4 < w4 ? e.n : "";
@@ -7502,7 +7504,7 @@ function planner(K9) {
         T.forEach((k, j) => {
          const q_ = Math.floor(j / 3), nn = Math.min(3, T.length - 3 * q_), ka = a + cw / 2 + (j % 3 - (nn - 1) / 2) * p, kb = Y + rh - 1.5 * g9 - s9 / 2 - q_ * p;
          if (k.tr) return tri(ka, kb, c9(k.c), qf(k.h));
-         if (band && k.sq && !k.ps) {
+         if (!me && k.sq && !k.ps) {
           const z = .93 * s9;
           box(ka - z / 2, kb - z / 2, z, z, m(c9(k.c), T9.light ? .22 : .3), Math.max(1.2, .12 * s9));
          } else unit(k, ka, kb, k.sq && !k.ps ? s9 / 1.86 : s9 / 2);
