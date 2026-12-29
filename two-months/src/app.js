@@ -1457,7 +1457,8 @@ function planner(K9) {
    window.TWO = {
     resume() {
      V.eQ = null;
-     if (!document.getElementById("ls9")) draw();
+     const e = document.getElementById("ls9");
+     if (!e) draw(); else if (/^(Day|Events)$/.test(e.getAttribute("aria-label")) && V.evg) V.evg();
     },
     back() {
      if (!document.getElementById("ls9")) return 0;
@@ -3211,7 +3212,7 @@ function planner(K9) {
       g,
       x: x - 4 + i * (w + 12) / 4,
       w: (w + 12) / 4 - 5
-     })), MXp = [ "cx", "win", "lv", "no", "hh", "hc", "mx", "pl", "sp", "pr", "prl", "te", "evx", "evp" ], act = (lb, fn) => {
+     })), MXp = [ "cx", "win", "lv", "no", "hh", "hc", "mx", "pl", "sp", "pr", "prl", "te", "evx", "evp", "fxh" ], act = (lb, fn) => {
       const u = V.td.u = V.td.u || [], n0 = u.length, o = JSON.stringify(MXp.map(k => void 0 === ST[k] ? null : ST[k]));
       fn();
       const L_ = V.td.u = V.td.u || [], ad = L_.splice(n0);
@@ -3899,20 +3900,33 @@ function planner(K9) {
       const {E, K, q, now, PR, CT, T_, dots} = o, {x, y, w, G_, m, Wt, ink, t, big} = K, P9 = V.tn ? V.tn.p : P90, L = x - 6, W = w + 12, Y0 = y - 6, S0 = (V.lst = null, 
       V.lv = 0, K9.year.from), NS = K9.year.sprints, sA = k => n35Dd(S0, 14 * k), sZ = k => n35Dd(S0, 14 * k + 13), sI = d => Math.max(0, Math.min(NS - 1, Math.floor(n32Dn(d, S0) / 14))), ci = sI(now), D14 = k => Array.from({
        length: 14
-      }, (_, i) => n35Dd(S0, 14 * k + i)), wd = d => n35Wn[n35Wd(d)], md = d => +d.slice(8), dl = d => wd(d) + " " + n32Dt(d), brk = d => d < K9.year.work, we = d => n35Wd(d) > 4, FX = (() => {
+      }, (_, i) => n35Dd(S0, 14 * k + i)), wd = d => n35Wn[n35Wd(d)], md = d => +d.slice(8), dl = d => wd(d) + " " + n32Dt(d), brk = d => d < K9.year.work, we = d => n35Wd(d) > 4, ABR = /frankfurt|berlin|munich|cologne|turin|torino|milan|paris|lyon|london|brussels|antwerp|zurich|geneva|vienna|madrid|barcelona|lisbon|copenhagen|stockholm|oslo|tehran|isfahan|istanbul/i, abC = (e, c) => ABR.test(e.f || "") ? {
+       ab: 1,
+       c: mix(c, "#4a2c08", .3)
+      } : {
+       c
+      }, FX = (() => {
        const o = {};
        K9.fixed.forEach(e => {
         const p = PR.find(p => p.a.o.id === e.id), v = {
          a: 9,
          b: 9 + e.h,
          ...e,
-         c: p ? p.c : "#c4a46a"
+         ...abC(e, p ? p.c : "#c4a46a")
         };
         if (o[e.d] && !e.fly !== !o[e.d].fly) return;
         o[e.d] = v;
        });
        return o;
-      })(), fxS = e => e.f + ", " + dl(e.d) + ": " + (e.fly ? "a full day, fixed" : e.h + " h in class, fixed"), BH = k => D14(k).reduce((v, d) => v + (FX[d] ? FX[d].h : 0), 0), who = (() => {
+      })(), FXR = {}, fxS = ((() => {
+       for (const d in FX) FXR[d] = {
+        ...FX[d]
+       };
+       for (const d in ST.fxh || {}) if (FX[d]) if (ST.fxh[d] > 0) FX[d] = {
+        ...FX[d],
+        h: ST.fxh[d]
+       }; else delete FX[d];
+      })(), e => e.f + ", " + dl(e.d) + ": " + (e.fly ? "a full day, fixed" : e.h + " h in class, fixed")), BH = k => D14(k).reduce((v, d) => v + (FX[d] ? FX[d].h : 0), 0), who = (() => {
        const o = {};
        E.IT.filter(i => i.wk && i.p).forEach(i => o[i.p.id] = {
         n: i.n,
@@ -4124,7 +4138,7 @@ function planner(K9) {
         i
        });
       }, fT = (s, a, b, zz, c, wt, ww, al) => t(s, a, b, Math.min(zz, ww / Math.max(.1, mW(s, 1, wt || 400))), c, wt || 400, al), toks = d => [ ...FX[d] ? Array.from({
-       length: FX[d].h
+       length: Math.max(1, Math.round(FX[d].h))
       }, () => ({
        sq: 1,
        c: FX[d].c,
@@ -4292,37 +4306,7 @@ function planner(K9) {
        }), e6("p", "ms9", {
         textContent: "The next theme is chosen on " + n32Dt(n35Dd(sZ(ci), 1)) + ", not now."
        }) ];
-      }), popD = d => {
-       if (d > now) return (() => {
-        const D_ = [ ...DU.filter(e => e.d === d && e.nd > 0).map(e => e.n + ", " + qf(e.nd) + " h to do before"), ...AD.filter(e => e.d === d).map(e => e.g) ];
-        const N_ = (PB[d] || []).map(x => x.g + ", " + qf(x.left) + " h");
-        return say((FX[d] ? fxS(FX[d]) + (N_.length ? ". " : "") : dl(d) + (D_.length || N_.length ? "" : ": free") + (N_.length ? ": " : "")) + N_.join(". ") + (N_.length && D_.length ? ". " : "") + (D_.length ? (N_.length ? "" : FX[d] ? ". " : ": ") + "Deadline " + D_.join(", ") : ""));
-       })();
-       V.td.cd = d === now ? null : d;
-       draw();
-       n22Sheet("Day", (go, shut) => {
-        const k = V.sk, L_ = k.LG[d] || [];
-        return [ e6("div", "hd8", {}, e6("b", "", {
-         textContent: d === now ? "Today" : dl(d)
-        }), b6("Close", "dn8", shut)), e6("p", "big22", {}, e6("b", "", {
-         textContent: qf(L_.reduce((v, l) => v + l.q, 0)) + " h"
-        }), L_.length ? " done: " + L_.map(l => l.n + " " + qf(l.q)).join(", ") : " done so far"), k.pri ? e6("div", "", {
-         css: "display:flex;margin:5px 0"
-        }, bt(PRC, 0, [ sp_("Priority", "font-weight:600;font-size:16.5px"), sp_(qf(PH) + " h", "font-weight:600;font-size:15px;justify-self:end") ], () => {
-         shut();
-         V.lst ? V.lst("Priority") : popP();
-        }, "Priority")) : null, ...k.CN.map(c => e6("div", "", {
-         css: "display:flex;margin:5px 0"
-        }, bt(c.c, 0, [ sp_(c.n, "font-weight:600;font-size:16.5px"), sp_(qf(c.left) + " h left", "font-weight:600;font-size:15px") ], () => {
-         shut();
-         (V.lst || pop)(c.cat);
-        }, c.n))), FX[d] ? e6("p", "ms9", {
-         textContent: fxS(FX[d]) + "."
-        }) : null, (PB[d] || []).length ? e6("p", "ms9", {
-         textContent: "Planned: " + PB[d].map(x => x.g + ", " + qf(x.left) + " h").join(". ") + "."
-        }) : null ];
-       });
-      }, popP = () => {
+      }), popD = d => eT9(d), popP = () => {
        const np = {
         g: "",
         w: "Today",
@@ -4638,8 +4622,11 @@ function planner(K9) {
        const T_ = {};
        if (ST.evp && V.eQ) V.eQ.L.forEach(e => T_[e.k] = eB(e.t).split(/\s+/)[0]);
        for (const k in ST.evp || {}) {
-        const e = ST.evp[k];
-        if (e.d < now || !SRC.some(s => s[0] === e.sr)) continue;
+        const e_ = ST.evp[k], e = "Chair" === e_.sr ? {
+         ...e_,
+         pid: ""
+        } : e_;
+        if (e.lg || e.d < now || !SRC.some(s => s[0] === e.sr)) continue;
         const cat = SRC.find(s => s[0] === e.sr)[1];
         (o[e.d] = o[e.d] || []).push({
          k: "ev",
@@ -5232,46 +5219,113 @@ function planner(K9) {
         ...k,
         on: c.on ? c.on.includes(k.i) : !/google|local|osp\.app|samsung(?!.*exchange)/i.test(k.y)
        }));
-      }, eOk = (e, on) => on.includes(e.c) && !e.d && e.b - e.a >= 6e5 && e.b - e.a <= 432e5 && 2 !== e.s && 2 !== e.x && 1 !== e.v && !/^\s*(cancell?ed|geannuleerd|afgezegd)\b/i.test(e.t || ""), eAll = () => {
+      }, eOk = (e, on) => on.includes(e.c) && e.b - e.a >= 3e5 && 2 !== e.s && 2 !== e.x && !/^\s*(cancell?ed|geannuleerd|afgezegd)\b/i.test(e.t || ""), eId = (e, o = {}) => ({
+       ...o,
+       [e.k]: {
+        i: e.c + ":" + e.i,
+        a: e.a,
+        q: e.q
+       }
+      }), eFo = L => {
+       const c = eC(), ids = c.ids || {}, K_ = new Set(L.map(e => e.k)), one = {}, nm = {
+        ...c.nm || {}
+       }, id = {};
+       L.forEach(e => {
+        const i = e.c + ":" + e.i;
+        one[i] = one[i] ? 0 : e;
+       });
+       let p = {
+        ...ST.evp || {}
+       }, x = {
+        ...ST.evx || {}
+       }, ch = 0;
+       for (const o of [ p, x ]) for (const k in o) if (!K_.has(k) && ids[k] && !o[k].lg) {
+        const e = one[ids[k].i];
+        if (!e || p[e.k] || x[e.k]) continue;
+        const v = o[k];
+        delete o[k];
+        o[e.k] = o === p ? {
+         ...v,
+         d: e.day,
+         h: Math.abs(v.h - ids[k].q / 4) < .01 ? e.q / 4 : v.h
+        } : e.day;
+        ch = 1;
+       }
+       if (ch) {
+        ST.evp = p;
+        ST.evx = x;
+        keepS();
+        setTimeout(draw, 0);
+       }
+       L.forEach(e => {
+        if (p[e.k] || x[e.k]) {
+         Object.assign(id, eId(e));
+         if (p[e.k]) nm[e.k] = String(e.t || "").slice(0, 80);
+        }
+       });
+       for (const k in ids) if (!id[k] && (p[k] || x[k])) id[k] = ids[k];
+       for (const k in nm) if (!p[k]) delete nm[k];
+       if (JSON.stringify([ id, nm ]) !== JSON.stringify([ ids, c.nm || {} ])) eCs({
+        ids: id,
+        nm
+       });
+      }, eAll = () => {
        if ("ok" !== eSt()) return [];
        const t = Date.now();
-       let c = eC();
-       if (!c.since) {
-        eCs({
-         since: new Date((new Date).setHours(0, 0, 0, 0)).getTime()
-        });
-        c = eC();
-       }
+       if (!eC().since) eCs({
+        since: new Date((new Date).setHours(0, 0, 0, 0)).getTime()
+       });
        if (!V.eQ || t - V.eQ.t > 45e3) {
         const on = eCal().filter(k => k.on).map(k => k.i), n_ = {};
         V.eQ = {
          t,
-         L: on.length ? eJ(() => Android.events(t - 5 * 864e5, t + 63 * 864e5)).filter(e => eOk(e, on)).sort((p, q) => p.a - q.a || p.b - q.b || (String(p.t) < String(q.t) ? -1 : 1)).filter((e, i, L) => !L.slice(0, i).some(o => o.a === e.a && o.b === e.b && eN(o.t) === eN(e.t))).map(e => {
-          const s = e.a + "-" + e.b, n = n_[s] = (n_[s] ?? -1) + 1;
+         L: on.length ? eJ(() => Android.events(t - 13.9 * 864e5, t + 63 * 864e5)).filter(e => eOk(e, on)).sort((p, q) => p.a - q.a || p.b - q.b || p.i - q.i).filter((e, i, L) => !L.slice(0, i).some(o => o.a === e.a && o.b === e.b && eN(o.t) === eN(e.t))).map(e => {
+          const s = e.a + "-" + e.b, n = n_[s] = (n_[s] ?? -1) + 1, wh = !!e.d || e.b - e.a > 432e5;
           return {
            ...e,
            k: eH(s + "-" + n),
-           day: eD(e.a),
-           q: Math.max(1, Math.round((e.b - e.a) / 9e5)),
-           up: e.a > t,
-           go: e.a <= t && e.b > t
+           day: e.d ? new Date(e.a).toISOString().slice(0, 10) : eD(e.a),
+           wh,
+           md: e.b - e.a > 9e7,
+           q: wh ? 24 : Math.max(1, Math.round((e.b - e.a) / 9e5))
           };
          }) : []
         };
-        const Z = V.eQ.L.filter(e => {
-         const v = (ST.evp || {})[e.k];
-         return v && void 0 === v.pid;
-        }).map(e => [ e.k, eG(e.t) ]).filter(([k, g]) => void 0 !== g.pid && g.sr === ST.evp[k].sr);
+        eFo(V.eQ.L);
+        const P_ = ST.evp || {}, Z = V.eQ.L.filter(e => P_[e.k] && void 0 === P_[e.k].pid).map(e => [ e.k, eG(e.t) ]).filter(([k, g]) => void 0 !== g.pid && g.sr === P_[k].sr);
         if (Z.length) {
          ST.evp = {
-          ...ST.evp
+          ...P_
          };
          Z.forEach(([k, g]) => ST.evp[k] = {
-          ...ST.evp[k],
+          ...P_[k],
           pid: g.pid
          });
          keepS();
         }
+        const D_ = V.eQ.L.filter(e => {
+         const v = (ST.evp || {})[e.k];
+         return v && !v.lg && e.b <= t;
+        });
+        if (D_.length) setTimeout(() => {
+         const n0 = (V.td.u = V.td.u || []).length;
+         D_.forEach(e => {
+          const v = (ST.evp || {})[e.k];
+          if (v && !v.lg) {
+           ST.evp = {
+            ...ST.evp,
+            [e.k]: {
+             ...v,
+             lg: 1
+            }
+           };
+           eLog(e, v.sr, "Chair" === v.sr ? "" : v.pid || "", Math.round(4 * v.h));
+          }
+         });
+         V.td.u.splice(n0);
+         keepS();
+         draw();
+        }, 0);
        }
        return V.eQ.L;
       }, eZ = ms => {
@@ -5292,28 +5346,120 @@ function planner(K9) {
        return b > a && Math.min(b, f.b) - Math.max(a, f.a) > .4 ? {
         f
        } : null;
-      }, eQ = () => {
-       const no = eC().map, seen = ST.evx || {}, P_ = ST.evp || {}, c = eC(), L = eAll().filter(e => !seen[e.k] && !(ST.pr || []).some(p => p.ev === e.k) && "-" !== no[eH(" " + eN(e.t) + " ")] && !(eF(e) || {}).same), o = {};
-       const past = L.filter(e => !e.up && !e.go && e.a >= (c.since || 0)).map(e => ({
-        ...e,
-        G: [ e ],
-        pl: P_[e.k]
-       }));
-       L.filter(e => e.up && !P_[e.k]).forEach(e => {
-        const s = eN(e.t) || e.k;
-        o[s] ? o[s].G.push(e) : o[s] = {
-         ...e,
-         G: [ e ]
+      }, eV = (e, c) => {
+       const v = (ST.evp || {})[e.k];
+       if (v) return {
+        st: "set",
+        h: v.h,
+        sr: v.sr,
+        pid: "Chair" === v.sr ? "" : v.pid || "",
+        lg: v.lg
+       };
+       const o = (ST.pr || []).find(p => p.ev === e.k);
+       if (o) return {
+        st: "set",
+        h: o.h,
+        sr: o.sr || "Admin",
+        pid: "",
+        lg: 1
+       };
+       if ((ST.evx || {})[e.k]) {
+        const b = S.bk.find(b => b.at === e.a && b.d === e.day && b.qs && "m" === String(b.id)[0]), p = b && S.p.find(p => p.id === b.p);
+        return p ? {
+         st: "set",
+         h: b.qs.reduce((a, b) => a + b, 0) / 4,
+         sr: eOf(p),
+         pid: p.id,
+         lg: 1
+        } : {
+         st: "out"
         };
-       });
-       return [ ...past, ...Object.values(o) ];
+       }
+       if ("-" === c.map[eH(" " + eN(e.t) + " ")]) return {
+        st: "out"
+       };
+       const f = eF(e) || {};
+       if (f.same) return {
+        st: "plan"
+       };
+       if (e.md) return {
+        st: "days"
+       };
+       const n = !e.wh && 1 !== e.v && e.b > (c.since || 0), g = n ? eG(e.t) : {};
+       if (g.sr && void 0 === g.pid) {
+        const B_ = eU(g.sr);
+        if (B_.length < 2) g.pid = B_.length ? B_[0].id : "";
+       }
+       return {
+        st: "open",
+        n,
+        g,
+        f: f.f
+       };
+      }, eMn = (k, v, c) => {
+       const man = "+" === k[0], a = Date.parse(v.d + "T12:00:00"), e = {
+        k,
+        day: v.d,
+        a,
+        b: v.d > now ? a : v.d === now && !man ? Date.now() + 6e4 : 0,
+        t: man ? "Added by you" : (c.nm || {})[k] || "Meeting",
+        q: Math.round(4 * v.h),
+        man: 1
+       }, pid = "Chair" === v.sr ? "" : v.pid || "";
+       return v.lg || v.d >= now ? {
+        e,
+        st: "set",
+        h: v.h,
+        sr: v.sr,
+        pid,
+        lg: v.lg
+       } : {
+        e,
+        st: "open",
+        n: 1,
+        g: {
+         sr: v.sr,
+         pid
+        }
+       };
+      }, eL9 = () => {
+       const c = eC(), L = eAll(), K_ = new Set(L.map(e => e.k)), R = L.map(e => ({
+        e,
+        ...eV(e, c)
+       }));
+       if (L.length) for (const k in ST.evp || {}) {
+        const v = ST.evp[k];
+        if ("+" !== k[0] && !v.lg && v.d >= now && !K_.has(k)) {
+         const a = Date.parse(v.d + "T12:00:00");
+         R.push({
+          e: {
+           k,
+           a,
+           b: a,
+           day: v.d,
+           t: (c.nm || {})[k] || "An event",
+           q: Math.round(4 * v.h),
+           gone: 1
+          },
+          st: "set",
+          h: v.h,
+          sr: v.sr,
+          pid: "Chair" === v.sr ? "" : v.pid || ""
+         });
+        }
+       }
+       for (const k in ST.evp || {}) {
+        const v = ST.evp[k];
+        if ("+" === k[0] && !v.lg && v.d < now && v.d >= n35Dd(now, -14)) R.push(eMn(k, v, c));
+       }
+       return R.sort((p, q) => p.e.day < q.e.day ? -1 : p.e.day > q.e.day ? 1 : p.e.a - q.e.a);
       }, eOf = p => {
        const s = SRC.filter(s => s[1] === p.cat);
        return s.length < 2 ? (s[0] || [ "" ])[0] : p.admin ? "Admin" : "Chair";
       }, eLf = p => {
-       const id = p.id, P_ = PR.find(x => x.a.o.id === id), pl = Object.values(ST.evp || {}).reduce((v, e) => v + (e.pid === id && e.d >= now ? e.h : 0), 0);
+       const id = p.id, P_ = PR.find(x => x.a.o.id === id), pl = Object.values(ST.evp || {}).reduce((v, e) => v + (e.pid === id && !e.lg && e.d >= now ? e.h : 0), 0);
        return Math.max(0, (P_ ? P_.h - P_.dn : p.st.reduce((v, s) => v + s.t.reduce((v, t) => v + (+t.h || 0), 0), 0) - Object.values(LG).flat().reduce((v, l) => v + (l.p === id ? l.q : 0), 0)) - pl);
-      }, eU = sr => S.p.filter(p => eOf(p) === sr && !(ST.hide || {})[p.id]).map(p => {
+      }, eU = sr => "Chair" === sr ? [] : S.p.filter(p => eOf(p) === sr && !(ST.hide || {})[p.id]).map(p => {
        const P_ = PR.find(x => x.a.o.id === p.id);
        return {
         id: p.id,
@@ -5331,6 +5477,10 @@ function planner(K9) {
        promotie: "phd"
       }, eK = [ "and", "new", "the", "master", "msc", "bsc", "teaching", "supervision", "research", "meeting", "own", "home", "wp" ], eG = t => {
        const c = eC().map[eH(" " + eN(t) + " ")], [s0, p0] = c && "-" !== c ? c.split("|") : [];
+       if ("Chair" === s0) return {
+        sr: s0,
+        pid: ""
+       };
        if (void 0 !== p0 && (!p0 || S.p.some(p => p.id === p0))) return {
         sr: s0,
         pid: p0
@@ -5338,7 +5488,7 @@ function planner(K9) {
        const W_ = eN(t).split(" ").map(w => eY[w] || w), at_ = p => Math.min(...[ ...eN(p.name).split(" "), eN(eNm(p.id)) ].filter(w => w.length > 1 && !eK.includes(w)).map(w => W_.indexOf(w)).filter(i => i >= 0), 99), p = S.p.filter(p => !s0 || eOf(p) === s0).map(p => [ at_(p), p ]).sort((a, b) => a[0] - b[0])[0];
        if (p && p[0] < 99) return {
         sr: eOf(p[1]),
-        pid: p[1].id
+        pid: "Chair" === eOf(p[1]) ? "" : p[1].id
        };
        if (s0) return {
         sr: s0
@@ -5363,63 +5513,51 @@ function planner(K9) {
        const a = n35Dd(now, -20);
        return Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => (v.d || v) >= a));
       }, eAd = (pid, n, e) => {
-       const i = E.IT.find(i => i.wk ? i.p && i.p.id === pid : i.id === pid), d = e.day, mine = () => S.bk.filter(b => b.p === pid && b.d === d && b.qs && "m" === String(b.id)[0]), sum = () => mine().reduce((v, b) => v + b.qs.reduce((a, b) => a + b, 0), 0), n0 = sum();
-       if (i) {
-        const a = i.id && q.A.find(a => a.o.id === i.id);
-        n22Add(i.row, n, d);
-        if (a && d < a.z.s) {
-         const z_ = ST.cx[i.id];
-         z_.o = (z_.o || 0) - (sum() - n0) / 4;
-        }
-       } else {
+       const i = E.IT.find(i => i.wk ? i.p && i.p.id === pid : i.id === pid), d = e.day, mine = () => S.bk.filter(b => b.p === pid && b.d === d && b.qs && "m" === String(b.id)[0]), sum = () => mine().reduce((v, b) => v + b.qs.reduce((a, b) => a + b, 0), 0), n0 = sum(), a = i && i.id && q.A.find(a => a.o.id === i.id);
+       if (i && n > 0) n22Add(i.row, n, d); else {
         const bk = JSON.stringify(S.bk), p = S.p.find(p => p.id === pid);
         V.td.u.push(() => change(() => {
          S.bk = JSON.parse(bk);
         }));
         change(() => {
-         const qs = [ ...Array(n >> 2).fill(4), ...3 & n ? [ 3 & n ] : [] ];
-         S.bk.push({
-          id: "m" + Date.now().toString(36) + S.bk.length,
-          d,
-          h: qs.length,
-          p: pid,
-          n: p.name,
-          t: null,
-          qs
+         if (n > 0) {
+          const qs = [ ...Array(n >> 2).fill(4), ...3 & n ? [ 3 & n ] : [] ];
+          S.bk.push({
+           id: "m" + Date.now().toString(36) + S.bk.length,
+           d,
+           h: qs.length,
+           p: pid,
+           n: p ? p.name : "",
+           t: null,
+           qs
+          });
+          return;
+         }
+         let r = -n;
+         mine().sort((x, y) => (y.at === e.a ? 1 : 0) - (x.at === e.a ? 1 : 0)).forEach(b => {
+          while (r > 0 && b.qs.length) {
+           const l = b.qs.length - 1, v = Math.min(b.qs[l], r);
+           b.qs[l] -= v;
+           r -= v;
+           if (!b.qs[l]) b.qs.pop();
+          }
+          b.h = b.qs.length;
          });
         });
        }
-       if (!n0) {
+       if (a && d < a.z.s) {
+        const z_ = ST.cx[i.id];
+        z_.o = (z_.o || 0) - (sum() - n0) / 4;
+       }
+       if (n > 0 && !n0) {
         const b = mine().pop();
         if (b) {
          b.at = e.a;
          save();
         }
        }
-      }, eL = (e, sr, pid, n) => act((e.up ? "planned " : "") + qf((e.up && !n ? e.G.reduce((v, g) => v + g.q, 0) : n * (e.up ? e.G.length : 1)) / 4) + " h " + (pid ? eNm(pid) : sr), () => {
-       V.td.u.push(eM(e.t, sr + "|" + (pid || "")));
-       const p = {
-        ...eOld(ST.evp)
-       };
-       if (e.up) {
-        e.G.forEach(g => p[g.k] = {
-         d: g.day,
-         h: (n || g.q) / 4,
-         sr,
-         pid: pid || ""
-        });
-        ST.evp = p;
-        return;
-       }
-       delete p[e.k];
-       ST.evp = p;
-       if (pid) {
-        ST.evx = {
-         ...eOld(ST.evx),
-         [e.k]: e.day
-        };
-        return eAd(pid, n, e);
-       }
+      }, eLog = (e, sr, pid, n) => {
+       if (pid) return eAd(pid, n, e);
        const id = "c" + e.k;
        ST.pr = [ ...ST.pr || [], {
         id,
@@ -5440,110 +5578,429 @@ function planner(K9) {
          at: e.a
         } ]
        };
-      }), eX = e => act("left out", () => {
-       const p = {
-        ...ST.evp || {}
+      }, eClr = e => {
+       const v = eV(e, eC()), p = {
+        ...eOld(ST.evp)
+       }, x = {
+        ...eOld(ST.evx)
        };
-       if (e.up) V.td.u.push(eM(e.t, "-"));
-       e.G.forEach(g => delete p[g.k]);
-       ST.evp = p;
-       ST.evx = {
-        ...eOld(ST.evx),
-        ...Object.fromEntries(e.G.map(g => [ g.k, g.day ]))
-       };
-      }), eA = () => {
-       const s = eSt();
-       if ("ask" === s) return eC().no ? null : {
-        ask: 1
-       };
-       if ("ok" !== s) return null;
-       const L = eQ();
-       if (!L.length) return null;
-       const e = L[0];
-       let {sr, pid} = e.pl || eG(e.t);
-       if (sr && void 0 === pid) {
-        const g = eG(e.t), B_ = eU(sr);
-        if (e.pl && g.sr === sr) pid = g.pid;
-        if (void 0 === pid && B_.length < 2) pid = B_.length ? B_[0].id : "";
+       if ("set" === v.st && v.lg) if (v.pid) eAd(v.pid, -Math.round(4 * v.h), e); else {
+        const id = "c" + e.k;
+        ST.pr = (ST.pr || []).filter(p => p.id !== id);
+        const l = {
+         ...ST.prl || {}
+        };
+        l[e.day] = (l[e.day] || []).filter(v => v.id !== id);
+        if (!l[e.day].length) delete l[e.day];
+        ST.prl = l;
        }
-       return {
-        e,
-        n: L.length,
-        sr,
-        pid,
-        nm: sr && void 0 === pid ? sr + " …" : pid ? eNm(pid) : sr,
-        cl: e.G.map(g => (eF(g) || {}).f).find(Boolean)
+       delete p[e.k];
+       delete x[e.k];
+       ST.evp = p;
+       ST.evx = x;
+      }, eSet = (e, sr, pid, n) => {
+       eClr(e);
+       if (!e.man) V.td.u.push(eM(e.t, sr + "|" + (pid || "")));
+       const lg = e.b <= Date.now(), c = eC(), nm = {};
+       for (const k in ST.evp) if ((c.nm || {})[k]) nm[k] = c.nm[k];
+       if (!e.man) eCs({
+        nm: {
+         ...nm,
+         [e.k]: String(e.t || "").slice(0, 80)
+        },
+        ids: eId(e, c.ids)
+       });
+       ST.evp = {
+        ...ST.evp,
+        [e.k]: {
+         d: e.day,
+         h: n / 4,
+         sr,
+         pid: pid || "",
+         ...lg ? {
+          lg: 1
+         } : {}
+        }
        };
-      }, eI = L => {
-       if (!L.some(k => k.on)) return "Tick a calendar to be asked about it.";
-       const n = eQ().length;
-       return (n ? 1 === n ? "One question waits in the top line." : n + " questions wait in the top line." : eAll().length ? "Nothing to ask now: every event is answered or in your plan." : "Your phone holds no events for the past 5 days and the next two months.") + (window.Android && Android.ver ? "" : " Events ahead need version 1.1 of the app.");
-      }, eW = e => e.day === now ? "today" : "on " + dl(e.day), eP = e => {
-       let n = e.pl ? Math.round(4 * e.pl.h) : e.q, ch = 0;
-       const P_ = eA() || {}, me = P_.e && P_.e.k === e.k ? P_ : {}, cl = e.G.map(g => ({
-        g,
-        f: (eF(g) || {}).f
-       })).find(v => v.f);
-       let sr = me.sr, pid = me.pid;
-       n22Sheet("Calendar", (go, shut) => {
-        const b9 = (s, fn, l, st = "") => e6("button", "", {
-         type: "button",
-         css: "flex:1;min-width:0;min-height:36px;height:auto;padding:0 2px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap;color:" + P9.t + ";background:" + P9.k + ";" + st,
+       if (lg) eLog(e, sr, pid, n);
+      }, eOut = e => {
+       eClr(e);
+       if (!e.gone && !e.man) {
+        eCs({
+         ids: eId(e, eC().ids)
+        });
+        ST.evx = {
+         ...ST.evx,
+         [e.k]: e.day
+        };
+        if (e.b > Date.now()) V.td.u.push(eM(e.t, "-"));
+       }
+      }, eTo = r => "open" === r.st && r.n, eI = L => {
+       if (!L.some(k => k.on)) return "Tick a calendar to see its events.";
+       const R = eL9(), n = R.filter(eTo).length;
+       return (!R.length ? "Your phone holds no events for the past two weeks and the next two months." : R.length + (1 === R.length ? " event" : " events") + (n ? ", " + n + " not allocated yet." : ", nothing left to allocate.")) + (window.Android && Android.ver ? "" : " Upcoming events need version 1.1 of the app.");
+      }, eDy = d => {
+       const c = eC(), R = eL9().filter(r => r.e.day === d || "days" === r.st && r.e.day <= d && eD(r.e.b - 1) >= d), K_ = new Set(R.map(r => r.e.k)), ev = {}, f = FXR[d], mk = (kd, k, t, q, o) => ({
+        kd,
+        e: {
+         k: kd + k,
+         day: d,
+         t,
+         q
+        },
+        st: "set",
+        h: q / 4,
+        ...o
+       });
+       for (const k in ST.evp || {}) {
+        const v = ST.evp[k];
+        if (v.d !== d) continue;
+        if (v.lg) {
+         const i = v.pid && "Chair" !== v.sr ? v.pid : "ac" + k;
+         ev[i] = (ev[i] || 0) + v.h;
+        }
+        if (!K_.has(k)) R.push(eMn(k, v, c));
+       }
+       if (f) {
+        const n = (ST.fxh || {})[d];
+        R.unshift(mk("cl", d, f.f, Math.round(4 * f.h), {
+         f0: f,
+         h: void 0 === n ? f.h : n,
+         nm: f.n,
+         c: f.c,
+         st: 0 === n ? "out" : "set",
+         cls: 1
+        }));
+       }
+       X9.filter(x => x.pd === d).forEach(x => R.push(mk("tk", x.key, x.g, Math.max(1, Math.round(4 * x.left)), {
+        x,
+        nm: x.pn || x.cat,
+        c: x.c
+       })));
+       X9.filter(x => x.due && (x.due === d || x.due < now && d === now)).forEach(x => R.push(mk("dl", x.key, "▲ " + x.g, Math.round(4 * x.left), {
+        x,
+        nm: x.pn || x.cat,
+        c: x.c,
+        late: x.due < now
+       })));
+       const S_ = {};
+       (LG[d] || []).forEach(l => {
+        const s = S_[l.p] = S_[l.p] || {
+         ...l,
+         q: 0
+        };
+        s.q += l.q;
+       });
+       for (const p in S_) {
+        const l = S_[p], q = Math.round(4 * (l.q - (ev[p] || 0)));
+        if (q > 0) {
+         const o = "a" === p[0] && (ST.pr || []).find(o => "a" + o.id === p);
+         R.push(mk("lg", p, o ? o.g : "Work on " + l.n, q, {
+          p,
+          nm: l.n || "Prio",
+          c: l.c
+         }));
+        }
+       }
+       return R;
+      }, eHr = (e, n) => {
+       const b = e.q / 4, L = b <= 1 ? [ .25, .5, .75, 1, 1.5, 2 ] : b <= 2 ? [ .25, .5, .75, 1, 1.5, 2, 3 ] : b <= 4 ? [ .5, 1, 1.5, 2, 2.5, 3, 4 ] : [ .5, 1, 1.5, 2, 3, 4, 5, 6 ];
+       return [ ...new Set([ ...L, b, n / 4 ]) ].sort((a, b) => a - b);
+      }, eN4 = e => (V.evh || {})[e.k] || e.q, eQs = n => [ ...Array(n >> 2).fill(4), ...3 & n ? [ 3 & n ] : [] ], ePn = (s_, go, shut) => {
+       const D = s_.day, R = D ? eDy(D) : eL9(), nm9 = (sr, pid) => pid ? eNm(pid) : sr, cC = sr => gC((SRC.find(s => s[0] === sr) || SRC[2])[1]), hm = v => Math.floor(v) + ":" + String(Math.round(v % 1 * 60)).padStart(2, "0"), b9 = (s, fn, l, st = "") => e6("button", "", {
+        type: "button",
+        css: "flex:1;min-width:0;min-height:34px;height:auto;padding:0 2px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap;color:" + P9.t + ";background:" + P9.k + ";" + st,
+        at: {
+         "aria-label": l || (Array.isArray(s) ? s.join(" ") : s)
+        },
+        on: {
+         click: fn
+        }
+       }, ...Array.isArray(s) ? [ s[0], e6("span", "", {
+        textContent: " " + s[1],
+        css: "font-weight:400;font-size:12.5px;opacity:.72"
+       }) ] : [ s ]), row = (...a) => e6("div", "", {
+        css: "display:flex;gap:5px;margin:5px 0"
+       }, ...a), on = "color:" + P9.ot + ";background:" + P9.o + ";", G_9 = "display:grid;grid-template-columns:" + (D ? "" : "60px ") + "minmax(0,1fr) 36px 78px;column-gap:6px;align-items:center;", end = (l, fn) => {
+        act(l, fn);
+        s_.op = null;
+        go();
+       }, dk = (s, v, fn, l) => {
+        const i = e6("input", "dt9", {
+         type: "date",
+         value: v || "",
          at: {
-          "aria-label": l || (Array.isArray(s) ? s.join(" ") : s)
-         },
-         on: {
-          click: fn
+          "aria-label": l
          }
-        }, ...Array.isArray(s) ? [ s[0], e6("span", "", {
-         textContent: " " + s[1],
-         css: "font-weight:400;font-size:12.5px;opacity:.72"
-        }) ] : [ s ]), row = (...a) => e6("div", "", {
-         css: "display:flex;gap:5px;margin:5px 0"
-        }, ...a), ok = (s, p) => {
-         eL(e, s, p, e.up && !ch ? 0 : n);
-         shut();
-        }, B_ = sr ? eU(sr) : [], on = "color:" + P9.ot + ";background:" + P9.o;
-        return [ e6("div", "hd8", {}, e6("b", "", {
-         textContent: e.t || "No title",
-         css: "flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
-        }), b6("Close", "dn8", shut)), e6("p", "ms9", {
-         textContent: (e.G.length > 1 ? e.G.length + " times: " + e.G.slice(0, 4).map(g => dl(g.day)).join(", ") + (e.G.length > 4 ? " and later" : "") : eT(e.a) + " to " + eT(e.b) + ", " + eW(e)) + ". From which budget?",
-         css: "margin:0 0 6px"
-        }), cl ? e6("p", "ms9", {
-         textContent: "On " + dl(cl.g.day) + " you also have " + cl.f.n + " at that time.",
-         css: "margin:0 0 6px;font-weight:600;color:" + P9.t
-        }) : null, e.G.some(g => g.q !== e.G[0].q) ? e6("p", "", {
-         textContent: qf(e.G.reduce((v, g) => v + g.q, 0) / 4) + " h in all: " + e.G.slice(0, 6).map(g => qf(g.q / 4)).join(" + "),
-         css: "margin:4px 0;text-align:center;font-weight:600;font-size:16px;color:" + P9.t
-        }) : row(b9("−¼", () => {
-         n = Math.max(1, n - 1);
-         ch = 1;
+        });
+        i.onchange = () => {
+         fn(i.value || null);
+         s_.op = null;
          go();
-        }, "a quarter less"), e6("b", "", {
-         textContent: (e.G.length > 1 ? e.G.length + " × " : "") + qf(n / 4) + " h",
-         css: "flex:1;text-align:center;white-space:nowrap;font-size:18px;align-self:center;color:" + P9.t
-        }), b9("+¼", () => {
-         n = Math.min(48, n + 1);
-         ch = 1;
-         go();
-        }, "a quarter more")), row(...SRC.map(([s, c]) => b9(s, () => {
+        };
+        return e6("label", "", {
+         css: "position:relative;flex:1.4;display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;color:" + P9.t + ";background:" + P9.k
+        }, s, i);
+       }, opk = x => {
+        shut();
+        V.td.cd = null;
+        (V.lst || pop)(x.cat);
+        if (V.l9 && V.l9.go) {
+         V.l9.op = x.key;
+         V.l9.go();
+        }
+       }, hr = (r, n) => {
+        n = Math.max(1, Math.min(96, n));
+        s_.n = n;
+        if ("cl" === r.kd) return act(qf(n / 4) + " h " + r.nm, () => {
+         ST.fxh = {
+          ...ST.fxh || {},
+          [D]: n / 4
+         };
+        });
+        if ("lg" === r.kd) return lgH(r, n);
+        V.evh = {
+         ...V.evh || {},
+         [r.e.k]: n
+        };
+        if ("set" === r.st) act(qf(n / 4) + " h " + nm9(r.sr, r.pid), () => eSet(r.e, r.sr, r.pid, n));
+       }, lgH = (r, n) => {
+        const d = n - Math.round(4 * r.h);
+        if (d) act((n ? qf(n / 4) + " h " : "removed ") + r.nm, () => {
+         if ("a" !== r.p[0]) return eAd(r.p, d, {
+          day: D,
+          a: tnow(),
+          k: ""
+         });
+         const id = r.p.slice(1), o = {
+          ...ST.prl || {}
+         };
+         o[D] = (o[D] || []).map(l => l.id === id ? {
+          ...l,
+          qs: eQs(n)
+         } : l).filter(l => l.qs.length);
+         if (!o[D].length) delete o[D];
+         ST.prl = o;
+        });
+       }, hs = r => e6("div", "", {
+        css: "display:flex;gap:4px;margin:5px 0",
+        at: {
+         role: "group",
+         "aria-label": "Hours of work"
+        }
+       }, ...("cl" === r.kd ? Array.from({
+        length: Math.max(2, Math.round(r.f0.h))
+       }, (_, i) => i + 1) : eHr(r.e, s_.n)).map(v => b9(qf(v), () => {
+        if ("+" === s_.op) {
+         s_.n = 4 * v;
+         return go();
+        }
+        hr(r, 4 * v);
+        if (s_.h || r.kd) s_.op = null;
+        go();
+       }, qf(v) + " hours", "font-size:14px;" + (Math.round(4 * v) === s_.n ? on : "")))), opn = (r, g, hh) => {
+        const e = r.e;
+        if (s_.op === e.k && s_.h === hh) s_.op = null; else Object.assign(s_, {
+         op: e.k,
+         h: hh,
+         n: "set" === r.st ? Math.round(4 * r.h) : r.kd ? Math.round(4 * (r.f0 || r).h) : eN4(e),
+         sr: "set" === r.st ? r.sr : g.sr,
+         pid: "set" === r.st ? r.pid : g.pid
+        });
+        go();
+        const x = document.querySelector("#ls9 .ed9");
+        if (x) x.scrollIntoView({
+         block: "nearest"
+        });
+       }, box9 = (t, ...a) => e6("div", "ed9", {
+        css: "scroll-margin:100px 0 70px;margin:0 -6px 6px;padding:3px 6px 4px;border-radius:" + ("+" === s_.op ? "11px" : "0 0 11px 11px") + ";background:" + mix(P9.k, P9.g, .45)
+       }, t ? e6("p", "ms9", {
+        textContent: t,
+        css: "margin:2px 0 4px;min-height:0;font-size:14px"
+       }) : null, ...a.filter(Boolean)), bud = (ok, rest) => {
+        const sr = s_.sr, B_ = sr ? eU(sr) : [];
+        return [ row(...SRC.map(([s, c]) => b9(s, () => {
          const L = eU(s);
          if (L.length < 2) return ok(s, L.length ? L[0].id : "");
-         sr = s;
-         pid = void 0;
+         s_.sr = s;
+         s_.pid = void 0;
          go();
-        }, "Category " + s, "flex:1 1 auto;padding:0 1px;font-size:12.8px;" + (s === sr ? on : "background:" + mix(gC(c), P9.g, .62))))), B_.length > 1 ? e6("div", "", {
+        }, "Category " + s, "flex:1 1 auto;padding:0 1px;font-size:12.6px;" + (s === sr ? on : "background:" + mix(gC(c), P9.g, .62) + ";")))), B_.length > 1 ? e6("div", "", {
          css: "display:flex;flex-wrap:wrap;gap:5px;margin:5px 0",
          at: {
           role: "group",
           "aria-label": "Budgets of " + sr
          }
-        }, ...B_.map(b => b9([ b.n, qf(b.left) ], () => ok(sr, b.id), b.n + ", " + qf(b.left) + " h left", "flex:1 1 22%;padding:0 6px;" + (b.id === pid ? on : "background:" + mix(gC(SRC.find(s => s[0] === sr)[1]), P9.g, 2 === b.o ? .9 : .76))))) : null, row(...B_.length > 1 ? [ b9("Other", () => ok(sr, ""), "Other " + sr, "font-weight:400;" + ("" === pid ? on : "")) ] : [], b9(e.up ? "Leave out, don’t ask again" : "Leave this one out", () => {
-         eX(e);
-         shut();
-        }, "", "flex:2;font-weight:400")) ].filter(Boolean);
+        }, ...B_.map(b => b9([ b.n, qf(b.left) ], () => ok(sr, b.id), b.n + ", " + qf(b.left) + " h left", "flex:1 1 22%;padding:0 6px;" + (b.id === s_.pid ? on : "background:" + mix(cC(sr), P9.g, 2 === b.o ? .9 : .76) + ";")))) : null, B_.length > 1 || rest ? row(...B_.length > 1 ? [ b9("Other", () => ok(sr, ""), "Other " + sr, "font-weight:400;" + ("" === s_.pid ? on : "")) ] : [], rest) : null ];
+       }, ed = r => {
+        const e = r.e, x = r.x;
+        if ("cl" === r.kd) return box9(hm(r.f0.a) + " to " + hm(r.f0.b) + " Dutch time, " + qf(r.f0.h) + " h in your plan. How many hours of work?", hs(r), row("out" !== r.st ? b9("Leave out this day", () => end("left out " + r.nm, () => {
+         ST.fxh = {
+          ...ST.fxh || {},
+          [D]: 0
+         };
+        }), "", "font-weight:400") : null, void 0 !== (ST.fxh || {})[D] ? b9("Back to " + qf(r.f0.h) + " h", () => end("back to the plan", () => {
+         const o = {
+          ...ST.fxh
+         };
+         delete o[D];
+         ST.fxh = o;
+        }), "", "font-weight:400") : null));
+        if ("tk" === r.kd) return box9("Planned on this day.", row(dk("■ Another day", D, v => pn9(x, v), "Planned day of " + x.g), b9("Take off", () => {
+         pn9(x, null);
+         s_.op = null;
+         go();
+        }, "Take " + x.g + " off this day", "font-weight:400"), b9("Open", () => opk(x), "Open " + x.g, "font-weight:400")));
+        if ("dl" === r.kd) return box9(r.late ? "This deadline has passed." : "Deadline on this day.", row(dk("▲ Another day", x.due, v => du9(x, v), "Deadline of " + x.g), b9("No deadline", () => {
+         du9(x, null);
+         s_.op = null;
+         go();
+        }, "No deadline for " + x.g, "font-weight:400"), b9("Open", () => opk(x), "Open " + x.g, "font-weight:400")));
+        const pm = row(b9("−¼", () => {
+         hr(r, s_.n - 1);
+         go();
+        }, "a quarter less"), e6("b", "", {
+         textContent: qf(s_.n / 4) + " h",
+         css: "flex:1;text-align:center;font-size:17px;align-self:center;color:" + P9.t
+        }), b9("+¼", () => {
+         hr(r, s_.n + 1);
+         go();
+        }, "a quarter more"));
+        if ("lg" === r.kd) return box9("Logged on this day.", hs(r), pm, row(b9("Remove", () => {
+         lgH(r, 0);
+         s_.op = null;
+         go();
+        }, "Remove " + e.t, "font-weight:400")));
+        const tx = e.gone ? "Not in the calendar any more." : (e.man ? "+" === e.k[0] ? "open" === r.st ? "You planned this. Is it done?" : "" : "From the calendar on your phone." : (e.wh ? "Whole day" : eT(e.a) + " to " + eT(e.b) + ", " + qf(e.q / 4) + " h in the calendar") + (r.f ? ", at the same time as " + r.f.n : "") + ".") + (s_.h ? " How many hours of work?" : ""), out = "out" === r.st ? null : b9(e.gone ? "Take it off the plan" : e.man ? "Remove" : "Leave out", () => end("left out", () => eOut(e)), "", "flex:2;font-weight:400");
+        return e.gone ? box9(tx, row(out)) : s_.h ? box9(tx, hs(r), pm) : box9(tx, hs(r), ...bud((s, p) => end(qf(s_.n / 4) + " h " + nm9(s, p), () => eSet(e, s, p, s_.n)), out));
+       };
+       let d0 = "";
+       const cells = R.flatMap(r => {
+        const e = r.e, op = s_.op === e.k, g = r.g || {}, q9 = "plan" === r.st || "days" === r.st, dim = q9 || "out" === r.st || "open" === r.st && !r.n, nw = !D && e.day !== d0;
+        d0 = e.day;
+        const lb = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : "out" === r.st ? "Left out" : "plan" === r.st ? "In plan" : "days" === r.st ? "Several days" : void 0 !== g.pid ? nm9(g.sr, g.pid) + " ?" : g.sr ? g.sr + " ?" : "Choose", c = "set" === r.st ? r.c || cC(r.sr) : g.sr ? cC(g.sr) : null, fixh = q9 || e.gone || "tk" === r.kd || "dl" === r.kd || e.wh && "set" !== r.st, kids = [ D ? null : e6("span", "", {
+         textContent: nw ? e.day === now ? "Today" : wd(e.day).slice(0, 2) + " " + n32Dt(e.day) : "",
+         css: "font-size:13px;white-space:nowrap;color:" + (e.day === now ? P9.t : P9.s) + (e.day === now ? ";font-weight:600" : "")
+        }), e6("span", "", {
+         textContent: e.t || "No title",
+         css: "display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.14;padding:3px 0;font-size:14.5px;color:" + (dim ? P9.s : P9.t) + (dim ? "" : ";font-weight:600")
+        }), fixh ? e6("span", "", {
+         textContent: e.gone || r.kd ? qf(r.h) : "",
+         css: "text-align:center;font-size:14px;color:" + P9.s
+        }) : e6("button", "hr9", {
+         type: "button",
+         textContent: qf("set" === r.st || r.kd ? r.h : eN4(e) / 4),
+         css: "position:relative;z-index:1;width:100%;min-height:25px;height:25px;border-radius:8px;text-align:center;font-size:14px;font-weight:" + (dim ? 400 : 600) + ";color:" + (dim ? P9.s : op && s_.h ? P9.ot : P9.t) + ";background:" + (op && s_.h ? P9.o : dim ? "none" : P9.k),
+         at: {
+          "aria-label": "Hours of " + (e.t || "No title") + ", " + dl(e.day)
+         },
+         on: {
+          click: () => opn(r, g, 1)
+         }
+        }), e6("span", "", {
+         textContent: lb,
+         css: "display:block;box-sizing:border-box;height:25px;line-height:25px;border-radius:8px;padding:0 3px;text-align:center;overflow:hidden;white-space:nowrap;font-size:" + ("days" === r.st ? 12 : 13) + "px;" + ("set" === r.st ? "font-weight:600;color:" + P9.t + ";background:" + mix(c, P9.g, .42) : dim ? "color:" + P9.s : c ? "font-weight:600;color:" + P9.t + ";box-shadow:inset 0 0 0 1.5px " + mix(c, P9.g, .25) : "font-weight:600;color:" + P9.t + ";background:" + P9.k)
+        }) ].filter(Boolean), css = G_9 + "width:100%;min-height:" + (D ? 35 : 33) + "px;height:auto;text-align:left;border-radius:0;" + (nw ? "border-top:1px solid " + mix(P9.t, P9.g, .87) + ";" : "");
+        kids.forEach(k => {
+         if ("BUTTON" !== k.tagName) k.style.pointerEvents = "none";
+        });
+        return [ e6("div", "rw9", {
+         css: "position:relative;" + css + (op ? "background:" + mix(P9.k, P9.g, .45) + ";margin:0 -6px;padding:0 6px;width:calc(100% + 12px);border-radius:11px 11px 0 0;" : ""),
+         at: {
+          "data-d": e.day,
+          "data-st": r.st + (r.n ? "" : "-")
+         }
+        }, ...q9 ? [] : [ e6("button", "", {
+         type: "button",
+         css: "position:absolute;inset:0;width:100%;height:100%;min-height:0;background:none",
+         at: {
+          "aria-expanded": op && !s_.h ? "true" : "false",
+          "aria-label": (e.t || "No title") + ", " + dl(e.day) + ", " + ("open" === r.st ? "not allocated" : lb)
+         },
+         on: {
+          click: () => opn(r, g, 0)
+         }
+        }) ], ...kids), op ? ed(r) : null ].filter(Boolean);
        });
+       const sg = R.filter(r => eTo(r) && void 0 !== r.g.pid && !r.f), op_ = R.filter(eTo).length, bg_ = "position:sticky;z-index:2;background:" + P9.g + ";margin:0 -2px;padding:0 2px;", pl = R.filter(r => "set" === r.st && !r.lg && (!r.kd || "tk" === r.kd || "cl" === r.kd) && (D >= now || "cl" === r.kd)).reduce((v, r) => v + r.h, 0), dn = (LG[D] || []).reduce((v, l) => v + l.q, 0), mv = n => () => {
+        s_.day = n35Dd(D, n);
+        s_.op = null;
+        go();
+       }, ar = (s, n, l) => b9(s, mv(n), l, "flex:none;width:34px;font-size:19px;background:none"), tt = D ? [ D === now ? "Today" : dl(D), [ dn ? qf(dn) + " h done" : "", pl ? qf(pl) + " h " + (D < now ? "in class" : "planned") : "" ].filter(Boolean).join(", ") || "Nothing yet" ] : [ "Events", op_ ? op_ + " to allocate" : "All allocated" ];
+       return [ e6("div", "", {
+        css: bg_ + "top:-10px;padding-top:10px;margin-top:-10px"
+       }, e6("div", "hd8", {}, e6("b", "", {
+        textContent: tt[0],
+        css: "white-space:nowrap"
+       }), e6("span", "", {
+        textContent: tt[1],
+        css: "flex:1;min-width:0;margin-left:9px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:" + P9.s
+       }), ...D ? [ ar("‹", -1, "The day before"), ar("›", 1, "The day after") ] : [], b6("Close", "dn8", shut)), R.length ? e6("div", "", {
+        css: G_9 + "min-height:22px;font-size:12.5px;color:" + P9.s
+       }, D ? null : e6("span", "", {
+        textContent: "Day"
+       }), e6("span", "", {
+        textContent: D ? "What" : "Event"
+       }), e6("span", "", {
+        textContent: "Hours",
+        css: "text-align:center"
+       }), e6("span", "", {
+        textContent: "Budget",
+        css: "text-align:center"
+       })) : null), ...R.length || D ? cells : [ e6("p", "ms9", {
+        textContent: eI(eCal())
+       }) ], D ? "+" === s_.op ? box9((D > now ? "Planned as squares" : "Logged as dots") + " on this day. From which budget?", hs({
+        e: {
+         q: s_.n
+        }
+       }), ...bud((s, p) => end((D > now ? "planned " : "") + qf(s_.n / 4) + " h " + nm9(s, p), () => {
+        const a = Date.parse(D + "T12:00:00");
+        eSet({
+         k: "+" + Date.now().toString(36),
+         day: D,
+         a: D === now ? tnow() : a,
+         b: D > now ? a : 0,
+         man: 1
+        }, s, p, s_.n);
+       }), b9("Cancel", () => {
+        s_.op = null;
+        go();
+       }, "", "font-weight:400"))) : row(b9("+ Add hours", () => {
+        Object.assign(s_, {
+         op: "+",
+         h: 0,
+         n: 4,
+         sr: null,
+         pid: void 0
+        });
+        go();
+       }, "", "margin-top:3px")) : null, D && D <= now && "+" !== s_.op ? e6("div", "", {
+        css: "display:flex;gap:4px;margin:7px 0 2px;align-items:center",
+        at: {
+         role: "group",
+         "aria-label": "Log on a task"
+        }
+       }, ...[ [ "Priority", "Priority" ], ...V.sk.CN.map(c => [ c.n, c.cat ]) ].map(([n, cat]) => b9(n, () => {
+        shut();
+        V.td.cd = D === now ? null : D;
+        draw();
+        (V.lst || pop)(cat);
+       }, "Tasks of " + n, "flex:1 1 auto;padding:0 1px;font-size:12.6px;background:" + mix("Priority" === cat ? PRC : gC(cat), P9.g, .62)))) : null, sg.length ? e6("div", "", {
+        css: bg_ + "bottom:-16px;padding:7px 2px 14px;margin-bottom:-16px"
+       }, b9(1 === sg.length ? "Allocate the one suggested" : "Allocate the " + sg.length + " suggested", () => end(sg.length + (1 === sg.length ? " event" : " events"), () => sg.forEach(r => eSet(r.e, r.g.sr, r.g.pid, eN4(r.e)))), "", "width:100%;min-height:38px;font-size:15px;" + on)) : null ].filter(Boolean);
+      }, eT9 = d => {
+       const s_ = {
+        op: null,
+        h: 0,
+        day: d || null
+       };
+       n22Sheet(d ? "Day" : "Events", (go, shut) => {
+        V.evg = go;
+        return V.sk.ePn(s_, go, shut);
+       });
+       if (d) return;
+       const el = document.getElementById("ls9"), A = [ ...el.querySelectorAll(".rw9") ], x = A.find(x => "open" === x.dataset.st) || A.find(x => x.dataset.d >= now), y = A.find(x => x.dataset.d >= now), z = x && y ? x.offsetTop < y.offsetTop ? x : y : x || y;
+       if (z) el.scrollTop = Math.max(0, z.offsetTop - 62);
       }, clr9 = () => {
        const a = n35Dd(now, -6), in9 = d => "string" === typeof d && d >= a && d <= now, h_ = Object.keys(LG).filter(in9).reduce((v, d) => v + LG[d].reduce((s, l) => s + l.q, 0), 0), W_ = (ST.win || []).filter(w => in9(w.d)), O_ = (ST.pr || []).filter(e => in9(e.dn) && !e.cal);
        return {
@@ -5556,6 +6013,17 @@ function planner(K9) {
          });
          for (const d in ST.prl || {}) if (in9(d)) delete ST.prl[d];
          {
+          const E_ = Object.entries(ST.evp || {}).filter(([k, v]) => v.lg && in9(v.d));
+          if (E_.length) {
+           ST.evp = {
+            ...ST.evp
+           };
+           E_.forEach(([k]) => delete ST.evp[k]);
+           ST.evx = {
+            ...ST.evx || {},
+            ...Object.fromEntries(E_.map(([k, v]) => [ k, v.d ]))
+           };
+          }
           const C_ = (ST.pr || []).filter(e => e.cal && in9(e.dn));
           if (C_.length) {
            ST.evx = {
@@ -5687,7 +6155,7 @@ function planner(K9) {
           textContent: t,
           css: "margin:0 0 4px"
          });
-         if ("ask" === s) return [ H, p("The top line can ask where the hours of your meetings go. The titles stay on this phone."), row(bt9("Allow", () => {
+         if ("ask" === s) return [ H, p("Sync events, in the top line, lists your meetings so that their hours can come from a budget. The titles stay on this phone."), row(bt9("Allow", () => {
           eCs({
            no: 0
           });
@@ -5695,7 +6163,7 @@ function planner(K9) {
           shut();
          })) ];
          const L = eCal();
-         return [ H, p(L.length ? "Each event is asked about when it is booked, and again when it is over. The titles stay on this phone." : "There is no calendar on this phone."), ...L.map(k => row(e6("button", "", {
+         return [ H, p(L.length ? "Sync events, in the top line, lists what is in the ticked calendars. The titles stay on this phone." : "There is no calendar on this phone."), ...L.map(k => row(e6("button", "", {
           type: "button",
           textContent: (k.on ? "✓  " : "") + k.n + (k.o && k.o !== k.n && !/group\.calendar/.test(k.o) ? ", " + k.o : ""),
           css: "flex:1;min-width:0;min-height:36px;height:auto;padding:4px 10px;text-align:left;border-radius:10px;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;color:" + (k.on ? P9.ot : P9.t) + ";background:" + (k.on ? P9.o : P9.k),
@@ -5946,7 +6414,9 @@ function planner(K9) {
        FX,
        DU,
        cnt9,
-       eA
+       eL9,
+       eSt,
+       ePn
       };
       f({
        ...o,
@@ -6024,13 +6494,9 @@ function planner(K9) {
        HH,
        lst,
        pl9,
-       eA,
-       eP,
-       eL,
-       eX,
-       eCs,
-       eB,
-       eNm,
+       eSt,
+       eL9,
+       eT9,
        SRC,
        gC,
        dOn_: dOn,
@@ -6039,7 +6505,7 @@ function planner(K9) {
         T.forEach((k, i) => unit(k, a + (i % f.c + .5) * f.p, b + ch / 2 + (Math.floor(i / f.c) - (R - 1) / 2) * f.p, .45 * f.p));
        }
       });
-     }), PRI = (nw, vr = 1, st = "tree", lv = 0) => SP(({x, y, w, h, m, Wt, ink, t, now, sA, wd, md, brk, FX, LG, CN, LT, th, Zn, fT, toks, unit, pop, popD, PR, dots, nmT2, wr_, AD, DU, PL_, PH, AH, popP, popR, set9, dws, add, edT, delT, PB, cnt9, X9, HOT, HH, lst, pl9, eA, eP, eL, eX, eCs, eB, SRC, gC}) => {
+     }), PRI = (nw, vr = 1, st = "tree", lv = 0) => SP(({x, y, w, h, m, Wt, ink, t, now, sA, wd, md, brk, FX, LG, CN, LT, th, Zn, fT, toks, unit, pop, popD, PR, dots, nmT2, wr_, AD, DU, PL_, PH, AH, popP, popR, set9, dws, add, edT, delT, PB, cnt9, X9, HOT, HH, lst, pl9, eSt, eL9, eT9}) => {
       V.sk.pri = 1;
       V.lv = lv;
       V.lst = lv ? lst : null;
@@ -6350,7 +6816,7 @@ function planner(K9) {
         Y += 4;
        });
       };
-      const rd = /ready/.test(V.d34 || "") ? V.d34 : "", msg = V.di && V.di !== V.d34 ? V.di : "";
+      const rd0 = /ready/.test(V.d34 || "") ? V.d34 : "", msg = V.di && V.di !== V.d34 ? V.di : "";
       if (msg && V.dS !== msg) {
        V.dS = msg;
        clearTimeout(V.dT);
@@ -6505,6 +6971,7 @@ function planner(K9) {
        t(s, a, b1 - .33 * s9, z, "#111318", 600, "center");
       };
       const xR = x0 + WW, uD = (V.td.u || []).length > 0, ym = yt + th_ / 2, LT_ = qf(LT + AH), wl = mW(LT_, 17, 600);
+      const ev9 = !V.yr && Math.abs(V.sr || 0) < .4 && !!eSt(), evn = ev9 && "ok" === eSt() ? eL9().filter(r => "open" === r.st && r.n).length : 0, evl = "Sync events", evw = mW(evl, 12.5, 600) + 16 + (evn ? mW(" " + evn, 12.5, 400) + 3 : 0), rx = x0 + 20 + wl + mW("h left", 12.5, 400), rm = ev9 ? xR - 46 - 42 - (uD ? 41 : 6) - evw - 8 - rx : 999, rd = [ rd0, rd0 && rd0.replace(" for you", "") ].find(s => s && mW(s, 12.5, 600) <= rm) || "";
       t(LT_, x0 + 3, ym, 17, Wt, 600);
       t("h left", x0 + 8 + wl, ym + 1, 12.5, ink(.3), 400);
       if (Math.abs(V.sr || 0) > .4 && cal && !V.yr) {
@@ -6538,30 +7005,21 @@ function planner(K9) {
         k: "undo"
        };
       }
-      if (cal && !V.yr && Math.abs(V.sr || 0) < .4) {
-       const P = eA();
-       if (P) {
-        const xe = uD ? yk9 - 41 : yk9 - 6, w_ = xe - x0, cg = P.sr ? gC(SRC.find(e => e[0] === P.sr)[1]) : null, lb = P.ask ? "Allow" : P.cl ? "With " + P.cl.n + "?" : P.e.up ? (P.e.G.length > 1 ? P.e.G.length + " × " : "") + (P.nm || "Plan in …") : P.nm && void 0 === P.pid ? P.nm : (P.sr ? P.nm + " " : "") + qf((P.e.pl ? 4 * P.e.pl.h : P.e.q) / 4) + " h" + (P.sr ? "" : " to …"), kw = mW(lb, 12.5, 600) + 14, kx = xe - 22 - kw, nm = P.ask ? "Hours from your calendar?" : (P.e.up ? n32Dt(P.e.day) + " " : "") + eB(P.e.t), pl = P.n > 1 && mW(nm, 12.5, 600) < kx - x0 - 40 ? "+" + (P.n - 1) : "", pw = pl ? mW(pl, 12, 400) + 5 : 0;
-        box(x0 - 4, yt - 4, w_ + 8, th_ + 7, T9.bg || "#0a0b0e", 0);
-        box(x0, yt - 1, w_, th_ + 1, cg ? m(c9(cg), T9.k1 || .72) : T9.day || ink(.88), 7);
-        ff(nm, x0 + 8, ym + .5, 13, Wt, 600, kx - x0 - 15 - pw);
-        if (pl) t(pl, kx - 6, ym + .5, 12, ink(.25), 400, "right");
-        box(kx, yt + 1, kw, th_ - 3, T9.me || ink(.2), 6);
-        t(lb, kx + kw / 2, ym + .3, 12.5, T9.mt || "#ffffff", 600, "center");
-        [ [ -1, -1, 1, 1 ], [ -1, 1, 1, -1 ] ].forEach(([a, b, c, d]) => seg(xe - 11 + 3.6 * a, ym + 3.6 * b, xe - 11 + 3.6 * c, ym + 3.6 * d, Wt, 1.5));
-        Zn(x0, yt - 8, kx - x0 - 2, th_ + 14, P.ask ? () => {
+      if (ev9) {
+       const xe = uD ? yk9 - 41 : yk9 - 6, px = xe - evw;
+       box(px, yt - 1, evw, th_ + 1, evn ? T9.me || ink(.2) : T9.day || ink(.88), 7);
+       t(evl, px + 8, ym + .5, 12.5, evn ? T9.mt || "#ffffff" : Wt, 600);
+       if (evn) t("" + evn, xe - 8, ym + .5, 12.5, m(T9.mt || "#ffffff", .25), 400, "right");
+       Zn(px - 4, yt - 8, evw + 5, th_ + 14, () => {
+        if ("ask" === eSt()) {
+         V.evo = 1;
          Android.calAsk();
-        } : () => eP(P.e), "evt");
-        Zn(kx - 2, yt - 8, kw + 3, th_ + 14, P.ask ? () => {
-         Android.calAsk();
-        } : P.sr && void 0 !== P.pid && !P.cl ? () => eL(P.e, P.sr, P.pid, P.e.up ? 0 : P.e.pl ? Math.round(4 * P.e.pl.h) : P.e.q) : () => eP(P.e), "evk");
-        Zn(xe - 21, yt - 8, 21, th_ + 14, P.ask ? () => {
-         eCs({
-          no: 1
-         });
-         draw();
-        } : () => eX(P.e), "evx");
-       }
+        } else eT9();
+       }, "evs");
+      }
+      if (V.evo && "ok" === eSt()) {
+       V.evo = 0;
+       setTimeout(() => eT9(), 60);
       }
       if (!cal) {
        pages9();
@@ -6613,7 +7071,7 @@ function planner(K9) {
          const R = run(o, dat(r, i + 1)), cL = L || !i && run(dat(r - 1, nc - 1), o), cR = R || i === nc - 1 && run(o, dat(r + 1, 0)), x1 = L ? a : a + h2, x2 = R ? a + cw + .4 : a + cw - h2;
          X.beginPath();
          X.roundRect(x1, Y + h2, x2 - x1, rh - g9, [ cL ? 0 : 6, cR ? 0 : 6, cR ? 0 : 6, cL ? 0 : 6 ]);
-         X.fillStyle = m(c9(e.c), T9.light ? .8 : .76);
+         X.fillStyle = m(c9(e.c), (T9.light ? .8 : .76) - (e.ab ? .13 : 0));
          X.fill();
         } else if (me || !past || T.length) box(a + h2, Y + h2, cw - g9, rh - g9, me ? T9.me || ink(.76) : d2 || brk(d) ? T9.we || ink(.965) : T9.day || ink(.925), 6);
         const xl = a + 1.5 * g9 + .3, xr = a + cw - 1.5 * g9, w4 = cw - 3 * g9, dd = d2 && now === d2 ? d2 : d, s = 1 === md(dd) ? n32Dt(dd) : r !== rT ? "" + md(dd) : wd(dd).slice(0, 2) + " " + md(dd), nb = me || 1 === md(dd), yl = Y + 1.5 * g9 + hd9 / 2, z8 = .8 * zz, nm = e && !L && mW(s, zz, nb ? 600 : 400) + mW(e.n, z8, 600) + 4 < w4 ? e.n : "";
