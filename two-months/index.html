@@ -286,6 +286,57 @@ const SY9 = window.SY9 = (() => {
   }
   const hand = () => 'intent://link#Intent;scheme=twomonths;package=io.github.mhpbreugem.twomonths;S.key=' + encodeURIComponent(get('token')) + ';S.repo=' + encodeURIComponent(get('repo') || '') + ';end';
 
+  /* ---- changes to his plan that come with a new version ----
+     The page is public and his plan is not, so such a change is sealed: it is encrypted, and the key is a text that only stands in his own plan.
+     With another plan nothing opens and nothing happens. Each change is made once */
+  const SEALED = [{ n: "admin-1", c: [["T1yG9L3RaWXHKoEN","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"],["wO7Rj/j0wiF7YOzb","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"],["xEN1KcVlZzp8umEZ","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"],["euyLPY9CFVEwn/8y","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"]] }];
+  const step = (o, k) => Array.isArray(o) && plain(k) ? o.find(e => e && e.id === k.id) : o == null ? undefined : o[k];
+  const at_ = (o, path) => path.slice(0, -1).reduce(step, o);
+  const ACT = {
+    set: (o, [path, v]) => { const p = at_(o, path); if (p) p[path[path.length - 1]] = v; },
+    del: (o, [path]) => { const p = at_(o, path); if (p) delete p[path[path.length - 1]]; },
+    before: (o, [path, a, b]) => { const l = path.reduce(step, o); if (!Array.isArray(l)) return; const i = l.findIndex(e => e.id === a); if (i < 0 || !l.some(e => e.id === b)) return; const [e] = l.splice(i, 1); l.splice(l.findIndex(e => e.id === b), 0, e); },
+    swap: (o, [path, a, b]) => { const p = at_(o, path), l = p && p[path[path.length - 1]]; if (Array.isArray(l)) l.forEach((v, i) => { if (v === a) l[i] = b; }); },
+    /* one project goes up in another: open tasks become tasks of the other one, hours that were logged go along */
+    merge: (o, [from, into, sr]) => {
+      const P = o.hours.p, F = P.find(p => p.id === from), T = P.find(p => p.id === into), w = o.own, L = o.plan.plan, pl = L.find(p => p.id === from); if (!F || !T) return;
+      const dn = ((w.cx || {})[from] || {}).d || {}, te = (w.te || {})[from] || {}, add = [];
+      if (pl) pl.g.forEach(s => s[1].forEach(t => { if (!dn[t[2]] && !(te.rm || []).includes(t[2])) add.push([t[2], t[1], (te.du || {})[t[2]] ?? t[7], (te.pd || {})[t[2]]]); }));
+      (te.ad || []).forEach(t => { if (!dn[t.g] && !(te.rm || []).includes(t.g)) add.push([t.g, t.h, (te.du || {})[t.g], (te.pd || {})[t.g]]); });
+      w.pr = [...(w.pr || []), ...add.map(([g, h, due, pd], i) => ({ id: 'u' + from + i, g, h, due: due || null, pd: pd || null, cat: T.cat, pid: into, pn: T.name, sr, ug: false }))];
+      (w.win || []).forEach(e => { if (e.id === from) { e.id = into; e.n = T.name; } });
+      for (const k in w.evp || {}) if (w.evp[k].pid === from) w.evp[k].pid = into;
+      T.st = [...T.st, ...F.st]; o.hours.p = P.filter(p => p !== F); o.hours.bk.forEach(b => { if (b.p === from) b.p = into; });
+      o.plan.plan = L.filter(p => p !== pl); ['cx', 'te'].forEach(k => { if (w[k]) delete w[k][from]; }); ['groups', 'stages'].forEach(k => { if (o.plan[k]) delete o.plan[k][from]; });
+    },
+    /* a source that became a project: its hours are hours of that project from now on */
+    source: (o, [from, sr, pid]) => {
+      const w = o.own, n = (o.hours.p.find(p => p.id === pid) || {}).name; if (!n) return; w.evp = { ...(w.evp || {}) };
+      (w.pr || []).forEach(e => {
+        if (e.sr !== from || e.pid) return; Object.assign(e, { sr, pid, pn: n }); if (!e.cal) return;
+        for (const d in w.prl || {}) { w.prl[d] = w.prl[d].filter(l => { if (l.id !== e.id) return true; o.hours.bk.push({ id: 'mu' + e.id, d, h: l.qs.length, p: pid, n, t: null, qs: l.qs, at: l.at }); return false; }); if (!w.prl[d].length) delete w.prl[d]; }
+        w.evp[e.ev] = { d: e.dn, h: e.h, sr, pid, lg: 1 }; e.gone = 1;
+      });
+      w.pr = (w.pr || []).filter(e => !e.gone);
+      for (const k in w.evp) if (w.evp[k].sr === from) Object.assign(w.evp[k], { sr, pid });
+    },
+  };
+  async function update() {
+    const o = local(); if (!good(o) || !globalThis.crypto || !crypto.subtle) return; let ch = 0;
+    const raw = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    for (const u of SEALED) {
+      if ((o.own.up9 || []).includes(u.n)) continue;
+      find: for (const p of o.plan.plan) for (const c of p.y ? u.c : []) try {
+        const k = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode('two-' + u.n + '|' + p.y)), 'AES-GCM', false, ['decrypt']);
+        const ops = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw(c[0]) }, k, raw(c[1])))), t = JSON.parse(JSON.stringify(o));
+        ops.forEach(([a, ...v]) => ACT[a](t, v)); t.own.up9 = [...(t.own.up9 || []), u.n];
+        if (good(t)) { Object.assign(o, t); ch = 1; }
+        break find;
+      } catch (e) { /* not the key */ }
+    }
+    if (ch) { put('old', JSON.stringify(local())); store(o); }
+  }
+
   /* first time, or without a token: one tap when another app is linked already, else a token */
   function door(start) {
     const D = document.createElement('main'), o_ = other(); D.id = 'door';
@@ -301,7 +352,7 @@ const SY9 = window.SY9 = (() => {
     $('dr').value = get('repo') || '';
     const links = () => { const [o, n] = $('dr').value.trim().split('/'); $('d1').href = 'https://github.com/new?name=' + encodeURIComponent(n || 'planner-data') + '&visibility=private'; $('d2').href = n ? 'https://github.com/settings/personal-access-tokens/new?name=Two+months&description=Planner+data&contents=write&expires_in=366' + (o ? '&target_name=' + encodeURIComponent(o) : '') : 'https://github.com/settings/tokens/new?scopes=gist&description=Two+months'; };
     links(); $('dr').oninput = links;
-    const enter = o => { if (!store(o)) return say('This browser does not let me save. Turn off private browsing.'); D.remove(); start(); };
+    const enter = async o => { if (!store(o)) return say('This browser does not let me save. Turn off private browsing.'); D.remove(); await start(); later(300); };
     const go = async (t, r_) => {
       const r = t ? r_ || '' : $('dr').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/+$|\.git$/g, ''); t = t || $('dt').value.trim();
       if (r && !/^[\w.-]+\/[\w.-]+$/.test(r)) return say('Write the repository as name/repository.');
@@ -311,9 +362,9 @@ const SY9 = window.SY9 = (() => {
       try {
         if (r) { const i = await api('/repos/' + r); if (!i.private) throw Object.assign(new Error('public'), { say: 'That repository is public: everybody could read your plan. Make it private first.' }); }
         const f = await load();
-        if (f.data && good(f.data)) { const here = local(), o = good(here) ? merge(good(read('base')) ? read('base') : null, here, f.data) : f.data; if (!good(here)) put('base', JSON.stringify(f.data)); enter(o); later(300); return; }
+        if (f.data && good(f.data)) { const here = local(), o = good(here) ? merge(good(read('base')) ? read('base') : null, here, f.data) : f.data; if (!good(here)) put('base', JSON.stringify(f.data)); enter(o); return; }
         if (f.data) throw Object.assign(new Error('file'), { say: 'The file ' + FILE + ' there is not a plan of this app.' });
-        if (ready()) { enter(local()); later(300); return; }
+        if (ready()) { enter(local()); return; }
         return paste();
       } catch (e) {
         put('token', null);
@@ -325,13 +376,14 @@ const SY9 = window.SY9 = (() => {
     $('dg').onclick = () => go(); $('dt').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
     function paste() {
       D.innerHTML = '<h1>Bring your plan</h1><p>There is no plan on your GitHub yet. In the Claude version tap the three dots, then Copy. Paste it here.</p><textarea id="dp" rows="6" aria-label="Your plan"></textarea><button id="dg">Start</button><p id="dm" role="status"></p>';
-      $('dg').onclick = () => { let o = null; try { o = JSON.parse($('dp').value.trim()); } catch (e) { return say('The text is not complete. Copy it again.'); } if (!good(o)) return say('That is not a copy from the planner.'); enter(o); later(300); };
+      $('dg').onclick = () => { let o = null; try { o = JSON.parse($('dp').value.trim()); } catch (e) { return say('The text is not complete. Copy it again.'); } if (!good(o)) return say('That is not a copy from the planner.'); enter(o); };
     }
   }
 
-  function start(run) {
+  function start(run_) {
+    const run = p => update().catch(() => {}).then(() => { run_(read('plan')); });
     const own = window.DATA9; if (own && good(own) && !ready()) store(own);
-    if (ready() && (get('token') || own)) { run(read('plan')); sync(); } else door(() => run(read('plan')));
+    if (ready() && (get('token') || own)) run().then(sync); else door(() => run());
   }
   return { get, put, start, dirty, box, sync, merge, says, later };
 })();
@@ -4948,7 +5000,11 @@ function planner(K9) {
        ...x,
        pd: x.pd && x.pd >= now ? x.pd : null,
        hot: x.ug || !!x.dz && x.dz <= lim
-      })), SRC = [ [ "Research", "Research" ], [ "Teaching", "Teaching" ], [ "Admin", "Chair & Admin" ], [ "Chair", "Chair & Admin" ], [ "Chores", "Chores" ], [ "Personal", "Personal" ] ], eNm = id => {
+      })), SRC = [ [ "Research", "Research" ], [ "Teaching", "Teaching" ], [ "Admin", "Chair & Admin" ], [ "Chores", "Chores" ], [ "Personal", "Personal" ] ], chP = S.p.find(p => "Chair" === p.name), nzC = v => v && "Chair" === v.sr ? {
+       ...v,
+       sr: "Admin",
+       pid: v.lg ? "" : chP ? chP.id : ""
+      } : v, eNm = id => {
        const p = PR.find(p => p.a.o.id === id), s = S.p.find(p => p.id === id);
        return p ? p.n : s ? s.name.length < 9 ? s.name : c8P(s.name) : "";
       }, eB = t => String(t || "").split(/\s+[—–|-]+\s+|:\s|\/|\s\(/)[0].trim() || "No title", PB = (() => {
@@ -4959,10 +5015,7 @@ function planner(K9) {
        const T_ = {};
        if (ST.evp && V.eQ) V.eQ.L.forEach(e => T_[e.k] = eB(e.t).split(/\s+/)[0]);
        for (const k in ST.evp || {}) {
-        const e_ = ST.evp[k], e = "Chair" === e_.sr ? {
-         ...e_,
-         pid: ""
-        } : e_;
+        const e = nzC(ST.evp[k]);
         if (e.lg || e.d < now || !SRC.some(s => s[0] === e.sr)) continue;
         const cat = SRC.find(s => s[0] === e.sr)[1];
         (o[e.d] = o[e.d] || []).push({
@@ -5111,7 +5164,14 @@ function planner(K9) {
        if ("own" === x.k) act("delete " + x.g.slice(0, 16), () => {
         ST.pr = ST.pr.filter(v => v.id !== x.key);
        }); else delT(x.pid, x.g0);
-      }, src9 = (n, pj) => {
+      }, prj = id => PR.find(p => p.a.o.id === id) || (id && S.p.some(p => p.id === id) ? {
+       a: {
+        o: {
+         id
+        }
+       },
+       n: eNm(id)
+      } : void 0), src9 = (n, pj) => {
        const e = SRC.find(e => e[0] === n) || SRC[2];
        return {
         cat: e[1],
@@ -5149,7 +5209,7 @@ function planner(K9) {
          ug: 0,
          pj: null,
          on: 0,
-         sr: ST.sr9 || "Admin",
+         sr: SRC.some(s => s[0] === ST.sr9) ? ST.sr9 : "Admin",
          sp: null
         }
        }, pr = "Priority" === cat;
@@ -5291,7 +5351,7 @@ function planner(K9) {
           act("from " + n, () => {
            ST.pr = ST.pr.map(v => v.id === x.key ? {
             ...v,
-            ...src9(n, k.PR.find(e => e.a.o.id === p))
+            ...src9(n, prj(p))
            } : v);
           });
           go();
@@ -5310,7 +5370,15 @@ function planner(K9) {
          textContent: r_ || "",
          css: "font-weight:400;font-size:13.5px;margin-left:8px;flex:1;white-space:pre-wrap"
         }), m9 || null), src = (v, p, fn) => {
-         const q = SRC.find(e => e[0] === v), c_ = n => gC(SRC.find(e => e[0] === n)[1]), P_ = q && /^[TR]/.test(v) ? k.PR.filter(p => p.cat === q[1]) : [];
+         const q = SRC.find(e => e[0] === v), c_ = n => gC(SRC.find(e => e[0] === n)[1]), P_ = q && /^[TRA]/.test(v) ? [ ...k.PR.filter(p => p.cat === q[1]), ...k.IT.filter(i => i.wk && i.cat === q[1] && i.p).map(i => ({
+          a: {
+           o: {
+            id: i.p.id
+           }
+          },
+          n: eNm(i.p.id),
+          c: i.c
+         })) ] : [];
          return e6("div", "", {
           at: {
            role: "group",
@@ -5373,7 +5441,7 @@ function planner(K9) {
             h: np.h,
             due: np.due,
             pd: np.pd || null,
-            ...pr ? src9(np.sr, k.PR.find(p => p.a.o.id === np.sp)) : {
+            ...pr ? src9(np.sr, prj(np.sp)) : {
              cat,
              pid: pjx,
              pn: P_ ? P_.n : "",
@@ -5469,11 +5537,15 @@ function planner(K9) {
         }
         if (1 === lv) return [ head, day, frm(), ...[ ...new Set(X.filter(lo9).map(x => x.pn)) ].flatMap(n => {
          const L_ = X.filter(x => lo9(x) && x.pn === n);
-         return [ hdg(n === cn.n && SRC.every(e => e[0] !== n || e[1] === cat) && "Chair & Admin" !== cat ? "Urgent" : n, qf(L_.reduce((v, x) => v + x.left, 0)) + " h", cn.c), ...L_.map(x => one(x)) ];
+         return [ hdg(n === cn.n ? "Urgent" : n, qf(L_.reduce((v, x) => v + x.left, 0)) + " h", cn.c), ...L_.map(x => one(x)) ];
         }), ...pjs.sort((a, b) => (b.id === k.th.id) - (a.id === k.th.id)).flatMap(e => {
          const L_ = hot1(X.filter(x => x.pid === e.id));
-         if (e.wk) return [ ...e === pjs.find(v => v.wk) ? [ hdg("Every week") ] : [], one(e.wk), ...L_.map(x => one(x)) ];
-         const n3 = pjs.filter(e => !e.wk).length > 3 ? 2 : 3, cut = !L.mr[e.id] && L_.length > n3 + 1;
+         const n3 = pjs.filter(e => !e.wk).length > 3 ? 2 : 3, cut = !L.mr[e.id] && L_.length > n3 + 1, gr = v => v.wk && ("Chair & Admin" === cat || X.some(x => x.pid === v.id));
+         if (gr(e)) return [ hdg(eNm(e.id), L_.length ? qf(L_.reduce((v, x) => v + x.left, 0)) + " h" : "", cn.c, cut ? mr9(e.id, L_.length - n3) : null), one({
+          ...e.wk,
+          g: SHW[e.wk.i.n] || "Every week"
+         }), ...more(e.id, L_, n3, 0, 1) ];
+         if (e.wk) return [ ...e === pjs.find(v => v.wk && !gr(v)) ? [ hdg("Every week") ] : [], one(e.wk) ];
          const fx = fx9(e.id);
          return L_.length || fx ? [ hdg(e.n, L_.length ? qf(e.left + L_.reduce((v, x) => v + ("own" === x.k ? x.left : 0), 0)) + " h" : "", e.c, cut ? mr9(e.id, L_.length - n3) : null), fx, ...more(e.id, L_, n3, 0, 1) ] : [];
         }), "Research" === cat && k.th.id ? B_("Theme until " + n32Dt(sZ(ci)) + ": " + k.th.n + ", " + qf(k.th.dn) + " of " + k.th.h + " h", () => {
@@ -5647,7 +5719,7 @@ function planner(K9) {
         if (D_.length) setTimeout(() => {
          const n0 = (V.td.u = V.td.u || []).length;
          D_.forEach(e => {
-          const v = (ST.evp || {})[e.k];
+          const v = nzC((ST.evp || {})[e.k]);
           if (v && !v.lg) {
            ST.evp = {
             ...ST.evp,
@@ -5656,7 +5728,7 @@ function planner(K9) {
              lg: 1
             }
            };
-           eLog(e, v.sr, "Chair" === v.sr ? "" : v.pid || "", Math.round(4 * v.h));
+           eLog(e, v.sr, v.pid || "", Math.round(4 * v.h));
           }
          });
          V.td.u.splice(n0);
@@ -5684,34 +5756,25 @@ function planner(K9) {
         f
        } : null;
       }, eV = (e, c) => {
-       const v = (ST.evp || {})[e.k];
+       const v = nzC((ST.evp || {})[e.k]);
        if (v) return {
         st: "set",
         h: v.h,
         sr: v.sr,
-        pid: "Chair" === v.sr ? "" : v.pid || "",
+        pid: v.pid || "",
         lg: v.lg
        };
        const o = (ST.pr || []).find(p => p.ev === e.k);
        if (o) return {
         st: "set",
         h: o.h,
-        sr: o.sr || "Admin",
+        sr: SRC.some(s => s[0] === o.sr) ? o.sr : "Admin",
         pid: "",
         lg: 1
        };
-       if ((ST.evx || {})[e.k]) {
-        const b = S.bk.find(b => b.at === e.a && b.d === e.day && b.qs && "m" === String(b.id)[0]), p = b && S.p.find(p => p.id === b.p);
-        return p ? {
-         st: "set",
-         h: b.qs.reduce((a, b) => a + b, 0) / 4,
-         sr: eOf(p),
-         pid: p.id,
-         lg: 1
-        } : {
-         st: "out"
-        };
-       }
+       if ((ST.evx || {})[e.k]) return {
+        st: "out"
+       };
        if ("-" === c.map[eH(" " + eN(e.t) + " ")]) return {
         st: "out"
        };
@@ -5742,7 +5805,7 @@ function planner(K9) {
         t: man ? "Added by you" : (c.nm || {})[k] || "Meeting",
         q: Math.round(4 * v.h),
         man: 1
-       }, pid = "Chair" === v.sr ? "" : v.pid || "";
+       }, pid = v.pid || "";
        return v.lg || v.d >= now ? {
         e,
         st: "set",
@@ -5765,7 +5828,7 @@ function planner(K9) {
         ...eV(e, c)
        }));
        if (L.length) for (const k in ST.evp || {}) {
-        const v = ST.evp[k];
+        const v = nzC(ST.evp[k]);
         if ("+" !== k[0] && !v.lg && v.d >= now && !K_.has(k)) {
          const a = Date.parse(v.d + "T12:00:00");
          R.push({
@@ -5781,22 +5844,19 @@ function planner(K9) {
           st: "set",
           h: v.h,
           sr: v.sr,
-          pid: "Chair" === v.sr ? "" : v.pid || ""
+          pid: v.pid || ""
          });
         }
        }
        for (const k in ST.evp || {}) {
-        const v = ST.evp[k];
+        const v = nzC(ST.evp[k]);
         if ("+" === k[0] && !v.lg && v.d < now && v.d >= n35Dd(now, -14)) R.push(eMn(k, v, c));
        }
        return R.sort((p, q) => p.e.day < q.e.day ? -1 : p.e.day > q.e.day ? 1 : p.e.a - q.e.a);
-      }, eOf = p => {
-       const s = SRC.filter(s => s[1] === p.cat);
-       return s.length < 2 ? (s[0] || [ "" ])[0] : p.admin ? "Admin" : "Chair";
-      }, eLf = p => {
-       const id = p.id, P_ = PR.find(x => x.a.o.id === id), pl = Object.values(ST.evp || {}).reduce((v, e) => v + (e.pid === id && !e.lg && e.d >= now ? e.h : 0), 0);
-       return Math.max(0, (P_ ? P_.h - P_.dn : p.st.reduce((v, s) => v + s.t.reduce((v, t) => v + (+t.h || 0), 0), 0) - Object.values(LG).flat().reduce((v, l) => v + (l.p === id ? l.q : 0), 0)) - pl);
-      }, eU = sr => "Chair" === sr ? [] : S.p.filter(p => eOf(p) === sr && !(ST.hide || {})[p.id]).map(p => {
+      }, eOf = p => (SRC.find(s => s[1] === p.cat) || [ "" ])[0], eLf = p => {
+       const id = p.id, P_ = PR.find(x => x.a.o.id === id), pl = Object.values(ST.evp || {}).map(nzC).reduce((v, e) => v + (e.pid === id && !e.lg && e.d >= now ? e.h : 0), 0);
+       return Math.max(0, (P_ ? P_.h - P_.dn : p.st.reduce((v, s) => v + s.t.reduce((v, t) => v + (+t.h || 0), 0), 0) - Object.values(LG).flat().reduce((v, l) => v + (l.p === id || "a" === String(l.p)[0] && ((ST.pr || []).find(o => "a" + o.id === l.p) || {}).pid === id ? l.q : 0), 0)) - pl);
+      }, eU = sr => S.p.filter(p => eOf(p) === sr && !(ST.hide || {})[p.id]).map(p => {
        const P_ = PR.find(x => x.a.o.id === p.id);
        return {
         id: p.id,
@@ -5813,25 +5873,26 @@ function planner(K9) {
        promovendi: "phd",
        promotie: "phd"
       }, eK = [ "and", "new", "the", "master", "msc", "bsc", "teaching", "supervision", "research", "meeting", "own", "home", "wp" ], eG = t => {
-       const c = eC().map[eH(" " + eN(t) + " ")], [s0, p0] = c && "-" !== c ? c.split("|") : [];
-       if ("Chair" === s0) return {
-        sr: s0,
-        pid: ""
-       };
+       const c = eC().map[eH(" " + eN(t) + " ")], [s0, p0] = c && "-" !== c ? c.replace(/^Chair\|?.*$/, "Admin|" + (chP ? chP.id : "")).split("|") : [];
        if (void 0 !== p0 && (!p0 || S.p.some(p => p.id === p0))) return {
         sr: s0,
         pid: p0
        };
-       const W_ = eN(t).split(" ").map(w => eY[w] || w), at_ = p => Math.min(...[ ...eN(p.name).split(" "), eN(eNm(p.id)) ].filter(w => w.length > 1 && !eK.includes(w)).map(w => W_.indexOf(w)).filter(i => i >= 0), 99), p = S.p.filter(p => !s0 || eOf(p) === s0).map(p => [ at_(p), p ]).sort((a, b) => a[0] - b[0])[0];
+       const W_ = eN(t).split(" ").map(w => eY[w] || w), at_ = p => Math.min(...[ ...eN(p.name).split(" "), eN(eNm(p.id)), ...(ST.kw || {})[p.id] || [] ].filter(w => w.length > 1 && !eK.includes(w)).map(w => W_.indexOf(w)).filter(i => i >= 0), 99), p = S.p.filter(p => !s0 || eOf(p) === s0).map(p => [ at_(p), p ]).sort((a, b) => a[0] - b[0])[0];
        if (p && p[0] < 99) return {
         sr: eOf(p[1]),
-        pid: "Chair" === eOf(p[1]) ? "" : p[1].id
+        pid: p[1].id
        };
        if (s0) return {
         sr: s0
        };
        const s = " " + eN(t) + " ";
-       for (const [n, r] of [ [ "Teaching", / (exam|exams|tentamen|student|students|studenten|lecture|class|college|course|vak|teaching|onderwijs|grading|supervision) / ], [ "Research", / (seminar|paper|research|onderzoek|conference|referee|coauthor|coauthors) / ], [ "Chair", / (department|afdeling|vakgroep|dean|decaan|head|chair|recruiting|sollicitatie|interview|functioneringsgesprek|faculty) / ], [ "Admin", / (meeting|overleg|call|vergadering|committee|commissie) / ] ]) if (r.test(s)) return {
+       for (const [n, r] of [ [ "Teaching", / (exam|exams|tentamen|student|students|studenten|lecture|class|college|course|vak|teaching|onderwijs|grading|supervision) / ], [ "Research", / (seminar|paper|research|onderzoek|conference|referee|coauthor|coauthors) / ], [ "Chair", / (department|afdeling|vakgroep|dean|decaan|head|chair|recruiting|sollicitatie|interview|functioneringsgesprek|faculty) / ], [ "Admin", / (meeting|overleg|call|vergadering|committee|commissie) / ] ]) if (r.test(s)) return "Chair" === n ? {
+        sr: "Admin",
+        ...chP ? {
+         pid: chP.id
+        } : {}
+       } : {
         sr: n
        };
        return {};
@@ -5990,10 +6051,10 @@ function planner(K9) {
         ...o
        });
        for (const k in ST.evp || {}) {
-        const v = ST.evp[k];
+        const v = nzC(ST.evp[k]);
         if (v.d !== d) continue;
         if (v.lg) {
-         const i = v.pid && "Chair" !== v.sr ? v.pid : "ac" + k;
+         const i = v.pid ? v.pid : "ac" + k;
          ev[i] = (ev[i] || 0) + v.h;
         }
         if (!K_.has(k)) R.push(eMn(k, v, c));
