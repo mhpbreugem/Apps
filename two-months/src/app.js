@@ -4202,16 +4202,16 @@ function planner(K9) {
        };
        G.forEach(d => {
         const f = FX[d];
-        if (f) add((d < now ? "p" : "s") + (f.of ? "o" : "") + (f.ab ? f.c : (PR.find(p => p.a.o.id === f.id) || {}).cat || f.c), f.h, {
+        if (f) add((d < now ? "p" : "s") + (f.of || f.ab ? "o" : "") + (f.ab ? f.c : (PR.find(p => p.a.o.id === f.id) || {}).cat || f.c), f.h, {
          sq: 1,
          c: f.c,
          ps: d < now,
-         of: f.of
+         of: f.of || f.ab
         });
-        (PB[d] || []).forEach(x => add("s" + (x.of ? "o" : "") + (x.c === c1T.Abroad ? x.c : x.cat || x.c), x.left, {
+        (PB[d] || []).forEach(x => add("s" + (x.of || x.c === c1T.Abroad ? "o" : "") + (x.c === c1T.Abroad ? x.c : x.cat || x.c), x.left, {
          sq: 1,
          c: x.c,
-         of: x.of
+         of: x.of || x.c === c1T.Abroad
         }));
        });
        G.forEach(d => (LG[d] || []).forEach(l => add("d" + (l.c === c1T.Abroad ? l.c : l.cat || l.c), l.q, {
@@ -6105,7 +6105,9 @@ function planner(K9) {
        const cells = R.flatMap(r => {
         const e = r.e, op = s_.op === e.k, g = r.g || {}, q9 = "plan" === r.st || "days" === r.st || "oo" === r.st, dim = q9 || "out" === r.st || "open" === r.st && !r.n, nw = !D && e.day !== d0;
         d0 = e.day;
-        const lb = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : "out" === r.st ? "Left out" : "plan" === r.st ? "In plan" : "days" === r.st ? "Several days" : "oo" === r.st ? "OOO" : void 0 !== g.pid ? nm9(g.sr, g.pid) + " ?" : g.sr ? g.sr + " ?" : "Choose", c = "set" === r.st ? r.c || cC(r.sr, r.pid) : g.sr ? cC(g.sr, g.pid) : null, fixh = q9 || e.gone || "tk" === r.kd || "dl" === r.kd || e.wh && "set" !== r.st, sw_ = () => !q9 && "out" !== r.st && !e.gone && ("cl" === r.kd ? !r.f0.ab : !r.kd || "tk" === r.kd) ? onS(r, c || P9.s) : e6("span", "", {}), hr_ = () => fixh ? e6("span", "", {
+        const lb = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : "out" === r.st ? "Left out" : "plan" === r.st ? "In plan" : "days" === r.st ? "Several days" : "oo" === r.st ? "OOO" : void 0 !== g.pid ? nm9(g.sr, g.pid) + " ?" : g.sr ? g.sr + " ?" : "Choose", c = "set" === r.st ? r.c || cC(r.sr, r.pid) : g.sr ? cC(g.sr, g.pid) : null, fixh = q9 || e.gone || "tk" === r.kd || "dl" === r.kd || e.wh && "set" !== r.st, sw_ = () => !q9 && "out" !== r.st && !e.gone && ("cl" === r.kd || !r.kd || "tk" === r.kd) ? c === c1T.Abroad ? e6("i", "", {
+         css: "justify-self:center;" + mk9(c, 15, 1)
+        }) : onS(r, c || P9.s) : e6("span", "", {}), hr_ = () => fixh ? e6("span", "", {
          textContent: e.gone || r.kd ? qf(r.h) : "",
          css: "text-align:center;font-size:14px;color:" + P9.s
         }) : e6("button", "hr9", {
@@ -6125,8 +6127,6 @@ function planner(K9) {
          css: "justify-self:center;width:0;height:0;border:6px solid transparent;border-top:0;border-bottom:11px solid " + c
         }) : "lg" === r.kd ? e6("i", "", {
          css: "justify-self:center;width:14px;height:14px;border-radius:50%;background:" + c
-        }) : "cl" === r.kd && r.f0.ab && "set" === r.st ? e6("i", "", {
-         css: "justify-self:center;width:15px;height:15px;border-radius:3px;background:" + mix(c, P9.g, .25)
         }) : sw_(), e6("span", "", {
          css: "min-width:0;overflow-wrap:anywhere;line-height:1.18;padding:4px 0;font-size:15px;color:" + (dim ? P9.s : P9.t)
         }, e6("span", "", {
@@ -6214,7 +6214,7 @@ function planner(K9) {
         let s = (oo ? '<defs><pattern id="k9" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="' + P9.k + '"/><rect width="3" height="7" fill="' + mix(P9.t, P9.g, .8) + '"/></pattern></defs>' : "") + '<path d="' + arc(h0, h1, R1, R2) + '" fill="' + (oo ? "url(#k9)" : P9.k) + '"/>';
         A.forEach(e => {
          const r = e.r, g = r.g || {}, c = "set" === r.st ? r.c || cC(r.sr, r.pid) : g.sr ? cC(g.sr, g.pid) : P9.s, w = (R2 - R1) / e.n, q = R2 - e.l * w - (e.l ? .8 : 0), p = R2 - (e.l + 1) * w, op = "open" === r.st, a = e.a + .03, b = Math.max(a + .08, e.b - .03), nm = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : void 0 !== g.pid ? nm9(g.sr, g.pid) : g.sr || "", z = e.n > 1 ? 10 : 12.5, md_ = (a + b) / 2, up = md_ < 6 || md_ > 18, [x, y] = xy(md_, (p + q) / 2 + (e.n > 1 ? 0 : 2) + (up ? .34 * z : .34 * -z)), ro = 15 * (md_ - 12) + (up ? 180 : 0);
-         s += '<path data-i="' + e.i + '" d="' + arc(a, b, p, q) + '" fill="' + mix(c, P9.g, op ? .86 : .2) + '"' + (r.of || op ? ' stroke="' + (r.of ? P9.t : mix(c, P9.g, .25)) + '" stroke-width="1.3"' : "") + ' style="cursor:pointer"/>';
+         s += '<path data-i="' + e.i + '" d="' + arc(a, b, p, q) + '" fill="' + mix(c, P9.g, op ? .86 : .2) + '"' + (r.of || op || c === c1T.Abroad ? ' stroke="' + (r.of || c === c1T.Abroad ? P9.t : mix(c, P9.g, .25)) + '" stroke-width="1.3"' : "") + ' style="cursor:pointer"/>';
          if (nm && (b - a) / 12 * Math.PI * (p + q) / 2 > nm.length * z * .52 + 4) s += tx(x, y, nm, z, 'font-weight="600" fill="' + P9.t + '" pointer-events="none" transform="rotate(' + ro.toFixed(1) + " " + x.toFixed(1) + " " + y.toFixed(1) + ')"');
         });
         for (let v = 4 * h0; v <= 4 * h1; v++) {

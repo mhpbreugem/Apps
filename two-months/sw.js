@@ -1,6 +1,6 @@
-// Two months, offline shell. Built by build.py (version a8f16d59a6).
+// Two months, offline shell. Built by build.py (version 82026b4b1e).
 // The page: network first, the stored copy when there is no connection. Data on GitHub is never stored here.
-const SHELL = 'two-a8f16d59a6';
+const SHELL = 'two-82026b4b1e';
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', 'manifest.json', 'icon-192.png'])).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('two-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
