@@ -134,21 +134,21 @@ public class Main extends Activity {
       return a.toString();
     }
 
-    /** The events between two moments: i event, c calendar, t title, a start, b end, d whole day, s my answer (2 declined), x state (2 cancelled), v shown as (1 free). */
+    /** The events between two moments: i event, c calendar, t title, a start, b end, d whole day, s my answer (2 declined), x state (2 cancelled), v shown as (1 free), l the place, w whether a link to an online meeting is in it. The text of an event is only searched for that link and never handed over. */
     @JavascriptInterface public String events(double from, double to) {
       JSONArray a = new JSONArray(); if (!ours || !may()) return a.toString();
       long now = System.currentTimeMillis(), day = 86400000L, lo = Math.max((long) from, now - 14 * day), hi = Math.min((long) to, now + 100 * day);
       Uri.Builder u = CalendarContract.Instances.CONTENT_URI.buildUpon(); ContentUris.appendId(u, lo); ContentUris.appendId(u, hi);
-      String[] f = { CalendarContract.Instances.EVENT_ID, CalendarContract.Instances.CALENDAR_ID, CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END, CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.SELF_ATTENDEE_STATUS, CalendarContract.Instances.STATUS, CalendarContract.Instances.AVAILABILITY };
+      String[] f = { CalendarContract.Instances.EVENT_ID, CalendarContract.Instances.CALENDAR_ID, CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END, CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.SELF_ATTENDEE_STATUS, CalendarContract.Instances.STATUS, CalendarContract.Instances.AVAILABILITY, CalendarContract.Instances.EVENT_LOCATION, CalendarContract.Instances.DESCRIPTION };
       try (Cursor c = getContentResolver().query(u.build(), f, null, null, CalendarContract.Instances.BEGIN)) {
         while (c != null && c.moveToNext() && a.length() < 1000)
-          a.put(new JSONObject().put("i", c.getLong(0)).put("c", c.getLong(1)).put("t", text(c, 2)).put("a", c.getLong(3)).put("b", c.getLong(4)).put("d", c.getInt(5)).put("s", c.getInt(6)).put("x", c.isNull(7) ? 1 : c.getInt(7)).put("v", c.getInt(8)));
+          a.put(new JSONObject().put("i", c.getLong(0)).put("c", c.getLong(1)).put("t", text(c, 2)).put("a", c.getLong(3)).put("b", c.getLong(4)).put("d", c.getInt(5)).put("s", c.getInt(6)).put("x", c.isNull(7) ? 1 : c.getInt(7)).put("v", c.getInt(8)).put("l", text(c, 9)).put("w", online(c, 9, 10)));
       } catch (Exception e) { /* nothing to ask about */ }
       return a.toString();
     }
 
-    /** Lets the page know what this version can do: 11 reads events that are still to come. */
-    @JavascriptInterface public int ver() { return 11; }
+    /** Lets the page know what this version can do: 11 reads events that are still to come, 12 tells where they are. */
+    @JavascriptInterface public int ver() { return 12; }
     @JavascriptInterface public boolean dark() { return Main.this.dark(); }
     @JavascriptInterface public String key() { return ours ? key : ""; }
 
@@ -174,5 +174,8 @@ public class Main extends Activity {
   }
 
   ClipboardManager clip() { return (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE); }
+  /** What an invitation to an online meeting holds. */
+  static final java.util.regex.Pattern LINK = java.util.regex.Pattern.compile("teams\\.(microsoft|live|cloud)|microsoft teams|zoom\\.(us|com)|meet\\.google|google meet|webex|whereby|meet\\.jit|skype", java.util.regex.Pattern.CASE_INSENSITIVE);
+  static int online(Cursor c, int i, int j) { String s = c.getString(i), t = c.getString(j); return LINK.matcher((s == null ? "" : s) + " " + (t == null ? "" : t)).find() ? 1 : 0; }
   static String text(Cursor c, int i) { String s = c.getString(i); return s == null ? "" : s.length() > 200 ? s.substring(0, 200) : s; }
 }
