@@ -5146,7 +5146,8 @@ function planner(K9) {
        }).cat === c.cat ? e.h : 0), 0);
        return {
         v: Math.max(0, c.left + (c.wk ? 0 : AD.filter(a => a.cat === c.cat).reduce((v, a) => v + a.left, 0)) - (c.wk ? 0 : pl)),
-        sq: fx + pl + ev
+        sq: fx + pl + ev,
+        sx: "Teaching" === c.cat ? Object.values(FX).reduce((v, e) => v + (e.d >= now && e.ab ? e.h : 0), 0) + B_.reduce((v, x) => v + (x.c === c1T.Abroad ? x.left : 0), 0) : 0
        };
       }, it_ = x => V.sk.IT.find(i => i.id === x.pid && !i.wk), sw9 = x => {
        const p = V.sk.PR.find(p => p.a.o.id === x.pid), cu = p.cur, z_ = ST.cx[x.pid];
@@ -5563,9 +5564,13 @@ function planner(K9) {
          css: "flex:1;margin-left:8px;display:flex",
          at: {
           role: "img",
-          "aria-label": qf(cq.sq) + " h planned"
+          "aria-label": cq.sx ? qf(cq.sq - cq.sx) + " h planned, and " + qf(cq.sx) + " h abroad" : qf(cq.sq) + " h planned"
          }
-        }, nq9(cn.c, qf(cq.sq))) : null, (V.td.u || []).length ? e6("button", "", {
+        }, ...[ [ cq.sq - (cq.sx || 0), cn.c ], [ cq.sx || 0, c1T.Abroad ] ].filter(e => e[0] > .01).map((e, i) => {
+         const b = nq9(e[1], qf(e[0]));
+         if (i) b.style.marginLeft = "4px";
+         return b;
+        })) : null, (V.td.u || []).length ? e6("button", "", {
          type: "button",
          textContent: "Undo",
          css: "color:" + P9.s + ";font-weight:600;padding:0 12px",
@@ -7638,7 +7643,7 @@ function planner(K9) {
        yk: yk - 6
       };
       T_.forEach((c, i) => {
-       const sel = lv > 1 && V.l9 && V.l9.cat === c.cat, ik = sel ? T9.mt || "#ffffff" : Wt, a = x0 + i * tw + g9 / 2, ww = tw - g9, xc = a + ww / 2, f = Math.max(0, Math.min(1, c.f)), v = qf(c.v), sq = c.sq ? qf(c.sq) : "", z1 = Math.min(12.5, (ww - 8) / mW("Teaching", 1, 600)), z2 = Math.min(24, .355 * hi, (ww - 12) / mW(v, 1, 600)), y3 = yk + .82 * hi, open9 = "c4" === c.i ? 0 : AD.filter(e => e.cat === c.cat).length, fo = c.nx ? n32Dn(satD(c.nx), now) < 2 ? dws(c.nx) : n32Dt(c.nx) : c.wk ? open9 ? open9 + " to do" : "a week" : "hours";
+       const sel = lv > 1 && V.l9 && V.l9.cat === c.cat, ik = sel ? T9.mt || "#ffffff" : Wt, a = x0 + i * tw + g9 / 2, ww = tw - g9, xc = a + ww / 2, f = Math.max(0, Math.min(1, c.f)), v = qf(c.v), sq = c.sq ? [ [ c.sq - (c.sx || 0), c.c ], [ c.sx || 0, c1T.Abroad ] ].filter(e => e[0] > .01).map(e => [ qf(e[0]), e[1] ]) : null, z1 = Math.min(12.5, (ww - 8) / mW("Teaching", 1, 600)), z2 = Math.min(24, .355 * hi, (ww - 12) / mW(v, 1, 600)), y3 = yk + .82 * hi, open9 = "c4" === c.i ? 0 : AD.filter(e => e.cat === c.cat).length, fo = c.nx ? n32Dn(satD(c.nx), now) < 2 ? dws(c.nx) : n32Dt(c.nx) : c.wk ? open9 ? open9 + " to do" : "a week" : "hours";
        X.save();
        X.beginPath();
        X.roundRect(a, yk, ww, hi, 8);
@@ -7649,9 +7654,16 @@ function planner(K9) {
        t(c.n, xc, yk + .185 * hi, z1, sel ? mix(c.c, "#ffffff", .35) : T9.nm ? nc9(c.c) : m(c.c, i ? .1 : 0), 600, "center");
        t(v, xc, yk + .49 * hi, z2, ik, 600, "center");
        if (sq) {
-        const w_ = Math.max(20, mW(sq, 11, 600) + 9);
-        box(xc - w_ / 2, y3 - 7.5, w_, 15, m(c9(c.c), T9.light ? .1 : .3), 3.5);
-        t(sq, xc, y3 + .6, 11, onC(m(c9(c.c), T9.light ? .1 : .3)), 600, "center");
+        const two = sq.length > 1, wd_ = z => sq.map(e => Math.max(two ? 17 : 20, mW(e[0], z, 600) + (two ? 6.5 : 9))), sm_ = L => L.reduce((v, w) => v + w, 0) + (two ? 3 : 0);
+        let z = 11, w_ = wd_(z);
+        while (sm_(w_) > ww - 5 && z > 8.5) w_ = wd_(z -= .25);
+        let xs = xc - sm_(w_) / 2;
+        sq.forEach((e, j) => {
+         const cl_ = m(c9(e[1]), T9.light ? .1 : .3);
+         box(xs, y3 - 7.5, w_[j], 15, cl_, 3.5);
+         t(e[0], xs + w_[j] / 2, y3 + .6, z, onC(cl_), 600, "center");
+         xs += w_[j] + 3;
+        });
        } else {
         const z = Math.min(11.5, (ww - (c.nx ? 14 : 6)) / mW(fo, 1, 400)), w_ = mW(fo, z, 400), k = 3.7, x_ = c.nx ? xc + k + 1.5 : xc;
         if (c.nx) {
