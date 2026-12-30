@@ -7512,14 +7512,50 @@ function planner(K9) {
        return;
       }
       const grid = full => {
-       const r0 = 2 * so + (V.sr || 0), rT = Math.ceil(r0 - .35), bg = T9.bg || "#0a0b0e", mo = d => d.slice(0, 7), D = {}, OO = new Set("ok" === eSt() ? V.sk.eAll().flatMap(e => e.oo || []) : []), dat = (r, i) => {
+       const r0 = 2 * so + (V.sr || 0), rT = Math.ceil(r0 - .35), bg = T9.bg || "#0a0b0e", mo = d => d.slice(0, 7), D = {}, OO = new Set("ok" === eSt() ? V.sk.eAll().flatMap(e => e.oo || []) : []), ttl = G => {
+        const P = new Map, K = new Map;
+        let T = 0, pl = 0;
+        const add = (k, n, c, cat, v) => {
+         if (!(v > 0)) return;
+         T += v;
+         const g = CN.find(c => c.cat === cat), p = P.get(k) || {
+          n: n || (g ? g.n : "Prio"),
+          c,
+          h: 0
+         };
+         p.h += v;
+         P.set(k, p);
+         if (g) {
+          const q = K.get(cat) || {
+           n: g.n,
+           c: g.c,
+           h: 0
+          };
+          q.h += v;
+          K.set(cat, q);
+         }
+        };
+        G.forEach(d => {
+         const f = FX[d];
+         if (f) {
+          pl = 1;
+          add(f.id || f.n, f.n, f.c, (PR.find(p => p.a.o.id === f.id) || {
+           cat: "Teaching"
+          }).cat, f.h);
+         }
+         (PB[d] || []).forEach(x => {
+          pl = 1;
+          add(x.pid || x.pn || x.cat, x.pn, x.c, x.cat, x.left);
+         });
+         (LG[d] || []).forEach(l => add(l.id || l.p || l.n, l.n, l.c, l.cat, l.q));
+        });
+        const top = M => [ ...M.values() ].find(e => e.h >= .66 * T);
+        return pl ? top(P) || (G.some(d => FX[d] && FX[d].ab) ? null : top(K)) || null : null;
+       }, dat = (r, i) => {
         if (r < 0 || r >= NR || i < 0 || i >= nc) return null;
         const k = 9 * r + i;
         if (D[k]) return D[k];
-        const d = n35Dd(sA(0), 7 * r + i), d2 = i > 4 ? n35Dd(d, 1) : null, G = d2 ? [ d, d2 ] : [ d ], me = G.includes(now), pb = (PB[d] || d2 && PB[d2] || [])[0], e = FX[d] || d2 && FX[d2] || pb && {
-         n: pb.pn || "Prio",
-         c: pb.c
-        } || null, D_ = [ ...DU.filter(v => G.includes(v.d) && v.nd > 0 && !("Teaching" === v.p.cat && G.some(g => FX[g] && FX[g].id === v.p.a.o.id))).map(v => ({
+        const d = n35Dd(sA(0), 7 * r + i), d2 = i > 4 ? n35Dd(d, 1) : null, G = d2 ? [ d, d2 ] : [ d ], me = G.includes(now), e = ttl(G), D_ = [ ...DU.filter(v => G.includes(v.d) && v.nd > 0 && !("Teaching" === v.p.cat && G.some(g => FX[g] && FX[g].id === v.p.a.o.id))).map(v => ({
          tr: 1,
          c: v.c,
          h: v.nd
@@ -7543,7 +7579,7 @@ function planner(K9) {
          T: [ ...A.slice(0, nT), ...D_.slice(0, 3) ],
          pls: A.length > nT ? nT - 1 : -1
         };
-       }, sm = (p, q) => p && q && mo(p.d) === mo(q.d), same = (p, q) => !!(p && q && p.e && q.e && p.e.n === q.e.n), run = (p, q) => !!(p && q && p.gr && p.gr === q.gr && (3 === p.gr || same(p, q))), hat = (x1, x2, Y, H_, c) => {
+       }, sm = (p, q) => p && q && mo(p.d) === mo(q.d), same = (p, q) => !!(p && q && p.e && q.e && p.e.n === q.e.n), run = (p, q) => !!(p && q && p.gr && p.gr === q.gr && (p.gr > 1 || same(p, q))), hat = (x1, x2, Y, H_, c) => {
         const p = 6.4, o = ((x1 + Y - (y1 - r0 * rh)) % p + p) % p;
         X.beginPath();
         for (let x = x1 - o; x < x2 + H_; x += p) {
