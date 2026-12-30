@@ -3933,10 +3933,10 @@ function planner(K9) {
         if (s.has(p.a.o.id)) p.c = c1T.Abroad;
        });
        return s;
-      })(), pC = (id, c) => abP.has(id) ? c1T.Abroad : c, eOv = (k, v) => {
+      })(), pC = (id, c) => abP.has(id) ? c1T.Abroad : c, oW9 = [ "Research", "Teaching", "Admin" ], ofK = (k, v) => {
        const o = (ST.onl || {})[k];
-       return void 0 === o ? v : "1" === o[0];
-      }, FX = (() => {
+       return void 0 === o ? !!v : "0" === o[0];
+      }, ofV = (k, v) => ofK(k, 0 === v.on && oW9.includes(v.sr)), FX = (() => {
        const o = {};
        K9.fixed.forEach(e => {
         const p = PR.find(p => p.a.o.id === e.id), v = {
@@ -3957,9 +3957,9 @@ function planner(K9) {
         ...FX[d],
         h: ST.fxh[d]
        }; else delete FX[d];
-       for (const d in FX) if (eOv("cl" + d, false)) FX[d] = {
+       for (const d in FX) if (!FX[d].ab && ofK("cl" + d, true)) FX[d] = {
         ...FX[d],
-        on: 1
+        of: 1
        };
       })(), e => e.f + ", " + dl(e.d) + ": " + (e.fly ? "a full day, fixed" : e.h + " h in class, fixed")), BH = k => D14(k).reduce((v, d) => v + (FX[d] ? FX[d].h : 0), 0), who = (() => {
        const o = {};
@@ -4188,16 +4188,16 @@ function planner(K9) {
        };
        G.forEach(d => {
         const f = FX[d];
-        if (f) add((d < now ? "p" : "s") + (f.on ? "o" : "") + (f.ab ? f.c : (PR.find(p => p.a.o.id === f.id) || {}).cat || f.c), f.h, {
+        if (f) add((d < now ? "p" : "s") + (f.of ? "o" : "") + (f.ab ? f.c : (PR.find(p => p.a.o.id === f.id) || {}).cat || f.c), f.h, {
          sq: 1,
          c: f.c,
          ps: d < now,
-         on: f.on
+         of: f.of
         });
-        (PB[d] || []).forEach(x => add("s" + (x.on ? "o" : "") + (x.c === c1T.Abroad ? x.c : x.cat || x.c), x.left, {
+        (PB[d] || []).forEach(x => add("s" + (x.of ? "o" : "") + (x.c === c1T.Abroad ? x.c : x.cat || x.c), x.left, {
          sq: 1,
          c: x.c,
-         on: x.on
+         of: x.of
         }));
        });
        G.forEach(d => (LG[d] || []).forEach(l => add("d" + (l.c === c1T.Abroad ? l.c : l.cat || l.c), l.q, {
@@ -4211,7 +4211,7 @@ function planner(K9) {
          sq: 1,
          c: e.c,
          ps: e.ps,
-         on: e.on
+         of: e.of
         }));
         const n = Math.round(4 * e.h);
         return [ ...Array(n >> 2).fill(4), ...3 & n ? [ 3 & n ] : [] ].map(v => ({
@@ -4692,9 +4692,9 @@ function planner(K9) {
       }, eB = t => String(t || "").split(/\s+[—–|-]+\s+|:\s|\/|\s\(/)[0].trim() || "No title", PB = (() => {
        const o = {};
        X9.forEach(x => {
-        if (x.pd && x.left > 0) (o[x.pd] = o[x.pd] || []).push(eOv("tk" + x.key, false) ? {
+        if (x.pd && x.left > 0) (o[x.pd] = o[x.pd] || []).push(ofK("tk" + x.key, false) ? {
          ...x,
-         on: 1
+         of: 1
         } : x);
        });
        const T_ = {};
@@ -4710,7 +4710,7 @@ function planner(K9) {
          pid: e.pid || "",
          pn: e.pid ? eNm(e.pid) : T_[k] && T_[k].length < 8 ? T_[k] : e.sr,
          c: pC(e.pid, gC(cat)),
-         on: eOv(k, 1 === e.on) ? 1 : 0,
+         of: ofV(k, e) ? 1 : 0,
          g: T_[k] || e.sr,
          h: e.h,
          u: 0,
@@ -5346,9 +5346,6 @@ function planner(K9) {
          on: w ? 1 : 0
         }
        };
-      }, eHf = (a, b) => {
-       const n = 12.75, v = (Math.min(b, n) - a >= .5 ? 1 : 0) | (b - Math.max(a, n) >= .5 ? 2 : 0);
-       return v || (a < n ? 1 : 2);
       }, eId = (e, o = {}) => ({
        ...o,
        [e.k]: {
@@ -5509,7 +5506,13 @@ function planner(K9) {
         sr: v.sr,
         pid: v.pid || "",
         lg: v.lg,
-        on: eOn(e) ?? 1 === v.on
+        ...(w => ({
+         on: w,
+         of: ofV(e.k, {
+          on: void 0 === w ? void 0 : w ? 1 : 0,
+          sr: v.sr
+         })
+        }))(eOn(e) ?? (void 0 === v.on ? void 0 : 1 === v.on))
        };
        const o = (ST.pr || []).find(p => p.ev === e.k);
        if (o) return {
@@ -5540,12 +5543,14 @@ function planner(K9) {
         const B_ = eU(g.sr);
         if (B_.length < 2) g.pid = B_.length ? B_[0].id : "";
        }
+       const w = eOn(e);
        return {
         st: "open",
         n,
         g,
         f: f.f,
-        on: eOn(e)
+        on: w,
+        of: ofK(e.k, false === w && e.wk && (!g.sr || oW9.includes(g.sr)))
        };
       }, eMn = (k, v, c) => {
        const man = "+" === k[0], a = Date.parse(v.d + "T12:00:00"), e = {
@@ -5563,7 +5568,10 @@ function planner(K9) {
         q: Math.round(4 * v.h),
         man: 1
        }, pid = v.pid || "";
-       const on = eOv(k, 1 === v.on);
+       const w = {
+        on: 1 === v.on,
+        of: ofV(k, v)
+       };
        return v.lg || v.d >= now ? {
         e,
         st: "set",
@@ -5571,7 +5579,7 @@ function planner(K9) {
         sr: v.sr,
         pid,
         lg: v.lg,
-        on
+        ...w
        } : {
         e,
         st: "open",
@@ -5580,7 +5588,7 @@ function planner(K9) {
          sr: v.sr,
          pid
         },
-        on
+        ...w
        };
       }, eL9 = () => {
        const c = eC(), L = eAll(), K_ = new Set(L.map(e => e.k)), R = L.map(e => ({
@@ -5823,7 +5831,7 @@ function planner(K9) {
         const n = (ST.fxh || {})[d];
         R.unshift(mk("cl", d, f.f, Math.round(4 * f.h), {
          f0: f,
-         on: eOv("cl" + d, false),
+         of: !f.ab && ofK("cl" + d, true),
          h: void 0 === n ? f.h : n,
          nm: f.n,
          c: f.c,
@@ -5833,7 +5841,7 @@ function planner(K9) {
        }
        X9.filter(x => x.pd === d).forEach(x => R.push(mk("tk", x.key, x.g, Math.max(1, Math.round(4 * x.left)), {
         x,
-        on: eOv("tk" + x.key, false),
+        of: ofK("tk" + x.key, false),
         nm: x.pn || x.cat,
         c: x.c
        })));
@@ -5993,7 +6001,7 @@ function planner(K9) {
         textContent: t,
         css: "margin:2px 0 4px;min-height:0;font-size:14px"
        }) : null, ...a.filter(Boolean)), onT = r => {
-        const e = r.e, v = r.on ? 0 : 1;
+        const e = r.e, v = r.of ? 1 : 0;
         ST.onl = {
          ...Object.fromEntries(Object.entries(ST.onl || {}).filter(([k, o]) => o.slice(1) >= n35Dd(now, -20))),
          [e.k]: v + (D || e.day)
@@ -6010,22 +6018,22 @@ function planner(K9) {
           ont: o0 || {}
          }));
         }
-       }, onl = r => (r.on ? "On site: " : "Online: ") + (r.e.t || "No title"), onb = r => b9((r.on ? "✓ " : "") + "Online", () => end(r.on ? "on site" : "online", () => onT(r)), onl(r), r.on ? "background:" + mix(P9.t, P9.g, .72) : "font-weight:400"), hx9 = (c, z) => "width:" + z + "px;height:" + z + "px;border-radius:3px;box-sizing:border-box;border:1px solid " + mix(c, P9.g, .2) + ";background:repeating-linear-gradient(135deg," + mix(c, P9.g, .25) + " 0 1.6px," + mix(c, P9.g, .75) + " 1.6px 4.2px)", onS = (r, c) => {
+       }, onl = r => (r.of ? "Not at the office: " : "At the office: ") + (r.e.t || "No title"), mk9 = (c, z, of) => "width:" + z + "px;height:" + z + "px;border-radius:3px;box-sizing:border-box;background:" + mix(c, P9.g, .25) + (of ? ";border:1.4px solid " + P9.t : ""), onS = (r, c) => {
         const b = e6("button", "on9", {
          type: "button",
          css: "position:relative;z-index:1;width:100%;min-height:25px;height:25px;border-radius:8px;display:grid;place-items:center;padding:0;background:" + P9.k,
          at: {
           "aria-label": onl(r) + ", " + dl(r.e.day),
-          "aria-pressed": r.on ? "true" : "false"
+          "aria-pressed": r.of ? "true" : "false"
          },
          on: {
           click: () => {
-           act(r.on ? "on site" : "online", () => onT(r));
+           act(r.of ? "not at the office" : "at the office", () => onT(r));
            go();
           }
          }
         }, e6("i", "", {
-         css: r.on ? hx9(c, 15) : "width:15px;height:15px;border-radius:3px;background:" + mix(c, P9.g, .25)
+         css: mk9(c, 15, r.of)
         }));
         return b;
        }, bud = (ok, rest) => {
@@ -6045,7 +6053,7 @@ function planner(K9) {
         }, ...B_.map(b => b9([ b.n, qf(b.left) ], () => ok(sr, b.id), b.n + ", " + qf(b.left) + " h left", "flex:1 1 22%;padding:0 6px;" + (b.id === s_.pid ? on : "background:" + mix(cC(sr, b.id), P9.g, 2 === b.o ? .9 : .76) + ";")))) : null, B_.length > 1 || rest ? row(...B_.length > 1 ? [ b9("Other", () => ok(sr, ""), "Other " + sr, "font-weight:400;" + ("" === s_.pid ? on : "")) ] : [], ...[].concat(rest)) : null ];
        }, ed = r => {
         const e = r.e, x = r.x;
-        if ("cl" === r.kd) return box9(hm(r.f0.a) + " to " + hm(r.f0.b) + " Dutch time, " + qf(r.f0.h) + " h in your plan. How many hours of work?", hs(r), row("out" !== r.st && !r.f0.ab ? onb(r) : null, "out" !== r.st ? b9("Leave out this day", () => end("left out " + r.nm, () => {
+        if ("cl" === r.kd) return box9(hm(r.f0.a) + " to " + hm(r.f0.b) + " Dutch time, " + qf(r.f0.h) + " h in your plan. How many hours of work?", hs(r), row("out" !== r.st ? b9("Leave out this day", () => end("left out " + r.nm, () => {
          ST.fxh = {
           ...ST.fxh || {},
           [D]: 0
@@ -6061,7 +6069,7 @@ function planner(K9) {
          pn9(x, null);
          s_.op = null;
          go();
-        }, "Take " + x.g + " off this day", "font-weight:400"), onb(r), b9("Open", () => opk(x), "Open " + x.g, "font-weight:400")));
+        }, "Take " + x.g + " off this day", "font-weight:400"), b9("Open", () => opk(x), "Open " + x.g, "font-weight:400")));
         if ("dl" === r.kd) return box9(r.late ? "This deadline has passed." : x.due !== D ? "Deadline on " + n32Dt(x.due) + "." : "Deadline on this day.", row(dk("▲ Another day", x.due, v => du9(x, v), "Deadline of " + x.g), b9("No deadline", () => {
          du9(x, null);
          s_.op = null;
@@ -6083,7 +6091,7 @@ function planner(K9) {
          go();
         }, "Remove " + e.t, "font-weight:400")));
         const tx = e.gone ? "Not in the calendar any more." : (e.man ? "+" === e.k[0] ? "open" === r.st ? "You planned this. Is it done?" : "" : "From the calendar on your phone." : (e.d0 && e.d0 !== e.day ? n32Dt(e.d0) + ", " : "") + (e.wh ? e.d0 !== e.day ? "whole day" : "Whole day" : eT(e.a) + " to " + eT(e.b) + ", " + qf(e.q / 4) + " h in the calendar") + (r.f ? ", at the same time as " + r.f.n : "") + ".") + (s_.h ? " How many hours of work?" : ""), out = "out" === r.st ? null : b9(e.gone ? "Take it off the plan" : e.man ? "Remove" : "Leave out", () => end("left out", () => eOut(e)), "", "flex:2;font-weight:400");
-        return e.gone ? box9(tx, row(out)) : s_.h ? box9(tx, hs(r), pm) : box9(tx, hs(r), ...bud((s, p) => end(qf(s_.n / 4) + " h " + nm9(s, p), () => eSet(e, s, p, s_.n)), [ "out" === r.st ? null : onb(r), out ]));
+        return e.gone ? box9(tx, row(out)) : s_.h ? box9(tx, hs(r), pm) : box9(tx, hs(r), ...bud((s, p) => end(qf(s_.n / 4) + " h " + nm9(s, p), () => eSet(e, s, p, s_.n)), out));
        };
        if (D) {
         const o_ = r => "dl" === r.kd ? 3 : tm9(r) ? 1 : 2, L = R.map((r, i) => [ o_(r), (tm9(r) || [ 0 ])[0] + (r.e.d0 && r.e.d0 !== D ? 24 : 0), i, r ]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
@@ -6106,7 +6114,7 @@ function planner(K9) {
          on: {
           click: () => opn(r, g, 1)
          }
-        }), tm = D ? tm9(r) : null, pl_ = D ? [ "dl" === r.kd || q9 ? "" : r.on ? "online" : r.kd ? "" : eRm(e).slice(0, 30), e.d0 && e.d0 !== e.day ? n32Dt(e.d0) : "", r.f ? "same time as " + r.f.n : "" ].filter(Boolean).join(", ") : "", kids = D ? [ e6("span", "", {
+        }), tm = D ? tm9(r) : null, pl_ = D ? [ "dl" === r.kd || q9 ? "" : r.of ? eRm(e).slice(0, 30) || "office" : r.on && !r.kd && "+" !== e.k[0] ? "online" : "", e.d0 && e.d0 !== e.day ? n32Dt(e.d0) : "", r.f ? "same time as " + r.f.n : "" ].filter(Boolean).join(", ") : "", kids = D ? [ e6("span", "", {
          textContent: tm ? hh9(tm[0]) : e.wh ? "all day" : "",
          css: "text-align:right;white-space:nowrap;font-size:" + (tm ? 14.5 : 12) + "px;color:" + P9.s
         }), "dl" === r.kd ? e6("i", "", {
@@ -6137,7 +6145,7 @@ function planner(K9) {
          css: "display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.14;padding:3px 0;font-size:14.5px;color:" + (dim ? P9.s : P9.t) + (dim ? "" : ";font-weight:600")
         }), sw_(), hr_(), e6("span", "", {
          textContent: lb,
-         css: "display:block;box-sizing:border-box;height:25px;line-height:25px;border-radius:8px;padding:0 3px;text-align:center;overflow:hidden;white-space:nowrap;font-size:" + ("days" === r.st ? 12 : 13) + "px;" + ("set" === r.st ? "font-weight:600;color:" + P9.t + ";background:" + (r.on ? "repeating-linear-gradient(135deg," + mix(c, P9.g, .42) + " 0 3px," + mix(c, P9.g, .66) + " 3px 7px)" : mix(c, P9.g, .42)) : dim ? "color:" + P9.s : c ? "font-weight:600;color:" + P9.t + ";box-shadow:inset 0 0 0 1.5px " + mix(c, P9.g, .25) : "font-weight:600;color:" + P9.t + ";background:" + P9.k)
+         css: "display:block;box-sizing:border-box;height:25px;line-height:25px;border-radius:8px;padding:0 3px;text-align:center;overflow:hidden;white-space:nowrap;font-size:" + ("days" === r.st ? 12 : 13) + "px;" + ("set" === r.st ? "font-weight:600;color:" + P9.t + ";background:" + mix(c, P9.g, .42) : dim ? "color:" + P9.s : c ? "font-weight:600;color:" + P9.t + ";box-shadow:inset 0 0 0 1.5px " + mix(c, P9.g, .25) : "font-weight:600;color:" + P9.t + ";background:" + P9.k)
         }) ], css = G_9 + "width:100%;min-height:" + (D ? 35 : 33) + "px;height:auto;text-align:left;border-radius:0;" + (nw ? "border-top:1px solid " + mix(P9.t, P9.g, .87) + ";" : "");
         kids.forEach(k => {
          if ("BUTTON" !== k.tagName) k.style.pointerEvents = "none";
@@ -6199,12 +6207,12 @@ function planner(K9) {
          en = Math.max(en, e.b);
         });
         fin();
-        const oo = R.some(r => "oo" === r.st), ab = FX[D] && FX[D].ab, ov = ab ? 3 : ofc(D), rim = (a, b) => {
+        const oo = R.some(r => "oo" === r.st), ab = FX[D] && FX[D].ab, ov = ab || ofc(D), rim = (a, b) => {
          a = cp(a + of9);
          b = cp(b + of9);
          return b > a ? '<path d="' + arc(a, b, r2 + 5, r2 + 8.5) + '" fill="' + (ab ? mix(c1T.Abroad, P9.g, .35) : gy) + '"/>' : "";
         };
-        let s = '<path d="' + arc(8, 20, r1, r2) + '" fill="' + (oo ? pat(mix(P9.t, P9.g, .8), P9.k) : P9.k) + '"/>' + (3 === ov ? rim(8, 18) : (1 & ov ? rim(8, 12.75) : "") + (2 & ov ? rim(12.75, 18) : ""));
+        let s = '<path d="' + arc(8, 20, r1, r2) + '" fill="' + (oo ? pat(mix(P9.t, P9.g, .8), P9.k) : P9.k) + '"/>' + (ov ? rim(8, 18) : "");
         for (let v = 16; v <= 40; v++) {
          const h = v / 2, w = h % 1 === 0;
          s += '<path d="M' + pt(h, r1 - 3) + "L" + pt(h, r1 - (w ? 8 : 5.5)) + '" stroke="' + (w ? P9.s : mix(P9.t, P9.g, .7)) + '" stroke-width="1"/>';
@@ -6214,9 +6222,9 @@ function planner(K9) {
          }
         }
         A.forEach(e => {
-         const r = e.r, g = r.g || {}, c = "set" === r.st ? r.c || cC(r.sr, r.pid) : g.sr ? cC(g.sr, g.pid) : P9.s, w = (r2 - r1) / e.n, q = r2 - e.l * w - (e.l ? 1 : 0), p = r2 - (e.l + 1) * w, op = "open" === r.st, a = e.a + .03, b = Math.max(a + .05, e.b - .03), nm = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : void 0 !== g.pid ? nm9(g.sr, g.pid) : g.sr || "", z = e.n > 1 ? 11 : 12.5, f = op ? r.on ? pat(mix(c, P9.g, .62), mix(c, P9.g, .9)) : mix(c, P9.g, .88) : r.on ? pat(mix(c, P9.g, .2), mix(c, P9.g, .56)) : mix(c, P9.g, .2), m = (a + b) / 2, [x, y] = pt(m, (p + q) / 2).split(" ");
-         s += '<path data-i="' + e.i + '" d="' + arc(a, b, p, q) + '" fill="' + f + '"' + (op ? ' stroke="' + mix(c, P9.g, .25) + '" stroke-width="1.3"' : "") + ' style="cursor:pointer"/>';
-         if (nm && (b - a) / 12 * Math.PI * (p + q) / 2 > nm.length * z * .5 + 3) s += tx(x, +y + .36 * z, nm, z, 'font-weight="600" fill="' + P9.t + '" pointer-events="none"' + (r.on ? ' stroke="' + mix(c, P9.g, op ? .9 : .6) + '" stroke-width="3" paint-order="stroke"' : ""));
+         const r = e.r, g = r.g || {}, c = "set" === r.st ? r.c || cC(r.sr, r.pid) : g.sr ? cC(g.sr, g.pid) : P9.s, w = (r2 - r1) / e.n, q = r2 - e.l * w - (e.l ? 1 : 0), p = r2 - (e.l + 1) * w, op = "open" === r.st, a = e.a + .03, b = Math.max(a + .05, e.b - .03), nm = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : void 0 !== g.pid ? nm9(g.sr, g.pid) : g.sr || "", z = e.n > 1 ? 11 : 12.5, f = mix(c, P9.g, op ? .86 : .2), m = (a + b) / 2, [x, y] = pt(m, (p + q) / 2).split(" ");
+         s += '<path data-i="' + e.i + '" d="' + arc(a, b, p, q) + '" fill="' + f + '"' + (r.of || op ? ' stroke="' + (r.of ? P9.t : mix(c, P9.g, .25)) + '" stroke-width="1.3"' : "") + ' style="cursor:pointer"/>';
+         if (nm && (b - a) / 12 * Math.PI * (p + q) / 2 > nm.length * z * .5 + 3) s += tx(x, +y + .36 * z, nm, z, 'font-weight="600" fill="' + P9.t + '" pointer-events="none"');
         });
         const nw = D === now ? lc(Date.now()) : 0, T_ = dn + pl, E_ = R.map(r => [ tm9(r), r ]).filter(([v, r]) => v && ("set" === r.st || "open" === r.st)), cu = E_.find(([v]) => nw && v[0] <= nw && v[1] > nw), nx = E_.find(([v]) => v[0] > nw), sh = s => s.length > 15 ? s.slice(0, 14).trim() + "…" : s, su = nw ? cu ? "now: " + sh(cu[1].e.t) + ", until " + hh9(cu[0][1]) : nx ? "next: " + sh(nx[1].e.t) + ", " + hh9(nx[0][0]) : E_.length ? "no more events today" : "" : E_.length ? hh9(Math.min(...E_.map(e => e[0][0]))) + " to " + hh9(Math.max(...E_.map(e => e[0][1]))) : "";
         if (nw >= 8 && nw <= 20) s += '<path d="M' + pt(nw, 64) + "L" + pt(nw, r2 + 3) + '" stroke="' + P9.t + '" stroke-width="1.8" stroke-linecap="round"/>';
@@ -6256,10 +6264,10 @@ function planner(K9) {
         css: "display:grid;place-items:center",
         at: {
          role: "img",
-         "aria-label": "Online"
+         "aria-label": "At the office"
         }
        }, e6("i", "", {
-        css: hx9(P9.s, 11)
+        css: mk9(P9.k, 12, 1)
        })), e6("span", "", {
         textContent: "Hours",
         css: "text-align:center"
@@ -6293,30 +6301,21 @@ function planner(K9) {
          pid: void 0
         });
         go();
-       }, "", "margin-top:3px")) : null, D && "+" !== s_.op && !(FX[D] && FX[D].ab) ? e6("div", "", {
-        css: "display:flex;gap:6px;margin:0 0 4px;align-items:center",
-        at: {
-         role: "group",
-         "aria-label": "At the office"
-        }
-       }, e6("span", "", {
-        textContent: "At the office",
-        css: "flex:1;font-size:14px;color:" + P9.s
-       }), ...[ [ "Morning", 1 ], [ "Afternoon", 2 ] ].map(([n, k]) => {
-        const v = ofc(D), w = !!(v & k), b = b9(n, () => end((w ? "not at the office" : "at the office") + " in the " + n.toLowerCase(), () => {
+       }, "", "margin-top:3px"), FX[D] && FX[D].ab ? null : (() => {
+        const w = ofc(D), b = b9((w ? "✓ " : "") + "Office", () => end(w ? "not at the office" : "at the office", () => {
          const o = {
           ...ST.ofc || {}
          };
          delete o[D];
          ST.ofc = o;
-         if (ofc(D) !== (v ^ k)) ST.ofc = {
+         if (ofc(D) === w) ST.ofc = {
           ...o,
-          [D]: v ^ k
+          [D]: w ? 0 : 1
          };
-        }), n + " at the office", "flex:none;width:104px;" + (w ? "background:" + mix(P9.t, P9.g, .72) : "font-weight:400"));
+        }), "At the office that day", "margin-top:3px;flex:none;width:104px;" + (w ? "background:" + mix(P9.t, P9.g, .72) : "font-weight:400"));
         b.setAttribute("aria-pressed", w ? "true" : "false");
         return b;
-       })) : null, D && D <= now && "+" !== s_.op ? e6("div", "", {
+       })()) : null, D && D <= now && "+" !== s_.op ? e6("div", "", {
         css: "display:flex;gap:4px;margin:7px 0 2px;align-items:center",
         at: {
          role: "group",
@@ -6347,29 +6346,18 @@ function planner(K9) {
        let M = null;
        return () => {
         if (M) return M;
-        const o = {}, ad = (d, v) => {
-         o[d] = (o[d] || 0) | v;
-        }, W = [ "Research", "Teaching", "Admin" ], L = eAll(), K = new Set(L.map(e => e.k)), oo = new Set(L.flatMap(e => e.oo || []));
-        for (const d in FX) {
-         const f = FX[d];
-         if (!f.ab && !f.on) ad(d, f.b > f.a ? eHf(f.a, f.b) : 3);
-        }
-        const c = L.length ? eC() : null;
-        L.forEach(e => {
-         if (oo.has(e.day) || e.md) return;
-         const r = eV(e, c);
-         if (false !== r.on) return;
-         if ("set" === r.st ? W.includes(r.sr) : "open" === r.st && r.n && e.wk && (!r.g.sr || W.includes(r.g.sr))) ad(e.day, e.wh ? 3 : eHf(eZ(e.a), eZ(e.b)));
-        });
+        const o = {};
+        for (const d in FX) if (FX[d].of) o[d] = 1;
+        for (const d in PB) if (PB[d].some(x => x.of)) o[d] = 1;
         for (const k in ST.evp || {}) {
          const v = nzC(ST.evp[k]);
-         if (!K.has(k) && v.a && !oo.has(v.d) && W.includes(v.sr) && !eOv(k, 0 !== v.on)) ad(v.d, eHf(eZ(v.a), eZ(v.b)));
+         if (ofV(k, v)) o[v.d] = 1;
         }
         return M = o;
        };
       })(), ofc = d => {
        const v = (ST.ofc || {})[d];
-       return void 0 === v ? aO()[d] || 0 : v;
+       return void 0 === v ? !!aO()[d] : !!v;
       }, clr9 = () => {
        const a = n35Dd(now, -6), in9 = d => "string" === typeof d && d >= a && d <= now, h_ = Object.keys(LG).filter(in9).reduce((v, d) => v + LG[d].reduce((s, l) => s + l.q, 0), 0), W_ = (ST.win || []).filter(w => in9(w.d)), O_ = (ST.pr || []).filter(e => in9(e.dn) && !e.cal);
        return {
@@ -7456,7 +7444,7 @@ function planner(K9) {
          }).c) : c1T.Priority,
          h: v.left
         })) ], A = tkG(G), nT = Math.min(A.length, 9 - Math.min(3, D_.length));
-        const oo = OO.has(d), of = G.reduce((v, d) => v | V.sk.ofc(d), 0), gr = me ? 0 : G.some(d => FX[d] && FX[d].ab) ? 2 : of ? 1 : oo ? 3 : 0;
+        const oo = OO.has(d), of = G.some(d => V.sk.ofc(d)), gr = me ? 0 : G.some(d => FX[d] && FX[d].ab) ? 2 : of ? 1 : oo ? 3 : 0;
         return D[k] = {
          d,
          d2,
@@ -7470,7 +7458,7 @@ function planner(K9) {
          T: [ ...A.slice(0, nT), ...D_.slice(0, 3) ],
          pls: A.length > nT ? nT - 1 : -1
         };
-       }, sm = (p, q) => p && q && mo(p.d) === mo(q.d), same = (p, q) => !!(p && q && p.e && q.e && p.e.n === q.e.n), run = (p, q) => !!(p && q && p.gr && p.gr === q.gr && (1 !== p.gr || p.of === q.of)), hat = (x1, x2, Y, H_, c) => {
+       }, sm = (p, q) => p && q && mo(p.d) === mo(q.d), same = (p, q) => !!(p && q && p.e && q.e && p.e.n === q.e.n), run = (p, q) => !!(p && q && p.gr && p.gr === q.gr), hat = (x1, x2, Y, H_, c) => {
         const p = 6.4, o = ((x1 + Y - (y1 - r0 * rh)) % p + p) % p;
         X.beginPath();
         for (let x = x1 - o; x < x2 + H_; x += p) {
@@ -7499,34 +7487,20 @@ function planner(K9) {
          X.beginPath();
          X.roundRect(x1, Y + h2, x2 - x1, rh - g9, [ cL ? 0 : 6, cR ? 0 : 6, cR ? 0 : 6, cL ? 0 : 6 ]);
          const gy = T9.light ? "#d5d3cd" : "#474a54";
-         if (3 === gr || 1 === gr && of < 3) {
+         if (3 === gr) {
           X.save();
-          if (past && 3 === gr) X.globalAlpha = .55;
+          if (past) X.globalAlpha = .55;
           X.fillStyle = d2 || brk(d) ? T9.we || ink(.965) : T9.day || ink(.925);
           X.fill();
           X.clip();
-          if (oo) hat(x1, x2, Y + tz, rh - tz - h2, gy);
-          if (1 === gr) {
-           const hh = (rh - g9) / 2;
-           X.fillStyle = gy;
-           X.fillRect(x1, Y + h2 + (2 === of ? hh : 0), x2 - x1, hh);
-          }
+          hat(x1, x2, Y + tz, rh - tz - h2, gy);
           X.restore();
          } else {
           X.fillStyle = 2 === gr ? mix(c1T.Abroad, T9.day || "#2b2f3a", T9.light ? .74 : .77) : gy;
           X.fill();
          }
         } else if (me || !past || T.length) box(a + h2, Y + h2, cw - g9, rh - g9, me ? T9.me || ink(.76) : d2 || brk(d) ? T9.we || ink(.965) : T9.day || ink(.925), 6);
-        if (me && of) {
-         const hh = (rh - g9) / 2;
-         X.save();
-         X.beginPath();
-         X.roundRect(a + h2, Y + h2, cw - g9, rh - g9, 6);
-         X.clip();
-         X.fillStyle = mix(T9.me || "#343a47", "#8e8f92", T9.light ? .5 : .4);
-         X.fillRect(a + h2, Y + h2 + (2 === of ? hh : 0), cw - g9, 3 === of ? rh - g9 : hh);
-         X.restore();
-        }
+        if (me && of) box(a + h2, Y + h2, cw - g9, rh - g9, mix(T9.me || "#343a47", "#8e8f92", T9.light ? .5 : .4), 6);
         if (me && oo && !of) {
          X.save();
          X.beginPath();
@@ -7541,32 +7515,18 @@ function planner(K9) {
         T.forEach((k, j) => {
          const q_ = Math.floor(j / 3), nn = Math.min(3, T.length - 3 * q_), ka = a + cw / 2 + (j % 3 - (nn - 1) / 2) * p, kb = Y + rh - 1.5 * g9 - s9 / 2 - q_ * p;
          if (k.tr) return tri(ka, kb, c9(k.c), qf(k.h));
-         if (k.on && !k.ps) {
-          const z = .93 * s9, x_ = ka - z / 2, y_ = kb - z / 2, lc = me ? mix(c9(k.c), T9.me || "#343a47", .05) : m(c9(k.c), T9.light ? .12 : .2), q = z / 3.3;
-          X.save();
-          X.beginPath();
-          X.roundRect(x_, y_, z, z, Math.max(1.2, .12 * s9));
-          X.fillStyle = me ? mix(c9(k.c), T9.me || "#343a47", .72) : m(c9(k.c), .7);
-          X.fill();
-          X.clip();
-          X.beginPath();
-          for (let v = .55 * q; v < 2 * z; v += q) {
-           X.moveTo(x_ + v, y_);
-           X.lineTo(x_ + v - z, y_ + z);
-          }
-          X.strokeStyle = lc;
-          X.lineWidth = .42 * q;
-          X.stroke();
-          X.restore();
-          X.beginPath();
-          X.roundRect(x_ + .4, y_ + .4, z - .8, z - .8, Math.max(1, .12 * s9));
-          X.lineWidth = .8;
-          X.strokeStyle = lc;
-          X.stroke();
-         } else if (!me && k.sq && !k.ps) {
+         if (!me && k.sq && !k.ps) {
           const z = .93 * s9;
           box(ka - z / 2, kb - z / 2, z, z, m(c9(k.c), T9.light ? .22 : .3), Math.max(1.2, .12 * s9));
          } else unit(k, ka, kb, k.sq && !k.ps ? s9 / 1.86 : s9 / 2);
+         if (k.of && !k.ps) {
+          const z = .93 * s9 - 1.1;
+          X.beginPath();
+          X.roundRect(ka - z / 2, kb - z / 2, z, z, Math.max(1, .11 * s9));
+          X.lineWidth = 1.1;
+          X.strokeStyle = T9.light && !me || !T9.light && me ? "#111318" : "#f4efe4";
+          X.stroke();
+         }
          if (j === pls) {
           const q = .26 * s9;
           X.strokeStyle = T9.light && !me ? "#1d212b" : "#ffffff";
