@@ -3,8 +3,22 @@ function planner(K9) {
  const WD = [ "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" ], MN = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ], TAU = 2 * Math.PI, $ = i => document.getElementById(i), pad = n => String(n).padStart(2, "0"), copy = o => JSON.parse(JSON.stringify(o)), KEY = "two-hours", CATS = [ "Research", "Teaching", "Chair & Admin", "Chores", "Personal" ];
  const MON = 28;
  let DAYS = [], TD = 0, Q = 0;
+ function amW(ms) {
+  const F = amW.f || (amW.f = new Intl.DateTimeFormat("en-GB", {
+   timeZone: "Europe/Amsterdam",
+   hourCycle: "h23",
+   year: "numeric",
+   month: "numeric",
+   day: "numeric",
+   hour: "numeric",
+   minute: "numeric",
+   second: "numeric"
+  })), o = {};
+  for (const p of F.formatToParts(ms)) o[p.type] = +p.value;
+  return new Date(o.year, o.month - 1, o.day, o.hour, o.minute, o.second);
+ }
  function clock() {
-  const n = new Date, t = new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12);
+  const n = amW(Date.now()), t = new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12);
   TD = MON + (t.getDay() + 6) % 7;
   Q = (60 * n.getHours() + n.getMinutes()) / 1440;
   DAYS = [ ...Array(105) ].map((_, i) => {
@@ -5308,10 +5322,10 @@ function planner(K9) {
         return "";
        }
       }, eD = ms => {
-       const d = new Date(ms), p = n => String(n).padStart(2, "0");
+       const d = amW(ms), p = n => String(n).padStart(2, "0");
        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
       }, eT = ms => {
-       const d = new Date(ms);
+       const d = amW(ms);
        return d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
       }, eCal = () => {
        const c = eC();
@@ -5321,9 +5335,9 @@ function planner(K9) {
        }));
       }, eOk = (e, on) => on.includes(e.c) && e.b - e.a >= 3e5 && 2 !== e.s && 2 !== e.x && !/^\s*(cancell?ed|geannuleerd|afgezegd)\b/i.test(e.t || ""), eOo = e => {
        if (!/^\W*(ooo|o\.o\.o\.?|out of (the )?office|afwezig|vakantie|verlof|annual leave|on leave|vacation|holidays?)(\W|$)/i.test(e.t || "")) return [];
-       const L = [];
+       const L = [], A = amW(e.a).getTime(), B = amW(e.b).getTime();
        for (let t = e.a, i = 0; t < e.b + 864e5 && i < 120; t += 864e5, i++) {
-        const d = e.d ? new Date(t).toISOString().slice(0, 10) : eD(t), n = e.d ? t < e.b ? 8 : 0 : (Math.min(e.b, new Date(d + "T17:00:00").getTime()) - Math.max(e.a, new Date(d + "T09:00:00").getTime())) / 36e5;
+        const d = e.d ? new Date(t).toISOString().slice(0, 10) : eD(t), n = e.d ? t < e.b ? 8 : 0 : (Math.min(B, new Date(d + "T17:00:00").getTime()) - Math.max(A, new Date(d + "T09:00:00").getTime())) / 36e5;
         if (n >= 4 && !L.includes(d)) L.push(d);
        }
        return L;
@@ -5481,12 +5495,8 @@ function planner(K9) {
        }
        return V.eQ.L;
       }, eZ = ms => {
-       const [a, b] = new Date(ms).toLocaleTimeString("en-GB", {
-        timeZone: "Europe/Amsterdam",
-        hour: "2-digit",
-        minute: "2-digit"
-       }).split(":");
-       return +a + b / 60;
+       const d = amW(ms);
+       return d.getHours() + d.getMinutes() / 60;
       }, eF = e => {
        const f = FX[e.d0 || e.day];
        if (!f) return null;
@@ -5875,17 +5885,11 @@ function planner(K9) {
        const b = e.q / 4, L = b <= 1 ? [ .25, .5, .75, 1, 1.5, 2 ] : b <= 2 ? [ .25, .5, .75, 1, 1.5, 2, 3 ] : b <= 4 ? [ .5, 1, 1.5, 2, 2.5, 3, 4 ] : [ .5, 1, 1.5, 2, 3, 4, 5, 6 ];
        return [ ...new Set([ ...L, b, n / 4 ]) ].sort((a, b) => a - b);
       }, eN4 = e => (V.evh || {})[e.k] || e.q, eQs = n => [ ...Array(n >> 2).fill(4), ...3 & n ? [ 3 & n ] : [] ], ePn = (s_, go, shut) => {
-       const D = s_.day, R = D ? eDy(D) : eL9(), lc = ms => {
-        const d = new Date(ms);
-        return d.getHours() + d.getMinutes() / 60;
-       }, of9 = D ? (() => {
-        const m = Date.parse(D + "T12:00:00"), v = lc(m) - eZ(m);
-        return v > 12 ? v - 24 : v < -12 ? v + 24 : v;
-       })() : 0, tm9 = r => {
+       const D = s_.day, R = D ? eDy(D) : eL9(), tm9 = r => {
         const e = r.e;
-        if ("cl" === r.kd) return r.f0.b > r.f0.a ? [ r.f0.a + of9, r.f0.b + of9 ] : null;
+        if ("cl" === r.kd) return r.f0.b > r.f0.a ? [ r.f0.a, r.f0.b ] : null;
         if (r.kd || e.wh || "oo" === r.st || "days" === r.st || e.gone || e.man && !e.tm) return null;
-        const a = lc(e.a);
+        const a = eZ(e.a);
         return [ a, a + (e.b - e.a) / 36e5 ];
        }, hh9 = v => {
         const m = Math.round(60 * v) + 1440;
@@ -6053,7 +6057,7 @@ function planner(K9) {
         }, ...B_.map(b => b9([ b.n, qf(b.left) ], () => ok(sr, b.id), b.n + ", " + qf(b.left) + " h left", "flex:1 1 22%;padding:0 6px;" + (b.id === s_.pid ? on : "background:" + mix(cC(sr, b.id), P9.g, 2 === b.o ? .9 : .76) + ";")))) : null, B_.length > 1 || rest ? row(...B_.length > 1 ? [ b9("Other", () => ok(sr, ""), "Other " + sr, "font-weight:400;" + ("" === s_.pid ? on : "")) ] : [], ...[].concat(rest)) : null ];
        }, ed = r => {
         const e = r.e, x = r.x;
-        if ("cl" === r.kd) return box9(hm(r.f0.a) + " to " + hm(r.f0.b) + " Dutch time, " + qf(r.f0.h) + " h in your plan. How many hours of work?", hs(r), row("out" !== r.st ? b9("Leave out this day", () => end("left out " + r.nm, () => {
+        if ("cl" === r.kd) return box9(hm(r.f0.a) + " to " + hm(r.f0.b) + ", " + qf(r.f0.h) + " h in your plan. How many hours of work?", hs(r), row("out" !== r.st ? b9("Leave out this day", () => end("left out " + r.nm, () => {
          ST.fxh = {
           ...ST.fxh || {},
           [D]: 0
@@ -6114,7 +6118,7 @@ function planner(K9) {
          on: {
           click: () => opn(r, g, 1)
          }
-        }), tm = D ? tm9(r) : null, pl_ = D ? [ "dl" === r.kd || q9 ? "" : r.of ? eRm(e).slice(0, 30) || "office" : r.on && !r.kd && "+" !== e.k[0] ? "online" : "", e.d0 && e.d0 !== e.day ? n32Dt(e.d0) : "", r.f ? "same time as " + r.f.n : "" ].filter(Boolean).join(", ") : "", kids = D ? [ e6("span", "", {
+        }), tm = D ? tm9(r) : null, pl_ = D ? [ "dl" === r.kd || q9 ? "" : r.of ? eRm(e).slice(0, 30) : r.on && !r.kd && "+" !== e.k[0] ? "online" : "", e.d0 && e.d0 !== e.day ? n32Dt(e.d0) : "", r.f ? "same time as " + r.f.n : "" ].filter(Boolean).join(", ") : "", kids = D ? [ e6("span", "", {
          textContent: tm ? hh9(tm[0]) : e.wh ? "all day" : "",
          css: "text-align:right;white-space:nowrap;font-size:" + (tm ? 14.5 : 12) + "px;color:" + P9.s
         }), "dl" === r.kd ? e6("i", "", {
@@ -6175,20 +6179,16 @@ function planner(K9) {
         go();
        }, ar = (s, n, l) => b9(s, mv(n), l, "flex:none;width:34px;font-size:19px;background:none"), tt = D ? [ D === now ? "Today" : dl(D), [ dn ? qf(dn) + " h done" : "", pl ? qf(pl) + " h " + (D < now ? "in class" : "planned") : "" ].filter(Boolean).join(", ") || "Nothing yet" ] : [ "Events", op_ ? op_ + " to allocate" : "All allocated" ];
        const dial = () => {
-        const X0 = 164, Y0 = 157, r1 = 98, r2 = 140, A = [], an = h => Math.PI * (1 + (h - 8) / 12), pt = (h, q) => {
-         const a = an(h);
-         return (X0 + q * Math.cos(a)).toFixed(2) + " " + (Y0 + q * Math.sin(a)).toFixed(2);
-        }, cp = v => Math.max(8, Math.min(20, v)), arc = (a, b, p, q) => "M" + pt(a, q) + "A" + q + " " + q + " 0 0 1 " + pt(b, q) + "L" + pt(b, p) + "A" + p + " " + p + " 0 0 0 " + pt(a, p) + "Z", es = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";"), df = [], pat = (a, b) => {
-         df.push('<pattern id="k9' + df.length + '" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="' + b + '"/><rect width="3" height="7" fill="' + a + '"/></pattern>');
-         return "url(#k9" + (df.length - 1) + ")";
-        }, tx = (x, y, s, z, o) => '<text x="' + x + '" y="' + y + '" font-size="' + z + '" text-anchor="middle" ' + o + ">" + es(s) + "</text>", gy = mix(P9.t, P9.g, .68);
-        R.forEach((r, i) => {
-         const v = tm9(r);
-         if (v && ("set" === r.st || "open" === r.st) && v[1] > 8 && v[0] < 20) A.push({
+        const X0 = 180, R2 = 176.3, R1 = 151, Y0 = R2 + 7, A = [], an = h => (h - 12) / 12 * Math.PI - Math.PI / 2, xy = (h, q) => [ X0 + q * Math.cos(an(h)), Y0 + q * Math.sin(an(h)) ], pt = (h, q) => xy(h, q).map(v => v.toFixed(2)).join(" "), es = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";"), tx = (x, y, s, z, o) => '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + z + '" text-anchor="middle" ' + o + ">" + es(s) + "</text>", nw = D === now ? eZ(Date.now()) : -1, E_ = R.map((r, i) => [ tm9(r), r, i ]).filter(([v, r]) => v && ("set" === r.st || "open" === r.st)), h0 = Math.max(0, Math.min(6, ...E_.map(e => Math.floor(e[0][0] + .01)), nw < 0 ? 6 : Math.floor(nw))), h1 = Math.min(24, Math.max(18, ...E_.map(e => Math.ceil(e[0][1] - .01)), Math.ceil(nw + .01))), cp = v => Math.max(h0, Math.min(h1, v)), arc = (a, b, p, q) => {
+         const l = b - a > 12 ? 1 : 0;
+         return "M" + pt(a, q) + "A" + q + " " + q + " 0 " + l + " 1 " + pt(b, q) + "L" + pt(b, p) + "A" + p + " " + p + " 0 " + l + " 0 " + pt(a, p) + "Z";
+        };
+        E_.forEach(([v, r, i]) => {
+         if (v[0] < h1) A.push({
           r,
           i,
           a: cp(v[0]),
-          b: Math.max(cp(v[1]), cp(v[0]) + .12),
+          b: Math.max(cp(v[1]), cp(v[0]) + .15),
           l: 0,
           n: 1
          });
@@ -6207,36 +6207,39 @@ function planner(K9) {
          en = Math.max(en, e.b);
         });
         fin();
-        const oo = R.some(r => "oo" === r.st), ab = FX[D] && FX[D].ab, ov = ab || ofc(D), rim = (a, b) => {
-         a = cp(a + of9);
-         b = cp(b + of9);
-         return b > a ? '<path d="' + arc(a, b, r2 + 5, r2 + 8.5) + '" fill="' + (ab ? mix(c1T.Abroad, P9.g, .35) : gy) + '"/>' : "";
-        };
-        let s = '<path d="' + arc(8, 20, r1, r2) + '" fill="' + (oo ? pat(mix(P9.t, P9.g, .8), P9.k) : P9.k) + '"/>' + (ov ? rim(8, 18) : "");
-        for (let v = 16; v <= 40; v++) {
-         const h = v / 2, w = h % 1 === 0;
-         s += '<path d="M' + pt(h, r1 - 3) + "L" + pt(h, r1 - (w ? 8 : 5.5)) + '" stroke="' + (w ? P9.s : mix(P9.t, P9.g, .7)) + '" stroke-width="1"/>';
-         if (h % 2 === 0) {
-          const [x, y] = pt(h, r1 - 17).split(" ");
-          s += tx(x, +y + 4.5, h, 13, 'fill="' + P9.s + '"');
+        const oo = R.some(r => "oo" === r.st), T_ = dn + pl, cu = E_.find(([v]) => nw >= 0 && v[0] <= nw && v[1] > nw), nx = E_.find(([v]) => v[0] > nw), sh = s => {
+         s = String(s || "");
+         return s.length > 16 ? s.slice(0, 15).trim() + "…" : s;
+        }, dp = (h_, a) => h_ ? Math.sin(Math.min(h_, 6) * Math.PI / 12) * a : 0, low = Math.max(dp(h1 - 18, R2), dp(6 - h0, R2)), H = Y0 + Math.max(low + (low ? 4 : 0), dp(h1 - 18, 137) + 10, dp(6 - h0, 137) + 10);
+        let s = (oo ? '<defs><pattern id="k9" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="' + P9.k + '"/><rect width="3" height="7" fill="' + mix(P9.t, P9.g, .8) + '"/></pattern></defs>' : "") + '<path d="' + arc(h0, h1, R1, R2) + '" fill="' + (oo ? "url(#k9)" : P9.k) + '"/>';
+        A.forEach(e => {
+         const r = e.r, g = r.g || {}, c = "set" === r.st ? r.c || cC(r.sr, r.pid) : g.sr ? cC(g.sr, g.pid) : P9.s, w = (R2 - R1) / e.n, q = R2 - e.l * w - (e.l ? .8 : 0), p = R2 - (e.l + 1) * w, op = "open" === r.st, a = e.a + .03, b = Math.max(a + .08, e.b - .03), nm = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : void 0 !== g.pid ? nm9(g.sr, g.pid) : g.sr || "", z = e.n > 1 ? 10 : 12.5, md_ = (a + b) / 2, up = md_ < 6 || md_ > 18, [x, y] = xy(md_, (p + q) / 2 + (e.n > 1 ? 0 : 2) + (up ? .34 * z : .34 * -z)), ro = 15 * (md_ - 12) + (up ? 180 : 0);
+         s += '<path data-i="' + e.i + '" d="' + arc(a, b, p, q) + '" fill="' + mix(c, P9.g, op ? .86 : .2) + '"' + (r.of || op ? ' stroke="' + (r.of ? P9.t : mix(c, P9.g, .25)) + '" stroke-width="1.3"' : "") + ' style="cursor:pointer"/>';
+         if (nm && (b - a) / 12 * Math.PI * (p + q) / 2 > nm.length * z * .52 + 4) s += tx(x, y, nm, z, 'font-weight="600" fill="' + P9.t + '" pointer-events="none" transform="rotate(' + ro.toFixed(1) + " " + x.toFixed(1) + " " + y.toFixed(1) + ')"');
+        });
+        for (let v = 4 * h0; v <= 4 * h1; v++) {
+         const h = v / 4, w = v % 4 === 0;
+         s += '<path d="M' + pt(h, R1) + "L" + pt(h, R1 + (w ? 5.5 : 2.6)) + '" stroke="' + P9.t + '" stroke-opacity="' + (w ? .7 : .35) + '" stroke-width="' + (w ? 1.4 : .9) + '" pointer-events="none"/>';
+         if (w) {
+          const b = h % 6 === 0, [x, y] = xy(h, 136);
+          s += tx(x, y + (b ? 6.8 : 5), h, b ? 19 : 14, 'fill="' + (b ? P9.t : P9.s) + '"' + (b ? ' font-weight="600"' : ""));
          }
         }
-        A.forEach(e => {
-         const r = e.r, g = r.g || {}, c = "set" === r.st ? r.c || cC(r.sr, r.pid) : g.sr ? cC(g.sr, g.pid) : P9.s, w = (r2 - r1) / e.n, q = r2 - e.l * w - (e.l ? 1 : 0), p = r2 - (e.l + 1) * w, op = "open" === r.st, a = e.a + .03, b = Math.max(a + .05, e.b - .03), nm = "set" === r.st ? r.nm || nm9(r.sr, r.pid) : void 0 !== g.pid ? nm9(g.sr, g.pid) : g.sr || "", z = e.n > 1 ? 11 : 12.5, f = mix(c, P9.g, op ? .86 : .2), m = (a + b) / 2, [x, y] = pt(m, (p + q) / 2).split(" ");
-         s += '<path data-i="' + e.i + '" d="' + arc(a, b, p, q) + '" fill="' + f + '"' + (r.of || op ? ' stroke="' + (r.of ? P9.t : mix(c, P9.g, .25)) + '" stroke-width="1.3"' : "") + ' style="cursor:pointer"/>';
-         if (nm && (b - a) / 12 * Math.PI * (p + q) / 2 > nm.length * z * .5 + 3) s += tx(x, +y + .36 * z, nm, z, 'font-weight="600" fill="' + P9.t + '" pointer-events="none"');
-        });
-        const nw = D === now ? lc(Date.now()) : 0, T_ = dn + pl, E_ = R.map(r => [ tm9(r), r ]).filter(([v, r]) => v && ("set" === r.st || "open" === r.st)), cu = E_.find(([v]) => nw && v[0] <= nw && v[1] > nw), nx = E_.find(([v]) => v[0] > nw), sh = s => s.length > 15 ? s.slice(0, 14).trim() + "…" : s, su = nw ? cu ? "now: " + sh(cu[1].e.t) + ", until " + hh9(cu[0][1]) : nx ? "next: " + sh(nx[1].e.t) + ", " + hh9(nx[0][0]) : E_.length ? "no more events today" : "" : E_.length ? hh9(Math.min(...E_.map(e => e[0][0]))) + " to " + hh9(Math.max(...E_.map(e => e[0][1]))) : "";
-        if (nw >= 8 && nw <= 20) s += '<path d="M' + pt(nw, 64) + "L" + pt(nw, r2 + 3) + '" stroke="' + P9.t + '" stroke-width="1.8" stroke-linecap="round"/>';
-        s += tx(X0, Y0 - (su ? 31 : 20), oo && !T_ ? "OOO" : T_ ? qf(T_) + " h" : "Free", 27, 'font-weight="600" fill="' + P9.t + '"') + (su ? tx(X0, Y0 - 11, su, 12.5, 'fill="' + P9.s + '"') : "");
+        const sd = nw >= 6 && nw < 18 ? nw < 12 ? 62 : -62 : 0, xm = X0 + sd, su = nw >= 0 ? cu ? [ "now, until " + hh9(cu[0][1]), sh(cu[1].e.t) ] : nx ? [ "next, " + hh9(nx[0][0]), sh(nx[1].e.t) ] : E_.length ? [ "no more events" ] : [] : E_.length ? [ hh9(Math.min(...E_.map(e => e[0][0]))) + " to " + hh9(Math.max(...E_.map(e => e[0][1]))) ] : [];
+        s += tx(xm, Y0 - (su.length ? 26 + 17 * su.length : 34), oo && !T_ ? "OOO" : T_ ? qf(T_) + " h" : "Free", 28, 'font-weight="600" fill="' + P9.t + '"');
+        su.forEach((v, i) => s += tx(xm, Y0 - 20 - 17 * (su.length - 1 - i), v, 13, 'fill="' + (i ? P9.t : P9.s) + '"'));
+        if (nw >= 0) {
+         const tl = low > 34 ? 27.7 : 0, ln = "M" + pt(nw + 12, tl) + "L" + pt(nw, R2 + 3);
+         s += '<g pointer-events="none"><path d="' + ln + '" stroke="' + P9.g + '" stroke-width="7"/><path d="' + ln + '" stroke="' + P9.t + '" stroke-width="2.7" stroke-linecap="round"/><circle cx="' + X0 + '" cy="' + Y0 + '" r="6.2" fill="' + P9.t + '"/><circle cx="' + X0 + '" cy="' + Y0 + '" r="2.2" fill="' + P9.g + '"/></g>';
+        }
         const el = e6("div", "ck9", {
-         css: "margin:0 0 4px",
+         css: "margin:0 calc(50% - min(50vw,220px)) 6px",
          at: {
           role: "img",
-          "aria-label": "The day from 8 to 20 hours"
+          "aria-label": "The day from " + h0 + " to " + h1 + " hours, Amsterdam time"
          }
-        });
-        el.innerHTML = '<svg viewBox="0 0 328 170" style="display:block;width:100%;font-family:inherit"><defs>' + df.join("") + "</defs>" + s + "</svg>" + (of9 ? '<p class="ms9" style="margin:0 0 4px;min-height:0;text-align:center;font-size:12.5px;color:' + P9.s + '">Time on your phone, ' + qf(Math.abs(of9)) + " h " + (of9 > 0 ? "ahead of" : "behind") + " Dutch time</p>" : "");
+        }), m_ = Date.parse(D + "T12:00:00");
+        el.innerHTML = '<svg viewBox="0 0 360 ' + H.toFixed(1) + '" style="display:block;width:100%;font-family:inherit;overflow:visible">' + s + "</svg>" + (Math.abs(eZ(m_) - 12) > .01 ? '<p class="ms9" style="margin:0;min-height:0;text-align:center;font-size:12.5px;color:' + P9.s + '">Amsterdam time</p>' : "");
         el.onclick = ev => {
          const k = ev.target.closest && ev.target.closest("[data-i]");
          if (k) {
@@ -6339,7 +6342,16 @@ function planner(K9) {
         V.evg = go;
         return V.sk.ePn(s_, go, shut);
        });
-       if (d) return;
+       if (d) {
+        const el = document.getElementById("ls9");
+        if (el) Object.assign(el.style, {
+         width: "min(100vw,440px)",
+         maxWidth: "100vw",
+         borderLeft: "0",
+         borderRight: "0"
+        });
+        return;
+       }
        const el = document.getElementById("ls9"), A = [ ...el.querySelectorAll(".rw9") ], x = A.find(x => "open" === x.dataset.st) || A.find(x => x.dataset.d >= now), y = A.find(x => x.dataset.d >= now), z = x && y ? x.offsetTop < y.offsetTop ? x : y : x || y;
        if (z) el.scrollTop = Math.max(0, z.offsetTop - 62);
       }, aO = (() => {
@@ -6686,10 +6698,10 @@ function planner(K9) {
         });
        });
       }, hourAt = ms => {
-       const d = new Date(ms);
+       const d = amW(ms);
        return d.getHours() + d.getMinutes() / 60;
       }, isoL = ms => {
-       const d = new Date(ms), p = v => String(v).padStart(2, "0");
+       const d = amW(ms), p = v => String(v).padStart(2, "0");
        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
       }, pos = d => {
        const L_ = LG[d] || [], o = [];
