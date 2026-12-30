@@ -4710,7 +4710,7 @@ function planner(K9) {
        due: x.dz
       })).sort((a, b) => (a.dz || now).localeCompare(b.dz || now)), HH = HOT.reduce((v, x) => v + x.left, 0), nq9 = (c, s) => e6("i", "", {
        textContent: s,
-       css: "display:grid;place-items:center;min-width:16px;height:16px;padding:0 2px;box-sizing:border-box;border-radius:3.5px;font-style:normal;font-weight:600;font-size:11px;line-height:1;color:" + P9.t + ";background:" + mix(c, P9.g, .42)
+       css: "display:grid;place-items:center;min-width:16px;height:16px;padding:0 2px;box-sizing:border-box;border-radius:3.5px;font-style:normal;font-weight:600;font-size:11px;line-height:1;color:" + (c === c1T.Abroad ? "#111318" : P9.t) + ";background:" + mix(c, P9.g, c === c1T.Abroad && "dark" === P9.sc ? .05 : .42)
       }), sq9 = (x, u, fn, l) => {
        const n = Math.max(1, Math.ceil(x.h - .01), Math.ceil(u - .01)), N_ = Math.min(n, 4), lo = mix(x.c, P9.g, .42), hi = mix(x.c, P9.t, .34);
        return e6("button", "sq9", {
@@ -7270,9 +7270,9 @@ function planner(K9) {
         while (sm_(w_) > ww - 5 && z > 8.5) w_ = wd_(z -= .25);
         let xs = xc - sm_(w_) / 2;
         sq.forEach((e, j) => {
-         const cl_ = m(c9(e[1]), T9.light ? .1 : .3);
+         const pu = e[1] === c1T.Abroad, cl_ = m(c9(e[1]), pu ? T9.light ? .3 : 0 : T9.light ? .1 : .3);
          box(xs, y3 - 7.5, w_[j], 15, cl_, 3.5);
-         t(e[0], xs + w_[j] / 2, y3 + .6, z, onC(cl_), 600, "center");
+         t(e[0], xs + w_[j] / 2, y3 + .6, z, pu ? "#111318" : onC(cl_), 600, "center");
          xs += w_[j] + 3;
         });
        } else {
