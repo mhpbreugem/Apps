@@ -8313,7 +8313,10 @@ function planner(K9) {
        const e = document.getElementById("ls9");
        if (!e) {
         if (!V.sr) draw();
-       } else if ("Screen time" === e.getAttribute("aria-label") && V.ugo) V.ugo();
+       } else if ("Screen time" === e.getAttribute("aria-label") && V.ugo) {
+        draw();
+        V.ugo();
+       }
       };
       if (us) {
        const o = use9(), Y = yb + 5, hh = 19, ok = "ok" === us, fu = ok && o.full, c = fu ? T9.mt || "#ffffff" : Wt, z = 12.5;
