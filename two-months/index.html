@@ -6873,7 +6873,7 @@ function planner(K9) {
        const z = Date.parse(d + "T00:00:00Z");
        return [ z - 72e5, z - 36e5 ].find(v => eD(v) === d && "0:00" === eT(v)) ?? z - 36e5;
       }, uMo = () => {
-       const d = eD(Date.now()), a = n35Dd(d, -n35Wd(d));
+       const d = eD(Date.now()), n = n32Dn(d, eD(uSi())), a = n35Dd(d, -(n % 7 + 7) % 7);
        return Array.from({
         length: 8
        }, (_, i) => amM(n35Dd(a, i)));
@@ -6882,7 +6882,8 @@ function planner(K9) {
        return [ s, ...B.filter(b => b > s) ];
       }, uP = () => {
        const B = uMo(), t = Date.now(), i = Math.max(0, Math.min(6, B.findIndex(b => t < b) - 1));
-       return i + (t - B[i]) / (B[i + 1] - B[i]);
+       const a = Math.max(B[i], uSi());
+       return i + Math.max(0, t - a) / (B[i + 1] - a);
       }, uSt = () => {
        const A = window.Android;
        try {
@@ -6900,7 +6901,7 @@ function planner(K9) {
        const m = Math.floor(s / 60 + 1e-6);
        return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
       }, use9 = () => {
-       const c = uC(), u = c.u && c.u.w >= uMo()[0] && c.u.s === uSi() ? c.u : null, lim = c.lim || 2, off = c.off || {}, A = (u ? u.apps : []).filter(a => !a.h).map(a => ({
+       const c = uC(), u = c.u && c.u.at >= uMo()[0] && c.u.s === uSi() ? c.u : null, lim = c.lim || 2, off = c.off || {}, A = (u ? u.apps : []).filter(a => !a.h).map(a => ({
         ...a,
         x: a.p in off ? !!off[a.p] : a.p in uD0
        })).sort((a, b) => b.s - a.s), s = A.reduce((v, a) => v + (a.x ? 0 : a.s), 0);
@@ -6999,7 +7000,10 @@ function planner(K9) {
         }), ...big.length ? big.map(row) : [ p(o.u ? "Nothing yet this week." : "Counting…") ], sm.length ? p((big.length ? "And " : "") + sm.length + (1 === sm.length ? " app" : " apps") + " of less than a minute.", "margin-top:6px") : null, e6("h3", "", {
          textContent: "Does not count",
          css: "margin-top:12px"
-        }), ...[ ...X_, ...nv ].map(row), p((uSi() > uMo()[0] ? "Counted since " + wd(eD(uSi())) + " " + n32Dt(eD(uSi())) + ", " + eT(uSi()) + ". " : "") + "It starts again on Monday. What you use stays on this phone.", "margin-top:8px"), V.uR ? e6("div", "", {
+        }), ...[ ...X_, ...nv ].map(row), p((uSi() > uMo()[0] ? "Counted since " + wd(eD(uSi())) + " " + n32Dt(eD(uSi())) + ", " + eT(uSi()) + ". " : "") + (V.uR ? "Start again sets it to 0:00 and makes today day 1 of your week." : "It starts again every " + new Date(eD(uSi()) + "T12:00:00Z").toLocaleDateString("en-GB", {
+         weekday: "long",
+         timeZone: "UTC"
+        }) + ". What you use stays on this phone."), "margin-top:8px"), V.uR ? e6("div", "", {
          css: "display:flex;gap:8px"
         }, bt("Set to 0:00", () => {
          V.uR = 0;
