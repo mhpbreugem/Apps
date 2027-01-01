@@ -6484,17 +6484,16 @@ function planner(K9) {
        const z = Date.parse(d + "T00:00:00Z");
        return [ z - 72e5, z - 36e5 ].find(v => eD(v) === d && "0:00" === eT(v)) ?? z - 36e5;
       }, uMo = () => {
-       const d = eD(Date.now()), n = n32Dn(d, eD(uSi())), a = n35Dd(d, -(n % 7 + 7) % 7);
+       const d = eD(Date.now()), a = n35Dd(d, -n35Wd(d));
        return Array.from({
         length: 8
        }, (_, i) => amM(n35Dd(a, i)));
-      }, uSi = () => uC().since || 179882214e4, uWk = () => {
+      }, uZ = V.uZ = 179882538e4, uSi = () => Math.max(uZ, uC().since || uZ), uFi = () => uSi() === uZ && uMo()[0] <= uZ ? 4543 : 0, uWk = () => {
        const B = uMo(), s = Math.max(B[0], uSi());
        return [ s, ...B.filter(b => b > s) ];
       }, uP = () => {
        const B = uMo(), t = Date.now(), i = Math.max(0, Math.min(6, B.findIndex(b => t < b) - 1));
-       const a = Math.max(B[i], uSi());
-       return i + Math.max(0, t - a) / (B[i + 1] - a);
+       return i + (t - B[i]) / (B[i + 1] - B[i]);
       }, uSt = () => {
        const A = window.Android;
        try {
@@ -6512,10 +6511,10 @@ function planner(K9) {
        const m = Math.floor(s / 60 + 1e-6);
        return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
       }, use9 = () => {
-       const c = uC(), u = c.u && c.u.at >= uMo()[0] && c.u.s === uSi() ? c.u : null, lim = c.lim || 2, off = c.off || {}, A = (u ? u.apps : []).filter(a => !a.h).map(a => ({
+       const c = uC(), u = c.u && c.u.w >= uMo()[0] && c.u.s === uSi() ? c.u : null, lim = c.lim || 2, off = c.off || {}, A = (u ? u.apps : []).filter(a => !a.h).map(a => ({
         ...a,
         x: a.p in off ? !!off[a.p] : a.p in uD0
-       })).sort((a, b) => b.s - a.s), s = A.reduce((v, a) => v + (a.x ? 0 : a.s), 0);
+       })).sort((a, b) => b.s - a.s), s = (u && u.n ? 0 : uFi()) + A.reduce((v, a) => v + (a.x ? 0 : a.s), 0);
        return {
         u,
         lim,
@@ -6591,9 +6590,9 @@ function planner(K9) {
         })), e6("div", "", {
          css: "display:flex;gap:3px;margin-top:4px"
         }, ...[ 0, 1, 2, 3, 4, 5, 6 ].map(i => e6("div", "", {
-         css: "flex:1;height:4px;border-radius:2px;overflow:hidden;background:" + P9.k
+         css: "flex:1;height:4px;border-radius:2px;overflow:hidden;background:" + (i > 4 ? "rgba(96,152,212,.34)" : P9.k)
         }, e6("div", "", {
-         css: "height:100%;width:" + (100 * Math.max(0, Math.min(1, uP() - i))).toFixed(1) + "%;background:" + P9.s
+         css: "height:100%;width:" + (100 * Math.max(0, Math.min(1, uP() - i))).toFixed(1) + "%;background:" + (i > 4 ? "#5b93cf" : P9.s)
         })))), e6("div", "", {
          css: "display:flex;gap:8px;align-items:center;margin:10px 0 4px"
         }, e6("b", "", {
@@ -6611,10 +6610,7 @@ function planner(K9) {
         }), ...big.length ? big.map(row) : [ p(o.u ? "Nothing yet this week." : "Counting…") ], sm.length ? p((big.length ? "And " : "") + sm.length + (1 === sm.length ? " app" : " apps") + " of less than a minute.", "margin-top:6px") : null, e6("h3", "", {
          textContent: "Does not count",
          css: "margin-top:12px"
-        }), ...[ ...X_, ...nv ].map(row), p((uSi() > uMo()[0] ? "Counted since " + wd(eD(uSi())) + " " + n32Dt(eD(uSi())) + ", " + eT(uSi()) + ". " : "") + (V.uR ? "Start again sets it to 0:00 and makes today day 1 of your week." : "It starts again every " + new Date(eD(uSi()) + "T12:00:00Z").toLocaleDateString("en-GB", {
-         weekday: "long",
-         timeZone: "UTC"
-        }) + ". What you use stays on this phone."), "margin-top:8px"), V.uR ? e6("div", "", {
+        }), ...[ ...X_, ...nv ].map(row), p((uSi() > uMo()[0] ? "Counted since " + wd(eD(uSi())) + " " + n32Dt(eD(uSi())) + ", " + eT(uSi()) + ". " + (uFi() ? "The " + uF(uFi()) + " before that was filled in. " : "") : "") + "It starts again on Monday. What you use stays on this phone.", "margin-top:8px"), V.uR ? e6("div", "", {
          css: "display:flex;gap:8px"
         }, bt("Set to 0:00", () => {
          V.uR = 0;
@@ -7826,11 +7822,14 @@ function planner(K9) {
       V.usF = j => {
        if (!j || !Array.isArray(j.apps)) return;
        {
-        const c = uC(), v = c.v || (c.lim || c.off ? 1 : 0), sh = "lim" in j, nw = sh && (j.v || 0) >= v, si = nw && j.since ? j.since : uSi(), u = {
+        const c = uC(), v = c.v || (c.lim || c.off ? 1 : 0), sh = "lim" in j, nw = sh && (j.v || 0) >= v, si = nw && j.since ? Math.max(V.uZ, j.since) : uSi(), u = {
          w: j.w,
          s: si,
          at: Date.now(),
-         apps: j.apps
+         apps: j.apps,
+         ...sh && !j.since ? {
+          n: 1
+         } : {}
         };
         const ok = sh ? !j.since || j.since === si : j.w === uWk()[0];
         if (!ok && !nw && !sh) return;
@@ -7841,11 +7840,11 @@ function planner(K9) {
           off: j.off || {},
           v: j.v || 0,
           ...j.since ? {
-           since: j.since
+           since: si
           } : {}
          } : {}
         });
-        if (sh && !nw) {
+        if (sh && (!nw || !ok)) {
          uTo();
          if (!ok) setTimeout(() => uAsk(1), 900);
         }
@@ -7868,13 +7867,13 @@ function planner(K9) {
        if (ok && o.f > 0) box(x0 + 1, Y, Math.max(3, (WW - 2) * o.f), hh, fu ? T9.me || "#343a47" : T9.light ? "#cdc9be" : "#4a4e59", 0);
        X.restore();
        {
-        const g = 2.5, w_ = (WW - 18 - 6 * g) / 7, q = ok ? uP() : 0, c1 = fu ? T9.mt || "#ffffff" : Wt;
+        const g = 2.5, w_ = (WW - 18 - 6 * g) / 7, q = ok ? uP() : 0, c1 = fu ? T9.mt || "#ffffff" : Wt, cw = fu === !!T9.light ? "#86bef0" : "#2a5c9c";
         if (ok) for (let i = 0; i < 7; i++) {
-         const a = x0 + 9 + i * (w_ + g), f = Math.max(0, Math.min(1, q - i));
-         X.globalAlpha = .16;
-         box(a, Y + hh - 5, w_, 2.4, c1, 1.2);
-         X.globalAlpha = .62;
-         if (f > 0) box(a, Y + hh - 5, Math.max(1.5, w_ * f), 2.4, c1, 1.2);
+         const a = x0 + 9 + i * (w_ + g), f = Math.max(0, Math.min(1, q - i)), k = i > 4 ? cw : c1;
+         X.globalAlpha = i > 4 ? .38 : .16;
+         box(a, Y + hh - 5, w_, 2.4, k, 1.2);
+         X.globalAlpha = i > 4 ? .85 : .62;
+         if (f > 0) box(a, Y + hh - 5, Math.max(1.5, w_ * f), 2.4, k, 1.2);
          X.globalAlpha = 1;
         }
        }
