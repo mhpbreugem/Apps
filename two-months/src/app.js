@@ -1435,6 +1435,31 @@ function planner(K9) {
    };
   }, n45In = () => {
    V.in9 = 1;
+   V.wide = () => !window.Android && innerWidth >= 1e3 && innerWidth > 1.15 * innerHeight;
+   addEventListener("resize", () => draw());
+   {
+    const o = document.createElement("div");
+    o.id = "hv9";
+    document.body.append(o);
+    const of = () => {
+     o.style.opacity = 0;
+     cv.style.cursor = "";
+    };
+    cv.addEventListener("pointermove", e => {
+     if (!document.body.classList.contains("pc") || "touch" === e.pointerType) return of();
+     const b = cv.getBoundingClientRect(), u = b.width / W, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u, h = [ ...hits ].reverse().find(h => x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h);
+     if (!h) return of();
+     cv.style.cursor = "pointer";
+     Object.assign(o.style, {
+      opacity: 1,
+      left: b.left + h.x * u + "px",
+      top: b.top + h.y * u + "px",
+      width: h.w * u + "px",
+      height: h.h * u + "px"
+     });
+    });
+    cv.addEventListener("pointerleave", of);
+   }
    const cl = () => {
     const b = document.querySelector("#ls9 .dn8");
     if (b) {
@@ -1532,7 +1557,7 @@ function planner(K9) {
       g.click();
      }
     });
-    if (!isF() && !window.Android) show();
+    if (!isF() && !window.Android && !V.wide()) show();
    }
    {
     let s = null, raf = 0, on = 0, wt = 0;
@@ -7436,6 +7461,244 @@ function planner(K9) {
        const v = ("#" === String(c)[0] ? [ 1, 3, 5 ].map(i => parseInt(c.slice(i, i + 2), 16)) : (String(c).match(/[\d.]+/g) || []).map(Number)).map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
        return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] < .19 ? "#ffffff" : "#1d212b";
       };
+      const oOO = () => {
+       if ("ok" !== eSt()) return new Set(ST.oo || []);
+       const E_ = V.sk.eAll(), L_ = [ ...new Set(E_.flatMap(e => e.oo || [])) ].sort();
+       if (E_.length) {
+        const n_ = [ ...new Set([ ...(ST.oo || []).filter(d => d < now), ...L_ ]) ].sort();
+        if (n_.join() !== (ST.oo || []).join()) {
+         if (n_.length) ST.oo = n_; else delete ST.oo;
+         keepS();
+        }
+       }
+       return new Set(L_);
+      };
+      const PC = () => {
+       const el = document.getElementById("stage"), k_ = Math.min(el.clientWidth / 1528, el.clientHeight / 782), DW = el.clientWidth / k_, DH = el.clientHeight / k_, qs = 360 / DW, LI = !!T9.light, pc = c => m(c9(c), LI ? .2 : .26), OO = oOO(), Y_ = V.py || now.slice(0, 4), M_ = "January February March April May June July August September October November December".split(" "), gy = LI ? "#d5d3cd" : "#474a54", lil = mix(c1T.Abroad, T9.day || "#2b2f3a", LI ? .74 : .77), ME = T9.me || "#343a47", MT = T9.mt || "#ffffff", DY = T9.day || ink(.925), WE = T9.we || ink(.965), zn = (a, b, w_, h_, fn, i) => Zn(a * qs, b * qs, w_ * qs, h_ * qs, fn, i), mk = (k, a, b, s, me) => {
+        if (k.sq && !k.ps) {
+         const z = s;
+         box(a - z / 2, b - z / 2, z, z, pc(k.c), Math.max(1.1, .15 * s));
+         if (k.of) {
+          const lw = Math.min(1.1, .11 * s), q = z - lw;
+          X.beginPath();
+          X.roundRect(a - q / 2, b - q / 2, q, q, Math.max(.9, .12 * s));
+          X.lineWidth = lw;
+          X.strokeStyle = LI && !me || !LI && me ? "#111318" : "#f4efe4";
+          X.stroke();
+         }
+        } else unit(k, a, b, s / 2);
+       }, tri = (a, b, k, c, s) => {
+        X.beginPath();
+        X.moveTo(a, b - .95 * k);
+        X.lineTo(a + k, b + .8 * k);
+        X.lineTo(a - k, b + .8 * k);
+        X.closePath();
+        X.fillStyle = c9(c);
+        X.fill();
+        X.strokeStyle = c9(c);
+        X.lineWidth = 1.2;
+        X.lineJoin = "round";
+        X.stroke();
+        if (s) t(s, a, b + .24 * k, Math.min(1.2 * k, 1.4 * k / mW(s, 1, 600)), onC(c9(c)), 600, "center");
+       }, ttl = G => {
+        const P = new Map, K = new Map;
+        let T = 0, pl = 0;
+        const ad = (k, n, c, cat, v) => {
+         if (!(v > 0)) return;
+         T += v;
+         const g = CN.find(c => c.cat === cat), p = P.get(k) || {
+          n: n || (g ? g.n : "Prio"),
+          c,
+          h: 0
+         };
+         p.h += v;
+         P.set(k, p);
+         if (g) {
+          const q = K.get(cat) || {
+           n: g.n,
+           c: g.c,
+           h: 0
+          };
+          q.h += v;
+          K.set(cat, q);
+         }
+        };
+        G.forEach(d => {
+         const f = FX[d];
+         if (f) {
+          pl = 1;
+          ad(f.id || f.n, f.n, f.c, (PR.find(p => p.a.o.id === f.id) || {
+           cat: "Teaching"
+          }).cat, f.h);
+         }
+         (PB[d] || []).forEach(x => {
+          pl = 1;
+          ad(x.pid || x.pn || x.cat, x.pn, x.c, x.cat, x.left);
+         });
+         (LG[d] || []).forEach(l => ad(l.id || l.p || l.n, l.n, l.c, l.cat, l.q));
+        });
+        const top = M => [ ...M.values() ].find(e => e.h >= .66 * T), ab = G.map(d => FX[d]).find(f => f && f.ab);
+        return top(P) || (ab ? {
+         n: ab.n,
+         c: ab.c
+        } : pl || LG ? top(K) : null) || null;
+       };
+       X.save();
+       X.scale(qs, qs);
+       X.fillStyle = T9.bg || "#0a0b0e";
+       X.fillRect(0, 0, DW, DH + 3);
+       const yh = 24, lw_ = qf(LT + AH);
+       t(Y_, 34, yh, 22, Wt, 600);
+       {
+        const w_ = mW(Y_, 22, 600), ch = (x, d, i) => {
+         X.strokeStyle = ink(.35);
+         X.lineWidth = 1.8;
+         X.lineCap = X.lineJoin = "round";
+         X.beginPath();
+         X.moveTo(x - 2.6 * d, yh - 5.5);
+         X.lineTo(x + 2.6 * d, yh);
+         X.lineTo(x - 2.6 * d, yh + 5.5);
+         X.stroke();
+         zn(x - 14, yh - 16, 28, 32, () => {
+          V.py = String(+Y_ + d);
+          if (V.py === now.slice(0, 4)) V.py = "";
+          draw();
+         }, i);
+        };
+        ch(20, -1, "y-");
+        ch(34 + w_ + 14, 1, "y+");
+        let x = 34 + w_ + 44;
+        t(lw_, x, yh + .5, 17, Wt, 600);
+        x += mW(lw_, 17, 600) + 5;
+        t("h left", x, yh + 1, 14, ink(.3), 400);
+        x += mW("h left", 14, 400) + 18;
+        if (rd0) {
+         t(rd0, x, yh + 1, 14, nc9(CN[0].c), 600);
+         const w2 = mW(rd0, 14, 600);
+         zn(x - 8, yh - 16, w2 + 16, 32, popR, "ready");
+         x += w2 + 20;
+        }
+        if ((V.td.u || []).length) {
+         n22Ico("undo", x + 8, yh, 9, Wt, 2);
+         zn(x - 8, yh - 16, 34, 32, () => {
+          n22Undo();
+          if (V.l9 && V.l9.go) V.l9.go();
+         }, "undo");
+        }
+       }
+       {
+        let x = DW - 16;
+        [ -7, 0, 7 ].forEach(v => disc(x - 10 + v, yh, 2.1, Wt));
+        zn(x - 28, yh - 16, 38, 32, set9, "menu");
+        x -= 34;
+        const wb = mW("Two months", 14, 600) + 20;
+        box(x - wb, yh - 13, wb, 26, DY, 8);
+        t("Two months", x - wb / 2, yh + .5, 14, Wt, 600, "center");
+        zn(x - wb - 3, yh - 16, wb + 6, 32, () => {
+         V.two = 1;
+         draw();
+        }, "two");
+        x -= wb + 14;
+        [ ...T_ ].reverse().forEach(c => {
+         const pr = "c4" === c.i, v = pr && !c.v ? "" : qf(c.v), e = pr && c.nx ? n32Dn(satD(c.nx), now) < 2 ? dws(c.nx) : n32Dt(c.nx) : "", wn = mW(c.n, 14, 600), wv = v ? mW(v, 16, 600) : 0, we_ = e ? mW(e, 13.5, 400) + 15 : 0, w_ = 20 + wn + (v ? wv + 7 : 0) + (e ? we_ + 7 : 0);
+         x -= w_;
+         box(x, yh - 13, w_, 26, m(c9(c.c), LI ? .68 : .66), 8);
+         t(c.n, x + 10, yh + .5, 14, nc9(c.c), 600);
+         if (e) {
+          const a = x + w_ - 10 - we_;
+          X.beginPath();
+          X.moveTo(a + 5, yh - 5);
+          X.lineTo(a + 10, yh + 4);
+          X.lineTo(a, yh + 4);
+          X.closePath();
+          X.fillStyle = nc9(c.c);
+          X.fill();
+          t(e, a + 15, yh + 1, 13.5, Wt, 400);
+         }
+         if (v) t(v, x + 10 + wn + 7, yh + .5, 16, Wt, 600);
+         zn(x - 3, yh - 16, w_ + 6, 32, c.fn, c.i);
+         x -= 6;
+        });
+       }
+       const x0_ = 14, g = 10, cw = (DW - 28 - 11 * g) / 12, y0 = 71, rh = (DH - y0 - 8) / 31, z = Math.min(15, .57 * rh), s_ = Math.min(10.4, .376 * rh), gp = .2 * s_;
+       for (let mm = 0; mm < 12; mm++) {
+        const x = x0_ + mm * (cw + g), mo_ = Y_ + "-" + String(mm + 1).padStart(2, "0"), n = new Date(Date.UTC(+Y_, mm + 1, 0)).getUTCDate();
+        t(M_[mm], x + 3, 58, 16, Wt, 600);
+        for (let i = 1; i <= n; i++) {
+         const d = mo_ + "-" + String(i).padStart(2, "0"), w = n35Wd(d), y = y0 + (i - 1) * rh;
+         if (6 === w) {
+          if (1 === i) {
+           box(x, y + .8, cw, rh - 1.6, d < now ? "" : WE, 4);
+           t("1", x + 21, y + rh / 2, z, ink(d < now ? .6 : .3), 600, "right");
+           zn(x, y, cw, rh, () => popD(n35Dd(d, -1)), "d" + d);
+          }
+          continue;
+         }
+         const d2 = 5 === w ? n35Dd(d, 1) : null, G = d2 ? [ d, d2 ] : [ d ], two = d2 && i < n ? 2 : 1, hh = rh * two, me = G.includes(now), past = G[G.length - 1] < now, A = tkG(G), R = [ ...DU.filter(v => G.includes(v.d) && v.nd > 0 && !("Teaching" === v.p.cat && G.some(g => FX[g] && FX[g].id === v.p.a.o.id))).map(v => ({
+          c: v.c,
+          h: v.nd,
+          n: v.n
+         })), ...AD.filter(v => G.includes(v.d) && v.left > 0).map(v => ({
+          c: v.cat ? V.sk.pC(v.pid, (CN.find(c => c.cat === v.cat) || {
+           c: c1T.Priority
+          }).c) : c1T.Priority,
+          h: v.left,
+          n: v.pn || "Prio"
+         })) ].slice(0, 2), ab = G.some(g => FX[g] && FX[g].ab), of = G.some(g => V.sk.ofc(g)), oo = G.some(g => OO.has(g)), e = R.length ? {
+          n: R[0].n,
+          c: R[0].c
+         } : A.length ? ttl(G) : null;
+         if (me || ab || of || !past || A.length || R.length) {
+          box(x, y + .8, cw, hh - 1.6, me ? ME : ab ? lil : of ? gy : d2 ? WE : DY, 4);
+          if (oo && !me && !ab && !of) {
+           X.save();
+           X.beginPath();
+           X.roundRect(x + 40, y + .8, cw - 40, hh - 1.6, 4);
+           X.clip();
+           X.strokeStyle = LI ? "#cbc8c0" : "#4b505d";
+           X.lineWidth = 1.5;
+           X.beginPath();
+           for (let a = x - hh; a < x + cw + hh; a += 7) {
+            X.moveTo(a, y + hh);
+            X.lineTo(a + hh, y);
+           }
+           X.stroke();
+           X.restore();
+          }
+         }
+         const ic = me ? MT : ink(past ? .5 : .16), yc = y + rh / 2, b1 = me || 1 === i;
+         t("" + i, x + 21, yc, z, ic, b1 ? 600 : 400, "right");
+         t(wd(d).slice(0, 2), x + 25, yc + .4, .81 * z, me ? MT : ink(past ? .6 : .38), 400);
+         const mx = x + 27 + mW("We", .81 * z, 400) + 4, cap_ = 2 * Math.floor((x + cw - 5 - mx - (R.length ? 18 * R.length + 3 : 0) + gp) / (s_ + gp)), T = A.slice(0, cap_);
+         T.forEach((k, j) => {
+          const a = mx + Math.floor(j / 2) * (s_ + gp) + s_ / 2, b = 1 === T.length ? yc : yc + (j % 2 ? 1 : -1) * (s_ + gp) / 2;
+          mk(k, a, b, s_, me);
+          if (j === cap_ - 1 && A.length > cap_) {
+           X.strokeStyle = LI && !me ? "#1d212b" : "#ffffff";
+           X.lineWidth = 1.5;
+           X.lineCap = "round";
+           const q = .3 * s_;
+           X.beginPath();
+           X.moveTo(a - q, b);
+           X.lineTo(a + q, b);
+           X.moveTo(a, b - q);
+           X.lineTo(a, b + q);
+           X.stroke();
+          }
+         });
+         let xe = mx + Math.ceil(T.length / 2) * (s_ + gp) + (T.length ? 2 : 0);
+         R.forEach((e, j) => tri(xe + 8 + 18 * j, yc + .5, 7.6, e.c, qf(e.h)));
+         if (R.length) xe += 18 * R.length + 1;
+         const nm = e ? e.n : oo && !A.length ? "OOO" : "";
+         if (nm) {
+          const w_ = x + cw - 4 - xe - 1, z2 = Math.min(11.5, w_ / mW(nm, 1, 600));
+          if (z2 >= 8.8) t(nm, x + cw - 4, yc + .3, z2, me ? MT : e ? nc9(e.c) : ink(.35), 600, "right");
+         }
+         zn(x - g / 2 + 1, y, cw + g - 2, hh, () => popD(d), "d" + d);
+        }
+       }
+       X.restore();
+      };
       const YR = () => {
        const y1 = yt + th_ + 4, H_ = yk - y1 - 5, W0 = sA(0), mI = d => +d.slice(5, 7) - 1, go9 = d => () => {
         V.yr = 0;
@@ -7535,6 +7798,21 @@ function planner(K9) {
         }
        }
       };
+      {
+       const pw = cal && !!V.wide && V.wide() && !V.two, b = document.body.classList;
+       if (b.contains("pc") !== pw) {
+        b.toggle("pc", pw);
+        V.g8 = null;
+        requestAnimationFrame(() => draw());
+        return;
+       }
+       if (pw) {
+        PC();
+        V.g8 = null;
+        if (V.d8 !== now) V.d8 = now;
+        return;
+       }
+      }
       const nc = 6, cw = WW / nc, y1 = yt + th_ + 4, zz = 12, hd9 = .72 * zz, av9 = yk - y1, nW = [ nw, 8, 7, 6 ].find(n => av9 / n - cw - hd9 >= 2.3) || 6, rh = av9 / nW, g9 = Math.max(2.4, Math.min(3.6, rh - cw - hd9)), s9 = Math.min((cw - 5 * g9) / 3, (rh - 6 * g9 - hd9) / 3), p = s9 + g9, NR = Math.ceil((n32Dn(K9.year.to, sA(0)) + 1) / 7), M9 = X.getTransform(), f9 = FF, tri = (a, b, c, s) => {
        const k = .56 * s9, b1 = b + .5 * s9, z = Math.min(.68 * s9, 1.4 * k / mW(s, 1, 600));
        X.beginPath();
@@ -7571,7 +7849,7 @@ function planner(K9) {
        box(yk9, yt - 1, w_, th_ + 1, V.yr ? T9.day || ink(.88) : T9.day || ink(.88), 7);
        t(V.yr ? "2 months" : "Year", yk9 + w_ / 2, ym + .5, 13, Wt, 600, "center");
        Zn(yk9 - 5, yt - 8, w_ + 9, th_ + 14, () => {
-        V.yr = V.yr ? 0 : 1;
+        if (V.wide && V.wide()) V.two = 0; else V.yr = V.yr ? 0 : 1;
         draw();
        }, "year");
       }
@@ -7606,7 +7884,7 @@ function planner(K9) {
        return;
       }
       const grid = full => {
-       const r0 = 2 * so + (V.sr || 0), rT = Math.ceil(r0 - .35), bg = T9.bg || "#0a0b0e", mo = d => d.slice(0, 7), D = {}, OO = new Set("ok" === eSt() ? V.sk.eAll().flatMap(e => e.oo || []) : []), ttl = G => {
+       const r0 = 2 * so + (V.sr || 0), rT = Math.ceil(r0 - .35), bg = T9.bg || "#0a0b0e", mo = d => d.slice(0, 7), D = {}, OO = oOO(), ttl = G => {
         const P = new Map, K = new Map;
         let T = 0, pl = 0;
         const add = (k, n, c, cat, v) => {
