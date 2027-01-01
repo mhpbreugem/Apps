@@ -2,12 +2,17 @@ package io.github.mhpbreugem.twomonths;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AppOpsManager;
+import android.app.usage.UsageEvents;
+import android.app.usage.UsageStatsManager;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.Color;
@@ -27,12 +32,16 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.ValueCallback;
 import android.widget.FrameLayout;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
  * Two months on the phone. It shows the page from GitHub and lets that page, and no other, read the calendar.
  * The calendar is only read. Nothing in this app sends anything anywhere: the page saves the plan, as it does in Chrome.
+ * Screen time: the hours of each app are added up on the phone, for the week that runs, and stay there.
  */
 public class Main extends Activity {
   static final String PAGE = "https://mhpbreugem.github.io/Apps/two-months/";
@@ -147,8 +156,29 @@ public class Main extends Activity {
       return a.toString();
     }
 
-    /** Lets the page know what this version can do: 11 reads events that are still to come, 12 tells where they are. */
-    @JavascriptInterface public int ver() { return 12; }
+    /** Screen time: "ok", or "ask" as long as he did not allow it. */
+    @JavascriptInterface public String useState() { return !ours ? "" : mayUse() ? "ok" : "ask"; }
+
+    /** Opens the list of Android in which he allows it, or what Android shows about this app. */
+    @JavascriptInterface public void useOpen(final boolean info) {
+      if (ours) runOnUiThread(new Runnable() { @Override public void run() {
+        Uri me = Uri.fromParts("package", getPackageName(), null);
+        Intent[] l = info ? new Intent[] { new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me) } : new Intent[] { new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, me), new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS), new Intent(Settings.ACTION_SETTINGS) };
+        for (Intent i : l) try { startActivity(i); return; } catch (Exception e) { /* the next one */ }
+      } });
+    }
+
+    /** The screen time of each app between the first and the last of these moments, which are the starts of days. The answer goes to TWO.use. */
+    @JavascriptInterface public void useAsk(final String days) {
+      if (!ours || !mayUse() || adding) return; adding = true;
+      new Thread(new Runnable() { @Override public void run() {
+        String s = null; try { s = week(days); } catch (Exception e) { /* the page keeps what it had */ }
+        adding = false; final String o = s; if (o != null) runOnUiThread(new Runnable() { @Override public void run() { js("window.TWO&&TWO.use&&TWO.use(" + o + ")"); } });
+      } }).start();
+    }
+
+    /** Lets the page know what this version can do: 11 reads events that are still to come, 12 tells where they are, 13 knows the screen time. */
+    @JavascriptInterface public int ver() { return 13; }
     @JavascriptInterface public boolean dark() { return Main.this.dark(); }
     @JavascriptInterface public String key() { return ours ? key : ""; }
 
@@ -172,6 +202,37 @@ public class Main extends Activity {
       runOnUiThread(new Runnable() { @Override public void run() { Intent i = getPackageManager().getLaunchIntentForPackage("com.anthropic.claude"); if (i != null) startActivity(i); } });
     }
   }
+
+  volatile boolean adding;
+  boolean mayUse() { try { return ((AppOpsManager) getSystemService(Context.APP_OPS_SERVICE)).checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), getPackageName()) == AppOpsManager.MODE_ALLOWED; } catch (Exception e) { return false; } }
+
+  /** A day that is over is added up once and kept until the week is over, because Android forgets its notes after some days. w first moment, apps: p app, n name, s seconds, h 1 for the home screen and the system. */
+  String week(String days) throws Exception {
+    String[] q = days.split(","); if (q.length < 2 || q.length > 9) return null;
+    long[] at = new long[q.length]; for (int i = 0; i < q.length; i++) { at[i] = Long.parseLong(q[i].trim()); if (i > 0 && (at[i] <= at[i - 1] || at[i] - at[i - 1] > 100000000L)) return null; }
+    long now = System.currentTimeMillis(); SharedPreferences box = getSharedPreferences("screen", 0); SharedPreferences.Editor w = box.edit();
+    for (String k : box.getAll().keySet()) if (Long.parseLong(k) < at[0]) w.remove(k);
+    JSONObject[] had = new JSONObject[at.length - 1]; int from = -1;
+    for (int i = 0; i < had.length && at[i] <= now; i++) { had[i] = new JSONObject(box.getString("" + at[i], "{}")); if (from < 0 && !had[i].has("")) from = i; }
+    Map<String, Long> sum = new HashMap<>();
+    if (from >= 0) {
+      Screen s = new Screen(at); UsageEvents l = ((UsageStatsManager) getSystemService(Context.USAGE_STATS_SERVICE)).queryEvents(at[from] - 4 * 3600000L, now); UsageEvents.Event e = new UsageEvents.Event();
+      while (l != null && l.hasNextEvent()) { l.getNextEvent(e); s.event(e.getTimeStamp(), e.getEventType(), e.getPackageName(), e.getClassName()); }
+      s.upTo(now);
+      for (int i = from; i < had.length && at[i] <= now; i++) {
+        if (had[i].has("")) continue;
+        for (Map.Entry<String, Long> a : s.day[i].entrySet()) had[i].put(a.getKey(), Math.max(had[i].optLong(a.getKey()), a.getValue() / 1000));
+        if (now >= at[i + 1]) had[i].put("", 1); w.putString("" + at[i], had[i].toString());
+      }
+    }
+    w.apply();
+    for (JSONObject d : had) if (d != null) for (Iterator<String> i = d.keys(); i.hasNext();) { String k = i.next(); if (!k.isEmpty()) sum.put(k, (sum.containsKey(k) ? sum.get(k) : 0) + d.getLong(k)); }
+    ResolveInfo h = getPackageManager().resolveActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY); String home = h == null || h.activityInfo == null ? "" : h.activityInfo.packageName;
+    JSONArray o = new JSONArray();
+    for (Map.Entry<String, Long> a : sum.entrySet()) if (a.getValue() > 0) { String p = a.getKey(); o.put(new JSONObject().put("p", p).put("n", label(p)).put("s", a.getValue()).put("h", p.equals(home) || p.equals("com.android.systemui") || p.equals("android") || p.equals("com.sec.android.app.launcher") ? 1 : 0)); }
+    return new JSONObject().put("w", at[0]).put("apps", o).toString();
+  }
+  String label(String p) { try { return String.valueOf(getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(p, 0))); } catch (Exception e) { return p.substring(p.lastIndexOf('.') + 1); } }
 
   ClipboardManager clip() { return (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE); }
   /** What an invitation to an online meeting holds. */
