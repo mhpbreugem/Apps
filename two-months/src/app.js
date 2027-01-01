@@ -6457,10 +6457,23 @@ function planner(K9) {
       }, uCs = o => {
        V.uC = {
         ...uC(),
+        ..."u" in o ? {} : {
+         v: Date.now()
+        },
         ...o
        };
        try {
         localStorage.setItem("two-scr", JSON.stringify(V.uC));
+       } catch (e) {}
+       if (!("u" in o)) uTo();
+      }, uTo = () => {
+       const A = window.Android, c = uC();
+       try {
+        if (A && A.useSet) A.useSet(JSON.stringify({
+         lim: c.lim || 2,
+         off: c.off || {},
+         v: c.v || 1
+        }));
        } catch (e) {}
       }, uD0 = {
        "com.netflix.mediaclient": "Netflix",
@@ -6528,7 +6541,7 @@ function planner(K9) {
          shut();
         }));
         if ("old" === st) return [ hd, p("The app on this phone cannot count screen time yet. Install version 1.3 over it; your plan stays.") ];
-        if ("ok" !== st) return [ hd, p("Android lets an app see the screen time only when you allow it once. Tap the button, choose Two months in the list and turn it on. What is counted stays on this phone."), bt("Open the list", () => Android.useOpen(false), 1, "width:100%"), e6("h3", "", {
+        if ("ok" !== st) return [ hd, p("Allow it in One Hand 24, under Screen time, and it shows here too. Without One Hand 24, allow it for this app: tap the button, choose Two months in the list and turn it on. What is counted stays on this phone."), bt("Open the list", () => Android.useOpen(false), 1, "width:100%"), e6("h3", "", {
          textContent: "If Android refuses",
          css: "margin-top:12px"
         }), p("Some phones first call it a restricted setting. Then open App info, tap the three dots at the top and choose Allow restricted settings. After that the list works."), bt("App info", () => Android.useOpen(true), 0, "width:100%") ];
@@ -6634,21 +6647,7 @@ function planner(K9) {
          textContent: "Settings"
         }), b6("Close", "dn8", shut)), e6("h3", "", {
          textContent: "Light or dark"
-        }), row(chip("Automatic", ""), chip("Light", "light"), chip("Dark", "dark")), e6("h3", "", {
-         textContent: "Front page",
-         css: "margin-top:10px"
-        }), row(...[ [ "Clock and calendar", 0 ], [ "Calendar only", 1 ] ].map(([s, v]) => {
-         const on = "cal" === ST.fp === !!v;
-         const b = bt9(s, () => {
-          if (v) ST.fp = "cal"; else delete ST.fp;
-          keepS();
-          V.sr = 0;
-          shut();
-          draw();
-         }, on);
-         b.setAttribute("aria-pressed", on);
-         return b;
-        })), ...(() => {
+        }), row(chip("Automatic", ""), chip("Light", "light"), chip("Dark", "dark")), ...(() => {
          const c = clr9(), n = c.n ? c.n + (1 === c.n ? " finished task" : " finished tasks") : "", s = [ c.h ? qf(c.h) + " h done" : "", n ].filter(Boolean).join(" and ");
          return [ e6("h3", "", {
           textContent: "Hours of the past 7 days",
@@ -7003,7 +7002,9 @@ function planner(K9) {
        uF,
        use9,
        popU,
+       uC,
        uCs,
+       uTo,
        isoL,
        nmT2,
        hm_,
@@ -7039,7 +7040,7 @@ function planner(K9) {
         T.forEach((k, i) => unit(k, a + (i % f.c + .5) * f.p, b + ch / 2 + (Math.floor(i / f.c) - (R - 1) / 2) * f.p, .45 * f.p));
        }
       });
-     }), PRI = (nw, vr = 1, st = "tree", lv = 0) => SP(({x, y, w, h, m, Wt, ink, t, now, sA, wd, md, brk, FX, LG, CN, LT, th, Zn, fT, tkG, unit, pop, popD, hourAt, pos, PR, dots, nmT2, wr_, AD, DU, PL_, PH, AH, popP, popR, set9, dws, add, edT, delT, PB, cnt9, X9, HOT, HH, lst, pl9, eSt, eL9, eT9, uSt, uAsk, uF, use9, popU, uCs, isoL}) => {
+     }), PRI = (nw, vr = 1, st = "tree", lv = 0) => SP(({x, y, w, h, m, Wt, ink, t, now, sA, wd, md, brk, FX, LG, CN, LT, th, Zn, fT, tkG, unit, pop, popD, PR, dots, nmT2, wr_, AD, DU, PL_, PH, AH, popP, popR, set9, dws, add, edT, delT, PB, cnt9, X9, HOT, HH, lst, pl9, eSt, eL9, eT9, uSt, uAsk, uF, use9, popU, uC, uCs, uTo}) => {
       V.sk.pri = 1;
       V.lv = lv;
       V.lst = lv ? lst : null;
@@ -7063,7 +7064,7 @@ function planner(K9) {
        V.dS = "";
        draw();
       }, cal = !!lv || "cal" === S9.pg;
-      const T9 = V.tn || {}, c9 = T9.cf || (c => c), nc9 = T9.nm ? c => mix(c, T9.nm[0], T9.nm[1]) : c => m(c, .05), CK = cal && !V.yr && "cal" !== ST.fp, us = CK ? uSt() : "";
+      const T9 = V.tn || {}, c9 = T9.cf || (c => c), nc9 = T9.nm ? c => mix(c, T9.nm[0], T9.nm[1]) : c => m(c, .05), us = cal && !V.yr ? uSt() : "";
       const so = Math.max(0, Math.floor(n32Dn(now, K9.year.from) / 14)), x0 = 6, WW = 348, yt = y - 2, th_ = 20, yb = y + h - (us ? 24 : 0), hi = Math.min(70, Math.max(59, .092 * h)), yk = yb - hi;
       const LF = p => p.h - p.dn, OP = p => p.S.filter(s => !s.done), G9 = CN.filter(c => !c.wk).map(c => ({
        c,
@@ -7492,7 +7493,7 @@ function planner(K9) {
         }
        }
       };
-      const R2 = 176.3, R1 = 161, nh = hourAt(tnow()), nt = nh >= 18 || nh < 6, ytp = yt - 3, Yc = nt ? ytp + 6 : ytp + R2, nc = 6, cw = WW / nc, y1 = CK ? nt ? ytp + R2 + 15 : Yc + 9 : yt + th_ + 4, zz = 12, hd9 = .72 * zz, av9 = yk - y1, nW = CK ? Math.max(6, Math.min(nw, Math.floor(av9 / 56))) : [ nw, 8, 7, 6 ].find(n => av9 / n - cw - hd9 >= 2.3) || 6, rh = av9 / nW, g9 = Math.max(2.4, Math.min(3.6, rh - cw - hd9)), s9 = Math.min((cw - 5 * g9) / 3, (rh - 6 * g9 - hd9) / 3), p = s9 + g9, NR = Math.ceil((n32Dn(K9.year.to, sA(0)) + 1) / 7), M9 = X.getTransform(), f9 = FF, tri = (a, b, c, s) => {
+      const nc = 6, cw = WW / nc, y1 = yt + th_ + 4, zz = 12, hd9 = .72 * zz, av9 = yk - y1, nW = [ nw, 8, 7, 6 ].find(n => av9 / n - cw - hd9 >= 2.3) || 6, rh = av9 / nW, g9 = Math.max(2.4, Math.min(3.6, rh - cw - hd9)), s9 = Math.min((cw - 5 * g9) / 3, (rh - 6 * g9 - hd9) / 3), p = s9 + g9, NR = Math.ceil((n32Dn(K9.year.to, sA(0)) + 1) / 7), M9 = X.getTransform(), f9 = FF, tri = (a, b, c, s) => {
        const k = .56 * s9, b1 = b + .5 * s9, z = Math.min(.68 * s9, 1.4 * k / mW(s, 1, 600));
        X.beginPath();
        X.moveTo(a, b1 - .98 * s9);
@@ -7509,186 +7510,50 @@ function planner(K9) {
       };
       const xR = x0 + WW, uD = (V.td.u || []).length > 0, ym = yt + th_ / 2, LT_ = qf(LT + AH), wl = mW(LT_, 17, 600);
       const ev9 = !V.yr && Math.abs(V.sr || 0) < .4 && !!eSt(), evn = ev9 && "ok" === eSt() ? eL9().filter(r => "open" === r.st && r.n).length : 0, evl = "Sync events", evw = mW(evl, 12.5, 600) + 16 + (evn ? mW(" " + evn, 12.5, 400) + 3 : 0), rx = x0 + 20 + wl + mW("h left", 12.5, 400), rm = ev9 ? xR - 46 - 42 - (uD ? 41 : 6) - evw - 8 - rx : 999, rd = [ rd0, rd0 && rd0.replace(" for you", "") ].find(s => s && mW(s, 12.5, 600) <= rm) || "";
-      if (CK) {
-       const LI = !!T9.light, full = "ok" === us && use9().full, an = v => (v - 12) / 12 * Math.PI - Math.PI / 2, xy = (v, q) => [ 180 + q * Math.cos(an(v)), Yc + q * Math.sin(an(v)) ], A0 = nt ? 18 : 6, cv = v => nt && v < 12 ? v + 24 : v, gr9 = LI ? {
-        d: "#c9c7c2",
-        r: "#b5b3ae",
-        a: "#918f8b",
-        t: "#5f5e5b",
-        s: "#73716d"
-       } : {
-        d: "#34363c",
-        r: "#474a51",
-        a: "#72757d",
-        t: "#b4b6bb",
-        s: "#94979e"
-       }, tc = full ? gr9.t : Wt, sc = p => full ? gr9.s : ink(p), pc = c => m(c9(c), LI ? .22 : .3), arc = (a, b, p, q) => {
-        X.beginPath();
-        X.arc(180, Yc, q, an(a), an(b));
-        X.arc(180, Yc, p, an(b), an(a), true);
-        X.closePath();
-       }, hh = v => Math.floor(v) + ":" + String(Math.round(v % 1 * 60) % 60).padStart(2, "0"), tdy = (() => {
-        const o = [];
-        pos(now).forEach(({l, a, b}) => o.push({
-         a,
-         b,
-         c: l.c,
-         n: l.n,
-         dn: 1
-        }));
-        const f = FX[now];
-        if (f && now === isoL(tnow())) o.push({
-         a: f.a,
-         b: f.b,
-         c: f.c,
-         n: f.n,
-         of: f.of || f.ab
-        });
-        (PB[now] || []).forEach(x => {
-         const v = x.ev && (ST.evp || {})[x.ev];
-         if (v && v.a && isoL(v.a) === isoL(tnow())) o.push({
-          a: hourAt(v.a),
-          b: hourAt(v.a) + (v.b - v.a) / 36e5,
-          c: x.c,
-          n: x.pn || x.cat,
-          of: x.of || x.c === c1T.Abroad
-         });
-        });
-        if ("ok" === eSt()) eL9().forEach(r => {
-         if ("open" === r.st && r.n && !r.e.man && isoL(r.e.a) === isoL(tnow())) o.push({
-          a: hourAt(r.e.a),
-          b: hourAt(r.e.a) + (r.e.b - r.e.a) / 36e5,
-          c: null,
-          n: String(r.e.t || "").slice(0, 18),
-          op: 1
-         });
-        });
-        return o.sort((a, b) => a.a - b.a);
-       })();
-       if (full) {
-        arc(A0, A0 + 12, 0, R1);
-        X.fillStyle = gr9.d;
-        X.fill();
-       }
-       arc(A0, A0 + 12, R1, R2);
-       X.fillStyle = full ? gr9.r : LI ? "#fbf9f4" : "#2b2f3a";
-       X.fill();
-       tdy.forEach(e => {
-        const a = Math.max(A0, cv(e.a)), b = Math.min(A0 + 12, cv(e.a) + e.b - e.a);
-        if (b - a < .05) return;
-        arc(a + .03, b - .03, R1, R2);
-        X.fillStyle = full ? gr9.a : e.op ? ink(LI ? .8 : .75) : e.dn ? c9(e.c) : pc(e.c);
-        X.fill();
-        if (e.of) {
-         X.strokeStyle = full ? gr9.t : LI ? "#111318" : "#f4efe4";
-         X.lineWidth = 1.2;
-         X.stroke();
-        }
-       });
-       for (let q = 4 * A0; q <= 4 * (A0 + 12); q++) {
-        const v = q / 4, w = q % 4 === 0, [a, b] = xy(v, R1 - 1), [c, d] = xy(v, R1 - (w ? 7 : 4));
-        seg(a, b, c, d, sc(w ? .25 : .55), w ? 1.4 : .9);
-        if (w) {
-         const l = v > 24 ? v - 24 : v, b6 = l % 6 === 0, [e, f] = xy(v, R1 - 20), y_ = v === A0 || v === A0 + 12 ? f + (nt ? 7 : -7) : f;
-         t("" + (0 === l ? 24 : l), e, y_, b6 ? 18 : 13.5, b6 ? tc : sc(.35), b6 ? 600 : 400, "center");
-        }
-       }
-       const nv = cv(nh), [hx, hy_] = xy(nv, R2 + 2), bg_ = full ? gr9.d : T9.bg || "#0a0b0e";
-       seg(180, Yc, hx, hy_, bg_, 7);
-       seg(180, Yc, hx, hy_, tc, 2.6);
-       disc(180, Yc, 5.5, tc);
-       disc(180, Yc, 2, bg_);
-       const sd = nt ? nv < 24 ? -49 : 49 : nh < 12 ? 49 : -49, xm = 180 + sd, yc_ = nt ? Yc + 72 : Yc - 74, cu = tdy.find(e => !e.dn && e.a <= nh && e.b > nh), nx = tdy.find(e => !e.dn && e.a > nh), H_ = (LG[now] || []).reduce((v, l) => v + l.q, 0) + (FX[now] ? FX[now].h : 0) + (PB[now] || []).reduce((v, x) => v + x.left, 0), c_ = cu || nx, ln = cu ? "until " + hh(cu.b) : nx ? "next " + hh(nx.a) : tdy.length ? "nothing more" : "";
-       t(wd(isoL(tnow())) + " " + n32Dt(isoL(tnow())), xm, yc_ - 24, 14, sc(.25), 400, "center");
-       t(H_ ? qf(H_) + " h" : "Free", xm, yc_, 27, tc, 600, "center");
-       if (ln) t(ln, xm, yc_ + 22, 13, sc(.3), 400, "center");
-       if (c_) fT(c_.n, xm, yc_ + 39, 14, full ? gr9.t : c_.c ? nc9(c_.c) : Wt, 600, 92, "center");
-       Zn(112, nt ? Yc : Yc - R2, nt ? 120 : 136, R2 - (nt ? 14 : 0), () => popD(now), "clock");
-       const ya = nt ? ytp + R2 + 2 : yt + 8, ys_ = nt ? ya - 26 : ya + 26, w1 = 42;
-       t(LT_, x0 + 2, ya, 17, Wt, 600);
-       t("h left", x0 + 7 + wl, ya + 1, 12.5, ink(.3), 400);
-       [ -6, 0, 6 ].forEach(d => disc(xR - 12 + d, ya, 1.9, Wt));
-       Zn(xR - 34, ya - 15, 44, 32, set9, "menu");
-       box(xR - w1, ys_ - 10.5, w1, 21, T9.day || ink(.88), 7);
-       t("Year", xR - w1 / 2, ys_ + .5, 13, Wt, 600, "center");
-       Zn(xR - w1 - 4, ys_ - 14, w1 + 10, 29, () => {
-        V.yr = 1;
+      t(LT_, x0 + 3, ym, 17, Wt, 600);
+      t("h left", x0 + 8 + wl, ym + 1, 12.5, ink(.3), 400);
+      if (Math.abs(V.sr || 0) > .4 && cal && !V.yr) {
+       const xk = x0 + 18 + wl + mW("h left", 12.5, 400);
+       box(xk, yt - 1, 62, th_ + 1, ink(.84), 7);
+       t("Today", xk + 31, ym + .5, 13, Wt, 600, "center");
+       Zn(xk - 6, yt - 8, 76, th_ + 14, () => V.to9(0), "today");
+      } else if (rd) {
+       t(rd, x0 + 20 + wl + mW("h left", 12.5, 400), ym + 1, 12.5, nc9(CN[0].c), 600);
+       Zn(x0, yt - 8, WW - 96, th_ + 14, popR, "ready");
+      }
+      [ -6, 0, 6 ].forEach(d => disc(xR - 14 + d, ym, 1.9, Wt));
+      Zn(xR - 40, yt - 8, 48, th_ + 15, set9, "menu");
+      const yk9 = xR - 46 - (V.yr ? 66 : 42);
+      {
+       const w_ = V.yr ? 66 : 42;
+       box(yk9, yt - 1, w_, th_ + 1, V.yr ? T9.day || ink(.88) : T9.day || ink(.88), 7);
+       t(V.yr ? "2 months" : "Year", yk9 + w_ / 2, ym + .5, 13, Wt, 600, "center");
+       Zn(yk9 - 5, yt - 8, w_ + 9, th_ + 14, () => {
+        V.yr = V.yr ? 0 : 1;
         draw();
        }, "year");
-       if (uD) {
-        n22Ico("undo", xR - 50, ya, 8, Wt, 2);
-        zone(xR - 70, ya - 15, 35, 32, () => {
-         n22Undo();
-         if (V.l9 && V.l9.go) V.l9.go();
-        });
-        hits[hits.length - 1].tk = {
-         k: "undo"
-        };
-       }
-       const pl = (s, n, on, fn, id) => {
-        const w_ = mW(s, 12.5, 600) + 14 + (n ? mW(" " + n, 12.5, 400) + 2 : 0);
-        box(x0, ys_ - 10.5, w_, 21, on ? T9.me || ink(.2) : T9.day || ink(.88), 7);
-        t(s, x0 + 7, ys_ + .5, 12.5, on ? T9.mt || "#ffffff" : Wt, 600);
-        if (n) t("" + n, x0 + w_ - 7, ys_ + .5, 12.5, m(T9.mt || "#ffffff", .25), 400, "right");
-        Zn(x0 - 6, ys_ - 14, w_ + 12, 29, fn, id);
+      }
+      if (uD) {
+       n22Ico("undo", yk9 - 18, ym, 8, Wt, 2);
+       zone(yk9 - 42, yt - 8, 42, th_ + 15, () => {
+        n22Undo();
+        if (V.l9 && V.l9.go) V.l9.go();
+       });
+       hits[hits.length - 1].tk = {
+        k: "undo"
        };
-       if (Math.abs(V.sr || 0) > .4) pl("Today", 0, 0, () => V.to9(0), "today"); else if (ev9) pl("Sync", evn, !!evn, () => {
+      }
+      if (ev9) {
+       const xe = uD ? yk9 - 41 : yk9 - 6, px = xe - evw;
+       box(px, yt - 1, evw, th_ + 1, evn ? T9.me || ink(.2) : T9.day || ink(.88), 7);
+       t(evl, px + 8, ym + .5, 12.5, evn ? T9.mt || "#ffffff" : Wt, 600);
+       if (evn) t("" + evn, xe - 8, ym + .5, 12.5, m(T9.mt || "#ffffff", .25), 400, "right");
+       Zn(px - 4, yt - 8, evw + 5, th_ + 14, () => {
         if ("ask" === eSt()) {
          V.evo = 1;
          Android.calAsk();
         } else eT9();
        }, "evs");
-       if (rd0) {
-        const s = (parseInt(rd0) || "") + " ready", xa = nt ? x0 + 239 : x0 + 1.5, yr = nt ? ya + 1 : ys_ + (ev9 || Math.abs(V.sr || 0) > .4 ? 22 : 1);
-        t(s, xa, yr, 11.5, nc9(CN[0].c), 600);
-        Zn(xa - 7, yr - (nt ? 14 : 8), nt ? 46 : 54, nt ? 30 : 22, popR, "ready");
-       }
-      } else {
-       t(LT_, x0 + 3, ym, 17, Wt, 600);
-       t("h left", x0 + 8 + wl, ym + 1, 12.5, ink(.3), 400);
-       if (Math.abs(V.sr || 0) > .4 && cal && !V.yr) {
-        const xk = x0 + 18 + wl + mW("h left", 12.5, 400);
-        box(xk, yt - 1, 62, th_ + 1, ink(.84), 7);
-        t("Today", xk + 31, ym + .5, 13, Wt, 600, "center");
-        Zn(xk - 6, yt - 8, 76, th_ + 14, () => V.to9(0), "today");
-       } else if (rd) {
-        t(rd, x0 + 20 + wl + mW("h left", 12.5, 400), ym + 1, 12.5, nc9(CN[0].c), 600);
-        Zn(x0, yt - 8, WW - 96, th_ + 14, popR, "ready");
-       }
-       [ -6, 0, 6 ].forEach(d => disc(xR - 14 + d, ym, 1.9, Wt));
-       Zn(xR - 40, yt - 8, 48, th_ + 15, set9, "menu");
-       const yk9 = xR - 46 - (V.yr ? 66 : 42);
-       {
-        const w_ = V.yr ? 66 : 42;
-        box(yk9, yt - 1, w_, th_ + 1, V.yr ? T9.day || ink(.88) : T9.day || ink(.88), 7);
-        t(V.yr ? "2 months" : "Year", yk9 + w_ / 2, ym + .5, 13, Wt, 600, "center");
-        Zn(yk9 - 5, yt - 8, w_ + 9, th_ + 14, () => {
-         V.yr = V.yr ? 0 : 1;
-         draw();
-        }, "year");
-       }
-       if (uD) {
-        n22Ico("undo", yk9 - 18, ym, 8, Wt, 2);
-        zone(yk9 - 42, yt - 8, 42, th_ + 15, () => {
-         n22Undo();
-         if (V.l9 && V.l9.go) V.l9.go();
-        });
-        hits[hits.length - 1].tk = {
-         k: "undo"
-        };
-       }
-       if (ev9) {
-        const xe = uD ? yk9 - 41 : yk9 - 6, px = xe - evw;
-        box(px, yt - 1, evw, th_ + 1, evn ? T9.me || ink(.2) : T9.day || ink(.88), 7);
-        t(evl, px + 8, ym + .5, 12.5, evn ? T9.mt || "#ffffff" : Wt, 600);
-        if (evn) t("" + evn, xe - 8, ym + .5, 12.5, m(T9.mt || "#ffffff", .25), 400, "right");
-        Zn(px - 4, yt - 8, evw + 5, th_ + 14, () => {
-         if ("ask" === eSt()) {
-          V.evo = 1;
-          Android.calAsk();
-         } else eT9();
-        }, "evs");
-       }
       }
       if (V.evo && "ok" === eSt()) {
        V.evo = 0;
@@ -7871,8 +7736,8 @@ function planner(K9) {
       if (V.yr) YR(); else grid(1);
       const tw = WW / 6;
       V.g9 = {
-       yd: CK ? y1 + rh : y1 + 2 * rh - 2,
-       yt: CK ? y1 : yt + th_ + 7,
+       yd: y1 + 2 * rh - 2,
+       yt: yt + th_ + 7,
        yk: yk - 6
       };
       T_.forEach((c, i) => {
@@ -7914,13 +7779,22 @@ function planner(K9) {
       });
       V.usF = j => {
        if (!j || !Array.isArray(j.apps)) return;
-       uCs({
-        u: {
-         w: j.w,
-         at: Date.now(),
-         apps: j.apps
-        }
-       });
+       {
+        const c = uC(), v = c.v || (c.lim || c.off ? 1 : 0), o = {
+         u: {
+          w: j.w,
+          at: Date.now(),
+          apps: j.apps
+         }
+        };
+        if ("lim" in j && (j.v || 0) >= v) Object.assign(o, {
+         lim: j.lim,
+         off: j.off || {},
+         v: j.v || 0
+        });
+        uCs(o);
+        if ("lim" in j && (j.v || 0) < v) uTo();
+       }
        const e = document.getElementById("ls9");
        if (!e) {
         if (!V.sr) draw();

@@ -157,7 +157,7 @@ public class Main extends Activity {
     }
 
     /** Screen time: "ok", or "ask" as long as he did not allow it. */
-    @JavascriptInterface public String useState() { return !ours ? "" : mayUse() ? "ok" : "ask"; }
+    @JavascriptInterface public String useState() { return !ours ? "" : shared(false) || mayUse() ? "ok" : "ask"; }
 
     /** Opens the list of Android in which he allows it, or what Android shows about this app. */
     @JavascriptInterface public void useOpen(final boolean info) {
@@ -170,15 +170,19 @@ public class Main extends Activity {
 
     /** The screen time of each app between the first and the last of these moments, which are the starts of days. The answer goes to TWO.use. */
     @JavascriptInterface public void useAsk(final String days) {
-      if (!ours || !mayUse() || adding) return; adding = true;
+      if (!ours || adding) return; adding = true;
       new Thread(new Runnable() { @Override public void run() {
-        String s = null; try { s = week(days); } catch (Exception e) { /* the page keeps what it had */ }
+        String s = null;
+        try { Bundle b = shared(true) ? friend("week", null) : null; if (b != null) s = b.getString("week"); if (s == null && mayUse()) s = week(days); } catch (Exception e) { /* the page keeps what it had */ }
         adding = false; final String o = s; if (o != null) runOnUiThread(new Runnable() { @Override public void run() { js("window.TWO&&TWO.use&&TWO.use(" + o + ")"); } });
       } }).start();
     }
 
-    /** Lets the page know what this version can do: 11 reads events that are still to come, 12 tells where they are, 13 knows the screen time. */
-    @JavascriptInterface public int ver() { return 13; }
+    /** The limit and the apps that do not count, chosen on the page, for One Hand 24 as well. */
+    @JavascriptInterface public void useSet(final String s) { if (ours && s != null && s.length() < 100000) new Thread(new Runnable() { @Override public void run() { friend("set", s); } }).start(); }
+
+    /** Lets the page know what this version can do: 11 reads events that are still to come, 12 tells where they are, 13 knows the screen time, 14 shares it with One Hand 24. */
+    @JavascriptInterface public int ver() { return 14; }
     @JavascriptInterface public boolean dark() { return Main.this.dark(); }
     @JavascriptInterface public String key() { return ours ? key : ""; }
 
@@ -204,6 +208,10 @@ public class Main extends Activity {
   }
 
   volatile boolean adding;
+  /** One Hand 24, the clock of the same person, may have added up the screen time already. Then it need not be allowed here too. */
+  Bundle friend(String what, String arg) { try { return getContentResolver().call(Uri.parse("content://nl.onehand.clock.screen"), what, arg, null); } catch (Exception e) { return null; } }
+  volatile long askedAt; volatile boolean has;
+  boolean shared(boolean now) { long t = android.os.SystemClock.elapsedRealtime(); if (now || askedAt == 0 || t - askedAt > 5000) { Bundle b = friend("may", null); has = b != null && b.getBoolean("may"); askedAt = t; } return has; }
   boolean mayUse() { try { return ((AppOpsManager) getSystemService(Context.APP_OPS_SERVICE)).checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), getPackageName()) == AppOpsManager.MODE_ALLOWED; } catch (Exception e) { return false; } }
 
   /** A day that is over is added up once and kept until the week is over, because Android forgets its notes after some days. w first moment, apps: p app, n name, s seconds, h 1 for the home screen and the system. */
